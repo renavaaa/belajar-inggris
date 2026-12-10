@@ -893,6 +893,80 @@ window.VOCAB = (window.VOCAB || []).concat([
 {k:"c1-prominent",en:"prominent",id:"menonjol / terkemuka",level:"C1",pos:"adj",ex:"She is a prominent scientist."}
 ]);
 
+/* Lanjutan: B2 #9–10, C1 #8–9 + kosakata */
+window.LESSONS = (window.LESSONS || []).concat([
+{ id:"b2-09", level:"B2", n:9, title:"Kolokasi B2: kata yang biasa berpasangan", minutes:18,
+  goal:"Memakai pasangan kata yang lazim (make, do, take, heavy, strong).",
+  sections:[
+    { h:"Make atau do?", table:{ head:["Make","Do"], rows:[["make a mistake / a decision / progress","do homework / business / your best"],["make an effort / a plan / a choice","do the shopping / the dishes / a favour"]] },
+      tip:"Aturan kasar: 'make' untuk hasil yang diciptakan, 'do' untuk tugas dan aktivitas." },
+    { h:"Kata sifat yang berpasangan", table:{ head:["Kata benda","Pasangan yang benar","Yang kurang alami"], rows:[["rain","heavy rain","strong rain"],["traffic","heavy traffic","big traffic"],["coffee","strong coffee","powerful coffee"],["disappointment","bitter disappointment","sour disappointment"]] } }
+  ],
+  exercises:[
+    { type:"mcq", q:"'Kita perlu membuat rencana baru.'", options:["We need to do a new plan.","We need to make a new plan.","We need to take a new plan.","We need to have a new plan."], answer:1, explain:"Make a plan." },
+    { type:"mcq", q:"'Dia mengerjakan PR-nya setiap malam.'", options:["She makes homework every night.","She does homework every night.","She takes homework every night.","She has homework every night."], answer:1, explain:"Do homework." },
+    { type:"blank", q:"Lengkapi: 'There was ___ traffic on the way.' (macet parah)", answer:"heavy", explain:"Heavy traffic." },
+    { type:"listen", audio:"She made an effort to finish on time.", options:["She made an effort to finish on time.","She did an effort to finish on time.","She made an effect to finish on time.","She took an effort to finish on time."], answer:0, explain:"Make an effort." }
+  ]
+},
+{ id:"b2-10", level:"B2", n:10, title:"Berpendapat dan membandingkan argumen", minutes:20,
+  goal:"Menyusun pendapat, setuju sebagian, dan menyebut kelebihan serta kekurangan.",
+  sections:[
+    { h:"Ungkapan berpendapat", table:{ head:["Fungsi","Ungkapan"], rows:[["Menyatakan pendapat","In my view / From my perspective"],["Setuju sebagian","I see your point, but..."],["Menunjukkan kontras","On the one hand... on the other hand..."],["Menyimpulkan","All things considered, ..."]] } },
+    { h:"Contoh paragraf singkat", ex:[["On the one hand, remote work saves time. On the other hand, it can make teamwork harder.","Di satu sisi, kerja jarak jauh hemat waktu. Di sisi lain, bisa menyulitkan kerja tim."]] }
+  ],
+  exercises:[
+    { type:"mcq", q:"Pilih ungkapan untuk 'Di satu sisi ... di sisi lain ...'", options:["On the one hand ... on the other hand","In the one side ... other side","One hand ... other hand","On hand one ... other"], answer:0, explain:"On the one hand ... on the other hand." },
+    { type:"mcq", q:"Untuk menyatakan pendapat pribadi dengan sopan:", options:["In my view","I am sure always","Everybody knows","You must agree"], answer:0, explain:"In my view." },
+    { type:"blank", q:"Lengkapi: 'I see your point, ___ I still think it's risky.' (tetapi)", answer:"but", answers:["but"], explain:"Setuju sebagian lalu membantah: but." },
+    { type:"listen", audio:"All things considered, the plan is worth trying.", options:["All things considered, the plan is worth trying.","All things considering, the plan is worth try.","All thing considered, the plan worth trying.","All things considered, the plan is worth to try."], answer:0, explain:"All things considered = secara keseluruhan." }
+  ]
+},
+{ id:"c1-08", level:"C1", n:8, title:"Hedging dan kata sandi akademis", minutes:20,
+  goal:"Menyatakan klaim dengan tingkat keyakinan yang tepat, seperti dalam esai atau laporan.",
+  sections:[
+    { h:"Tingkat keyakinan", table:{ head:["Tingkat","Ungkapan","Contoh"], rows:[["Sangat yakin","clearly, undoubtedly","This clearly shows a decline."],["Cukup yakin","appears to, tends to","Prices tend to rise in December."],["Ragu","may, might, could","This may explain the difference."],["Tidak yakin","it is unclear whether","It is unclear whether the policy will work."]] },
+      tip:"Di tulisan akademis, lebih aman memilih 'appears to' atau 'may' daripada 'is' untuk klaim yang belum pasti." }
+  ],
+  exercises:[
+    { type:"mcq", q:"Pilih kalimat dengan keyakinan paling rendah:", options:["This clearly shows a decline.","This undoubtedly explains it.","This may explain the difference.","This is proven."], answer:2, explain:"May = kemungkinan, paling rendah." },
+    { type:"mcq", q:"'Tampaknya harga akan naik.' (akademis)", options:["Prices will rise.","Prices appear to rise.","Prices are rising.","Prices rose."], answer:1, explain:"Appears to = tampaknya." },
+    { type:"blank", q:"Lengkapi: 'It is ___ whether the policy will succeed.'", answer:"unclear", explain:"It is unclear whether..." },
+    { type:"listen", audio:"These findings tend to support the hypothesis.", options:["These findings tend to support the hypothesis.","These findings tend support the hypothesis.","These finding tends to supporting the hypothesis.","These findings are tend to support the hypothesis."], answer:0, explain:"Tend to + dasar." }
+  ]
+},
+{ id:"c1-09", level:"C1", n:9, title:"Ekspresi emosi dan nuansa: understatement dan sarkasme ringan", minutes:20,
+  goal:"Memahami dan memakai understatement serta ironi ringan tanpa salah paham.",
+  sections:[
+    { h:"Understatement", p:["Mengecilkan hal besar untuk efek halus. Contoh: 'It's not bad' (bisa berarti bagus sekali)."],
+      ex:[["It's not the worst idea I've heard.","Ini ide yang lumayan (bukan yang terburuk)."]] },
+    { h:"Ironi dan konteks", p:["Nada suara menentukan makna. 'Great, another meeting' biasanya berarti 'aku tidak suka rapat ini'."],
+      warn:"Di email atau tulisan formal, hindari sarkasme. Pembaca bisa salah paham." }
+  ],
+  exercises:[
+    { type:"mcq", q:"'It's not bad' dalam obrolan santai biasanya berarti...", options:["Itu sangat buruk","Itu lumayan bagus","Itu tidak ada","Itu berbahaya"], answer:1, explain:"Understatement: cukup bagus." },
+    { type:"mcq", q:"Mana yang paling aman di email formal?", options:["Great, another delay. Thanks a lot.","I'm disappointed by the delay.","Oh wonderful, more delays.","Brilliant, the project is late again."], answer:1, explain:"Sarkasme di email bisa disalahpahami." },
+    { type:"blank", q:"Lengkapi: 'Great, another meeting.' sebenarnya berarti aku ___ rapat ini. (tidak suka)", answer:"don't like", answers:["don't like","do not like","dislike"], explain:"Ironi: maknanya kebalikan." },
+    { type:"listen", audio:"It's not the worst plan we've had.", options:["It's not the worst plan we've had.","It's the worst plan we've had.","It's not the best plan we had.","It's not a plan we've had."], answer:0, explain:"Understatement." }
+  ]
+}
+]);
+
+window.VOCAB = (window.VOCAB || []).concat([
+{k:"b2-allocate",en:"allocate",id:"mengalokasikan",level:"B2",pos:"v",ex:"The budget was allocated to training."},
+{k:"b2-viable",en:"viable",id:"layak / bisa dijalankan",level:"B2",pos:"adj",ex:"Is this plan viable?"},
+{k:"b2-drawback",en:"drawback",id:"kekurangan",level:"B2",pos:"n",ex:"The main drawback is the cost."},
+{k:"b2-advantage",en:"advantage",id:"keuntungan / kelebihan",level:"B2",pos:"n",ex:"The advantage of this method is speed."},
+{k:"b2-compromise",en:"compromise",id:"kompromi",level:"B2",pos:"n/v",ex:"We reached a compromise."},
+{k:"b2-tendency",en:"tendency",id:"kecenderungan",level:"B2",pos:"n",ex:"There is a tendency to overspend."},
+{k:"b2-accurate",en:"accurate",id:"akurat",level:"B2",pos:"adj",ex:"The forecast was accurate."},
+{k:"c1-hypothesis",en:"hypothesis",id:"hipotesis",level:"C1",pos:"n",ex:"The hypothesis was tested."},
+{k:"c1-undoubtedly",en:"undoubtedly",id:"tanpa diragukan",level:"C1",pos:"adv",ex:"It undoubtedly helped."},
+{k:"c1-inadequate",en:"inadequate",id:"tidak memadai",level:"C1",pos:"adj",ex:"The data is inadequate."},
+{k:"c1-sarcasm",en:"sarcasm",id:"sarkasme",level:"C1",pos:"n",ex:"His sarcasm was obvious."},
+{k:"c1-unclear",en:"unclear",id:"tidak jelas",level:"C1",pos:"adj",ex:"It is unclear whether it works."}
+]);
+
 /* Kosakata A1 (dari pelajaran 1–10) */
 window.VOCAB = (window.VOCAB || []).concat([
 {k:"a1-hello",en:"hello",id:"halo",level:"A1",pos:"interj",ex:"Hello, my name is Budi."},
@@ -1025,7 +1099,7 @@ const KEY = 'el_state_v2';
 const DEFAULT = {
   completed: {}, srs: {}, daily: {}, scores: {},
   streak: { count: 0, last: '' },
-  settings: { rate: 0.9, voice: '', dailyNew: 10, dailyReview: 20, autoSpeak: true }
+  settings: { rate: 0.8, voice: '', dailyNew: 10, dailyReview: 20, autoSpeak: true }
 };
 let S = (function load() {
   try {
@@ -1051,7 +1125,15 @@ function toast(msg) {
 let VOICES = [];
 function loadVoices() {
   if (!('speechSynthesis' in window)) return;
-  VOICES = speechSynthesis.getVoices().filter(v => /^en/i.test(v.lang));
+  const all = speechSynthesis.getVoices().filter(v => /^en/i.test(v.lang));
+  // urutan: en-US dulu, lalu suara yang biasanya lebih natural (Google / Natural / Online)
+  const score = v => (/en-US/i.test(v.lang) ? 4 : /en-GB/i.test(v.lang) ? 2 : 0)
+    + (/natural|online|google/i.test(v.name) ? 3 : 0) + (!v.localService ? 1 : 0);
+  VOICES = all.sort((a, b) => score(b) - score(a));
+}
+function voiceLabel(v) {
+  const tag = /natural|online/i.test(v.name) ? ' (natural)' : /google/i.test(v.name) ? ' (Google)' : '';
+  return `${v.name.replace(/^Microsoft |^Google /, '')} · ${v.lang}${tag}`;
 }
 if ('speechSynthesis' in window) {
   loadVoices();
@@ -1546,6 +1628,11 @@ function scrSettings() {
       <div class="switch ${S.settings.autoSpeak ? 'on' : ''}" data-act="toggleauto"><i></i></div></div>
   </div>
   <div class="card">
+    <div style="font-weight:600;margin-bottom:4px">Suara</div>
+    <div class="tiny mut" style="margin-bottom:9px">Pilih suara yang paling jelas di HP kamu. Suara bertanda (natural) atau (Google) biasanya lebih enak didengar.</div>
+    <select id="voicesel" style="margin-bottom:12px">
+      ${(VOICES.length ? VOICES : []).map(v => `<option value="${esc(v.name)}" ${v.name === S.settings.voice ? 'selected' : ''}>${esc(voiceLabel(v))}</option>`).join('') || '<option>Suara tidak tersedia</option>'}
+    </select>
     <div style="font-weight:600;margin-bottom:4px">Kecepatan suara</div>
     <div class="tiny mut" style="margin-bottom:9px">Coba pelan dulu: 0,7–0,9 paling enak untuk pemula.</div>
     <div class="row">
@@ -1676,6 +1763,8 @@ function bindInputs() {
       save();
     });
   }
+  const vs = $('#voicesel');
+  if (vs) vs.addEventListener('change', () => { S.settings.voice = vs.value; save(); speak('This is my voice.'); });
   const drev = $('#drev');
   if (drev) drev.addEventListener('change', () => { S.settings.dailyReview = Math.max(5, Math.min(100, +drev.value || 20)); save(); toast('Tersimpan'); });
   const dnew = $('#dnew');
