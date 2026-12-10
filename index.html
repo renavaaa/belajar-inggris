@@ -1005,6 +1005,96 @@ window.VOCAB = (window.VOCAB || []).concat([
 {k:"c1-unclear",en:"unclear",id:"tidak jelas",level:"C1",pos:"adj",ex:"It is unclear whether it works."}
 ]);
 
+/* B1 tambahan: #9–12 */
+window.LESSONS = (window.LESSONS || []).concat([
+{ id:"b1-09", level:"B1", n:9, title:"Modal untuk deduksi: must, might, can't", minutes:18,
+  goal:"Menebak keadaan sekarang dengan tingkat keyakinan yang berbeda.",
+  sections:[
+    { h:"Tiga tingkat keyakinan", table:{ head:["Modal","Keyakinan","Contoh"], rows:[["must","pasti (hampir 100%)","He must be tired. He has worked all day."],["might / may / could","mungkin (sekitar 50%)","She might be at home."],["can't","tidak mungkin","That can't be true."]] },
+      tip:"Jangan pakai 'must' untuk kemungkinan kecil. 'Must' hanya dipakai kalau kamu sangat yakin." },
+    { h:"Contoh", ex:[["She must be busy. Her phone is off.","Dia pasti sibuk. Ponselnya mati."],["They might be late because of the rain.","Mereka mungkin terlambat karena hujan."],["It can't be Ani. She is in Surabaya.","Tidak mungkin itu Ani. Dia di Surabaya."]],
+      warn:"'Can't' untuk deduksi berarti 'tidak mungkin', bukan 'tidak boleh'. Untuk larangan pakai 'mustn't'." }
+  ],
+  exercises:[
+    { type:"mcq", q:"'Dia pasti lelah.' (yakin)", options:["He can be tired.","He must be tired.","He might tired.","He must tired."], answer:1, explain:"Must + be + kata sifat." },
+    { type:"mcq", q:"'Dia mungkin ada di kantor.'", options:["She can't be at the office.","She might be at the office.","She must be at the office.","She is must at the office."], answer:1, explain:"Might be = mungkin." },
+    { type:"blank", q:"Lengkapi: 'That ___ be true. It's impossible.' (tidak mungkin)", answer:"can't", answers:["can't","cannot"], explain:"Tidak mungkin: can't be." },
+    { type:"listen", audio:"She must be busy today.", options:["She must be busy today.","She must busy today.","She might busy today.","She must been busy today."], answer:0, explain:"Must be busy = pasti sibuk." }
+  ]
+},
+{ id:"b1-10", level:"B1", n:10, title:"Question tags: kalimat tanya pendek di akhir", minutes:18,
+  goal:"Membentuk tag pertanyaan untuk meminta konfirmasi.",
+  sections:[
+    { h:"Aturannya", p:["Kalimat positif → tag negatif. Kalimat negatif → tag positif. Tag memakai kata kerja bantu yang sama dengan kalimatnya."],
+      table:{ head:["Kalimat","Tag","Arti"], rows:[["You are tired,","aren't you?","kamu lelah, kan?"],["She can swim,","can't she?","dia bisa renang, kan?"],["He didn't come,","did he?","dia tidak datang, kan?"],["Let's go,","shall we?","ayo pergi, bagaimana?"]] },
+      tip:"'I am late, aren't I?' adalah bentuk khusus: I am → aren't I." },
+    { h:"Nada suara", p:["Tag dengan nada naik (↗) berarti kamu bertanya. Tag dengan nada turun (↘) berarti kamu sudah yakin dan hanya meminta persetujuan."] }
+  ],
+  exercises:[
+    { type:"mcq", q:"'Kamu lelah, kan?'", options:["You are tired, are you?","You are tired, aren't you?","You are tired, do you?","You are tired, isn't you?"], answer:1, explain:"Positif → aren't you?" },
+    { type:"mcq", q:"'Dia tidak datang, kan?'", options:["didn't she","did she","does she","is she"], answer:1, explain:"Negatif → positif: did she?" },
+    { type:"blank", q:"Lengkapi: 'Let's go to the cinema, ___?'", answer:"shall we", answers:["shall we"], explain:"Let's ... shall we?" },
+    { type:"listen", audio:"They can't swim, can they?", options:["They can't swim, can they?","They can't swim, can't they?","They can swim, can they?","They can't swim, do they?"], answer:0, explain:"Negatif → can they?" }
+  ]
+},
+{ id:"b1-11", level:"B1", n:11, title:"Penghubung sebab, akibat, dan kontras", minutes:18,
+  goal:"Menghubungkan alasan dan akibat dengan because, so, although, therefore.",
+  sections:[
+    { h:"Sebab dan akibat", table:{ head:["Penghubung","Pola","Contoh"], rows:[["because","because + klausa","I stayed home because I was sick."],["because of","because of + kata benda","Because of the traffic, we were late."],["so","klausa, so + klausa","It was raining, so we took a taxi."],["therefore","klausa. Therefore, klausa","The bus was full. Therefore, we walked."]] },
+      tip:"Jangan pakai 'because' dan 'so' bersamaan dalam satu kalimat: 'Because it rained, so...' itu salah." },
+    { h:"Kontras", ex:[["Although it was late, we kept working.","Walau sudah larut, kami tetap bekerja."],["She was tired, but she finished the work.","Dia lelah, tetapi dia menyelesaikan pekerjaannya."]] }
+  ],
+  exercises:[
+    { type:"mcq", q:"'Saya di rumah karena sedang sakit.'", options:["I stayed home because sick.","I stayed home because I was sick.","I stayed home because of I was sick.","I stayed home so I was sick because."], answer:1, explain:"Because + klausa lengkap." },
+    { type:"mcq", q:"'Hujan, jadi kami naik taksi.'", options:["It rained, because we took a taxi.","It rained, so we took a taxi.","It rained, but we took a taxi.","It rained, although we took a taxi."], answer:1, explain:"Akibat: so." },
+    { type:"blank", q:"Lengkapi: '___ the traffic, we were late.' (karena)", answer:"Because of", answers:["Because of","because of"], explain:"Because of + kata benda." },
+    { type:"listen", audio:"Although it was late, we kept working.", options:["Although it was late, we kept working.","Because it was late, we kept working.","Although it was late, we kept walking.","Although it is late, we kept working."], answer:0, explain:"Although = meskipun." }
+  ]
+},
+{ id:"b1-12", level:"B1", n:12, title:"Terlalu dan cukup: too, enough", minutes:16,
+  goal:"Menyatakan sesuatu terlalu atau cukup dengan pola yang tepat.",
+  sections:[
+    { h:"Pola", table:{ head:["Pola","Contoh"], rows:[["too + kata sifat + to + kata kerja","It's too hot to walk."],["kata sifat + enough + to + kata kerja","She is old enough to vote."],["not + kata sifat + enough","The room isn't big enough."],["enough + kata benda","There isn't enough time."]] },
+      tip:"'Enough' selalu diletakkan SETELAH kata sifat, tetapi SEBELUM kata benda." },
+    { h:"Contoh", ex:[["This bag is too heavy for me.","Tas ini terlalu berat untukku."],["Do we have enough chairs?","Apakah kita punya cukup kursi?"]] }
+  ],
+  exercises:[
+    { type:"mcq", q:"'Terlalu panas untuk berenang.'", options:["It is hot too to swim.","It is too hot to swim.","It is too hot for swim.","It is very enough hot to swim."], answer:1, explain:"Too + sifat + to + kata kerja." },
+    { type:"mcq", q:"'Dia cukup tua untuk menikah.'", options:["She is enough old to get married.","She is old enough to get married.","She is old enough getting married.","She is too old enough to get married."], answer:1, explain:"Sifat + enough + to." },
+    { type:"blank", q:"Lengkapi: 'There isn't ___ time to finish.' (cukup)", answer:"enough", answers:["enough"], explain:"Enough sebelum kata benda." },
+    { type:"listen", audio:"The box is too heavy to lift.", options:["The box is too heavy to lift.","The box is heavy too to lift.","The box is too heavy for lift to.","The box is enough heavy to lift."], answer:0, explain:"Too heavy to lift." }
+  ]
+}
+]);
+
+/* Latihan dengar tambahan (sampai 2 per pelajaran), dibuat dari kalimat contoh pelajaran itu.
+   Harus dimuat SETELAH semua data-lessons-*.js */
+(function () {
+  function rnd(seed) { let x = seed >>> 0; return () => ((x = (Math.imul(x, 1664525) + 1013904223) >>> 0) / 4294967296); }
+  const LS = window.LESSONS;
+  LS.forEach((l, idx) => {
+    const r = rnd(idx * 7919 + 17);
+    const sents = [];
+    (l.sections || []).forEach(s => (s.ex || []).forEach(e => { if (sents.indexOf(e[0]) < 0) sents.push(e[0]); }));
+    if (!sents.length) return;
+    const have = (l.exercises || []).filter(e => e.type === 'listen').length;
+    const need = Math.max(0, 2 - have);
+    l.exercises = l.exercises || [];
+    for (let k = 0; k < need; k++) {
+      const audio = sents[k % sents.length];
+      const levelSents = [];
+      LS.filter(x => x.level === l.level).forEach(x => (x.sections || []).forEach(s => (s.ex || []).forEach(e => levelSents.push(e[0]))));
+      const uniq = [...new Set(levelSents)].filter(t => t !== audio && t.indexOf('<') < 0);
+      if (uniq.length < 3) continue;
+      const picks = [];
+      while (picks.length < 3) { const c = uniq[Math.floor(r() * uniq.length)]; if (picks.indexOf(c) < 0) picks.push(c); }
+      const opts = [audio, ...picks];
+      for (let i = opts.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [opts[i], opts[j]] = [opts[j], opts[i]]; }
+      l.exercises.push({ type: 'listen', audio, options: opts, answer: opts.indexOf(audio), explain: 'Kalimat yang kamu dengar: ' + audio });
+    }
+  });
+})();
+
 /* Kosakata A1 (dari pelajaran 1–10) */
 window.VOCAB = (window.VOCAB || []).concat([
 {k:"a1-hello",en:"hello",id:"halo",level:"A1",pos:"interj",ex:"Hello, my name is Budi."},
@@ -1213,6 +1303,40 @@ window.VOCAB = (window.VOCAB || []).concat([
 {k:"c1x-inherent",en:"inherent",id:"melekat / bawaan",level:"C1",pos:"adj",ex:"There are risks inherent in the plan."}
 ]);
 
+/* Kosakata B2 tambahan (±30) */
+window.VOCAB = (window.VOCAB || []).concat([
+{k:"b2y-attain",en:"attain",id:"mencapai (tujuan)",level:"B2",pos:"v",ex:"They attained their goal in June."},
+{k:"b2y-assess",en:"assess",id:"menilai",level:"B2",pos:"v",ex:"The teacher assessed our writing."},
+{k:"b2y-boost",en:"boost",id:"mendorong / meningkatkan",level:"B2",pos:"v",ex:"The campaign boosted sales."},
+{k:"b2y-cite",en:"cite",id:"mengutip / menyebut sumber",level:"B2",pos:"v",ex:"Always cite your sources."},
+{k:"b2y-comprehensive",en:"comprehensive",id:"menyeluruh",level:"B2",pos:"adj",ex:"It is a comprehensive guide."},
+{k:"b2y-concede",en:"concede",id:"mengakui kekalahan / mengalah",level:"B2",pos:"v",ex:"He conceded that he was wrong."},
+{k:"b2y-constraint",en:"constraint",id:"keterbatasan / kendala",level:"B2",pos:"n",ex:"Budget is our main constraint."},
+{k:"b2y-crucial",en:"crucial",id:"sangat penting",level:"B2",pos:"adj",ex:"Sleep is crucial for memory."},
+{k:"b2y-defy",en:"defy",id:"menentang",level:"B2",pos:"v",ex:"She defied the rules."},
+{k:"b2y-deviate",en:"deviate",id:"menyimpang",level:"B2",pos:"v",ex:"Do not deviate from the plan."},
+{k:"b2y-diminish",en:"diminish",id:"berkurang / mengurangi",level:"B2",pos:"v",ex:"Its value diminished over time."},
+{k:"b2y-distinct",en:"distinct",id:"berbeda jelas",level:"B2",pos:"adj",ex:"The two styles are distinct."},
+{k:"b2y-enforce",en:"enforce",id:"menegakkan (aturan)",level:"B2",pos:"v",ex:"The police enforce the law."},
+{k:"b2y-exacerbate",en:"exacerbate",id:"memperparah",level:"B2",pos:"v",ex:"Stress can exacerbate the problem."},
+{k:"b2y-feasible",en:"feasible",id:"layak dilakukan",level:"B2",pos:"adj",ex:"Is the project feasible?"},
+{k:"b2y-imply",en:"imply",id:"mengisyaratkan",level:"B2",pos:"v",ex:"Her silence implied agreement."},
+{k:"b2y-notorious",en:"notorious",id:"terkenal (negatif)",level:"B2",pos:"adj",ex:"The road is notorious for accidents."},
+{k:"b2y-plausible",en:"plausible",id:"masuk akal",level:"B2",pos:"adj",ex:"That explanation is plausible."},
+{k:"b2y-precise",en:"precise",id:"tepat / persis",level:"B2",pos:"adj",ex:"Give me the precise time."},
+{k:"b2y-prevalent",en:"prevalent",id:"lazim / merata",level:"B2",pos:"adj",ex:"This disease is prevalent in the region."},
+{k:"b2y-rely",en:"rely",id:"mengandalkan",level:"B2",pos:"v",ex:"We rely on public transport."},
+{k:"b2y-retain",en:"retain",id:"mempertahankan",level:"B2",pos:"v",ex:"The team retained its title."},
+{k:"b2y-scarce",en:"scarce",id:"langka",level:"B2",pos:"adj",ex:"Clean water is scarce here."},
+{k:"b2y-sustain",en:"sustain",id:"mempertahankan / menopang",level:"B2",pos:"v",ex:"Can the economy sustain this growth?"},
+{k:"b2y-tolerate",en:"tolerate",id:"menoleransi",level:"B2",pos:"v",ex:"I cannot tolerate rudeness."},
+{k:"b2y-trigger",en:"trigger",id:"memicu",level:"B2",pos:"v",ex:"Stress can trigger headaches."},
+{k:"b2y-versatile",en:"versatile",id:"serbaguna",level:"B2",pos:"adj",ex:"This tool is very versatile."},
+{k:"b2y-widespread",en:"widespread",id:"meluas / tersebar luas",level:"B2",pos:"adj",ex:"The flood caused widespread damage."},
+{k:"b2y-withdraw",en:"withdraw",id:"menarik diri / menarik (uang)",level:"B2",pos:"v",ex:"I withdrew cash from the ATM."},
+{k:"b2y-yield",en:"yield",id:"menghasilkan / mengalah",level:"B2",pos:"v/n",ex:"The farm yielded a good harvest."}
+]);
+
 /* ============================================================
    Belajar Bahasa Inggris — engine
    state · SRS · speech · router · screens
@@ -1417,6 +1541,8 @@ function scrLevel(id) {
     <div><h1 style="margin:0;font-size:1.3rem">${L.name}</h1>
     <div class="tiny mut">${doneCount(id)}/${list.length} selesai</div></div>
   </div>
+  <div class="bar"><i style="width:${Math.round((doneCount(id) / Math.max(1, list.length)) * 100)}%"></i></div>
+  <button class="btn ghost" style="margin:10px 0 4px" data-act="go" data-href="#/test/${id}">📝 Ujian akhir ${id} (15 soal, lulus 70%)</button>
   ${list.map(l => {
     const done = !!S.completed[l.id];
     const sc = S.scores[l.id];
@@ -1523,7 +1649,7 @@ function feedback(ok, explain) {
 }
 
 function scrQuiz() {
-  if (!Q) {
+  if (!Q || Q.mode !== 'lesson' || Q.lid !== route.arg) {
     if (!startQuiz(route.arg)) return `<div class="card">Latihan tidak ditemukan. <button class="btn ghost sm" data-act="back">Kembali</button></div>`;
   }
   if (Q.i >= Q.list.length) return quizResult();
@@ -1708,6 +1834,39 @@ function scrPractice() {
   return html;
 }
 
+/* ---------- ujian akhir per level ---------- */
+function scrExam(levelId) {
+  const L = LEVELS.find(x => x.id === levelId);
+  if (!L) return `<div class="card">Level tidak ditemukan.</div>`;
+  if (!Q || Q.mode !== 'exam' || Q.lv !== levelId) {
+    const pool = [];
+    lessonsOf(levelId).forEach(l => (l.exercises || []).forEach(e => pool.push({ ...e, _lid: l.id })));
+    if (!pool.length) return `<div class="card">Belum ada soal untuk ${levelId}.</div>`;
+    Q = { list: shuffle(pool.slice()).slice(0, 15), i: 0, correct: 0, answered: false, lid: null, mode: 'exam', lv: levelId };
+  }
+  if (Q.i >= Q.list.length) return examResult();
+  return `<div class="fade">${renderQuestion()}</div>`;
+}
+function examResult() {
+  const pct = Math.round((Q.correct / Q.list.length) * 100);
+  const levelId = Q.lv;
+  S.exams = S.exams || {};
+  S.exams[levelId] = Math.max(S.exams[levelId] || 0, pct);
+  save(); touchStreak();
+  const pass = pct >= 70;
+  const msg = pass ? `Lulus ujian ${levelId}!` : `Belum lulus. Ulangi pelajaran ${levelId} lalu coba lagi.`;
+  const n = Q.list.length, c = Q.correct;
+  Q = null;
+  return `<div class="fade center" style="padding-top:20px">
+    <div class="ring" style="--p:${pct};margin:0 auto 16px"><span>${pct}%</span></div>
+    <div class="big">${msg}</div>
+    <div class="small mut" style="margin-top:6px">${c} benar dari ${n} soal · batas lulus 70%</div>
+    <div class="btnrow" style="margin-top:26px">
+      <button class="btn ghost" data-act="go" data-href="#/level/${levelId}">Kembali ke level</button>
+      <button class="btn" data-act="go" data-href="#/test/${levelId}">Ulangi ujian</button>
+    </div></div>`;
+}
+
 /* ---------- progress ---------- */
 function scrProgress() {
   const total = LESSONS.length, done = Object.keys(S.completed).length;
@@ -1865,7 +2024,7 @@ function micFor(id) {
    RENDER + EVENTS
    ============================================================ */
 const app = $('#app');
-const TAB_OF = { home: 'home', level: 'home', lesson: 'home', quiz: 'home', practice: 'home', vocab: 'vocab', vocabquiz: 'vocab', progress: 'progress', settings: 'settings', speak: 'home' };
+const TAB_OF = { home: 'home', level: 'home', lesson: 'home', quiz: 'home', practice: 'home', vocab: 'vocab', vocabquiz: 'vocab', progress: 'progress', settings: 'settings', speak: 'home', test: 'home' };
 
 function render() {
   document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === TAB_OF[route.name]));
@@ -1879,6 +2038,7 @@ function render() {
   else if (route.name === 'progress') app.innerHTML = scrProgress();
   else if (route.name === 'settings') app.innerHTML = scrSettings();
   else if (route.name === 'speak') app.innerHTML = scrSpeak();
+  else if (route.name === 'test') app.innerHTML = scrExam(route.arg);
   else app.innerHTML = scrHome();
   bindInputs();
 }
