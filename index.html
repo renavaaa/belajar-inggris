@@ -813,6 +813,86 @@ window.LESSONS = (window.LESSONS || []).concat([
 }
 ]);
 
+/* Perluasan B2–C1: B2 #7–8, C1 #6–7, plus kosakata untuk pelajaran baru */
+window.LESSONS = (window.LESSONS || []).concat([
+{ id:"b2-07", level:"B2", n:7, title:"Passive lanjutan: modal dan perfect", minutes:18,
+  goal:"Membentuk passive dengan modal (should, might) dan dengan present perfect.",
+  sections:[
+    { h:"Pola", table:{ head:["Pola","Contoh"], rows:[["modal + be + V3","The report should be finished by Friday."],["has/have been + V3","The project has been completed."],["had been + V3","The files had been deleted before we arrived."]] },
+      tip:"Setelah modal, selalu pakai 'be' dalam bentuk dasar: 'should be finished', bukan 'should finished'." },
+    { h:"Passive dengan kata kerja yang diikuti objek", ex:[["He was given a new job.","Dia diberi pekerjaan baru."],["We were told to wait outside.","Kami disuruh menunggu di luar."]],
+      warn:"Untuk kata kerja dengan dua objek, objek yang jadi subjek passive biasanya orang: 'She was given a gift' (benar)." }
+  ],
+  exercises:[
+    { type:"mcq", q:"'Laporan itu seharusnya selesai hari Jumat.'", options:["The report should finish by Friday.","The report should be finished by Friday.","The report should been finished by Friday.","The report is should finished by Friday."], answer:1, explain:"Modal + be + V3." },
+    { type:"mcq", q:"Passive dari 'They have completed the project.'", options:["The project has completed.","The project has been completed.","The project was completing.","The project is completed."], answer:1, explain:"Has been + V3." },
+    { type:"blank", q:"Lengkapi: 'The letter ___ (send) yesterday.'", answer:"was sent", answers:["was sent"], explain:"Past passive: was + V3." },
+    { type:"listen", audio:"The new bridge might be closed next week.", options:["The new bridge might be closed next week.","The new bridge might closed next week.","The new bridge might be close next week.","The new bridge might closing next week."], answer:0, explain:"Might be + V3." }
+  ]
+},
+{ id:"b2-08", level:"B2", n:8, title:"Narasi lampau: past perfect continuous", minutes:18,
+  goal:"Menyusun cerita lampau dengan urutan kejadian yang jelas.",
+  sections:[
+    { h:"Pola", p:["<b>had been + V-ing</b>: aktivitas yang sudah berlangsung sebelum kejadian lampau lain, dan menekankan durasi."],
+      ex:[["She had been working for three hours before lunch.","Dia sudah bekerja tiga jam sebelum makan siang."],["It had been raining all night, so the road was flooded.","Hujan turun semalaman, jadi jalannya banjir."]],
+      tip:"Tiga lapis masa lalu dalam satu cerita: past perfect continuous (paling awal), past simple (kejadian utama), past continuous (latar)." },
+    { h:"Perbedaan dengan past perfect", table:{ head:["Pola","Fokus"],rows:[["had + V3","hasil atau kejadian selesai"],["had been + V-ing","proses dan durasi"]] } }
+  ],
+  exercises:[
+    { type:"mcq", q:"'Dia sudah bekerja selama tiga jam sebelum makan siang.'", options:["She had been working for three hours before lunch.","She had worked for three hours before lunch being.","She has been working for three hours before lunch.","She was been working for three hours before lunch."], answer:0, explain:"Had been + V-ing untuk durasi sebelum kejadian lampau." },
+    { type:"mcq", q:"'Hujan turun berjam-jam, jadi jalanan basah.'", options:["It had been raining for hours, so the streets were wet.","It has been rain for hours, so the streets were wet.","It was raining for hours, so the streets had wet.","It had rained for hours, so the streets is wet."], answer:0, explain:"Had been raining (durasi) + were wet (keadaan)." },
+    { type:"blank", q:"Lengkapi: 'By the time I got there, they ___ (wait) for two hours.'", answer:"had been waiting", answers:["had been waiting"], explain:"Durasi sebelum kejadian lampau: had been waiting." },
+    { type:"listen", audio:"I had been trying to call you all morning.", options:["I had been trying to call you all morning.","I had tried to calling you all morning.","I have been try to call you all morning.","I had been tried to call you all morning."], answer:0, explain:"Had been trying: durasi di masa lalu." }
+  ]
+},
+{ id:"c1-06", level:"C1", n:6, title:"Inversi dengan kata keterangan", minutes:20,
+  goal:"Memakai inversi untuk penekanan, seperti only after, no sooner, under no circumstances.",
+  sections:[
+    { h:"Pola", table:{ head:["Ungkapan","Pola","Contoh"], rows:[["Only after / only when","Only after + klausa + auxiliary + subjek","Only after I had read the contract did I sign it."],["No sooner ... than","No sooner + had + subjek + V3 + than","No sooner had she entered than it started to rain."],["Not until","Not until + waktu + auxiliary + subjek","Not until midnight did the storm finish."],["Under no circumstances","Under no circumstances + should + subjek","Under no circumstances should you leave the building."]] },
+      tip:"Inversi selalu ada di klausa yang diberi penekanan, biasanya di awal kalimat. Pakai di tulisan formal atau pidato, jangan terlalu sering." }
+  ],
+  exercises:[
+    { type:"mcq", q:"'Hanya setelah saya membaca kontraknya, saya menandatanganinya.'", options:["Only after I had read the contract did I sign it.","Only after I read the contract I did sign it.","Only after had I read the contract I signed it.","Only after I had read the contract I did sign it."], answer:0, explain:"Only after + klausa + did + subjek + V1." },
+    { type:"mcq", q:"'Baru saja dia masuk, hujan turun.'", options:["No sooner had she entered than it started to rain.","No sooner she had entered than it started to rain.","No sooner did she entered than it started to rain.","No sooner she entered than it started to rain."], answer:0, explain:"No sooner + had + subjek + V3 + than." },
+    { type:"blank", q:"Lengkapi: 'Under no circumstances ___ you leave the building.'", answer:"should", answers:["should"], explain:"Under no circumstances should + subjek + V1." },
+    { type:"listen", audio:"Not until midnight did the storm finish.", options:["Not until midnight did the storm finish.","Not until midnight the storm did finish.","Not until midnight did the storm finished.","Not until midnight the storm finished."], answer:0, explain:"Not until + waktu + did + subjek." }
+  ]
+},
+{ id:"c1-07", level:"C1", n:7, title:"Parafrase formal: kata kerja untuk tulisan", minutes:20,
+  goal:"Mengganti kata sehari-hari dengan kata formal yang tepat di tulisan akademis atau kerja.",
+  sections:[
+    { h:"Pasangan informal dan formal", table:{ head:["Informal","Formal","Contoh"], rows:[["come up with","devise / propose","They devised a new plan."],["carry out","conduct","We conducted a survey."],["point out","highlight","The report highlights the main risks."],["cut down on","reduce","We need to reduce our costs."],["put off","postpone","The meeting was postponed."]] },
+      tip:"Latihan: setiap kali kamu membaca kata informal di artikel, coba cari padanannya yang formal. Ini cara paling cepat menaikkan level tulisanmu." },
+    { h:"Contoh kalimat formal", ex:[["The committee will examine the proposal next week.","Komite akan memeriksa usulan itu minggu depan."],["Our findings indicate a clear trend.","Temuan kami menunjukkan tren yang jelas."]] }
+  ],
+  exercises:[
+    { type:"mcq", q:"Kata formal untuk 'come up with' (menemukan ide) adalah...", options:["devise","put off","look into","give up"], answer:0, explain:"Devise = merancang / menemukan cara." },
+    { type:"mcq", q:"Parafrase formal untuk 'carry out a survey':", options:["do a survey","conduct a survey","make a survey","take a survey"], answer:1, explain:"Conduct a survey lebih formal." },
+    { type:"blank", q:"Lengkapi: 'The report will ___ (menunjukkan) the main risks.'", answer:"highlight", answers:["highlight"], explain:"Highlight = menyoroti / menunjukkan." },
+    { type:"listen", audio:"We need to reduce our costs significantly.", options:["We need to reduce our costs significantly.","We reduces our costs significantly.","We need to reduce our cost significantly.","We need to reduced our costs significantly."], answer:0, explain:"Need to + kata kerja dasar." }
+  ]
+}
+]);
+
+window.VOCAB = (window.VOCAB || []).concat([
+{k:"b2-devise",en:"devise",id:"merancang",level:"B2",pos:"v",ex:"They devised a new plan."},
+{k:"b2-conduct",en:"conduct",id:"melaksanakan / memimpin",level:"B2",pos:"v",ex:"We conducted a survey."},
+{k:"b2-highlight",en:"highlight",id:"menyoroti",level:"B2",pos:"v",ex:"The report highlights the main risks."},
+{k:"b2-postpone",en:"postpone",id:"menunda",level:"B2",pos:"v",ex:"The meeting was postponed."},
+{k:"b2-proposal",en:"proposal",id:"usulan",level:"B2",pos:"n",ex:"The proposal was accepted."},
+{k:"b2-mandatory",en:"mandatory",id:"wajib (aturan)",level:"B2",pos:"adj",ex:"Attendance is mandatory."},
+{k:"b2-deteriorate",en:"deteriorate",id:"memburuk",level:"B2",pos:"v",ex:"The weather began to deteriorate."},
+{k:"b2-circumstance",en:"circumstance",id:"keadaan",level:"B2",pos:"n",ex:"Under no circumstances should you panic."},
+{k:"b2-reduce",en:"reduce",id:"mengurangi",level:"B2",pos:"v",ex:"We need to reduce our costs."},
+{k:"b2-obtain",en:"obtain",id:"memperoleh",level:"B2",pos:"v",ex:"I obtained the license last year."},
+{k:"c1-scrutiny",en:"scrutiny",id:"pengawasan ketat / pemeriksaan teliti",level:"C1",pos:"n",ex:"The plan is under close scrutiny."},
+{k:"c1-undertake",en:"undertake",id:"melaksanakan / memikul",level:"C1",pos:"v",ex:"They undertook a major project."},
+{k:"c1-discrepancy",en:"discrepancy",id:"ketidaksesuaian",level:"C1",pos:"n",ex:"There is a discrepancy between the two reports."},
+{k:"c1-substantial",en:"substantial",id:"besar / substansial",level:"C1",pos:"adj",ex:"The company made substantial profits."},
+{k:"c1-allegedly",en:"allegedly",id:"konon / diduga",level:"C1",pos:"adv",ex:"He allegedly left the company last year."},
+{k:"c1-prominent",en:"prominent",id:"menonjol / terkemuka",level:"C1",pos:"adj",ex:"She is a prominent scientist."}
+]);
+
 /* Kosakata A1 (dari pelajaran 1–10) */
 window.VOCAB = (window.VOCAB || []).concat([
 {k:"a1-hello",en:"hello",id:"halo",level:"A1",pos:"interj",ex:"Hello, my name is Budi."},
