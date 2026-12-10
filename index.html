@@ -141,6 +141,8 @@ body{background:radial-gradient(1100px 560px at 8% -12%,#1a2d3d 0%,transparent 6
 .hero:after{content:"";position:absolute;right:-50px;top:-50px;width:180px;height:180px;border-radius:50%;
   background:radial-gradient(circle,rgba(110,231,183,.28),transparent 70%);pointer-events:none}
 .hero h1{font-size:1.5rem;margin:2px 0}
+.brandline{display:flex;align-items:center;gap:11px}
+.brandmark{width:34px;height:34px;flex:none}
 .hero .sub{color:#b9d9cc;font-size:.88rem}
 .chips{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;position:relative;z-index:1}
 .chip{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);border-radius:99px;padding:5px 11px;font-size:.8rem;color:#e6f3ee}
@@ -338,6 +340,8 @@ window.LESSONS = (window.LESSONS || []).concat([
 }
 ]);
 
+</script>
+<script>
 /* Sesi bicara: kalimat latihan per tingkat kesulitan.
    Alur: dengar contoh → ucapkan → aplikasi menilai kecocokan kata. */
 window.SPEAKING = [
@@ -366,6 +370,8 @@ window.SPEAKING = [
   { id:"s-h6", diff:"susah", en:"I would be grateful if you could confirm receipt.", id_:"Saya akan berterima kasih jika Anda bisa mengonfirmasi penerimaan." }
 ];
 
+</script>
+<script>
 /* Sesi bicara tambahan: 14 per tingkat */
 window.SPEAKING = (window.SPEAKING || []).concat([
 { id:"s-e9", diff:"mudah", en:"I live in a small house.", id_:"Saya tinggal di rumah kecil." },
@@ -404,6 +410,8 @@ window.SPEAKING = (window.SPEAKING || []).concat([
 { id:"s-h14", diff:"susah", en:"The findings tend to support the hypothesis, although more data is needed.", id_:"Temuan itu cenderung mendukung hipotesis, meski masih butuh lebih banyak data." }
 ]);
 
+</script>
+<script>
 /* A2 — Dasar (pelajaran 11–18). Urutan: Core Inventory British Council/EAQUALS */
 window.LESSONS = (window.LESSONS || []).concat([
 { id:"a2-01", level:"A2", n:1, title:"Simple past: to be dan kata kerja beraturan", minutes:15,
@@ -534,6 +542,8 @@ window.LESSONS = (window.LESSONS || []).concat([
 }
 ]);
 
+</script>
+<script>
 /* B1 — Menengah (pelajaran 19–24). Urutan: Core Inventory British Council/EAQUALS */
 window.LESSONS = (window.LESSONS || []).concat([
 { id:"b1-01", level:"B1", n:1, title:"Present perfect continuous", minutes:16,
@@ -726,6 +736,8 @@ window.LESSONS = (window.LESSONS || []).concat([
 }
 ]);
 
+</script>
+<script>
 /* Pelajaran tambahan: memperdalam A2–C1 (A2 #9–10, B1 #7–8, B2 #5–6, C1 #4–5) */
 window.LESSONS = (window.LESSONS || []).concat([
 { id:"a2-09", level:"A2", n:9, title:"Perbandingan: -er, more, as...as", minutes:18,
@@ -851,6 +863,8 @@ window.LESSONS = (window.LESSONS || []).concat([
 }
 ]);
 
+</script>
+<script>
 /* Perluasan B2–C1: B2 #7–8, C1 #6–7, plus kosakata untuk pelajaran baru */
 window.LESSONS = (window.LESSONS || []).concat([
 { id:"b2-07", level:"B2", n:7, title:"Passive lanjutan: modal dan perfect", minutes:18,
@@ -931,6 +945,8 @@ window.VOCAB = (window.VOCAB || []).concat([
 {k:"c1-prominent",en:"prominent",id:"menonjol / terkemuka",level:"C1",pos:"adj",ex:"She is a prominent scientist."}
 ]);
 
+</script>
+<script>
 /* Lanjutan: B2 #9–10, C1 #8–9 + kosakata */
 window.LESSONS = (window.LESSONS || []).concat([
 { id:"b2-09", level:"B2", n:9, title:"Kolokasi B2: kata yang biasa berpasangan", minutes:18,
@@ -1005,6 +1021,8 @@ window.VOCAB = (window.VOCAB || []).concat([
 {k:"c1-unclear",en:"unclear",id:"tidak jelas",level:"C1",pos:"adj",ex:"It is unclear whether it works."}
 ]);
 
+</script>
+<script>
 /* B1 tambahan: #9–12 */
 window.LESSONS = (window.LESSONS || []).concat([
 { id:"b1-09", level:"B1", n:9, title:"Modal untuk deduksi: must, might, can't", minutes:18,
@@ -1067,6 +1085,8 @@ window.LESSONS = (window.LESSONS || []).concat([
 }
 ]);
 
+</script>
+<script>
 /* Pelajaran yang sebelumnya belum ada: A1 #11–15, B2 #11, C1 #10 */
 window.LESSONS = (window.LESSONS || []).concat([
 { id:"a1-11", level:"A1", n:11, title:"Present simple: kebiasaan dan rutinitas", minutes:16,
@@ -1172,6 +1192,8 @@ window.LESSONS = (window.LESSONS || []).concat([
 }
 ]);
 
+</script>
+<script>
 /* Latihan dengar tambahan (sampai 2 per pelajaran), dibuat dari kalimat contoh pelajaran itu.
    Harus dimuat SETELAH semua data-lessons-*.js */
 (function () {
@@ -1200,6 +1222,8 @@ window.LESSONS = (window.LESSONS || []).concat([
   });
 })();
 
+</script>
+<script>
 /* Kosakata A1 (dari pelajaran 1–10) */
 window.VOCAB = (window.VOCAB || []).concat([
 {k:"a1-hello",en:"hello",id:"halo",level:"A1",pos:"interj",ex:"Hello, my name is Budi."},
@@ -1316,6 +1340,8 @@ window.VOCAB = (window.VOCAB || []).concat([
 {k:"c1-reconcile",en:"reconcile",id:"mendamaikan",level:"C1",pos:"v",ex:"They tried to reconcile after the fight."}
 ]);
 
+</script>
+<script>
 /* Kosakata tambahan: A2, B1, C1 (±40 per level) */
 window.VOCAB = (window.VOCAB || []).concat([
 {k:"a2x-village",en:"village",id:"desa",level:"A2",pos:"n",ex:"We live in a small village."},
@@ -1408,6 +1434,8 @@ window.VOCAB = (window.VOCAB || []).concat([
 {k:"c1x-inherent",en:"inherent",id:"melekat / bawaan",level:"C1",pos:"adj",ex:"There are risks inherent in the plan."}
 ]);
 
+</script>
+<script>
 /* Kosakata B2 tambahan (±30) */
 window.VOCAB = (window.VOCAB || []).concat([
 {k:"b2y-attain",en:"attain",id:"mencapai (tujuan)",level:"B2",pos:"v",ex:"They attained their goal in June."},
@@ -1450,6 +1478,8 @@ window.VOCAB = (window.VOCAB || []).concat([
 {k:"b2x-haste",en:"haste",id:"tergesa-gesa",level:"C1",pos:"n",ex:"Written in haste, the letter had mistakes."}
 ]);
 
+</script>
+<script>
 /* ============================================================
    Belajar Bahasa Inggris — engine
    state · SRS · speech · router · screens
@@ -1595,7 +1625,10 @@ function scrHome() {
     <div class="row between" style="position:relative;z-index:1">
       <div class="grow">
         <div class="sub">${greet} 👋</div>
-        <h1>Belajar Inggris</h1>
+        <div class="brandline">
+          <svg class="brandmark" viewBox="0 0 96 96" aria-hidden="true"><rect width="96" height="96" rx="22" fill="#6ee7b7"/><g fill="#0f1117"><rect x="26" y="24" width="13" height="48" rx="3"/><rect x="26" y="24" width="44" height="12" rx="3"/><rect x="26" y="42" width="37" height="12" rx="3"/><rect x="26" y="60" width="30" height="12" rx="3"/></g></svg>
+          <h1>Belajar Inggris</h1>
+        </div>
         <div class="sub">${totalDone} dari ${LESSONS.length} pelajaran selesai</div>
       </div>
       <div class="ring" style="--p:${pctAll}"><span>${pctAll}%</span></div>
@@ -2300,7 +2333,7 @@ parseHash(); render();
 
 </script>
 <script>
-if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(()=>{});
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
 </script>
 </body>
 </html>
