@@ -1067,6 +1067,111 @@ window.LESSONS = (window.LESSONS || []).concat([
 }
 ]);
 
+/* Pelajaran yang sebelumnya belum ada: A1 #11–15, B2 #11, C1 #10 */
+window.LESSONS = (window.LESSONS || []).concat([
+{ id:"a1-11", level:"A1", n:11, title:"Present simple: kebiasaan dan rutinitas", minutes:16,
+  goal:"Menceritakan kebiasaan dan rutinitas harian dengan present simple.",
+  sections:[
+    { h:"Pola", table:{ head:["Subjek","Positif","Negatif","Tanya"], rows:[["I / you / we / they","work","don't work","Do you work?"],["he / she / it","works","doesn't work","Does she work?"]] },
+      tip:"Hanya he/she/it yang pakai -s: 'She works', bukan 'She work'. Setelah do/does, kata kerja kembali ke bentuk dasar." },
+    { h:"Contoh", ex:[["I drink coffee every morning.","Saya minum kopi setiap pagi."],["She works at a bank.","Dia bekerja di bank."],["Does he play football?","Apakah dia main sepak bola?"]] }
+  ],
+  exercises:[
+    { type:"mcq", q:"Lengkapi: 'She ___ to school every day.' (go)", options:["go","goes","going","is go"], answer:1, explain:"She → goes." },
+    { type:"mcq", q:"Negatif yang benar: 'He ___ coffee.'", options:["doesn't drinks","doesn't drink","don't drink","not drinks"], answer:1, explain:"He → doesn't + dasar." },
+    { type:"blank", q:"Lengkapi: '___ you live here?' (tanya)", answer:"Do", explain:"You → Do you...?" },
+    { type:"listen", audio:"She works at a bank.", options:["She works at a bank.","She work at a bank.","She is work at a bank.","She works at a band."], answer:0, explain:"He/she/it + -s." }
+  ]
+},
+{ id:"a1-12", level:"A1", n:12, title:"Present continuous: sedang terjadi sekarang", minutes:16,
+  goal:"Menyatakan kegiatan yang sedang berlangsung saat ini.",
+  sections:[
+    { h:"Pola", p:["<b>am/is/are + V-ing</b>. Dipakai untuk kegiatan yang sedang terjadi sekarang."],
+      table:{ head:["Positif","Negatif","Tanya"], rows:[["I am studying.","I am not studying.","Are you studying?"],["She is eating.","She isn't eating.","Is she eating?"]] },
+      tip:"Kata petunjuk: now, right now, at the moment, today." },
+    { h:"Beda dengan present simple", ex:[["I read books on Sunday. (kebiasaan)","Saya membaca buku hari Minggu."],["I am reading a book now. (sekarang)","Saya sedang membaca buku sekarang."]] }
+  ],
+  exercises:[
+    { type:"mcq", q:"'Mereka sedang makan sekarang.'", options:["They eat now.","They are eating now.","They eating now.","They is eating now."], answer:1, explain:"Are + V-ing." },
+    { type:"mcq", q:"Pilih yang tepat: 'Look! It ___ raining.'", options:["is","does","are","do"], answer:0, explain:"It → is." },
+    { type:"blank", q:"Lengkapi: 'I ___ (write) a letter right now.'", answer:"am writing", answers:["am writing","'m writing"], explain:"Am + V-ing." },
+    { type:"listen", audio:"He is sleeping at the moment.", options:["He is sleeping at the moment.","He sleeps at the moment.","He is sleep at the moment.","He is sleeping at the mouth."], answer:0, explain:"Is + V-ing." }
+  ]
+},
+{ id:"a1-13", level:"A1", n:13, title:"Kata keterangan frekuensi: always, often, never", minutes:14,
+  goal:"Menyatakan seberapa sering sesuatu dilakukan dan meletakkannya di kalimat dengan benar.",
+  sections:[
+    { h:"Urutan frekuensi", table:{ head:["Kata","Arti","Contoh"], rows:[["always","selalu","I always wake up early."],["usually","biasanya","We usually eat at home."],["often","sering","She often reads."],["sometimes","kadang-kadang","He sometimes walks."],["never","tidak pernah","They never smoke."]] },
+      tip:"Letakkan sebelum kata kerja utama: 'I often play'. Setelah 'be', letakkan sesudahnya: 'I am always tired'." },
+    { h:"Contoh", ex:[["I never eat meat.","Saya tidak pernah makan daging."],["She is always late.","Dia selalu terlambat."]] }
+  ],
+  exercises:[
+    { type:"mcq", q:"Urutan yang benar:", options:["I play often football.","I often play football.","I play football often always.","I football often play."], answer:1, explain:"Frekuensi sebelum kata kerja utama." },
+    { type:"mcq", q:"'Dia selalu terlambat.'", options:["She is late always.","She always is late.","She is always late.","She always late is."], answer:2, explain:"Setelah 'is'." },
+    { type:"blank", q:"Lengkapi: 'We ___ (never) go to the beach.'", answer:"never", answers:["never"], explain:"Never sebelum kata kerja." },
+    { type:"listen", audio:"They usually eat dinner at seven.", options:["They usually eat dinner at seven.","They eat usually dinner at seven.","They usual eat dinner at seven.","They usually eats dinner at seven."], answer:0, explain:"Usually + kata kerja." }
+  ]
+},
+{ id:"a1-14", level:"A1", n:14, title:"Preposisi waktu dan tempat: in, on, at", minutes:16,
+  goal:"Memakai in, on, at untuk waktu dan tempat.",
+  sections:[
+    { h:"Waktu", table:{ head:["Kata","Dipakai untuk","Contoh"], rows:[["at","jam, waktu tertentu","at 7 o'clock, at night"],["on","hari dan tanggal","on Monday, on May 5"],["in","bulan, tahun, bagian hari","in June, in 2020, in the morning"]] } },
+    { h:"Tempat", table:{ head:["Kata","Dipakai untuk","Contoh"], rows:[["at","titik tertentu","at school, at home"],["on","permukaan","on the table"],["in","ruang atau kota/negara","in the room, in Jakarta"]] },
+      warn:"Jangan bilang 'at the morning' atau 'in Monday'. Yang benar: 'in the morning' dan 'on Monday'." }
+  ],
+  exercises:[
+    { type:"mcq", q:"'Saya bertemu dia pada hari Senin.'", options:["I met him in Monday.","I met him on Monday.","I met him at Monday.","I met him Monday on."], answer:1, explain:"Hari → on." },
+    { type:"mcq", q:"'Buku itu ada di atas meja.'", options:["The book is in the table.","The book is at the table.","The book is on the table.","The book is on table the."], answer:2, explain:"Permukaan → on." },
+    { type:"blank", q:"Lengkapi: 'The class starts ___ 8 o'clock.' (jam)", answer:"at", answers:["at"], explain:"Jam → at." },
+    { type:"listen", audio:"I was born in 2005.", options:["I was born in 2005.","I was born on 2005.","I was born at 2005.","I was born in Monday."], answer:0, explain:"Tahun → in." }
+  ]
+},
+{ id:"a1-15", level:"A1", n:15, title:"Would like dan like + -ing", minutes:14,
+  goal:"Menawarkan atau memesan dengan sopan, dan menyatakan kesukaan.",
+  sections:[
+    { h:"I'd like (sopan)", p:["<b>I would like + kata benda / to + kata kerja</b>. Lebih sopan daripada 'I want'."],
+      ex:[["I'd like a cup of tea, please.","Saya mau secangkir teh, tolong."],["Would you like some water?","Mau air putih?"]] },
+    { h:"Like / love / hate + -ing", p:["Untuk menyatakan kesukaan atau ketidaksukaan terhadap kegiatan."],
+      ex:[["I like swimming.","Saya suka berenang."],["She hates waiting.","Dia benci menunggu."]],
+      tip:"Setelah like/love/hate, pakai -ing untuk kegiatan umum: 'I love reading.'" }
+  ],
+  exercises:[
+    { type:"mcq", q:"Pesan sopan di restoran: '___ a coffee, please.'", options:["I want","I would like","I like to","I am like"], answer:1, explain:"I'd like = saya mau, lebih sopan." },
+    { type:"mcq", q:"'Dia suka membaca.'", options:["She likes read.","She likes reading.","She likes to reading.","She like reads."], answer:1, explain:"Like + -ing." },
+    { type:"blank", q:"Lengkapi: 'Would you ___ (like) some cake?'", answer:"like", answers:["like"], explain:"Would you like...?" },
+    { type:"listen", audio:"I'd like a glass of water.", options:["I'd like a glass of water.","I like a glass of water.","I'd like glass of water a.","I'd lick a glass of water."], answer:0, explain:"I'd like = saya mau." }
+  ]
+},
+{ id:"b2-11", level:"B2", n:11, title:"Future perfect: sudah selesai pada waktu di masa depan", minutes:18,
+  goal:"Menyatakan bahwa sesuatu sudah selesai pada titik waktu tertentu di masa depan.",
+  sections:[
+    { h:"Pola", p:["<b>will have + V3</b>. Dipakai untuk kejadian yang sudah selesai sebelum waktu tertentu di masa depan."],
+      ex:[["By next year, I will have finished my degree.","Pada tahun depan, saya sudah menyelesaikan kuliah."],["They will have left by 6 p.m.","Mereka sudah pergi sebelum jam 6 sore."]],
+      tip:"Biasanya ada penanda: by + waktu (by Friday, by 2030, by then)." }
+  ],
+  exercises:[
+    { type:"mcq", q:"'Pada Jumat, saya sudah selesai laporan ini.'", options:["By Friday, I finish this report.","By Friday, I will have finished this report.","By Friday, I will finish this report yesterday.","By Friday, I have will finished this report."], answer:1, explain:"Will have + V3." },
+    { type:"mcq", q:"Penanda yang cocok untuk future perfect:", options:["yesterday","by next month","right now","last year"], answer:1, explain:"By next month = batas waktu di masa depan." },
+    { type:"blank", q:"Lengkapi: 'She ___ (finish) the course by the end of June.'", answer:"will have finished", answers:["will have finished"], explain:"Will have + V3." },
+    { type:"listen", audio:"We will have arrived by noon.", options:["We will have arrived by noon.","We will arrive by noon yesterday.","We will have arrive by noon.","We have will arrived by noon."], answer:0, explain:"Will have + V3." }
+  ]
+},
+{ id:"c1-10", level:"C1", n:10, title:"Participle clauses: kalimat ringkas dengan -ing dan -ed", minutes:20,
+  goal:"Menyingkat dua klausa menjadi satu dengan participle, untuk tulisan formal.",
+  sections:[
+    { h:"Pola", table:{ head:["Jenis","Pola","Contoh"], rows:[["aktif (-ing)","klausa dengan -ing","Walking home, I met an old friend. (Saat pulang, saya bertemu teman lama.)"],["pasif (-ed)","klausa dengan V3","Built in 1900, the house is still strong. (Dibangun tahun 1900, rumah itu masih kokoh.)"]] },
+      tip:"Subjek kedua klausa harus sama. 'Walking home, I met...' benar karena yang berjalan adalah saya." },
+    { h:"Peringatan", warn:"'Walking home, the rain started.' itu salah karena hujan tidak berjalan pulang. Subjeknya harus sama dengan yang melakukan aksi." }
+  ],
+  exercises:[
+    { type:"mcq", q:"Pilih kalimat dengan subjek yang benar:", options:["Reading the book, the phone rang.","Reading the book, I heard the phone ring.","Reading the book, the phone was heard.","Reading the book, the tea was drunk."], answer:1, explain:"Subjek yang membaca harus sama dengan subjek utama (I)." },
+    { type:"mcq", q:"Bentuk -ed untuk 'Dibangun pada 1990, gedung itu...':", options:["Built in 1990, the building...","Building in 1990, the building...","Built in 1990, the building was...","Be built in 1990, the building..."], answer:0, explain:"Participle pasif: Built." },
+    { type:"blank", q:"Lengkapi: '___ (tired) after the trip, she went to bed early.'", answer:"Tired", answers:["Tired"], explain:"Tired = participle pasif, subjek 'she' yang lelah." },
+    { type:"listen", audio:"Written in haste, the letter had many mistakes.", options:["Written in haste, the letter had many mistakes.","Writing in haste, the letter had many mistakes.","Written in haste, the letter have many mistake.","Written in haste, the letter had many mistake."], answer:0, explain:"Written = dibuat dengan terburu-buru." }
+  ]
+}
+]);
+
 /* Latihan dengar tambahan (sampai 2 per pelajaran), dibuat dari kalimat contoh pelajaran itu.
    Harus dimuat SETELAH semua data-lessons-*.js */
 (function () {
@@ -1334,7 +1439,15 @@ window.VOCAB = (window.VOCAB || []).concat([
 {k:"b2y-versatile",en:"versatile",id:"serbaguna",level:"B2",pos:"adj",ex:"This tool is very versatile."},
 {k:"b2y-widespread",en:"widespread",id:"meluas / tersebar luas",level:"B2",pos:"adj",ex:"The flood caused widespread damage."},
 {k:"b2y-withdraw",en:"withdraw",id:"menarik diri / menarik (uang)",level:"B2",pos:"v",ex:"I withdrew cash from the ATM."},
-{k:"b2y-yield",en:"yield",id:"menghasilkan / mengalah",level:"B2",pos:"v/n",ex:"The farm yielded a good harvest."}
+{k:"b2y-yield",en:"yield",id:"menghasilkan / mengalah",level:"B2",pos:"v/n",ex:"The farm yielded a good harvest."},
+{k:"a1x-usually",en:"usually",id:"biasanya",level:"A1",pos:"adv",ex:"We usually eat at home."},
+{k:"a1x-always",en:"always",id:"selalu",level:"A1",pos:"adv",ex:"I always wake up early."},
+{k:"a1x-every",en:"every",id:"setiap",level:"A1",pos:"det",ex:"I drink coffee every morning."},
+{k:"a1x-moment",en:"moment",id:"saat / momen",level:"A1",pos:"n",ex:"He is sleeping at the moment."},
+{k:"a1x-born",en:"born",id:"lahir",level:"A1",pos:"v",ex:"I was born in 2005."},
+{k:"a1x-glass",en:"glass",id:"gelas",level:"A1",pos:"n",ex:"A glass of water, please."},
+{k:"a1x-cake",en:"cake",id:"kue",level:"A1",pos:"n",ex:"Would you like some cake?"},
+{k:"b2x-haste",en:"haste",id:"tergesa-gesa",level:"C1",pos:"n",ex:"Written in haste, the letter had mistakes."}
 ]);
 
 /* ============================================================
