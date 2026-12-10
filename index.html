@@ -688,6 +688,131 @@ window.LESSONS = (window.LESSONS || []).concat([
 }
 ]);
 
+/* Pelajaran tambahan: memperdalam A2–C1 (A2 #9–10, B1 #7–8, B2 #5–6, C1 #4–5) */
+window.LESSONS = (window.LESSONS || []).concat([
+{ id:"a2-09", level:"A2", n:9, title:"Perbandingan: -er, more, as...as", minutes:18,
+  goal:"Membandingkan dua hal dan memilih bentuk comparative yang tepat.",
+  sections:[
+    { h:"Aturan bentuk", table:{ head:["Jenis kata sifat","Bentuk","Contoh"], rows:[["1 suku kata","+ -er","tall → taller, cheap → cheaper"],["berakhiran -e","+ -r","nice → nicer"],["konsonan-vokal-konsonan","gandakan + -er","big → bigger, hot → hotter"],["berakhiran -y","y → -ier","happy → happier"],["2 suku kata atau lebih","more + kata","more expensive, more interesting"]] },
+      tip:"Pakai 'than' untuk membandingkan: 'This bag is cheaper than that one.'" },
+    { h:"Sama dengan: as ... as", ex:[["She is as tall as her brother.","Dia setinggi kakaknya."],["This road is not as long as the other one.","Jalan ini tidak sepanjang yang satunya."]],
+      warn:"Jangan campur: 'more bigger' itu salah. Cukup satu: 'bigger' atau 'more expensive'." },
+    { h:"Pengecualian", p:["<b>good → better</b>, <b>bad → worse</b>, <b>far → farther/further</b>."],
+      ex:[["My English is getting better.","Bahasa Inggrisku makin baik."]] }
+  ],
+  exercises:[
+    { type:"mcq", q:"Bentuk comparative dari 'happy' adalah...", options:["happyer","more happy","happier","most happy"], answer:2, explain:"y → ier: happier." },
+    { type:"mcq", q:"'Rumah ini lebih besar daripada rumah itu.'", options:["This house is big than that one.","This house is bigger than that one.","This house is more big than that one.","This house is bigger that that one."], answer:1, explain:"Big → bigger, lalu than." },
+    { type:"blank", q:"Lengkapi: 'The test was ___ (bad) than I expected.'", answer:"worse", explain:"Bad → worse." },
+    { type:"listen", audio:"This movie is more interesting than the book.", options:["This movie is more interesting than the book.","This movie is interesting than the book.","This movie is more interest than the book.","This movie is most interesting than the book."], answer:0, explain:"Two-syllable adjective: more + kata." }
+  ]
+},
+{ id:"a2-10", level:"A2", n:10, title:"Banyak dan sedikit: much, many, a lot of, some, any", minutes:18,
+  goal:"Memakai kata penunjuk jumlah dengan kata benda yang benar.",
+  sections:[
+    { h:"Hitung dan tak hitung", table:{ head:["Kata","Dipakai dengan","Contoh"], rows:[["many","benda hitung (jamak)","many books"],["much","benda tak hitung","much water"],["a lot of / lots of","keduanya","a lot of friends, a lot of time"],["some","kalimat positif","I have some money."],["any","negatif dan tanya","Do you have any questions?"]] },
+      tip:"Di kalimat positif biasa, 'a lot of' lebih natural daripada 'much/many'." },
+    { h:"Contoh", ex:[["How many cups do you need?","Berapa cangkir yang kamu butuhkan?"],["There isn't much rice left.","Nasinya tinggal sedikit."],["Let's buy some apples.","Ayo beli beberapa apel."]] }
+  ],
+  exercises:[
+    { type:"mcq", q:"'Berapa banyak buku yang kamu punya?'", options:["How much books do you have?","How many books do you have?","How many book do you have?","How much book you have?"], answer:1, explain:"Benda hitung jamak → how many." },
+    { type:"mcq", q:"Pilih yang tepat untuk air: 'There isn't ___ water.'", options:["many","much","a few","some of"], answer:1, explain:"Air tak hitung → much (negatif)." },
+    { type:"blank", q:"Lengkapi: 'Do you have ___ questions?'", answer:"any", explain:"Pertanyaan → any." },
+    { type:"listen", audio:"I have a lot of work today.", options:["I have a lot of work today.","I have a lot of works today.","I have a lot work today.","I have many work today."], answer:0, explain:"Work tak hitung: a lot of work." }
+  ]
+},
+{ id:"b1-07", level:"B1", n:7, title:"Gerund dan infinitive: enjoy doing, want to do", minutes:20,
+  goal:"Memilih -ing atau to + kata kerja setelah kata kerja tertentu.",
+  sections:[
+    { h:"Pola umum", table:{ head:["Pola","Kata kerja contoh","Contoh"], rows:[["verb + -ing","enjoy, finish, avoid, suggest, consider","I enjoy reading."],["verb + to + dasar","want, decide, hope, plan, agree","I decided to move."],["keduanya (arti sama)","like, love, hate, start, begin","I like to swim / swimming."]] },
+      tip:"Setelah preposisi (in, about, for, before) selalu pakai -ing: 'interested in learning'." },
+    { h:"Beda arti", ex:[["I stopped to buy coffee. (berhenti untuk membeli)","Saya berhenti untuk beli kopi."],["I stopped buying coffee. (berhenti membeli)","Saya berhenti membeli kopi."],["Remember to lock the door.","Ingat untuk mengunci pintu (belum dilakukan)."]],
+      warn:"'I look forward to meet you' itu salah. 'look forward to' diikuti -ing: 'look forward to meeting you'." }
+  ],
+  exercises:[
+    { type:"mcq", q:"'Dia ingin pindah ke Surabaya.'", options:["She wants moving to Surabaya.","She wants to move to Surabaya.","She wants move to Surabaya.","She wants moved to Surabaya."], answer:1, explain:"Want + to + dasar." },
+    { type:"mcq", q:"'Kami menghindari bermacet-macet.'", options:["We avoid to drive in traffic.","We avoid driving in traffic.","We avoid drive in traffic.","We avoid to driving in traffic."], answer:1, explain:"Avoid + -ing." },
+    { type:"blank", q:"Lengkapi: 'I'm looking forward to ___ (hear) from you.'", answer:"hearing", explain:"Look forward to + -ing." },
+    { type:"listen", audio:"They agreed to meet at noon.", options:["They agreed to meet at noon.","They agreed meeting at noon.","They agreed to meeting at noon.","They agree to met at noon."], answer:0, explain:"Agree + to + dasar." }
+  ]
+},
+{ id:"b1-08", level:"B1", n:8, title:"Kebiasaan lampau dan perbandingan masa lalu: used to, would", minutes:18,
+  goal:"Menceritakan kebiasaan dan keadaan lampau yang sudah berubah.",
+  sections:[
+    { h:"used to", p:["<b>used to + dasar</b>: kebiasaan atau keadaan lampau yang sekarang sudah tidak ada."],
+      ex:[["I used to live in Bandung.","Dulu saya tinggal di Bandung (sekarang tidak)."],["She used to be very shy.","Dulu dia sangat pemalu."]] },
+    { h:"would (kebiasaan saja)", p:["<b>would + dasar</b> untuk kebiasaan lampau. Tidak untuk keadaan (state)."],
+      ex:[["Every summer, we would visit my grandma.","Setiap musim panas, kami mengunjungi nenek."]],
+      warn:"'I would live in Bandung' untuk keadaan itu salah. Untuk keadaan, pakai 'used to'." },
+    { h:"Negatif dan tanya", ex:[["I didn't use to like coffee.","Dulu saya tidak suka kopi."],["Did you use to play football?","Dulu kamu main bola?"]] }
+  ],
+  exercises:[
+    { type:"mcq", q:"'Dulu dia tinggal di Medan.'", options:["She would lives in Medan.","She used to live in Medan.","She use to live in Medan.","She is used to live in Medan."], answer:1, explain:"Used to + dasar." },
+    { type:"mcq", q:"Mana yang TIDAK bisa pakai 'would' (keadaan)?", options:["We would play every day.","He would walk to school.","He would be a teacher.","They would visit us."], answer:2, explain:"'Would be' untuk keadaan tidak tepat; pakai used to." },
+    { type:"blank", q:"Lengkapi: 'I didn't ___ (use to) wake up early.'", answer:"use to", explain:"Negatif: didn't use to." },
+    { type:"listen", audio:"We used to play in the rain.", options:["We used to play in the rain.","We use to play in the rain.","We used play in the rain.","We are used to play in the rain."], answer:0, explain:"Used to + dasar." }
+  ]
+},
+{ id:"b2-05", level:"B2", n:5, title:"Causative: have / get something done", minutes:18,
+  goal:"Menyatakan bahwa kamu meminta orang lain melakukan sesuatu untukmu.",
+  sections:[
+    { h:"Pola", p:["<b>have + objek + V3</b> atau <b>get + objek + V3</b>. Objeknya adalah benda yang dikerjakan."],
+      ex:[["I had my car repaired.","Mobilku diperbaiki (oleh bengkel)."],["She is getting her hair cut tomorrow.","Dia akan potong rambut besok."]],
+      tip:"Beda dengan 'I repaired my car' (saya sendiri yang memperbaiki)." },
+    { h:"Dengan kejadian buruk", p:["Sering dipakai untuk kejadian yang tidak kamu inginkan."],
+      ex:[["He had his wallet stolen.","Dompetnya dicuri (dia tidak menginginkannya)."]] }
+  ],
+  exercises:[
+    { type:"mcq", q:"'Aku memotong rambut di salon.'", options:["I cut my hair at the salon.","I had my hair cut at the salon.","I have cut my hair at the salon.","I had cut my hair at salon."], answer:1, explain:"Dikerjakan orang lain: had + objek + V3." },
+    { type:"mcq", q:"'Dia dicuri tasnya di bus.'", options:["He had his bag stole.","He had his bag stolen.","He had his bag steal.","He has stolen his bag."], answer:1, explain:"Had + objek + V3 (stolen)." },
+    { type:"blank", q:"Lengkapi: 'We need to get the roof ___ (fix) before winter.'", answer:"fixed", explain:"Get + objek + V3." },
+    { type:"listen", audio:"I'm having my photo taken tomorrow.", options:["I'm having my photo taken tomorrow.","I'm taking my photo tomorrow.","I'm having my photo take tomorrow.","I have my photo took tomorrow."], answer:0, explain:"Having + objek + V3." }
+  ]
+},
+{ id:"b2-06", level:"B2", n:6, title:"Konektor kontras: although, despite, however, nevertheless", minutes:18,
+  goal:"Menghubungkan dua ide yang berlawanan dengan konektor yang tepat.",
+  sections:[
+    { h:"Tabel konektor", table:{ head:["Konektor","Pola","Contoh"], rows:[["although / even though","although + kalimat","Although it was late, we kept talking."],["despite / in spite of","despite + kata benda / -ing","Despite the rain, we went out."],["however","kalimat. However, kalimat","It was cheap. However, it broke quickly."],["nevertheless","kalimat. Nevertheless, kalimat","He was tired; nevertheless, he finished."]] },
+      tip:"Setelah 'despite' dan 'in spite of' jangan pakai 'of' atau kalimat lengkap: 'despite the fact that' bisa, 'despite it rained' tidak." },
+    { h:"Perbedaan penting", ex:[["Although he was sick, he came.","Walau sakit, dia datang."],["Despite being sick, he came.","Meski sakit, dia datang."]] }
+  ],
+  exercises:[
+    { type:"mcq", q:"'Meski hujan, kami tetap pergi.'", options:["Despite it rained, we went.","Although rain, we went.","Despite the rain, we went.","However rain, we went."], answer:2, explain:"Despite + kata benda." },
+    { type:"mcq", q:"Lengkapi: 'It was expensive. ___, the quality was excellent.'", options:["Although","Despite","However","Because"], answer:2, explain:"Kalimat baru dimulai: However, ..." },
+    { type:"blank", q:"Lengkapi: '___ she was tired, she kept working.' (meski)", answer:"Although", answers:["Although","Even though"], explain:"Although + kalimat." },
+    { type:"listen", audio:"In spite of the traffic, we arrived on time.", options:["In spite of the traffic, we arrived on time.","In spite the traffic, we arrived on time.","In spite of the traffic, we arrive on time.","Despite of the traffic, we arrived on time."], answer:0, explain:"In spite of + kata benda." }
+  ]
+},
+{ id:"c1-04", level:"C1", n:4, title:"Kalimat belah (cleft): What I need is...", minutes:20,
+  goal:"Menekankan bagian tertentu dari kalimat untuk memberi fokus.",
+  sections:[
+    { h:"Pola", table:{ head:["Pola","Contoh"], rows:[["What + klausa + is + fokus","What I need is a holiday."],["It is/was + fokus + that/who","It was Ani who called."],["The reason/place/thing + ...","The reason I left is that I was tired."]] },
+      tip:"Fokus di belakang berfungsi untuk menekankan informasi baru atau penting." },
+    { h:"Contoh", ex:[["What surprised me was how calm he was.","Yang mengejutkan saya adalah betapa tenangnya dia."],["It's the price that worries me, not the quality.","Harga yang menggelisahkan saya, bukan kualitasnya."]] }
+  ],
+  exercises:[
+    { type:"mcq", q:"'Yang saya butuhkan adalah waktu.'", options:["What I need is time.","What I need time is.","I need is what time.","It needs what time."], answer:0, explain:"What + klausa + is + fokus." },
+    { type:"mcq", q:"'Andi yang memecahkan masalah itu.'", options:["It was Andi who solved the problem.","It was Andi that solve the problem.","Andi was who solved problem.","It Andi solved the problem."], answer:0, explain:"It was + orang + who." },
+    { type:"blank", q:"Lengkapi: 'The thing I hate most ___ waiting.'", answer:"is", explain:"Fokus setelah is: is waiting." },
+    { type:"listen", audio:"What matters most is honesty.", options:["What matters most is honesty.","What matters most honesty is.","Honesty what matters most is.","What matter most is honest."], answer:0, explain:"What + klausa + is + fokus." }
+  ]
+},
+{ id:"c1-05", level:"C1", n:5, title:"Berargumen dengan halus: hedging dan posisi", minutes:20,
+  goal:"Menyatakan pendapat dengan nuansa, tanpa terdengar kaku atau terlalu tegas.",
+  sections:[
+    { h:"Ungkapan melunakkan (hedging)", table:{ head:["Ungkapan","Fungsi","Contoh"], rows:[["It seems that...","pendapat yang belum pasti","It seems that prices are rising."],["to some extent","sebagian saja","I agree to some extent."],["I'd argue that...","menyatakan posisi dengan sopan","I'd argue that the plan is too risky."],["That's a fair point, but...","mengakui lalu membantah","That's a fair point, but there is another side."]] },
+      tip:"Di diskusi formal, dua atau tiga hedging sudah cukup. Terlalu banyak membuat pendapatmu terdengar lemah." },
+    { h:"Menutup dan membuka argumen", ex:[["On the whole, I think the proposal is sound.","Secara umum, menurut saya usulannya masuk akal."],["Admittedly, it is expensive, but it lasts for years.","Memang mahal, tetapi tahan bertahun-tahun."]] }
+  ],
+  exercises:[
+    { type:"mcq", q:"Pilih ungkapan yang berarti 'sebagian saja setuju':", options:["I agree to some extent.","I totally agree forever.","I never agree.","I agree in all."], answer:0, explain:"To some extent = sebagian." },
+    { type:"mcq", q:"Ungkapan paling sopan untuk menyatakan posisi:", options:["You are wrong.","I'd argue that the plan is too risky.","That's stupid.","No way."], answer:1, explain:"I'd argue that... melunakkan pernyataan." },
+    { type:"blank", q:"Lengkapi: 'That's a fair point, ___ I still disagree on cost.' (tetapi)", answer:"but", answers:["but"], explain:"Mengakui lalu membantah: but." },
+    { type:"listen", audio:"It seems that the meeting has been moved.", options:["It seems that the meeting has been moved.","It seem that the meeting has move.","It seems the meeting moved.","It seeming meeting has been moved."], answer:0, explain:"It seems that + klausa." }
+  ]
+}
+]);
+
 /* Kosakata A1 (dari pelajaran 1–10) */
 window.VOCAB = (window.VOCAB || []).concat([
 {k:"a1-hello",en:"hello",id:"halo",level:"A1",pos:"interj",ex:"Hello, my name is Budi."},
