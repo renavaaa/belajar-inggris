@@ -1795,6 +1795,53 @@ window.LESSONS = (window.LESSONS || []).concat([
 
 </script>
 <script>
+/* Tugas menulis: satu per level, ditempel ke pelajaran bacaan dan situasional.
+   Dinilai dari jumlah kata, lalu contoh jawaban ditampilkan untuk dibandingkan. */
+(function () {
+  const TASKS = {
+    "a1-16": { q: "Tulis 4 kalimat: apa yang mau kamu beli dan berapa harganya.", minWords: 15,
+      model: "I want to buy two bottles of water. They cost five thousand rupiah. I also want a white shirt. It is ninety thousand rupiah.",
+      explain: "Sebutkan barang, jumlah, dan harga." },
+    "a1-18": { q: "Tulis 5 kalimat tentang liburan terakhirmu: di mana, cuaca, makan apa, dan dengan siapa.", minWords: 20,
+      model: "Last month I went to Bogor with my family. The weather was cool and rainy. We ate fried rice and drank hot tea. My sister took many photos. We went home in the evening.",
+      explain: "Pakai waktu lampau sederhana (went, was, ate)." },
+    "a2-13": { q: "Tulis pesananmu di restoran (2 kalimat) dan satu pertanyaan untuk pelayan.", minWords: 20,
+      model: "I'll have the fried rice and an iced tea, please. Could I have it without chili? Does the soup contain nuts?",
+      explain: "I'll have ... untuk pesanan, Could I ...? untuk permintaan." },
+    "a2-14": { q: "Ceritakan liburan yang gagal dalam 4–5 kalimat: apa yang direncanakan, apa yang terjadi, dan bagaimana akhirnya.", minWords: 30,
+      model: "We planned to visit the temple early in the morning. However, the train was three hours late, so we arrived after lunch. Then it started to rain heavily. We stayed in a small cafe and played cards all afternoon. It was not the trip we planned, but we laughed a lot.",
+      explain: "Pakai penanda urutan: first, then, however, in the end." },
+    "b1-13": { q: "Tulis pesan telepon singkat untuk rekan kerja: siapa kamu, kenapa menelepon, dan apa yang kamu minta.", minWords: 30,
+      model: "Hello, this is Rina from the finance team. I'm calling about the budget file you sent yesterday. Could you resend it in Excel format? I couldn't open the attachment. Please call me back when you have a moment. Thank you.",
+      explain: "Buka dengan This is ..., tutup dengan permintaan jelas." },
+    "b1-15": { q: "Tulis pendapatmu tentang kerja dari rumah: satu kelebihan, satu kesulitan, dan saranmu.", minWords: 40,
+      model: "In my view, working from home saves time and money because there is no commuting. However, it can be difficult to separate work from rest, especially when the phone never stops. I think companies should set clear hours for messages. That way, people can stay productive without feeling tired all the time.",
+      explain: "Pakai In my view, However, I think untuk menandai posisi." },
+    "b2-13": { q: "Tulis email kerja singkat (4–5 baris): minta berkas terbaru sebelum Jumat dan sebutkan alasannya.", minWords: 50,
+      model: "Thanks for your message. I'm writing to ask for the updated budget file before Friday, because we need it for the client meeting on Monday. Could you also confirm whether the numbers include the new vendor? Please let me know if that works for you. Thanks in advance.",
+      explain: "Salam → alasan → permintaan → penutup." },
+    "b2-14": { q: "Ringkas argumen teks 'Kota tanpa mobil' dalam 2 kalimat, lalu beri satu bantahan atau dukungan dengan alasan.", minWords: 60,
+      model: "The text argues that Pontevedra succeeded because it slowed traffic and rebuilt public space gradually, and that other cities cannot simply copy the ban without alternatives. I partly agree: the gradual approach matters, but in a city like Jakarta the first step should be reliable public transport, not pedestrianisation, because closing roads without alternatives only moves the congestion.",
+      explain: "Ringkas dulu tanpa opini, baru beri posisi sendiri." },
+    "c1-11": { q: "Tulis ringkasan rapat fiktif: tiga keputusan, satu risiko, dan langkah berikutnya.", minWords: 60,
+      model: "The team agreed to move the launch to June, to keep the current vendor, and to reduce the initial scope to two features. The main risk is that the vendor may not deliver the API on time, which would delay testing. As a next step, Rina will confirm the schedule in writing by Friday, and we will review progress in two weeks.",
+      explain: "Gunakan kalimat pasif dan penanda urutan untuk nada rapat." },
+    "c1-12": { q: "Ringkas teks 'Bahasa yang hilang' dalam 80 kata, lalu sebut satu klaim yang menurutmu perlu bukti tambahan.", minWords: 80,
+      model: "The text argues that when a language loses its last speaker, more than vocabulary disappears: knowledge of time, kinship and ecology goes with it. It also claims that documentation cannot replace a living speaker, so community-based efforts matter more than dictionaries. One claim that needs more evidence is the link between language loss and lost ecological knowledge; the text asserts it but cites no study, and it is unclear whether the knowledge disappears or simply moves into another language.",
+      explain: "Ringkas dulu, baru kritik satu klaim secara spesifik." }
+  };
+
+  (window.LESSONS || []).forEach(l => {
+    const t = TASKS[l.id];
+    if (!t) return;
+    l.exercises = l.exercises || [];
+    if (l.exercises.some(e => e.type === 'write')) return;
+    l.exercises.push({ type: 'write', q: t.q, minWords: t.minWords, model: t.model, explain: t.explain });
+  });
+})();
+
+</script>
+<script>
 /* Kosakata A1 (dari pelajaran 1–10) */
 window.VOCAB = (window.VOCAB || []).concat([
 {k:"a1-hello",en:"hello",id:"halo",level:"A1",pos:"interj",ex:"Hello, my name is Budi."},
@@ -2622,6 +2669,16 @@ function renderQuestion() {
       ${q.options.map((o, i) => `<button class="choice" data-act="pick" data-i="${i}">${esc(o)}</button>`).join('')}
       <div id="fb" style="margin-top:6px"></div>`;
   }
+  if (q.type === 'write') {
+    const need = q.minWords || 25;
+    return head + `<div style="font-size:1.12rem;font-weight:600;margin-bottom:6px">${q.q}</div>
+      ${q.sub ? `<div class="small mut" style="margin-bottom:10px">${q.sub}</div>` : `<div class="small mut" style="margin-bottom:10px">Minimal ${need} kata. Tidak dinilai tata bahasanya—fokus ke berani menulis.</div>`}
+      <textarea id="wr" rows="5" spellcheck="false" placeholder="Tulis dalam bahasa Inggris..."
+        style="width:100%;margin-top:10px;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--tx);font:inherit"></textarea>
+      <div class="tiny mut" id="wc" style="margin-top:6px">0 kata · minimal ${need}</div>
+      <button class="btn" style="margin-top:10px" data-act="checkwrite">Periksa</button>
+      <div id="fb" style="margin-top:10px"></div>`;
+  }
   // blank
   return head + `<div style="font-size:1.12rem;font-weight:600;margin-bottom:6px">${q.q}</div>
     ${q.sub ? `<div class="small mut" style="margin-bottom:10px">${q.sub}</div>` : ''}
@@ -3054,6 +3111,16 @@ function bindInputs() {
   if (drev) drev.addEventListener('change', () => { S.settings.dailyReview = Math.max(5, Math.min(100, +drev.value || 20)); save(); toast('Tersimpan'); });
   const dnew = $('#dnew');
   if (dnew) dnew.addEventListener('change', () => { S.settings.dailyNew = Math.max(0, Math.min(40, +dnew.value || 10)); save(); toast('Tersimpan'); });
+  const wr = $('#wr');
+  if (wr) {
+    wr.focus({ preventScroll: true });
+    wr.addEventListener('input', () => {
+      const n = wr.value.trim().split(/\s+/).filter(Boolean).length;
+      const wc = $('#wc');
+      if (wc) wc.textContent = n + ' kata · minimal ' + ((currentQ() && currentQ().minWords) || 25);
+    });
+    wr.addEventListener('keydown', e => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); checkWrite(); } });
+  }
   const ans = $('#ans');
   if (ans) {
     ans.focus({ preventScroll: true });
@@ -3100,6 +3167,19 @@ function checkAns() {
   afterAnswer(ok, (q.explain || '') + extra);
 }
 
+function checkWrite() {
+  const q = currentQ(); if (!q) return;
+  const el = $('#wr'); if (!el || el.dataset.locked) return;
+  const words = el.value.trim().split(/\s+/).filter(Boolean).length;
+  const need = q.minWords || 25;
+  if (!words) { toast('Tulis dulu, minimal ' + need + ' kata'); return; }
+  el.dataset.locked = '1';
+  const ok = words >= need;
+  const model = q.model ? `<br><span class="small">Contoh jawaban: <b>${esc(q.model)}</b></span>` : '';
+  const msg = ok ? `Sudah ${words} kata. ` + (q.explain || '') : `Baru ${words} dari ${need} kata. ` + (q.explain || '');
+  afterAnswer(ok, msg + model);
+}
+
 document.body.addEventListener('click', e => {
   const t = e.target.closest('[data-act]');
   if (!t) return;
@@ -3112,6 +3192,7 @@ document.body.addEventListener('click', e => {
 
   if (act === 'pick') { pickOption(+t.dataset.i); return; }
   if (act === 'check') { checkAns(); return; }
+  if (act === 'checkwrite') { checkWrite(); return; }
   if (act === 'quit') { Q = null; location.hash = '#/home'; return; }
   if (act === 'again') { const lid = t.dataset.lid; startQuiz(lid); render(); return; }
 
