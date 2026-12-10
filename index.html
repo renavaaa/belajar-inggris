@@ -1,0 +1,1570 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f1117">
+<title>Belajar Bahasa Inggris — A1 sampai C1</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{
+  --bg:#0f1117; --card:#171a23; --card2:#1e222d; --line:#2a2f3d;
+  --txt:#e7e9ef; --mut:#9aa2b5; --acc:#6ee7b7; --acc-d:#134e3a;
+  --warn:#fbbf24; --bad:#f87171; --good:#34d399; --radius:16px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--txt);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-size:16px;line-height:1.55;-webkit-text-size-adjust:100%}
+body{padding-bottom:calc(72px + env(safe-area-inset-bottom));overflow-x:hidden}
+#app{max-width:760px;margin:0 auto;padding:18px 16px 32px}
+h1{font-size:1.55rem;margin:.2em 0 .35em;letter-spacing:-.02em}
+h2{font-size:1.2rem;margin:1.4em 0 .5em;letter-spacing:-.01em}
+h3{font-size:1rem;margin:1.1em 0 .35em}
+p{margin:.55em 0;color:#dfe2ea}
+ol,ul{padding-left:1.25em;margin:.5em 0}
+li{margin:.28em 0}
+small{color:var(--mut)}
+a{color:var(--acc)}
+button{font-family:inherit;font-size:1rem;cursor:pointer}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;
+  background:rgba(20,23,31,.96);backdrop-filter:blur(12px);border-top:1px solid var(--line);
+  padding-bottom:env(safe-area-inset-bottom)}
+.tab{flex:1;background:none;border:0;color:var(--mut);padding:9px 2px 11px;
+  display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.7rem;font-weight:600}
+.tab .ico{font-size:1.15rem;line-height:1.1}
+.tab.active{color:var(--acc)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:16px;margin:12px 0}
+.card.tight{padding:13px 14px}
+.row{display:flex;gap:10px;align-items:center}
+.between{justify-content:space-between}
+.grow{flex:1;min-width:0}
+.mut{color:var(--mut)}
+.small{font-size:.85rem}
+.tiny{font-size:.75rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  background:var(--acc);color:#06251c;border:0;border-radius:12px;padding:13px 18px;
+  font-weight:700;width:100%;transition:transform .06s ease,opacity .15s}
+.btn:active{transform:scale(.985)}
+.btn.ghost{background:var(--card2);color:var(--txt);border:1px solid var(--line)}
+.btn.ghost.on{border-color:var(--acc);color:var(--acc)}
+.btn.sm{padding:9px 13px;font-size:.9rem;width:auto;border-radius:10px}
+.btn:disabled{opacity:.45}
+.btnrow{display:flex;gap:9px;margin-top:12px}
+.bar{height:7px;background:#252a36;border-radius:99px;overflow:hidden}
+.bar>i{display:block;height:100%;background:linear-gradient(90deg,#34d399,#6ee7b7);border-radius:99px;
+  transition:width .3s ease}
+.pill{display:inline-block;padding:3px 9px;border-radius:99px;font-size:.72rem;font-weight:700;
+  background:var(--acc-d);color:var(--acc);letter-spacing:.02em}
+.pill.grey{background:#242a36;color:var(--mut)}
+.pill.warn{background:#3a2d0c;color:var(--warn)}
+.lvlcard{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:15px 16px;margin:10px 0;display:block;width:100%;text-align:left;color:inherit}
+.lvlcard:active{background:var(--card2)}
+.lvlcard .top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:8px}
+.lvlcard .name{font-weight:700}
+.lessonitem{display:flex;align-items:center;gap:12px;padding:13px 14px;background:var(--card);
+  border:1px solid var(--line);border-radius:14px;margin:8px 0;color:inherit;text-align:left;width:100%}
+.lessonitem:active{background:var(--card2)}
+.lessonitem.done{border-color:#1f6b4f;background:#131b18}
+.dot{width:22px;height:22px;border-radius:50%;border:2px solid #3a4152;flex:0 0 22px;
+  display:flex;align-items:center;justify-content:center;font-size:.78rem;color:#06251c;font-weight:800}
+.dot.done{background:var(--good);border-color:var(--good)}
+.dot .num{color:var(--mut);font-weight:700;font-size:.72rem}
+.dot.done .num{color:#06251c}
+.en{color:#fff;font-weight:600}
+.tr{color:var(--mut);font-size:.9rem}
+.speak{border:1px solid var(--line);background:var(--card2);color:var(--acc);border-radius:10px;
+  width:38px;height:38px;flex:0 0 38px;font-size:1rem;display:inline-flex;align-items:center;justify-content:center}
+.speak:active{background:#2a3140}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:.9rem}
+th,td{text-align:left;padding:8px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mut);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.04em}
+tr:last-child td{border-bottom:0}
+.tip{background:#12261f;border-left:3px solid var(--good);border-radius:0 10px 10px 0;
+  padding:11px 13px;margin:12px 0;font-size:.92rem;color:#cfe9dd}
+.warn-box{background:#2a2210;border-left:3px solid var(--warn);border-radius:0 10px 10px 0;
+  padding:11px 13px;margin:12px 0;font-size:.92rem;color:#ecdcb4}
+.ex{background:var(--card2);border-radius:10px;padding:10px 12px;margin:8px 0;font-size:.94rem}
+.ex b{color:#fff}
+.choice{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);
+  color:var(--txt);border-radius:12px;padding:13px 15px;margin:8px 0;font-size:1rem;line-height:1.4}
+.choice:active{background:var(--card2)}
+.choice.sel{border-color:var(--acc);background:#14231e}
+.choice.right{border-color:var(--good);background:#12261f}
+.choice.wrong{border-color:var(--bad);background:#2a1618}
+.choice.dim{opacity:.55}
+input[type=text],input[type=number],select{width:100%;background:var(--card2);color:var(--txt);
+  border:1px solid var(--line);border-radius:12px;padding:13px 14px;font-size:1rem;font-family:inherit}
+input[type=text]:focus,select:focus{outline:0;border-color:var(--acc)}
+input[type=text]{-webkit-appearance:none}
+.center{text-align:center}
+.big{font-size:1.9rem;font-weight:800;letter-spacing:-.02em}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px;text-align:center}
+.stat .v{font-size:1.45rem;font-weight:800;color:var(--acc);letter-spacing:-.02em}
+.stat .l{font-size:.72rem;color:var(--mut);text-transform:uppercase;letter-spacing:.05em;margin-top:2px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.flash{background:linear-gradient(160deg,#1b2029,#161a22);border:1px solid var(--line);
+  border-radius:20px;padding:26px 20px;min-height:210px;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;text-align:center;gap:6px}
+.flash .word{font-size:2rem;font-weight:800;letter-spacing:-.02em;line-height:1.2}
+.fade{animation:fade .22s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.head{display:flex;align-items:center;gap:10px;margin-bottom:2px}
+.back{background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:10px;
+  width:38px;height:38px;flex:0 0 38px;font-size:1.05rem}
+.divider{height:1px;background:var(--line);margin:16px 0}
+.scoreline{display:flex;justify-content:space-between;font-size:.85rem;color:var(--mut);margin-bottom:9px}
+.footer-note{color:#6b7285;font-size:.72rem;text-align:center;margin-top:26px;line-height:1.6}
+.switch{width:50px;height:29px;border-radius:99px;background:#2c3242;border:1px solid var(--line);
+  position:relative;flex:0 0 50px;transition:background .18s}
+.switch.on{background:var(--acc)}
+.switch i{position:absolute;top:2px;left:2px;width:23px;height:23px;border-radius:50%;background:#8d95a8;
+  transition:left .18s,background .18s}
+.switch.on i{left:23px;background:#06251c}
+.toast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));transform:translateX(-50%);
+  background:#e7e9ef;color:#111;padding:10px 18px;border-radius:99px;font-size:.88rem;font-weight:600;
+  z-index:80;box-shadow:0 8px 28px rgba(0,0,0,.45);animation:fade .18s ease}
+.ring{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;flex:0 0 64px;
+  background:conic-gradient(var(--acc) calc(var(--p)*1%), #262b38 0);font-weight:800;font-size:.8rem}
+.ring>span{width:50px;height:50px;border-radius:50%;background:var(--card);display:grid;place-items:center}
+
+</style>
+</head>
+<body>
+<div id="app"></div>
+<nav id="tabbar" class="tabbar">
+  <button data-tab="home" class="tab active"><span class="ico">▤</span><span>Belajar</span></button>
+  <button data-tab="vocab" class="tab"><span class="ico">▦</span><span>Kosakata</span></button>
+  <button data-tab="progress" class="tab"><span class="ico">▣</span><span>Progres</span></button>
+  <button data-tab="settings" class="tab"><span class="ico">⚙</span><span>Setelan</span></button>
+</nav>
+
+<script>
+/* A1 — Pemula mutlak (pelajaran 1–10) */
+window.LESSONS = (window.LESSONS || []).concat([
+{ id:"a1-01", level:"A1", n:1, title:"Huruf dan bunyi", minutes:10,
+  goal:"Mengenal 26 huruf dan bunyinya, dan mengeja nama sendiri.",
+  sections:[
+    { h:"Alfabet", p:["Bahasa Inggris memakai 26 huruf: A sampai Z. Lima huruf vokal: <b>A, E, I, O, U</b>. Huruf lain adalah konsonan."],
+      ex:[["A, B, C, D, E","a, be, se, de, e"],["F, G, H, I, J","ef, ji, eich, ai, jei"]],
+      tip:"Dengarkan tiap huruf lalu ucapkan dengan keras. Bunyi huruf Inggris tidak sama dengan huruf Indonesia." },
+    { h:"Mengeja nama", p:["Ketuk tombol 🔊 untuk mendengar, lalu ucapkan. Ini mengeja kata <b>HELLO</b>: H-E-L-L-O."],
+      ex:[["H-E-L-L-O","halo (kata sapaan)"]] }
+  ],
+  exercises:[
+    { type:"mcq", q:"Huruf apa yang termasuk vokal?", options:["B","E","T","K"], answer:1, explain:"Vokal bahasa Inggris: A, E, I, O, U." },
+    { type:"mcq", q:"Berapa jumlah huruf dalam alfabet Inggris?", options:["24","25","26","28"], answer:2, explain:"Ada 26 huruf." },
+    { type:"blank", q:"Tulis huruf setelah 'C' dalam alfabet.", answer:"D", explain:"A B C D — setelah C adalah D." },
+    { type:"listen", audio:"Cat", options:["Cat","Cut","Cot","Kit"], answer:0, explain:"'Cat' = kucing." }
+  ]
+},
+{ id:"a1-02", level:"A1", n:2, title:"Sapaan dan perkenalan", minutes:12,
+  goal:"Menyapa dan memperkenalkan diri dengan kalimat sederhana.",
+  sections:[
+    { h:"Sapaan", p:["Gunakan <b>Hello</b> atau <b>Hi</b> untuk menyapa. Untuk berpamitan: <b>Goodbye</b> atau <b>Bye</b>."],
+      ex:[["Hello!","Halo!"],["Good morning","Selamat pagi"],["Good night","Selamat malam (saat berpisah)"]] },
+    { h:"Memperkenalkan diri", p:["Pola: <b>My name is ...</b> (nama saya ...) atau <b>I am ...</b> (saya ...)."],
+      ex:[["My name is Budi.","Nama saya Budi."],["I am Sari.","Saya Sari."]],
+      tip:"Di percakapan sehari-hari orang sering bilang <b>I'm</b> (singkatan dari I am)." },
+    { h:"Bertanya nama", p:["Tanyakan: <b>What is your name?</b> Jawab: <b>My name is ...</b>."],
+      ex:[["What is your name?","Siapa namamu?"]] }
+  ],
+  exercises:[
+    { type:"mcq", q:"Bagaimana cara mengatakan 'Nama saya Andi'?", options:["My name Andi","My name is Andi","I name Andi is","Name my Andi"], answer:1, explain:"Pola: My name is + nama." },
+    { type:"mcq", q:"Sapaan untuk pagi hari adalah...", options:["Good night","Good morning","Goodbye","Good job"], answer:1, explain:"Good morning = selamat pagi." },
+    { type:"blank", q:"Lengkapi: 'I ___ Sari.' (Saya Sari)", answer:"am", answers:["am","I am"], explain:"Dengan I, gunakan 'am'." },
+    { type:"listen", audio:"Hello, my name is Rina.", options:["Hello, my name is Rina.","Hello, my name is Rita.","Hi, my game is Rina.","Hello, my nine is Rina."], answer:0, explain:"Nama: Rina." }
+  ]
+},
+{ id:"a1-03", level:"A1", n:3, title:"Kata ganti orang", minutes:12,
+  goal:"Memakai I, you, he, she, it, we, they dengan benar.",
+  sections:[
+    { h:"Kata ganti (subject pronouns)", table:{ head:["Inggris","Arti"], rows:[["I","saya"],["you","kamu / Anda"],["he","dia (laki-laki)"],["she","dia (perempuan)"],["it","itu (benda/hewan)"],["we","kami / kita"],["they","mereka"]] },
+      tip:"'You' dipakai untuk kamu dan Anda, jadi jumlahnya tetap sama: you." },
+    { h:"Contoh", ex:[["She is a teacher.","Dia guru (perempuan)."],["They are students.","Mereka murid."],["It is big.","Itu besar."]] }
+  ],
+  exercises:[
+    { type:"mcq", q:"'Dia (laki-laki)' dalam bahasa Inggris adalah...", options:["she","he","it","they"], answer:1, explain:"He = dia laki-laki." },
+    { type:"mcq", q:"'Kami' dalam bahasa Inggris...", options:["we","they","you","I"], answer:0, explain:"We = kami/kita." },
+    { type:"blank", q:"Lengkapi: '___ are friends.' (Kami adalah teman.)", answer:"We", explain:"We are friends." },
+    { type:"listen", audio:"They are happy.", options:["They are happy.","The are happy.","They are happen.","They are hungry."], answer:0, explain:"They are happy = mereka senang." }
+  ]
+},
+{ id:"a1-04", level:"A1", n:4, title:"Kata kerja to be", minutes:14,
+  goal:"Memakai am, is, are untuk menyatakan identitas dan keadaan.",
+  sections:[
+    { h:"Pola to be", table:{ head:["Subjek","Bentuk","Contoh"], rows:[["I","am","I am tired."],["he / she / it","is","She is tired."],["you / we / they","are","We are tired."]] },
+      tip:"Singkatan umum: I'm, he's, she's, it's, we're, they're." },
+    { h:"Negatif dan tanya", p:["Negatif: tambah <b>not</b> → I am <b>not</b> tired.","Tanya: balik urutannya → <b>Are you</b> tired?"],
+      ex:[["I am not hungry.","Saya tidak lapar."],["Is he your brother?","Apakah dia kakakmu/adikmu?"]] }
+  ],
+  exercises:[
+    { type:"mcq", q:"Lengkapi: 'She ___ a doctor.'", options:["am","is","are","be"], answer:1, explain:"She → is." },
+    { type:"mcq", q:"Bentuk negatif yang benar: 'They ___ happy.'", options:["They not are happy","They are not happy","They not happy","They no are happy"], answer:1, explain:"Pola: subjek + are + not." },
+    { type:"blank", q:"Lengkapi: 'You ___ my friend.'", answer:"are", explain:"You → are." },
+    { type:"blank", q:"Ubah ke tanya: 'You are ready.' → '___ you ready?'", answer:"Are", explain:"Pertanyaan: Are you ready?" }
+  ]
+},
+{ id:"a1-05", level:"A1", n:5, title:"Angka 1–100", minutes:12,
+  goal:"Menyebut dan memahami angka dasar untuk harga, umur, dan nomor.",
+  sections:[
+    { h:"Angka dasar", table:{ head:["Angka","Inggris","Angka","Inggris"], rows:[["1","one","11","eleven"],["2","two","12","twelve"],["3","three","13","thirteen"],["4","four","20","twenty"],["5","five","30","thirty"],["6","six","50","fifty"],["7","seven","70","seventy"],["8","eight","80","eighty"],["9","nine","90","ninety"],["10","ten","100","one hundred"]] },
+      tip:"Angka 13–19 berakhiran -teen, angka 20–90 berakhiran -ty. Hati-hati: thirteen vs thirty, fifteen vs fifty." }
+  ],
+  exercises:[
+    { type:"mcq", q:"Angka 'empat belas' dalam Inggris adalah...", options:["fourteen","forty","fourty","fifteen"], answer:0, explain:"Fourteen = 14." },
+    { type:"mcq", q:"Apa arti 'thirty'?", options:["13","30","300","3"], answer:1, explain:"Thirty = 30." },
+    { type:"blank", q:"Tulis dalam huruf: 8 = ___", answer:"eight", explain:"Eight = 8." },
+    { type:"listen", audio:"fifteen", options:["fifty","fifteen","fourteen","sixteen"], answer:1, explain:"Fifteen = 15." }
+  ]
+},
+{ id:"a1-06", level:"A1", n:6, title:"Benda di sekitar", minutes:12,
+  goal:"Menyebut benda sehari-hari dan memakai a / an.",
+  sections:[
+    { h:"a atau an?", p:["Pakai <b>a</b> di depan bunyi konsonan, <b>an</b> di depan bunyi vokal (a, e, i, o, u)."],
+      ex:[["a book","sebuah buku"],["a pen","sebuah pulpen"],["an apple","sebuah apel"],["an umbrella","sebuah payung"]],
+      tip:"Yang penting adalah BUNYI, bukan huruf. 'an hour' (jam) memakai an karena H diam." },
+    { h:"Kosakata benda", ex:[["table","meja"],["chair","kursi"],["door","pintu"],["window","jendela"],["phone","telepon"]] }
+  ],
+  exercises:[
+    { type:"mcq", q:"Pilih yang benar: '___ orange.'", options:["a","an","the","some"], answer:1, explain:"Orange diawali bunyi vokal, jadi an." },
+    { type:"blank", q:"Lengkapi: '___ chair' (sebuah kursi)", answer:"a", explain:"Chair diawali konsonan → a." },
+    { type:"mcq", q:"'Jendela' dalam bahasa Inggris...", options:["door","window","table","phone"], answer:1, explain:"Window = jendela." },
+    { type:"listen", audio:"an egg", options:["an egg","a egg","an leg","a leg"], answer:0, explain:"Egg = telur, dengan an." }
+  ]
+},
+{ id:"a1-07", level:"A1", n:7, title:"Warna dan sifat dasar", minutes:12,
+  goal:"Menggambarkan benda dengan warna dan sifat sederhana.",
+  sections:[
+    { h:"Warna", ex:[["red","merah"],["blue","biru"],["green","hijau"],["yellow","kuning"],["black","hitam"],["white","putih"]] },
+    { h:"Sifat", p:["Sifat diletakkan <b>setelah</b> kata to be: <b>The car is red.</b> Dalam bahasa Inggris, sifat tidak berubah bentuk."],
+      ex:[["big","besar"],["small","kecil"],["hot","panas"],["cold","dingin"],["good","bagus"]],
+      warn:"Sifat ditaruh SEBELUM benda saat menjelaskan benda: 'a red car' (benar). Tapi 'car red' itu salah." }
+  ],
+  exercises:[
+    { type:"mcq", q:"'Langit itu biru' dalam Inggris...", options:["The sky is blue.","The sky blue is.","Sky is blues.","The blue sky are."], answer:0, explain:"The sky is blue." },
+    { type:"mcq", q:"Lawan kata 'big' adalah...", options:["hot","small","good","white"], answer:1, explain:"Big ↔ small." },
+    { type:"blank", q:"Lengkapi: 'The water is ___.' (air itu dingin)", answer:"cold", explain:"Cold = dingin." },
+    { type:"listen", audio:"green", options:["green","grey","great","grain"], answer:0, explain:"Green = hijau." }
+  ]
+},
+{ id:"a1-08", level:"A1", n:8, title:"Punya dan milik: have, my, your", minutes:14,
+  goal:"Menyatakan kepemilikan dengan have dan kata ganti milik.",
+  sections:[
+    { h:"Have / has", p:["I, you, we, they → <b>have</b>. He, she, it → <b>has</b>."],
+      ex:[["I have a car.","Saya punya mobil."],["She has a cat.","Dia punya kucing."]] },
+    { h:"Kata milik", table:{ head:["Subjek","Milik","Contoh"], rows:[["I","my","my bag"],["you","your","your bag"],["he","his","his bag"],["she","her","her bag"],["we","our","our bag"],["they","their","their bag"]] } }
+  ],
+  exercises:[
+    { type:"mcq", q:"Lengkapi: 'He ___ two brothers.'", options:["have","has","are","is"], answer:1, explain:"He → has." },
+    { type:"mcq", q:"'Tas saya' dalam Inggris...", options:["my bag","I bag","me bag","mine bag"], answer:0, explain:"My bag." },
+    { type:"blank", q:"Lengkapi: 'She loves ___ dog.' (anjingnya)", answer:"her", explain:"She → her." },
+    { type:"listen", audio:"They have a big house.", options:["They have a big house.","They has a big house.","They have a big mouse.","They have big houses."], answer:0, explain:"They have a big house." }
+  ]
+},
+{ id:"a1-09", level:"A1", n:9, title:"Hari, bulan, dan waktu", minutes:14,
+  goal:"Menyebut hari, bulan, dan jam dasar.",
+  sections:[
+    { h:"Hari", ex:[["Monday","Senin"],["Tuesday","Selasa"],["Wednesday","Rabu"],["Thursday","Kamis"],["Friday","Jumat"],["Saturday","Sabtu"],["Sunday","Minggu"]],
+      tip:"Hari dan bulan ditulis dengan huruf kapital di awal." },
+    { h:"Menyebut jam", p:["<b>It is seven o'clock.</b> (Sekarang jam 7.)","<b>What time is it?</b> (Jam berapa sekarang?)"],
+      ex:[["It is half past two.","Sekarang jam 2:30."]] }
+  ],
+  exercises:[
+    { type:"mcq", q:"Hari setelah Rabu adalah...", options:["Selasa","Kamis","Jumat","Senin"], answer:1, explain:"Rabu → Kamis." },
+    { type:"mcq", q:"'Sabtu' dalam Inggris...", options:["Sunday","Saturday","Sunny","Monday"], answer:1, explain:"Saturday = Sabtu." },
+    { type:"blank", q:"Tulis hari setelah Jumat.", answer:"Saturday", answers:["Saturday","saturday"], explain:"Sabtu = Saturday." },
+    { type:"listen", audio:"Wednesday", options:["Wednesday","Wendsday","Sunday","Friday"], answer:0, explain:"Wednesday = Rabu." }
+  ]
+},
+{ id:"a1-10", level:"A1", n:10, title:"Kata tanya dasar", minutes:14,
+  goal:"Memakai what, where, who, when, how dalam pertanyaan singkat.",
+  sections:[
+    { h:"Kata tanya", table:{ head:["Kata tanya","Arti","Contoh"], rows:[["What","apa","What is this?"],["Where","di mana","Where is the bank?"],["Who","siapa","Who is he?"],["When","kapan","When is the party?"],["How","bagaimana","How are you?"]] },
+      tip:"Pola umum: kata tanya + to be + subjek → What is your name? / Where are you?" },
+    { h:"Jawaban singkat", ex:[["Are you hungry? — Yes, I am.","Kamu lapar? — Ya."],["Is it far? — No, it isn't.","Apakah jauh? — Tidak."]] }
+  ],
+  exercises:[
+    { type:"mcq", q:"'Di mana kamu?' dalam Inggris...", options:["Where are you?","What are you?","Who are you?","When you are?"], answer:0, explain:"Where are you?" },
+    { type:"mcq", q:"Jawaban untuk 'How are you?' yang paling umum adalah...", options:["I am fine.","I am red.","Monday.","Ten o'clock."], answer:0, explain:"I am fine = saya baik-baik saja." },
+    { type:"blank", q:"Lengkapi: '___ is your teacher?' (Siapa gurumu?)", answer:"Who", explain:"Who = siapa." },
+    { type:"listen", audio:"Where is the school?", options:["Where is the school?","What is the school?","Where is the spoon?","When is the school?"], answer:0, explain:"Where is the school? = Di mana sekolahnya?" }
+  ]
+}
+]);
+
+/* Sesi bicara: kalimat latihan per tingkat kesulitan.
+   Alur: dengar contoh → ucapkan → aplikasi menilai kecocokan kata. */
+window.SPEAKING = [
+  // MUDAH
+  { id:"s-e1", diff:"mudah", en:"Hello, my name is Budi.", id_:"Halo, nama saya Budi." },
+  { id:"s-e2", diff:"mudah", en:"I am from Indonesia.", id_:"Saya dari Indonesia." },
+  { id:"s-e3", diff:"mudah", en:"How are you today?", id_:"Apa kabar hari ini?" },
+  { id:"s-e4", diff:"mudah", en:"I am fine, thank you.", id_:"Saya baik, terima kasih." },
+  { id:"s-e5", diff:"mudah", en:"What is your name?", id_:"Siapa namamu?" },
+  { id:"s-e6", diff:"mudah", en:"Nice to meet you.", id_:"Senang bertemu denganmu." },
+  { id:"s-e7", diff:"mudah", en:"I have a red car.", id_:"Saya punya mobil merah." },
+  { id:"s-e8", diff:"mudah", en:"It is cold today.", id_:"Hari ini dingin." },
+  // SEDANG
+  { id:"s-m1", diff:"sedang", en:"I went to the market yesterday.", id_:"Kemarin saya pergi ke pasar." },
+  { id:"s-m2", diff:"sedang", en:"I have never been to Japan.", id_:"Saya belum pernah ke Jepang." },
+  { id:"s-m3", diff:"sedang", en:"Could you help me, please?", id_:"Bisakah kamu membantu saya?" },
+  { id:"s-m4", diff:"sedang", en:"I am going to study tonight.", id_:"Saya akan belajar malam ini." },
+  { id:"s-m5", diff:"sedang", en:"If it rains, I will stay home.", id_:"Kalau hujan, saya akan di rumah." },
+  { id:"s-m6", diff:"sedang", en:"I have been learning English for two years.", id_:"Saya sudah belajar bahasa Inggris dua tahun." },
+  // SUSAH
+  { id:"s-h1", diff:"susah", en:"If I had studied harder, I would have passed the exam.", id_:"Kalau dulu saya belajar lebih giat, saya pasti lulus ujian." },
+  { id:"s-h2", diff:"susah", en:"The report was finished before the deadline.", id_:"Laporan itu selesai sebelum batas waktu." },
+  { id:"s-h3", diff:"susah", en:"Never have I seen such a beautiful view.", id_:"Belum pernah saya melihat pemandangan seindah ini." },
+  { id:"s-h4", diff:"susah", en:"She might have missed the bus.", id_:"Dia mungkin ketinggalan bus." },
+  { id:"s-h5", diff:"susah", en:"Let's break the ice and start the meeting.", id_:"Mari cairkan suasana dan mulai rapatnya." },
+  { id:"s-h6", diff:"susah", en:"I would be grateful if you could confirm receipt.", id_:"Saya akan berterima kasih jika Anda bisa mengonfirmasi penerimaan." }
+];
+
+/* A2 — Dasar (pelajaran 11–18). Urutan: Core Inventory British Council/EAQUALS */
+window.LESSONS = (window.LESSONS || []).concat([
+{ id:"a2-01", level:"A2", n:1, title:"Simple past: to be dan kata kerja beraturan", minutes:15,
+  goal:"Menceritakan kejadian kemarin dengan was/were dan kata kerja -ed.",
+  sections:[
+    { h:"was / were", p:["Past dari <b>am/is</b> adalah <b>was</b>. Past dari <b>are</b> adalah <b>were</b>."],
+      ex:[["I was at home yesterday.","Kemarin saya di rumah."],["They were late.","Mereka terlambat."]] },
+    { h:"Kata kerja beraturan (-ed)", p:["Tambahkan <b>-ed</b> ke kata kerja: <i>work → worked, play → played</i>. Jika berakhiran -e cukup tambah -d: <i>live → lived</i>. Jika konsonan + y, ubah jadi -ied: <i>study → studied</i>."],
+      ex:[["I worked late last night.","Semalam saya bekerja sampai larut."],["She studied English yesterday.","Dia belajar bahasa Inggris kemarin."]],
+      tip:"Kata penanda waktu lampau: yesterday, last week, two days ago, in 2020." },
+    { h:"Negatif dan tanya", p:["Negatif: <b>did not (didn't) + kata kerja dasar</b>. Tanya: <b>Did + subjek + kata kerja dasar?</b>"],
+      ex:[["I didn't go out.","Saya tidak keluar."],["Did you call her?","Apakah kamu menelepon dia?"]],
+      warn:"Setelah did/didn't, kata kerja kembali ke bentuk dasar: 'didn't went' itu salah, yang benar 'didn't go'." }
+  ],
+  exercises:[
+    { type:"mcq", q:"Past dari 'are' adalah...", options:["was","were","be","is"], answer:1, explain:"Are → were." },
+    { type:"mcq", q:"Bentuk past dari 'stop' adalah...", options:["stoped","stopped","stopd","stoping"], answer:1, explain:"Konsonan-vokal-konsonan: gandakan huruf akhir, stopped." },
+    { type:"blank", q:"Lengkapi: 'I ___ (not/see) him yesterday.'", answer:"didn't see", answers:["didn't see","did not see"], explain:"Negatif lampau: didn't + kata kerja dasar." },
+    { type:"listen", audio:"We visited my aunt last week.", options:["We visited my aunt last week.","We visit my aunt last week.","We visited my ant last week.","We wanted my aunt last week."], answer:0, explain:"Visited = mengunjungi (lampau)." }
+  ]
+},
+{ id:"a2-02", level:"A2", n:2, title:"Kata kerja tidak beraturan", minutes:15,
+  goal:"Menghafal bentuk lampau kata kerja yang paling sering dipakai.",
+  sections:[
+    { h:"Pola", p:["Kata kerja tidak beraturan tidak pakai -ed. Harus dihafal. Mulai dari yang paling sering."],
+      table:{ head:["Dasar","Lampau","Arti"], rows:[["go","went","pergi"],["have","had","punya"],["make","made","membuat"],["take","took","mengambil"],["see","saw","melihat"],["buy","bought","membeli"],["eat","ate","makan"],["write","wrote","menulis"],["come","came","datang"],["get","got","mendapat"]] },
+      tip:"Cara paling efektif: hafal 5 kata per hari, lalu buat satu kalimat nyata tentang dirimu untuk tiap kata." },
+    { h:"Contoh", ex:[["I went to the market.","Saya pergi ke pasar."],["We bought some fruit.","Kami membeli buah."],["He wrote a letter.","Dia menulis surat."]] }
+  ],
+  exercises:[
+    { type:"mcq", q:"Bentuk lampau dari 'buy' adalah...", options:["buyed","bought","buy","buys"], answer:1, explain:"Buy → bought." },
+    { type:"mcq", q:"'Saya makan nasi tadi pagi' dalam Inggris...", options:["I eat rice this morning.","I ate rice this morning.","I eaten rice this morning.","I eating rice this morning."], answer:1, explain:"Eat → ate (lampau)." },
+    { type:"blank", q:"Lengkapi: 'She ___ a beautiful dress.' (make → lampau)", answer:"made", explain:"Make → made." },
+    { type:"listen", audio:"They came early.", options:["They came early.","They come early.","They came yearly.","They game early."], answer:0, explain:"Came = datang (lampau)." }
+  ]
+},
+{ id:"a2-03", level:"A2", n:3, title:"Present perfect: pengalaman", minutes:16,
+  goal:"Berbicara tentang pengalaman hidup dengan have/has + V3.",
+  sections:[
+    { h:"Pola", p:["<b>have/has + V3</b> (bentuk ketiga kata kerja). V3 untuk kata beraturan sama dengan past: <i>worked</i>. Untuk tidak beraturan: <i>gone, seen, eaten, bought</i>."],
+      ex:[["I have visited Bali.","Saya pernah mengunjungi Bali."],["She has never eaten sushi.","Dia belum pernah makan sushi."]],
+      tip:"Present perfect dipakai untuk pengalaman yang tidak disebut waktunya. Jika ada waktunya (yesterday), pakai past simple." },
+    { h:"Tanya: Have you ever...?", ex:[["Have you ever been to Japan?","Pernahkah kamu ke Jepang?"],["Yes, I have. / No, I haven't.","Pernah. / Belum pernah."]] }
+  ],
+  exercises:[
+    { type:"mcq", q:"'Saya pernah makan durian.' →", options:["I ate durian yesterday.","I have eaten durian.","I eaten durian.","I have eat durian."], answer:1, explain:"Pengalaman tanpa waktu: have + eaten." },
+    { type:"blank", q:"Lengkapi: 'Have you ever ___ (see) a whale?'", answer:"seen", explain:"See → seen." },
+    { type:"mcq", q:"Jawab 'Pernah kamu ke Jepang?' — 'Belum pernah.'", options:["Yes, I have.","No, I haven't.","No, I didn't.","Yes, I did."], answer:1, explain:"No, I haven't." },
+    { type:"listen", audio:"I have never lost my passport.", options:["I have never lost my passport.","I have ever lost my passport.","I never lost my passport yesterday.","I have never lost my port."], answer:0, explain:"Never + have + V3." }
+  ]
+},
+{ id:"a2-04", level:"A2", n:4, title:"Past continuous", minutes:14,
+  goal:"Menggambarkan latar kejadian lampau dengan was/were + V-ing.",
+  sections:[
+    { h:"Pola", p:["<b>was/were + V-ing</b>. Dipakai untuk aktivitas yang sedang berlangsung di waktu lampau."],
+      ex:[["I was sleeping at 10 p.m.","Saya sedang tidur jam 10 malam."],["They were playing football.","Mereka sedang main sepak bola."]] },
+    { h:"Saat ada kejadian lain: when / while", p:["Aktivitas panjang pakai past continuous, kejadian singkat pakai past simple."],
+      ex:[["I was cooking when the phone rang.","Saya sedang memasak ketika telepon berdering."],["While she was reading, I was watching TV.","Sementara dia membaca, saya menonton TV."]],
+      tip:"Ejaan -ing: write → writing (buang e), run → running (gandakan n), lie → lying." }
+  ],
+  exercises:[
+    { type:"mcq", q:"Lengkapi: 'It ___ raining when I left.'", options:["is","was","were","be"], answer:1, explain:"Kejadian lampau yang berlangsung: was raining." },
+    { type:"blank", q:"Ubah ke -ing: 'write'", answer:"writing", explain:"Buang e lalu tambah -ing." },
+    { type:"mcq", q:"'Saat saya tiba, mereka sedang makan.'", options:["When I arrived, they ate.","When I arrived, they were eating.","When I arrive, they eat.","When I was arriving, they eaten."], answer:1, explain:"Latar panjang: were eating." },
+    { type:"listen", audio:"We were walking home when it started to rain.", options:["We were walking home when it started to rain.","We walked home when it start to rain.","We were walk home when it started rain.","We were walking home when it stopped to rain."], answer:0, explain:"Were walking + when + started." }
+  ]
+},
+{ id:"a2-05", level:"A2", n:5, title:"Present perfect vs past simple", minutes:16,
+  goal:"Memilih present perfect atau past simple dengan tepat.",
+  sections:[
+    { h:"Aturannya", table:{ head:["Gunakan","Contoh"], rows:[["Present perfect: sudah terjadi, waktu tidak disebut / masih relevan","I have lost my keys. (dan belum ketemu)"],["Past simple: waktu selesai sudah disebut","I lost my keys yesterday."]] },
+      tip:"Kata 'just', 'already', 'yet' hampir selalu bersama present perfect: 'I've just finished.' / 'Have you finished yet?'" },
+    { h:"Contoh perbandingan", ex:[["I have seen that movie. (pengalaman)","Saya pernah nonton film itu."],["I saw that movie last year. (waktu jelas)","Saya nonton film itu tahun lalu."]] }
+  ],
+  exercises:[
+    { type:"mcq", q:"'Saya baru saja selesai makan.'", options:["I just finished eating.","I have just finished eating.","I just have finish eating.","I finished just eat."], answer:1, explain:"Just + have + V3." },
+    { type:"blank", q:"Lengkapi: 'I ___ (live) in Jakarta since 2019.'", answer:"have lived", answers:["have lived","I have lived"], explain:"Since + titik waktu → present perfect." },
+    { type:"mcq", q:"'Dia pindah ke Bandung tahun 2018.'", options:["He has moved to Bandung in 2018.","He moved to Bandung in 2018.","He moves to Bandung in 2018.","He has move to Bandung in 2018."], answer:1, explain:"Waktu jelas (2018) → past simple." },
+    { type:"listen", audio:"Have you finished your homework yet?", options:["Have you finished your homework yet?","Did you finish your homework yet?","Have you finish your homework yet?","Have you finished your home yet?"], answer:0, explain:"Yet + present perfect di pertanyaan." }
+  ]
+},
+{ id:"a2-06", level:"A2", n:6, title:"Rencana masa depan: will dan going to", minutes:16,
+  goal:"Membuat rencana, prediksi, dan keputusan spontan.",
+  sections:[
+    { h:"going to", p:["Untuk <b>rencana</b> yang sudah dipikirkan atau tanda sudah terlihat."],
+      ex:[["I'm going to study tonight.","Saya akan belajar malam ini (sudah rencana)."],["It's going to rain.","Sepertinya akan hujan (ada tanda)."]] },
+    { h:"will", p:["Untuk <b>keputusan spontan</b>, janji, dan tawaran. Juga untuk prediksi umum."],
+      ex:[["I'll help you.","Aku bantu ya (tawaran spontan)."],["I think it will be sunny tomorrow.","Kurasa besok cerah."]],
+      warn:"Jangan pakai 'will' untuk rencana yang sudah pasti, cukup 'going to' atau present continuous: 'I'm meeting Ani at 5.'" }
+  ],
+  exercises:[
+    { type:"mcq", q:"Kamu tiba-tiba memutuskan membantu temanmu. Kata yang tepat?", options:["I'm going to help.","I'll help.","I help.","I helped."], answer:1, explain:"Keputusan spontan → will." },
+    { type:"mcq", q:"'Dia akan punya bayi' (sudah terlihat hamil).", options:["She will have a baby.","She is going to have a baby.","She has a baby.","She had a baby."], answer:1, explain:"Tanda sudah ada → going to." },
+    { type:"blank", q:"Lengkapi: 'We ___ (visit) grandma next week.' (rencana)", answer:"are going to visit", answers:["are going to visit","'re going to visit"], explain:"Rencana → be going to + kata kerja dasar." },
+    { type:"listen", audio:"I'm going to travel to Japan next year.", options:["I'm going to travel to Japan next year.","I going to travel to Japan next year.","I'll travel to Japan last year.","I'm going to travel to China next year."], answer:0, explain:"Going to travel: rencana." }
+  ]
+},
+{ id:"a2-07", level:"A2", n:7, title:"Harus dan boleh: have to, should, can, could", minutes:16,
+  goal:"Menyatakan kewajiban, saran, dan kemampuan dengan modal dasar.",
+  sections:[
+    { h:"Pilihan modal", table:{ head:["Modal","Fungsi","Contoh"], rows:[["have to","wajib (aturan dari luar)","I have to work today."],["should","saran","You should rest."],["can","bisa / boleh (informal)","Can I come in?"],["could","lebih sopan / masa lalu","Could you help me?"]] },
+      tip:"Modal tidak berubah untuk he/she/it: 'She should go.' bukan 'She shoulds go.'" },
+    { h:"Negatif", ex:[["You don't have to come.","Kamu tidak harus datang."],["You shouldn't eat too much.","Kamu sebaiknya tidak makan terlalu banyak."]],
+      warn:"'mustn't' berarti DILARANG, sedangkan 'don't have to' berarti TIDAK PERLU. Keduanya beda." }
+  ],
+  exercises:[
+    { type:"mcq", q:"'Kamu sebaiknya istirahat.'", options:["You should rest.","You shoulds rest.","You should to rest.","You must rests."], answer:0, explain:"Should + kata kerja dasar." },
+    { type:"mcq", q:"Sopan minta tolong: '___ you help me?'", options:["Could","Did","Are","Have"], answer:0, explain:"Could you ...? lebih sopan." },
+    { type:"blank", q:"Lengkapi: 'I ___ wake up early tomorrow.' (wajib)", answer:"have to", explain:"Kewajiban → have to." },
+    { type:"listen", audio:"You don't have to pay now.", options:["You don't have to pay now.","You mustn't pay now.","You don't have pay now.","You have to pay now."], answer:0, explain:"Tidak perlu bayar sekarang." }
+  ]
+},
+{ id:"a2-08", level:"A2", n:8, title:"Kalimat kondisi: zero dan first", minutes:16,
+  goal:"Menyatakan fakta umum dan kemungkinan nyata di masa depan.",
+  sections:[
+    { h:"Zero conditional (fakta)", p:["<b>If + present simple, present simple</b>. Untuk kebenaran umum."],
+      ex:[["If you heat water, it boils.","Kalau air dipanaskan, mendidih."]] },
+    { h:"First conditional (kemungkinan nyata)", p:["<b>If + present simple, will + kata kerja dasar</b>. Untuk kejadian yang mungkin terjadi di masa depan."],
+      ex:[["If it rains, I will stay home.","Kalau hujan, saya akan di rumah."],["If you study, you will pass.","Kalau kamu belajar, kamu akan lulus."]],
+      warn:"Setelah 'if', jangan pakai 'will': 'If it will rain' itu salah. Yang benar 'If it rains'." }
+  ],
+  exercises:[
+    { type:"mcq", q:"Lengkapi: 'If you ___ hard, you will succeed.'", options:["will work","work","worked","are working"], answer:1, explain:"If + present simple." },
+    { type:"mcq", q:"Fakta umum: 'Kalau kamu pilek, kamu bersin.'", options:["If you will have a cold, you sneeze.","If you have a cold, you sneeze.","If you had a cold, you will sneeze.","If you have a cold, you will sneeze."], answer:1, explain:"Zero conditional: fakta." },
+    { type:"blank", q:"Lengkapi: 'If it is sunny, we ___ (go) to the beach.'", answer:"will go", explain:"First conditional: will + kata kerja dasar." },
+    { type:"listen", audio:"If she calls me, I will answer.", options:["If she calls me, I will answer.","If she call me, I answer will.","If she will call me, I will answer.","If she calls me, I answer."], answer:0, explain:"First conditional." }
+  ]
+}
+]);
+
+/* B1 — Menengah (pelajaran 19–24). Urutan: Core Inventory British Council/EAQUALS */
+window.LESSONS = (window.LESSONS || []).concat([
+{ id:"b1-01", level:"B1", n:1, title:"Present perfect continuous", minutes:16,
+  goal:"Menyatakan aktivitas yang dimulai di masa lalu dan masih berlangsung.",
+  sections:[
+    { h:"Pola", p:["<b>have/has been + V-ing</b>. Fokus pada durasi atau proses."],
+      ex:[["I have been studying for two hours.","Saya sudah belajar dua jam (dan masih)."],["She has been working here since 2020.","Dia sudah bekerja di sini sejak 2020."]] },
+    { h:"Beda dengan present perfect", table:{ head:["Pola","Fokus","Contoh"], rows:[["have + V3","hasil / jumlah","I have written three emails."],["have been + V-ing","proses / durasi","I have been writing all morning."]] },
+      tip:"'How long have you...?' hampir selalu pakai present perfect continuous." }
+  ],
+  exercises:[
+    { type:"mcq", q:"'Dia sudah menunggu sejak pagi.'", options:["She waited since morning.","She has been waiting since morning.","She has waited since morning yet.","She is waiting since morning."], answer:1, explain:"Durasi dari lampau sampai sekarang → have been + V-ing." },
+    { type:"blank", q:"Lengkapi: 'How long ___ you ___ (learn) English?'", answer:"have been learning", answers:["have been learning","have you been learning"], explain:"How long + present perfect continuous." },
+    { type:"mcq", q:"Hasil yang sudah selesai (jumlah) → pilih:", options:["I have been painting three pictures.","I have painted three pictures.","I am painting three pictures.","I painted three pictures yesterday."], answer:1, explain:"Hasil/jumlah → have + V3." },
+    { type:"listen", audio:"We have been waiting for an hour.", options:["We have been waiting for an hour.","We have waited for an hour.","We were waiting for an hour yesterday.","We have been wait for an hour."], answer:0, explain:"Durasi sampai sekarang." }
+  ]
+},
+{ id:"b1-02", level:"B1", n:2, title:"Past perfect", minutes:15,
+  goal:"Menunjukkan kejadian yang terjadi lebih dulu dari kejadian lampau lain.",
+  sections:[
+    { h:"Pola", p:["<b>had + V3</b>. Dipakai untuk kejadian yang lebih dulu dari past simple."],
+      ex:[["When I arrived, the film had already started.","Saat aku tiba, filmnya sudah mulai."],["She had never seen snow before she went to Japan.","Dia belum pernah lihat salju sebelum pergi ke Jepang."]],
+      tip:"Kalau urutan sudah jelas dari konteks, past simple saja sudah cukup. Past perfect dipakai untuk memperjelas urutan." }
+  ],
+  exercises:[
+    { type:"mcq", q:"Lengkapi: 'He ___ home before the rain started.'", options:["got","had got","has got","gets"], answer:1, explain:"Lebih dulu dari kejadian lampau → had + V3." },
+    { type:"blank", q:"Lengkapi: 'I had ___ (finish) my work before she called.'", answer:"finished", explain:"Finish → finished (V3 beraturan)." },
+    { type:"mcq", q:"Yang benar:", options:["I had went there.","I had gone there.","I have gone there yesterday.","I had go there."], answer:1, explain:"Go → gone." },
+    { type:"listen", audio:"By the time we arrived, they had left.", options:["By the time we arrived, they had left.","By the time we arrive, they left.","By the time we arrived, they have left.","By the time we arrived, they had leave."], answer:0, explain:"Had left = sudah pergi sebelum kami tiba." }
+  ]
+},
+{ id:"b1-03", level:"B1", n:3, title:"Future: will, going to, present continuous, future continuous", minutes:16,
+  goal:"Memilih bentuk masa depan yang tepat untuk situasi yang berbeda.",
+  sections:[
+    { h:"Pilihan", table:{ head:["Bentuk","Pakai untuk","Contoh"], rows:[["will","keputusan spontan, prediksi","It will probably rain."],["going to","rencana, tanda terlihat","We are going to move."],["present continuous","jadwal pasti","I'm flying at 9."],["will be + V-ing","sedang terjadi di masa depan","This time tomorrow, I will be flying."]] } }
+  ],
+  exercises:[
+    { type:"mcq", q:"Jadwal tiket sudah pasti: 'Pesawat kami ___ jam 9.'", options:["will leave","are leaving","leave","have left"], answer:1, explain:"Jadwal pasti → present continuous." },
+    { type:"mcq", q:"'Besok jam ini aku sedang di pesawat.'", options:["Tomorrow this time I will fly.","This time tomorrow, I will be flying.","This time tomorrow, I flew.","This time tomorrow, I fly."], answer:1, explain:"Future continuous: will be + V-ing." },
+    { type:"blank", q:"Lengkapi: 'Look at those clouds. It ___ (rain).'", answer:"is going to rain", answers:["is going to rain","'s going to rain"], explain:"Ada tanda terlihat → going to." },
+    { type:"listen", audio:"I'll call you later.", options:["I'll call you later.","I call you later.","I'm call you later.","I'll called you later."], answer:0, explain:"Janji/keputusan spontan." }
+  ]
+},
+{ id:"b1-04", level:"B1", n:4, title:"Conditional kedua dan ketiga", minutes:18,
+  goal:"Berbicara tentang hal yang tidak nyata (hipotesis) dan penyesalan.",
+  sections:[
+    { h:"Second conditional (tidak nyata di masa kini)", p:["<b>If + past simple, would + kata kerja dasar</b>."],
+      ex:[["If I had more money, I would travel.","Kalau aku punya lebih banyak uang, aku akan bepergian."],["If I were you, I would apologize.","Kalau aku jadi kamu, aku akan minta maaf."]],
+      tip:"Setelah 'if', untuk semua subjek sering dipakai 'were' (If I were...)." },
+    { h:"Third conditional (penyesalan masa lalu)", p:["<b>If + past perfect, would have + V3</b>."],
+      ex:[["If I had studied, I would have passed.","Kalau dulu aku belajar, aku pasti lulus."],["If she had left earlier, she wouldn't have missed the train.","Kalau dia berangkat lebih awal, dia tidak akan ketinggalan kereta."]] }
+  ],
+  exercises:[
+    { type:"mcq", q:"'Kalau aku kaya, aku akan beli rumah.'", options:["If I am rich, I will buy a house.","If I were rich, I would buy a house.","If I was rich, I bought a house.","If I were rich, I will buy a house."], answer:1, explain:"Second conditional." },
+    { type:"mcq", q:"'Kalau kamu bilang, aku pasti datang.' (masa lalu, tidak terjadi)", options:["If you told me, I came.","If you had told me, I would have come.","If you told me, I would come.","If you have told me, I will come."], answer:1, explain:"Third conditional." },
+    { type:"blank", q:"Lengkapi: 'If he ___ (study) harder, he would have passed.'", answer:"had studied", explain:"Third conditional: had + V3." },
+    { type:"listen", audio:"If I had known, I would have helped you.", options:["If I had known, I would have helped you.","If I knew, I would help you yesterday.","If I have known, I will help you.","If I had known, I helped you."], answer:0, explain:"Third conditional." }
+  ]
+},
+{ id:"b1-05", level:"B1", n:5, title:"Passive voice (simple)", minutes:16,
+  goal:"Memakai passive dasar untuk menekankan objek atau pelaku tidak penting.",
+  sections:[
+    { h:"Pola", p:["<b>be + V3</b>. Bentuk <b>be</b> mengikuti tenses: <i>is made, was made, has been made, will be made</i>."],
+      ex:[["English is spoken in many countries.","Bahasa Inggris dipakai di banyak negara."],["This house was built in 1990.","Rumah ini dibangun tahun 1990."]],
+      tip:"Pelaku pakai 'by': 'The letter was written by Ani.' Sering kali pelaku dihilangkan karena tidak penting." }
+  ],
+  exercises:[
+    { type:"mcq", q:"Bentuk pasif dari 'They build houses here.'", options:["Houses are built here.","Houses build here.","Houses were build here.","Houses are build here."], answer:0, explain:"Are + V3." },
+    { type:"mcq", q:"'Laporan itu sudah diselesaikan.'", options:["The report has finished.","The report has been finished.","The report was finishing.","The report is finish."], answer:1, explain:"Has been + V3." },
+    { type:"blank", q:"Lengkapi: 'The window ___ (break) last night.'", answer:"was broken", answers:["was broken"], explain:"Past passive: was + V3." },
+    { type:"listen", audio:"The bridge will be finished next year.", options:["The bridge will be finished next year.","The bridge will finish next year.","The bridge was finished last year.","The bridge will be finish next year."], answer:0, explain:"Future passive." }
+  ]
+},
+{ id:"b1-06", level:"B1", n:6, title:"Reported speech", minutes:18,
+  goal:"Melaporkan ucapan orang lain dengan pergeseran waktu yang tepat.",
+  sections:[
+    { h:"Pergeseran waktu", table:{ head:["Langsung","Dilaporkan"], rows:[["I am tired.","He said he was tired."],["I have finished.","She said she had finished."],["I will call you.","He said he would call me."],["I can help.","She said she could help."]] },
+      tip:"Kalau yang dilaporkan masih benar hari ini, tenses boleh tidak berubah: 'She says she is busy.'" },
+    { h:"Pertanyaan dan perintah", ex:[["'Where do you live?' → He asked where I lived.","Dia bertanya di mana saya tinggal."],["'Close the door.' → She told me to close the door.","Dia menyuruh saya menutup pintu."]],
+      warn:"Dalam pertanyaan yang dilaporkan, urutan kata kembali biasa: 'asked where I lived', bukan 'where did I live'." }
+  ],
+  exercises:[
+    { type:"mcq", q:"'I am hungry.' → She said she ___ hungry.", options:["is","was","be","were"], answer:1, explain:"Am → was." },
+    { type:"mcq", q:"Urutan kata yang benar: 'He asked me where ___.'", options:["did I live","I lived","I live","lived I"], answer:1, explain:"Pertanyaan dilaporkan: subjek + kata kerja." },
+    { type:"blank", q:"Lengkapi: 'The teacher told us ___ (be) quiet.'", answer:"to be", answers:["to be"], explain:"Perintah dilaporkan: told + objek + to + kata kerja." },
+    { type:"listen", audio:"She said she would come later.", options:["She said she would come later.","She said she will come later.","She says she come later.","She said she came later."], answer:0, explain:"Will → would." }
+  ]
+},
+/* B2 — Menengah atas (pelajaran 25–28) */
+{ id:"b2-01", level:"B2", n:1, title:"Relative clauses (defining dan non-defining)", minutes:18,
+  goal:"Menambahkan informasi ke kata benda dengan who, which, that, whose, where.",
+  sections:[
+    { h:"Defining (tanpa koma)", p:["Dipakai untuk mengidentifikasi orang/benda yang dimaksud. Jangan pakai koma."],
+      ex:[["The man who called you is my boss.","Pria yang meneleponmu itu bosku."],["The book that I bought is expensive.","Buku yang kubeli itu mahal."]] },
+    { h:"Non-defining (dengan koma)", p:["Hanya menambah informasi tambahan. Tidak bisa pakai 'that'."],
+      ex:[["My brother, who lives in Medan, is a doctor.","Kakakku, yang tinggal di Medan, adalah dokter."]],
+      warn:"Non-defining tidak boleh pakai 'that' dan tidak boleh menghilangkan 'who/which' sebagai subjek." }
+  ],
+  exercises:[
+    { type:"mcq", q:"Pilih relative pronoun untuk orang: 'The girl ___ won the prize is my cousin.'", options:["which","who","where","whose"], answer:1, explain:"Orang → who." },
+    { type:"mcq", q:"Mana yang benar (non-defining)?", options:["My father that lives in Bali is kind.","My father, who lives in Bali, is kind.","My father who, lives in Bali is kind.","My father, that lives in Bali, is kind."], answer:1, explain:"Non-defining: koma + who." },
+    { type:"blank", q:"Lengkapi dengan kepemilikan: 'The student ___ bag was stolen.'", answer:"whose", explain:"Kepemilikan → whose." },
+    { type:"listen", audio:"The city where I was born is very beautiful.", options:["The city where I was born is very beautiful.","The city when I was born is very beautiful.","The city which I was born is very beautiful.","The city where I born is very beautiful."], answer:0, explain:"Tempat → where." }
+  ]
+},
+{ id:"b2-02", level:"B2", n:2, title:"Mixed conditionals dan wish", minutes:18,
+  goal:"Menyatakan penyesalan dan keinginan yang tidak nyata.",
+  sections:[
+    { h:"I wish / If only", table:{ head:["Keinginan","Pola","Contoh"], rows:[["keadaan sekarang tidak sesuai","wish + past simple","I wish I had more time."],["penyesalan masa lalu","wish + past perfect","I wish I had studied harder."]] } },
+    { h:"Mixed conditional", p:["Campuran masa lalu dan sekarang: <b>If + past perfect, would + kata kerja dasar</b>."],
+      ex:[["If I had taken that job, I would be rich now.","Kalau dulu aku ambil pekerjaan itu, sekarang aku sudah kaya."]],
+      tip:"'Would' dipakai di kalimat utama. Di klausa 'if', pakai 'had' atau 'were' sesuai waktunya." }
+  ],
+  exercises:[
+    { type:"mcq", q:"'Aku menyesal tidak belajar kemarin.' →", options:["I wish I didn't study yesterday.","I wish I hadn't studied yesterday.","I wish I wouldn't study.","I wish I study yesterday."], answer:1, explain:"Penyesalan masa lalu: wish + past perfect." },
+    { type:"mcq", q:"Mixed: 'Kalau aku dulu pindah ke Jakarta, sekarang aku bekerja di kantor pusat.'", options:["If I moved, I work now.","If I had moved, I would work now.","If I had moved, I would have worked now.","If I move, I would work."], answer:1, explain:"Past perfect + would + dasar untuk akibat sekarang." },
+    { type:"blank", q:"Lengkapi: 'I wish I ___ (can) speak French.' (sekarang)", answer:"could", answers:["could"], explain:"Wish + past simple: could." },
+    { type:"listen", audio:"If only I had listened to you.", options:["If only I had listened to you.","If only I listened to you yesterday.","If only I listen to you.","If only I have listened to you."], answer:0, explain:"If only + past perfect: penyesalan." }
+  ]
+},
+{ id:"b2-03", level:"B2", n:3, title:"Inversi dan penekanan", minutes:18,
+  goal:"Memakai inversi untuk penekanan dalam tulisan dan bicara formal.",
+  sections:[
+    { h:"Inversi dengan kata negatif", p:["Setelah kata seperti <b>never, rarely, seldom, not only, hardly</b>, subjek dan kata kerja bantu ditukar."],
+      ex:[["Never have I seen such a beautiful view.","Belum pernah saya melihat pemandangan seindah ini."],["Hardly had I sat down when the phone rang.","Baru saja aku duduk, telepon berdering."]],
+      tip:"Inversi dipakai untuk penekanan, jarang dalam percakapan santai. Sering muncul di esai dan presentasi." }
+  ],
+  exercises:[
+    { type:"mcq", q:"Bentuk inversi yang benar: 'Rarely ___ such honesty.'", options:["I have seen","have I seen","I seen have","have seen I"], answer:1, explain:"Rarely + have + subjek + V3." },
+    { type:"blank", q:"Lengkapi: 'Not only ___ he late, but he also forgot the documents.' (was/is)", answer:"was", answers:["was"], explain:"Past: not only was he..." },
+    { type:"mcq", q:"Pilih yang tepat: 'Seldom ___ such a crowd.'", options:["we see","do we see","we saw","see we"], answer:1, explain:"Seldom + do/does/did + subjek + dasar." },
+    { type:"listen", audio:"Never before have I felt so proud.", options:["Never before have I felt so proud.","Never before I have felt so proud.","Never before I felt so proud.","Never before have I feel so proud."], answer:0, explain:"Inversi setelah 'never'." }
+  ]
+},
+{ id:"b2-04", level:"B2", n:4, title:"Modal untuk deduksi dan penyesalan", minutes:16,
+  goal:"Menebak dengan keyakinan dan menilai tindakan masa lalu.",
+  sections:[
+    { h:"Deduksi sekarang", table:{ head:["Keyakinan","Contoh"], rows:[["Pasti (99%)","He must be tired. (Dia pasti lelah.)"],["Mungkin (50%)","She might be at home."],["Tidak mungkin","That can't be true."]] } },
+    { h:"Deduksi masa lalu dan penyesalan", ex:[["He must have forgotten. (pasti lupa)","Dia pasti lupa."],["You should have told me. (seharusnya kamu bilang)","Kamu seharusnya bilang."],["She needn't have come. (tidak perlu datang, tapi sudah datang)","Dia sebenarnya tidak perlu datang."]],
+      warn:"'should have' untuk penyesalan, bukan 'should' saja. 'Should have told' vs 'should tell'." }
+  ],
+  exercises:[
+    { type:"mcq", q:"'Pasti dia sudah pulang.' (deduksi masa lalu)", options:["He must go home.","He must have gone home.","He must went home.","He might goes home."], answer:1, explain:"Must have + V3." },
+    { type:"mcq", q:"'Tidak mungkin itu benar.'", options:["That might be true.","That can't be true.","That must be true.","That should true."], answer:1, explain:"Can't = tidak mungkin." },
+    { type:"blank", q:"Lengkapi: 'You ___ (tell) me earlier.' (seharusnya)", answer:"should have told", answers:["should have told"], explain:"Penyesalan: should have + V3." },
+    { type:"listen", audio:"They might have missed the bus.", options:["They might have missed the bus.","They might missed the bus.","They must miss the bus.","They might have miss the bus."], answer:0, explain:"Might have + V3: kemungkinan di masa lalu." }
+  ]
+},
+/* C1 — Mahir (pelajaran 29–31) */
+{ id:"c1-01", level:"C1", n:1, title:"Kolokasi: pasangan kata yang alami", minutes:18,
+  goal:"Memakai pasangan kata yang lazim, bukan terjemahan kata per kata.",
+  sections:[
+    { h:"Kenapa penting", p:["Dalam bahasa Inggris, banyak kata punya pasangan tetap. Orang asli bilang <i>heavy rain</i>, bukan <i>strong rain</i>. Tapi <i>strong wind</i> dan <i>strong coffee</i> itu benar."],
+      table:{ head:["Kata","Pasangan alami","Hindari"], rows:[["make","make a decision, make progress","do a decision"],["do","do homework, do business","make homework"],["take","take a break, take responsibility","make a break"],["heavy","heavy rain, heavy traffic","strong rain"],["broad","broad daylight","wide daylight"]] },
+      tip:"Cara belajar: catat kata beserta pasangannya, misalnya 'make a mistake', bukan hanya 'mistake'." }
+  ],
+  exercises:[
+    { type:"mcq", q:"Pasangan paling alami untuk 'membuat keputusan':", options:["do a decision","make a decision","take a decision","have a decision"], answer:1, explain:"Make a decision." },
+    { type:"mcq", q:"'Hujan deras' dalam bahasa Inggris...", options:["strong rain","heavy rain","big rain","fat rain"], answer:1, explain:"Heavy rain." },
+    { type:"blank", q:"Lengkapi: 'Can you ___ a short break?' (ambil istirahat)", answer:"take", explain:"Take a break." },
+    { type:"listen", audio:"She took responsibility for the mistake.", options:["She took responsibility for the mistake.","She made responsibility for the mistake.","She did responsibility for the mistake.","She took responsible for the mistake."], answer:0, explain:"Take responsibility." }
+  ]
+},
+{ id:"c1-02", level:"C1", n:2, title:"Register: formal, netral, dan informal", minutes:18,
+  goal:"Memilih gaya bahasa sesuai situasi: rapat, email, atau obrolan santai.",
+  sections:[
+    { h:"Tiga gaya", table:{ head:["Gaya","Contoh"], rows:[["Formal","I would be grateful if you could confirm receipt."],["Netral","Could you let me know when you get this?"],["Informal","Just let me know once you've got it."]] } },
+    { h:"Kata kerja frasal vs kata formal", table:{ head:["Informal","Formal"], rows:[["find out","ascertain"],["put off","postpone"],["go up","increase"],["look into","investigate"]] },
+      tip:"Kata kerja frasal lebih santai. Di email kerja formal, pakai kata tunggal. Di obrolan, frasal lebih alami." }
+  ],
+  exercises:[
+    { type:"mcq", q:"Kalimat paling formal untuk 'Tolong kabari saya'", options:["Just tell me.","I'd appreciate being kept informed.","Let me know, yeah?","Hit me up."], answer:1, explain:"I'd appreciate being kept informed = formal." },
+    { type:"mcq", q:"Kata formal untuk 'put off' adalah...", options:["postpone","put in","put on","push"], answer:0, explain:"Postpone = menunda." },
+    { type:"blank", q:"Lengkapi formal: 'We need to ___ (menyelidiki) the complaint.'", answer:"investigate", explain:"Investigate = menyelidiki." },
+    { type:"listen", audio:"I would be grateful for your prompt reply.", options:["I would be grateful for your prompt reply.","I want a fast reply now.","Reply me quick.","Gimme a reply."], answer:0, explain:"Gaya formal untuk email." }
+  ]
+},
+{ id:"c1-03", level:"C1", n:3, title:"Idiom dan ungkapan sehari-hari", minutes:18,
+  goal:"Memahami dan memakai idiom umum tanpa terdengar dibuat-buat.",
+  sections:[
+    { h:"Idiom umum", table:{ head:["Idiom","Arti","Contoh"], rows:[["break the ice","memecah kebekuan","He told a joke to break the ice."],["the ball is in your court","sekarang giliranmu memutuskan","I've sent the offer; the ball is in your court."],["bite the bullet","menerima hal tidak enak dan menghadapinya","I'll bite the bullet and call the bank."],["hit the nail on the head","tepat sasaran","You hit the nail on the head."]] },
+      warn:"Idiom enak dipakai secukupnya. Terlalu banyak idiom terdengar seperti dibuat-buat." }
+  ],
+  exercises:[
+    { type:"mcq", q:"'Break the ice' artinya...", options:["merusak es","memecah kebekuan / mencairkan suasana","pecah belah","mematahkan janji"], answer:1, explain:"Break the ice = mencairkan suasana." },
+    { type:"mcq", q:"'You hit the nail on the head' berarti...", options:["Kamu memukul paku","Kamu tepat sasaran","Kamu marah","Kamu lelah"], answer:1, explain:"Tepat sasaran." },
+    { type:"blank", q:"Lengkapi idiom: 'I'll have to ___ the bullet and tell him.'", answer:"bite", explain:"Bite the bullet." },
+    { type:"listen", audio:"The ball is in your court now.", options:["The ball is in your court now.","The ball is on your table now.","The bowl is in your court now.","The ball is in your cart now."], answer:0, explain:"Giliranmu untuk memutuskan." }
+  ]
+}
+]);
+
+/* Kosakata A1 (dari pelajaran 1–10) */
+window.VOCAB = (window.VOCAB || []).concat([
+{k:"a1-hello",en:"hello",id:"halo",level:"A1",pos:"interj",ex:"Hello, my name is Budi."},
+{k:"a1-goodbye",en:"goodbye",id:"selamat tinggal",level:"A1",pos:"interj",ex:"Goodbye, see you tomorrow."},
+{k:"a1-name",en:"name",id:"nama",level:"A1",pos:"n",ex:"What is your name?"},
+{k:"a1-teacher",en:"teacher",id:"guru",level:"A1",pos:"n",ex:"She is a teacher."},
+{k:"a1-student",en:"student",id:"murid / mahasiswa",level:"A1",pos:"n",ex:"They are students."},
+{k:"a1-friend",en:"friend",id:"teman",level:"A1",pos:"n",ex:"He is my friend."},
+{k:"a1-happy",en:"happy",id:"senang",level:"A1",pos:"adj",ex:"They are happy."},
+{k:"a1-tired",en:"tired",id:"lelah",level:"A1",pos:"adj",ex:"I am tired."},
+{k:"a1-hungry",en:"hungry",id:"lapar",level:"A1",pos:"adj",ex:"I am not hungry."},
+{k:"a1-ready",en:"ready",id:"siap",level:"A1",pos:"adj",ex:"Are you ready?"},
+{k:"a1-book",en:"book",id:"buku",level:"A1",pos:"n",ex:"This is a book."},
+{k:"a1-pen",en:"pen",id:"pulpen",level:"A1",pos:"n",ex:"I have a pen."},
+{k:"a1-apple",en:"apple",id:"apel",level:"A1",pos:"n",ex:"An apple is red."},
+{k:"a1-egg",en:"egg",id:"telur",level:"A1",pos:"n",ex:"An egg is good."},
+{k:"a1-table",en:"table",id:"meja",level:"A1",pos:"n",ex:"The book is on the table."},
+{k:"a1-chair",en:"chair",id:"kursi",level:"A1",pos:"n",ex:"A chair is brown."},
+{k:"a1-door",en:"door",id:"pintu",level:"A1",pos:"n",ex:"The door is open."},
+{k:"a1-window",en:"window",id:"jendela",level:"A1",pos:"n",ex:"Open the window."},
+{k:"a1-phone",en:"phone",id:"telepon",level:"A1",pos:"n",ex:"My phone is new."},
+{k:"a1-red",en:"red",id:"merah",level:"A1",pos:"adj",ex:"The apple is red."},
+{k:"a1-blue",en:"blue",id:"biru",level:"A1",pos:"adj",ex:"The sky is blue."},
+{k:"a1-green",en:"green",id:"hijau",level:"A1",pos:"adj",ex:"The grass is green."},
+{k:"a1-yellow",en:"yellow",id:"kuning",level:"A1",pos:"adj",ex:"The banana is yellow."},
+{k:"a1-black",en:"black",id:"hitam",level:"A1",pos:"adj",ex:"My cat is black."},
+{k:"a1-white",en:"white",id:"putih",level:"A1",pos:"adj",ex:"Milk is white."},
+{k:"a1-big",en:"big",id:"besar",level:"A1",pos:"adj",ex:"The house is big."},
+{k:"a1-small",en:"small",id:"kecil",level:"A1",pos:"adj",ex:"The cup is small."},
+{k:"a1-hot",en:"hot",id:"panas",level:"A1",pos:"adj",ex:"The tea is hot."},
+{k:"a1-cold",en:"cold",id:"dingin",level:"A1",pos:"adj",ex:"The water is cold."},
+{k:"a1-good",en:"good",id:"bagus / baik",level:"A1",pos:"adj",ex:"This is good."},
+{k:"a1-have",en:"have",id:"punya",level:"A1",pos:"v",ex:"I have a car."},
+{k:"a1-car",en:"car",id:"mobil",level:"A1",pos:"n",ex:"She has a car."},
+{k:"a1-dog",en:"dog",id:"anjing",level:"A1",pos:"n",ex:"Her dog is big."},
+{k:"a1-cat",en:"cat",id:"kucing",level:"A1",pos:"n",ex:"The cat is black."},
+{k:"a1-house",en:"house",id:"rumah",level:"A1",pos:"n",ex:"They have a big house."},
+{k:"a1-monday",en:"Monday",id:"Senin",level:"A1",pos:"n",ex:"Monday is the first day."},
+{k:"a1-friday",en:"Friday",id:"Jumat",level:"A1",pos:"n",ex:"Friday is my favorite day."},
+{k:"a1-sunday",en:"Sunday",id:"Minggu",level:"A1",pos:"n",ex:"Sunday is a holiday."},
+{k:"a1-time",en:"time",id:"waktu",level:"A1",pos:"n",ex:"What time is it?"},
+{k:"a1-one",en:"one",id:"satu",level:"A1",pos:"num",ex:"One apple, please."},
+{k:"a1-ten",en:"ten",id:"sepuluh",level:"A1",pos:"num",ex:"I am ten years old."},
+{k:"a1-where",en:"where",id:"di mana",level:"A1",pos:"wh",ex:"Where are you?"},
+{k:"a1-what",en:"what",id:"apa",level:"A1",pos:"wh",ex:"What is this?"},
+{k:"a1-who",en:"who",id:"siapa",level:"A1",pos:"wh",ex:"Who is he?"},
+{k:"a1-when",en:"when",id:"kapan",level:"A1",pos:"wh",ex:"When is the party?"},
+{k:"a1-how",en:"how",id:"bagaimana",level:"A1",pos:"wh",ex:"How are you?"},
+/* A2 */
+{k:"a2-work",en:"work",id:"bekerja / pekerjaan",level:"A2",pos:"v/n",ex:"I worked late last night."},
+{k:"a2-study",en:"study",id:"belajar",level:"A2",pos:"v",ex:"She studied English yesterday."},
+{k:"a2-visit",en:"visit",id:"mengunjungi",level:"A2",pos:"v",ex:"We visited my aunt last week."},
+{k:"a2-go",en:"go",id:"pergi",level:"A2",pos:"v",ex:"I went to the market."},
+{k:"a2-buy",en:"buy",id:"membeli",level:"A2",pos:"v",ex:"We bought some fruit."},
+{k:"a2-eat",en:"eat",id:"makan",level:"A2",pos:"v",ex:"I ate rice this morning."},
+{k:"a2-write",en:"write",id:"menulis",level:"A2",pos:"v",ex:"He wrote a letter."},
+{k:"a2-see",en:"see",id:"melihat",level:"A2",pos:"v",ex:"Have you ever seen a whale?"},
+{k:"a2-make",en:"make",id:"membuat",level:"A2",pos:"v",ex:"She made a cake."},
+{k:"a2-come",en:"come",id:"datang",level:"A2",pos:"v",ex:"They came early."},
+{k:"a2-lose",en:"lose",id:"kehilangan",level:"A2",pos:"v",ex:"I lost my keys."},
+{k:"a2-rain",en:"rain",id:"hujan",level:"A2",pos:"v/n",ex:"It was raining when I left."},
+{k:"a2-travel",en:"travel",id:"bepergian",level:"A2",pos:"v",ex:"I'm going to travel to Japan."},
+{k:"a2-should",en:"should",id:"sebaiknya",level:"A2",pos:"modal",ex:"You should rest."},
+{k:"a2-have-to",en:"have to",id:"harus / wajib",level:"A2",pos:"modal",ex:"I have to work today."},
+{k:"a2-answer",en:"answer",id:"menjawab",level:"A2",pos:"v",ex:"If she calls me, I will answer."},
+{k:"a2-boil",en:"boil",id:"mendidih",level:"A2",pos:"v",ex:"If you heat water, it boils."},
+{k:"a2-already",en:"already",id:"sudah",level:"A2",pos:"adv",ex:"I have already eaten."},
+{k:"a2-yet",en:"yet",id:"belum / sudah (tanya)",level:"A2",pos:"adv",ex:"Have you finished yet?"},
+{k:"a2-never",en:"never",id:"tidak pernah",level:"A2",pos:"adv",ex:"I have never lost my passport."},
+/* B1 */
+{k:"b1-achieve",en:"achieve",id:"mencapai",level:"B1",pos:"v",ex:"She achieved her goal."},
+{k:"b1-improve",en:"improve",id:"meningkatkan",level:"B1",pos:"v",ex:"My English is improving."},
+{k:"b1-avoid",en:"avoid",id:"menghindari",level:"B1",pos:"v",ex:"Try to avoid traffic."},
+{k:"b1-realize",en:"realize",id:"menyadari",level:"B1",pos:"v",ex:"I realized my mistake."},
+{k:"b1-expect",en:"expect",id:"mengharapkan",level:"B1",pos:"v",ex:"I expect a call tomorrow."},
+{k:"b1-suggest",en:"suggest",id:"menyarankan",level:"B1",pos:"v",ex:"What do you suggest?"},
+{k:"b1-complain",en:"complain",id:"mengeluh",level:"B1",pos:"v",ex:"They complained about the noise."},
+{k:"b1-decide",en:"decide",id:"memutuskan",level:"B1",pos:"v",ex:"We decided to stay."},
+{k:"b1-prepare",en:"prepare",id:"mempersiapkan",level:"B1",pos:"v",ex:"I prepared dinner."},
+{k:"b1-experience",en:"experience",id:"pengalaman",level:"B1",pos:"n",ex:"It was a great experience."},
+{k:"b1-opportunity",en:"opportunity",id:"kesempatan",level:"B1",pos:"n",ex:"This is a good opportunity."},
+{k:"b1-environment",en:"environment",id:"lingkungan",level:"B1",pos:"n",ex:"We must protect the environment."},
+{k:"b1-government",en:"government",id:"pemerintah",level:"B1",pos:"n",ex:"The government built a new road."},
+{k:"b1-influence",en:"influence",id:"pengaruh",level:"B1",pos:"n/v",ex:"Parents have a big influence."},
+{k:"b1-reliable",en:"reliable",id:"dapat diandalkan",level:"B1",pos:"adj",ex:"He is a reliable friend."},
+{k:"b1-confident",en:"confident",id:"percaya diri",level:"B1",pos:"adj",ex:"She feels confident now."},
+{k:"b1-available",en:"available",id:"tersedia",level:"B1",pos:"adj",ex:"Is this room available?"},
+{k:"b1-although",en:"although",id:"meskipun",level:"B1",pos:"conj",ex:"Although it rained, we went out."},
+{k:"b1-however",en:"however",id:"namun",level:"B1",pos:"adv",ex:"It was expensive; however, it was worth it."},
+/* B2 */
+{k:"b2-accomplish",en:"accomplish",id:"mencapai / menyelesaikan",level:"B2",pos:"v",ex:"We accomplished a lot this year."},
+{k:"b2-assume",en:"assume",id:"menganggap",level:"B2",pos:"v",ex:"I assume you are tired."},
+{k:"b2-consequence",en:"consequence",id:"akibat",level:"B2",pos:"n",ex:"Every action has a consequence."},
+{k:"b2-require",en:"require",id:"memerlukan",level:"B2",pos:"v",ex:"This job requires patience."},
+{k:"b2-significant",en:"significant",id:"signifikan / berarti",level:"B2",pos:"adj",ex:"It made a significant difference."},
+{k:"b2-acknowledge",en:"acknowledge",id:"mengakui",level:"B2",pos:"v",ex:"He acknowledged his error."},
+{k:"b2-reluctant",en:"reluctant",id:"enggan",level:"B2",pos:"adj",ex:"She was reluctant to speak."},
+{k:"b2-persuade",en:"persuade",id:"membujuk",level:"B2",pos:"v",ex:"They persuaded me to join."},
+{k:"b2-undergo",en:"undergo",id:"menjalani (proses)",level:"B2",pos:"v",ex:"He underwent surgery last year."},
+{k:"b2-fluent",en:"fluent",id:"fasih",level:"B2",pos:"adj",ex:"She is fluent in three languages."},
+{k:"b2-genuine",en:"genuine",id:"asli / tulus",level:"B2",pos:"adj",ex:"He showed genuine interest."},
+{k:"b2-hesitate",en:"hesitate",id:"ragu-ragu",level:"B2",pos:"v",ex:"Don't hesitate to ask."},
+{k:"b2-overwhelmed",en:"overwhelmed",id:"kewalahan",level:"B2",pos:"adj",ex:"I felt overwhelmed by the workload."},
+{k:"b2-nevertheless",en:"nevertheless",id:"meski begitu",level:"B2",pos:"adv",ex:"It was raining; nevertheless, we ran."},
+/* C1 */
+{k:"c1-ambiguous",en:"ambiguous",id:"ambigu",level:"C1",pos:"adj",ex:"The instructions were ambiguous."},
+{k:"c1-meticulous",en:"meticulous",id:"teliti sekali",level:"C1",pos:"adj",ex:"She is meticulous about details."},
+{k:"c1-undermine",en:"undermine",id:"melemahkan",level:"C1",pos:"v",ex:"Lies undermine trust."},
+{k:"c1-articulate",en:"articulate",id:"fasih menyampaikan",level:"C1",pos:"adj/v",ex:"He is articulate and calm."},
+{k:"c1-inevitable",en:"inevitable",id:"tak terhindarkan",level:"C1",pos:"adj",ex:"Change is inevitable."},
+{k:"c1-thorough",en:"thorough",id:"menyeluruh",level:"C1",pos:"adj",ex:"We need a thorough review."},
+{k:"c1-compelling",en:"compelling",id:"sangat meyakinkan",level:"C1",pos:"adj",ex:"It is a compelling argument."},
+{k:"c1-deteriorate",en:"deteriorate",id:"memburuk",level:"C1",pos:"v",ex:"His health deteriorated quickly."},
+{k:"c1-candid",en:"candid",id:"blak-blakan / jujur",level:"C1",pos:"adj",ex:"Be candid with me."},
+{k:"c1-reconcile",en:"reconcile",id:"mendamaikan",level:"C1",pos:"v",ex:"They tried to reconcile after the fight."}
+]);
+
+/* ============================================================
+   Belajar Bahasa Inggris — engine
+   state · SRS · speech · router · screens
+   ============================================================ */
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g,
+  c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const DAY = 864e5;
+const pad2 = n => String(n).padStart(2, '0');
+const dkey = (d = new Date()) => d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+
+const KEY = 'el_state_v2';
+const DEFAULT = {
+  completed: {}, srs: {}, daily: {}, scores: {},
+  streak: { count: 0, last: '' },
+  settings: { rate: 0.9, voice: '', dailyNew: 10, dailyReview: 20, autoSpeak: true }
+};
+let S = (function load() {
+  try {
+    const r = JSON.parse(localStorage.getItem(KEY));
+    if (!r) return JSON.parse(JSON.stringify(DEFAULT));
+    return { ...JSON.parse(JSON.stringify(DEFAULT)), ...r, settings: { ...DEFAULT.settings, ...(r.settings || {}) } };
+  } catch (e) { return JSON.parse(JSON.stringify(DEFAULT)); }
+})();
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+
+/* ---------- toast ---------- */
+let toastT = null;
+function toast(msg) {
+  document.querySelectorAll('.toast').forEach(t => t.remove());
+  const d = document.createElement('div');
+  d.className = 'toast'; d.textContent = msg;
+  document.body.appendChild(d);
+  clearTimeout(toastT);
+  toastT = setTimeout(() => d.remove(), 1900);
+}
+
+/* ---------- speech ---------- */
+let VOICES = [];
+function loadVoices() {
+  if (!('speechSynthesis' in window)) return;
+  VOICES = speechSynthesis.getVoices().filter(v => /^en/i.test(v.lang));
+}
+if ('speechSynthesis' in window) {
+  loadVoices();
+  speechSynthesis.onvoiceschanged = loadVoices;
+}
+function speak(text) {
+  if (!('speechSynthesis' in window)) return toast('Perangkat ini tidak mendukung suara');
+  const u = new SpeechSynthesisUtterance(String(text));
+  const v = VOICES.find(x => x.name === S.settings.voice)
+        || VOICES.find(x => /en-US/i.test(x.lang)) || VOICES[0];
+  if (v) u.voice = v;
+  u.lang = v ? v.lang : 'en-US';
+  u.rate = Number(S.settings.rate) || 0.9;
+  try { speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {}
+}
+
+/* ---------- progress helpers ---------- */
+function touchStreak() {
+  const t = dkey();
+  if (S.streak.last === t) return;
+  const y = dkey(new Date(Date.now() - DAY));
+  S.streak.count = S.streak.last === y ? S.streak.count + 1 : 1;
+  S.streak.last = t; save();
+}
+function today() {
+  const k = dkey();
+  if (!S.daily[k]) S.daily[k] = { lessons: 0, reviews: 0, correct: 0, total: 0 };
+  return S.daily[k];
+}
+function doneCount(levelId) {
+  return LESSONS.filter(l => l.level === levelId && S.completed[l.id]).length;
+}
+function lessonsOf(levelId) {
+  return LESSONS.filter(l => l.level === levelId).sort((a, b) => a.n - b.n);
+}
+function nextLesson() {
+  for (const L of LEVELS) for (const l of lessonsOf(L.id)) if (!S.completed[l.id]) return l;
+  return null;
+}
+
+/* ---------- SRS ---------- */
+function cardOf(k) {
+  if (!S.srs[k]) S.srs[k] = { ease: 2.5, interval: 0, reps: 0, lapses: 0, due: 0 };
+  return S.srs[k];
+}
+function grade(k, g) {
+  const c = cardOf(k);
+  if (g === 'again') { c.lapses++; c.ease = Math.max(1.3, c.ease - 0.2); c.interval = 0; c.reps = 0; c.due = Date.now() + 6e5; }
+  else if (g === 'good') { c.reps++; c.interval = c.interval ? Math.round(c.interval * c.ease) : 1; c.due = Date.now() + c.interval * DAY; }
+  else { c.reps++; c.ease = Math.min(3, c.ease + 0.1); c.interval = c.interval ? Math.round(c.interval * c.ease * 1.25) : 3; c.due = Date.now() + c.interval * DAY; }
+  save();
+}
+const unseen = () => VOCAB.filter(w => !S.srs[w.k]);
+const dueCards = () => VOCAB.filter(w => { const c = S.srs[w.k]; return c && c.due <= Date.now(); });
+function buildSession() {
+  const rev = dueCards().sort((a, b) => S.srs[a.k].due - S.srs[b.k].due).slice(0, S.settings.dailyReview);
+  const neu = unseen().slice(0, S.settings.dailyNew);
+  return [...rev, ...neu];
+}
+
+/* ---------- router ---------- */
+let route = { name: 'home', arg: '' };
+function parseHash() {
+  const h = location.hash.replace(/^#\/?/, '');
+  const parts = h.split('/');
+  route = { name: parts[0] || 'home', arg: decodeURIComponent(parts[1] || '') };
+}
+window.addEventListener('hashchange', () => { parseHash(); render(); window.scrollTo(0, 0); });
+
+const LEVELS = [
+  { id: 'A1', name: 'A1 — Pemula mutlak', desc: 'Bunyi, sapaan, kalimat paling dasar' },
+  { id: 'A2', name: 'A2 — Dasar',         desc: 'Cerita masa lalu, rencana, perbandingan' },
+  { id: 'B1', name: 'B1 — Menengah',      desc: 'Ngobrol lancar, pengalaman, opini' },
+  { id: 'B2', name: 'B2 — Menengah atas', desc: 'Kalimat kompleks, nuansa, argumen' },
+  { id: 'C1', name: 'C1 — Mahir',         desc: 'Idiom, gaya bahasa, wicara tersambung' }
+];
+const lessonById = id => LESSONS.find(l => l.id === id);
+
+/* ============================================================
+   SCREENS
+   ============================================================ */
+function scrHome() {
+  const nx = nextLesson();
+  const d = today();
+  const goal = S.settings.dailyNew + S.settings.dailyReview;
+  const pct = Math.min(100, Math.round(((d.reviews * 1 + d.lessons * 3) / Math.max(1, goal * 0.6)) * 100));
+  const totalDone = Object.keys(S.completed).length;
+  const due = dueCards().length, newc = unseen().length;
+
+  return `
+  <div class="head between">
+    <div>
+      <h1 style="margin:0">Belajar Inggris</h1>
+      <div class="small mut">${totalDone} dari ${LESSONS.length} pelajaran selesai</div>
+    </div>
+    <div class="pill warn">🔥 ${S.streak.count} hari</div>
+  </div>
+
+  <div class="card">
+    <div class="row between" style="margin-bottom:10px">
+      <div class="small mut">Target hari ini</div>
+      <div class="small"><b style="color:var(--acc)">${d.reviews}</b> kata · ${d.lessons} pelajaran</div>
+    </div>
+    <div class="bar"><i style="width:${pct}%"></i></div>
+    <div class="grid3" style="margin-top:14px">
+      <div class="stat"><div class="v">${due}</div><div class="l">Jatuh tempo</div></div>
+      <div class="stat"><div class="v">${newc}</div><div class="l">Kata baru</div></div>
+      <div class="stat"><div class="v">${Object.keys(S.srs).length}</div><div class="l">Diingat</div></div>
+    </div>
+  </div>
+
+  ${nx ? `<button class="card" data-act="go" data-href="#/lesson/${nx.id}" style="width:100%;text-align:left;color:inherit;border-color:#1f6b4f;background:#131b1a">
+      <div class="tiny mut" style="letter-spacing:.06em;text-transform:uppercase">Lanjutkan</div>
+      <div style="font-weight:700;margin:3px 0 2px">${esc(nx.title)}</div>
+      <div class="small mut">${nx.level} · ${nx.minutes} menit</div>
+      <div class="btn" style="margin-top:12px">Mulai pelajaran</div>
+    </button>`
+  : `<div class="card center" style="border-color:#1f6b4f">
+      <div style="font-weight:700">🎉 Semua pelajaran selesai</div>
+      <div class="small mut" style="margin-top:4px">Terus ulangi kosakata supaya tidak lupa.</div>
+    </div>`}
+
+  <div class="btnrow">
+    <button class="btn ghost" data-act="go" data-href="#/vocab">▦ Ulangi kosakata</button>
+    <button class="btn ghost" data-act="go" data-href="#/practice">✎ Latihan bebas</button>
+  </div>
+
+  <button class="btn ghost" style="margin-bottom:4px" data-act="go" data-href="#/speak">🎤 Sesi bicara</button>
+
+  <h2>Kurikulum</h2>
+  ${LEVELS.map(L => {
+    const list = lessonsOf(L.id), done = doneCount(L.id);
+    const p = Math.round((done / Math.max(1, list.length)) * 100);
+    return `<button class="lvlcard" data-act="go" data-href="#/level/${L.id}">
+      <div class="top">
+        <div><div class="name">${L.name}</div><div class="tiny mut">${L.desc}</div></div>
+        <div class="tiny mut" style="white-space:nowrap">${done}/${list.length}</div>
+      </div>
+      <div class="bar"><i style="width:${p}%"></i></div>
+    </button>`;
+  }).join('')}
+  <div class="footer-note">Berjalan offline · progres tersimpan di perangkat ini</div>`;
+}
+
+function scrLevel(id) {
+  const L = LEVELS.find(x => x.id === id);
+  if (!L) return `<div class="card">Level tidak ditemukan.</div>`;
+  const list = lessonsOf(id);
+  return `
+  <div class="head">
+    <button class="back" data-act="back">←</button>
+    <div><h1 style="margin:0;font-size:1.3rem">${L.name}</h1>
+    <div class="tiny mut">${doneCount(id)}/${list.length} selesai</div></div>
+  </div>
+  ${list.map(l => {
+    const done = !!S.completed[l.id];
+    const sc = S.scores[l.id];
+    return `<button class="lessonitem ${done ? 'done' : ''}" data-act="go" data-href="#/lesson/${l.id}">
+      <div class="dot ${done ? 'done' : ''}"><span class="num">${done ? '✓' : l.n}</span></div>
+      <div class="grow">
+        <div style="font-weight:600;font-size:.97rem">${esc(l.title)}</div>
+        <div class="tiny mut">${diffTag(l)} ${l.minutes} menit · ${l.exercises ? l.exercises.length : 0} latihan${sc != null ? ' · skor ' + sc + '%' : ''}</div>
+      </div>
+      <div class="mut">›</div>
+    </button>`;
+  }).join('')}`;
+}
+
+function scrLesson(id) {
+  const l = lessonById(id);
+  if (!l) return `<div class="card">Pelajaran tidak ditemukan.</div>`;
+  const idx = LESSONS.indexOf(l);
+  const nxt = LESSONS[idx + 1];
+
+  const body = (l.sections || []).map(sec => {
+    let h = '';
+    if (sec.h) h += `<h2>${esc(sec.h)}</h2>`;
+    if (sec.p) h += sec.p.map(t => `<p>${t}</p>`).join('');
+    if (sec.ex) h += sec.ex.map(e =>
+      `<div class="ex"><div class="row between"><span><span class="en">${e[0]}</span><br><span class="tr">${e[1]}</span></span>
+        <button class="speak" data-act="say" data-t="${esc(e[0])}">🔊</button></div></div>`).join('');
+    if (sec.table) h += `<table><thead><tr>${sec.table.head.map(x => `<th>${x}</th>`).join('')}</tr></thead>
+      <tbody>${sec.table.rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+    if (sec.tip) h += `<div class="tip">💡 ${sec.tip}</div>`;
+    if (sec.warn) h += `<div class="warn-box">⚠️ ${sec.warn}</div>`;
+    return h;
+  }).join('');
+
+  return `
+  <div class="head">
+    <button class="back" data-act="go" data-href="#/level/${l.level}">←</button>
+    <div><div class="tiny mut">${l.level} · pelajaran ${l.n} · ${diffOf(l)}</div>
+    <div style="font-weight:700;font-size:1.02rem">${esc(l.title)}</div></div>
+  </div>
+  ${l.goal ? `<div class="card tight" style="background:#141b1a;border-color:#1f4b3c">
+      <div class="tiny" style="color:var(--acc);text-transform:uppercase;letter-spacing:.06em;margin-bottom:3px">Tujuan</div>
+      <div class="small">${l.goal}</div></div>` : ''}
+  ${body}
+  <div class="divider"></div>
+  <button class="btn" data-act="go" data-href="#/quiz/${l.id}">Kerjakan latihan (${(l.exercises || []).length} soal)</button>
+  ${nxt ? `<button class="btn ghost" style="margin-top:9px" data-act="go" data-href="#/lesson/${nxt.id}">Pelajaran berikutnya: ${esc(nxt.title)} →</button>` : ''}
+  ${S.completed[l.id] ? `<div class="center tiny mut" style="margin-top:12px">✓ Sudah diselesaikan</div>` : ''}`;
+}
+
+/* ---------- quiz ---------- */
+let Q = null;
+
+function startQuiz(lessonId) {
+  const l = lessonById(lessonId);
+  if (!l || !l.exercises || !l.exercises.length) return false;
+  Q = { list: l.exercises.slice(), i: 0, correct: 0, answered: false, lid: lessonId, sel: null, mode: 'lesson' };
+  return true;
+}
+function renderQuestion() {
+  const q = Q.list[Q.i];
+  const pct = Math.round((Q.i / Q.list.length) * 100);
+  const head = `<div class="head">
+      <button class="back" data-act="quit">✕</button>
+      <div class="grow"><div class="scoreline" style="margin:0">
+        <span>Soal ${Q.i + 1} dari ${Q.list.length}</span><span>✓ ${Q.correct}</span></div></div></div>
+    <div class="bar" style="margin:10px 0 16px"><i style="width:${pct}%"></i></div>`;
+
+  if (q.type === 'mcq') {
+    return head + `<div style="font-size:1.12rem;font-weight:600;margin-bottom:4px">${q.q}</div>
+      ${q.sub ? `<div class="small mut" style="margin-bottom:10px">${q.sub}</div>` : '<div style="height:12px"></div>'}
+      ${q.options.map((o, i) => `<button class="choice" data-act="pick" data-i="${i}">${esc(o)}</button>`).join('')}
+      <div id="fb" style="margin-top:6px"></div>`;
+  }
+  if (q.type === 'listen') {
+    return head + `<div class="center" style="margin:10px 0 18px">
+        <button class="speak" data-act="say" data-t="${esc(q.audio)}"
+          style="width:88px;height:88px;border-radius:50%;font-size:2rem;border-color:var(--acc)">🔊</button>
+        <div class="small mut" style="margin-top:10px">Ketuk untuk mendengar lagi</div></div>
+      <div class="small" style="margin-bottom:8px">Apa yang kamu dengar?</div>
+      ${q.options.map((o, i) => `<button class="choice" data-act="pick" data-i="${i}">${esc(o)}</button>`).join('')}
+      <div id="fb" style="margin-top:6px"></div>`;
+  }
+  // blank
+  return head + `<div style="font-size:1.12rem;font-weight:600;margin-bottom:6px">${q.q}</div>
+    ${q.sub ? `<div class="small mut" style="margin-bottom:10px">${q.sub}</div>` : ''}
+    <input type="text" id="ans" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
+      placeholder="Tulis jawaban..." style="margin-top:12px">
+    <button class="btn" style="margin-top:10px" data-act="check">Periksa</button>
+    <div id="fb" style="margin-top:10px"></div>`;
+}
+
+function norm(s) {
+  return String(s).toLowerCase().trim().replace(/[.!?]+$/, '').replace(/\s+/g, ' ')
+    .replace(/[’‘]/g, "'");
+}
+function checkBlank(q, val) {
+  const answers = q.answers || [q.answer];
+  return answers.some(a => norm(a) === norm(val));
+}
+function feedback(ok, explain) {
+  return `<div class="${ok ? 'tip' : 'warn-box'}" style="margin-top:10px">
+    <b>${ok ? '✓ Benar!' : '✕ Belum tepat'}</b>${explain ? '<br>' + explain : ''}</div>`;
+}
+
+function scrQuiz() {
+  if (!Q) {
+    if (!startQuiz(route.arg)) return `<div class="card">Latihan tidak ditemukan. <button class="btn ghost sm" data-act="back">Kembali</button></div>`;
+  }
+  if (Q.i >= Q.list.length) return quizResult();
+  return `<div class="fade">${renderQuestion()}</div>`;
+}
+
+function quizResult() {
+  const pct = Math.round((Q.correct / Q.list.length) * 100);
+  const lid = Q.lid;
+  const prev = S.scores[lid];
+  S.scores[lid] = prev == null ? pct : Math.max(prev, pct);
+  S.completed[lid] = S.completed[lid] || Date.now();
+  const d = today(); d.lessons += 1; d.correct += Q.correct; d.total += Q.list.length;
+  save(); touchStreak();
+
+  const l = lessonById(lid);
+  const nxt = LESSONS[LESSONS.indexOf(l) + 1];
+  const msg = pct >= 90 ? 'Luar biasa!' : pct >= 70 ? 'Bagus, terus begini.' : pct >= 50 ? 'Lumayan — ulangi pelajarannya sekali lagi.' : 'Jangan menyerah, baca ulang lalu coba lagi.';
+  const r = { pct, msg, lid, nxt, correct: Q.correct, total: Q.list.length };
+  Q = null;
+  return `<div class="fade center" style="padding-top:20px">
+    <div class="ring" style="--p:${pct};margin:0 auto 16px"><span>${pct}%</span></div>
+    <div class="big">${r.msg}</div>
+    <div class="small mut" style="margin-top:6px">${r.correct} benar dari ${r.total} soal · ${l ? l.title : ''}</div>
+    <div class="btnrow" style="margin-top:26px">
+      <button class="btn ghost" data-act="again" data-lid="${r.lid}">Ulangi</button>
+      <button class="btn" data-act="go" data-href="#/lesson/${r.lid}">Baca ulang</button>
+    </div>
+    ${r.nxt ? `<div style="margin-top:16px"><button class="btn ghost" data-act="go" data-href="#/lesson/${r.nxt.id}">Berikutnya: ${esc(r.nxt.title)} →</button></div>`
+      : `<div style="margin-top:16px"><button class="btn ghost" data-act="go" data-href="#/home">Selesai</button></div>`}
+  </div>`;
+}
+
+/* ---------- vocabulary ---------- */
+let V = null;
+
+function scrVocab() {
+  if (V) return runVocab();
+  const due = dueCards().length, nw = unseen().length;
+  const learned = Object.keys(S.srs).length;
+  return `
+  <h1 style="margin-bottom:2px">Kosakata</h1>
+  <div class="small mut" style="margin-bottom:14px">${VOCAB.length} kata · ${learned} sudah dipelajari</div>
+  <div class="card">
+    <div class="row between">
+      <div><div class="big" style="font-size:1.5rem">${due + Math.min(nw, S.settings.dailyNew)}</div>
+        <div class="tiny mut">kartu siap untukmu</div></div>
+      <div class="pill grey">${due} ulangan · ${Math.min(nw, S.settings.dailyNew)} baru</div>
+    </div>
+    <button class="btn" style="margin-top:14px" data-act="startvocab">Mulai sesi</button>
+    <button class="btn ghost" style="margin-top:9px" data-act="go" data-href="#/vocabquiz">Kuis pilihan ganda</button>
+  </div>
+  <h2>Daftar kata</h2>
+  ${LEVELS.map(L => {
+    const words = VOCAB.filter(w => w.level === L.id);
+    if (!words.length) return '';
+    return `<div class="card tight">
+      <div class="row between" style="margin-bottom:6px">
+        <div style="font-weight:700">${L.id}</div><div class="tiny mut">${words.filter(w => S.srs[w.k]).length}/${words.length}</div>
+      </div>
+      ${words.map(w => `<div class="row between" style="padding:7px 0;border-bottom:1px solid #232835">
+        <div class="grow"><span class="en" style="font-size:.94rem">${esc(w.en)}</span>
+          <span class="tr"> — ${esc(w.id)}</span></div>
+        <button class="speak" data-act="say" data-t="${esc(w.en)}" style="width:32px;height:32px;flex:0 0 32px;font-size:.85rem">🔊</button>
+      </div>`).join('')}
+    </div>`;
+  }).join('')}`;
+}
+
+function runVocab() {
+  if (V.i >= V.cards.length) {
+    const total = V.cards.length;
+    V = null;
+    return `<div class="center fade" style="padding-top:30px">
+      <div class="big">Sesi selesai 🎯</div>
+      <div class="small mut" style="margin-top:6px">${total} kartu ditinjau</div>
+      <div class="btnrow" style="margin-top:24px">
+        <button class="btn ghost" data-act="go" data-href="#/home">Ke beranda</button>
+        <button class="btn" data-act="startvocab">Sesi lagi</button>
+      </div></div>`;
+  }
+  const w = V.cards[V.i];
+  const pct = Math.round((V.i / V.cards.length) * 100);
+  const front = `<div class="flash">
+      <div class="tiny mut">${V.revealed ? 'arti' : 'apa artinya?'} ${w.pos ? '· ' + w.pos : ''}</div>
+      <div class="word">${esc(w.en)}</div>
+      ${V.revealed ? `<div class="tr" style="font-size:1.15rem;color:var(--acc);margin-top:4px">${esc(w.id)}</div>
+        <div class="small mut" style="margin-top:10px;font-style:italic">${esc(w.ex || '')}</div>` : ''}
+    </div>`;
+  const btns = V.revealed
+    ? `<div class="btnrow">
+        <button class="btn ghost" data-act="grade" data-g="again" style="border-color:#7f3b3b;color:#f6a6a6">Ulangi</button>
+        <button class="btn ghost on" data-act="grade" data-g="good">Ingat</button>
+        <button class="btn" data-act="grade" data-g="easy">Mudah</button>
+      </div>`
+    : `<button class="btn" style="margin-top:14px" data-act="reveal">Lihat arti</button>`;
+  return `<div class="fade">
+    <div class="row between" style="margin-bottom:10px">
+      <div class="tiny mut">${V.i + 1} / ${V.cards.length}</div>
+      <button class="speak" data-act="say" data-t="${esc(w.en)}">🔊</button>
+    </div>
+    <div class="bar" style="margin-bottom:16px"><i style="width:${pct}%"></i></div>
+    ${front}
+    ${btns}
+    <div class="center" style="margin-top:14px">
+      <button class="tiny mut" data-act="skipvocab" style="background:none;border:0;color:var(--mut)">Lewati sesi</button>
+    </div>
+  </div>`;
+}
+
+/* ---------- vocab multiple choice ---------- */
+let VQ = null;
+function startVocabQuiz() {
+  const pool = VOCAB.filter(w => S.srs[w.k]).length >= 12 ? VOCAB.filter(w => S.srs[w.k]) : VOCAB;
+  const pick = shuffle(pool.slice()).slice(0, 10);
+  VQ = { list: pick.map(w => {
+    const others = shuffle(VOCAB.filter(x => x.id !== w.id)).slice(0, 3).map(x => x.id);
+    const opts = shuffle([w.id, ...others]);
+    return { q: w.en, options: opts, answer: opts.indexOf(w.id), explain: w.id + ' — ' + (w.ex || ''), word: w };
+  }), i: 0, correct: 0 };
+}
+function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+function scrVocabQuiz() {
+  if (!VQ) startVocabQuiz();
+  if (VQ.i >= VQ.list.length) {
+    const pct = Math.round((VQ.correct / VQ.list.length) * 100);
+    VQ = null;
+    return `<div class="center fade" style="padding-top:30px">
+      <div class="ring" style="--p:${pct};margin:0 auto 16px"><span>${pct}%</span></div>
+      <div class="big">Kuis selesai</div>
+      <div class="btnrow" style="margin-top:22px">
+        <button class="btn ghost" data-act="go" data-href="#/vocab">Kembali</button>
+        <button class="btn" data-act="vqagain">Kuis lagi</button>
+      </div></div>`;
+  }
+  const q = VQ.list[VQ.i];
+  const pct = Math.round((VQ.i / VQ.list.length) * 100);
+  return `<div class="fade">
+    <div class="head"><button class="back" data-act="quitvq">✕</button>
+      <div class="grow"><div class="scoreline" style="margin:0"><span>${VQ.i + 1} / ${VQ.list.length}</span><span>✓ ${VQ.correct}</span></div></div></div>
+    <div class="bar" style="margin:10px 0 16px"><i style="width:${pct}%"></i></div>
+    <div class="center" style="margin:10px 0 4px">
+      <div style="font-size:1.7rem;font-weight:800;letter-spacing:-.02em">${esc(q.q)}</div>
+      <button class="speak" data-act="say" data-t="${esc(q.q)}" style="margin-top:10px">🔊</button>
+    </div>
+    <div class="small mut center" style="margin:10px 0">Pilih arti yang tepat</div>
+    ${q.options.map((o, i) => `<button class="choice" data-act="vqpick" data-i="${i}">${esc(o)}</button>`).join('')}
+    <div id="fb"></div></div>`;
+}
+
+/* ---------- practice (mixed) ---------- */
+let P = null;
+function startPractice() {
+  const done = LESSONS.filter(l => S.completed[l.id] || (l.exercises && l.exercises.length));
+  const pool = [];
+  done.forEach(l => (l.exercises || []).forEach(e => pool.push({ ...e, _lid: l.id })));
+  P = { list: shuffle(pool.slice()).slice(0, 10), i: 0, correct: 0 };
+}
+function scrPractice() {
+  if (!P) {
+    startPractice();
+    if (!P.list.length) return `<div class="card">Belum ada latihan. Buka satu pelajaran dulu.</div>`;
+  }
+  // reuse quiz renderer by temporarily swapping Q
+  const savedQ = Q;
+  if (!Q) {
+    if (P.i >= P.list.length) {
+      const pct = Math.round((P.correct / P.list.length) * 100);
+      P = null;
+      return `<div class="center fade" style="padding-top:30px">
+        <div class="ring" style="--p:${pct};margin:0 auto 16px"><span>${pct}%</span></div>
+        <div class="big">Latihan selesai</div>
+        <div class="btnrow" style="margin-top:22px">
+          <button class="btn ghost" data-act="go" data-href="#/home">Beranda</button>
+          <button class="btn" data-act="pracagain">Latihan lagi</button>
+        </div></div>`;
+    }
+    Q = { list: P.list, i: P.i, correct: P.correct, answered: false, lid: null, mode: 'practice' };
+  }
+  const html = `<div class="fade">${renderQuestion()}</div>`;
+  return html;
+}
+
+/* ---------- progress ---------- */
+function scrProgress() {
+  const total = LESSONS.length, done = Object.keys(S.completed).length;
+  const learned = Object.keys(S.srs).length;
+  const mature = Object.values(S.srs).filter(c => c.interval >= 7).length;
+  const days = Object.keys(S.daily).length;
+  const allQ = Object.values(S.daily).reduce((a, d) => [a[0] + d.correct, a[1] + d.total], [0, 0]);
+  const acc = allQ[1] ? Math.round((allQ[0] / allQ[1]) * 100) : 0;
+
+  return `<h1 style="margin-bottom:14px">Progres</h1>
+  <div class="grid2">
+    <div class="stat"><div class="v">${done}/${total}</div><div class="l">Pelajaran</div></div>
+    <div class="stat"><div class="v">${learned}</div><div class="l">Kata dipelajari</div></div>
+    <div class="stat"><div class="v">${mature}</div><div class="l">Kata kuat (≥7 hari)</div></div>
+    <div class="stat"><div class="v">${acc}%</div><div class="l">Akurasi latihan</div></div>
+  </div>
+  <div class="card">
+    <div class="row between"><div style="font-weight:700">🔥 Rentetan</div><div class="pill warn">${S.streak.count} hari</div></div>
+    <div class="small mut" style="margin-top:6px">Total ${days} hari belajar tercatat.</div>
+  </div>
+  <h2>Per level</h2>
+  ${LEVELS.map(L => {
+    const list = lessonsOf(L.id), d = doneCount(L.id);
+    const p = Math.round((d / Math.max(1, list.length)) * 100);
+    return `<div class="card tight">
+      <div class="row between"><div class="small" style="font-weight:600">${L.id}</div>
+        <div class="tiny mut">${d}/${list.length}</div></div>
+      <div class="bar" style="margin-top:7px"><i style="width:${p}%"></i></div></div>`;
+  }).join('')}
+  <h2>Kata yang perlu diulang</h2>
+  ${(function () {
+    const weak = VOCAB.filter(w => S.srs[w.k] && S.srs[w.k].lapses > 0)
+      .sort((a, b) => S.srs[b.k].lapses - S.srs[a.k].lapses).slice(0, 12);
+    if (!weak.length) return `<div class="small mut">Belum ada. Kata yang sering kamu lupa akan muncul di sini.</div>`;
+    return weak.map(w => `<div class="row between" style="padding:6px 0">
+      <div class="grow small"><span class="en">${esc(w.en)}</span> <span class="tr">— ${esc(w.id)}</span></div>
+      <div class="tiny mut">${S.srs[w.k].lapses}×</div></div>`).join('');
+  })()}`;
+}
+
+/* ---------- settings ---------- */
+function scrSettings() {
+  return `<h1 style="margin-bottom:14px">Setelan</h1>
+  <div class="card">
+    <div class="row between"><div><div style="font-weight:600">Suara otomatis</div>
+      <div class="tiny mut">Ucapkan kata saat kartu muncul</div></div>
+      <div class="switch ${S.settings.autoSpeak ? 'on' : ''}" data-act="toggleauto"><i></i></div></div>
+  </div>
+  <div class="card">
+    <div style="font-weight:600;margin-bottom:4px">Kecepatan suara</div>
+    <div class="tiny mut" style="margin-bottom:9px">Coba pelan dulu: 0,7–0,9 paling enak untuk pemula.</div>
+    <div class="row">
+      <input type="range" id="rate" min="0.5" max="1.3" step="0.05" value="${S.settings.rate}" style="flex:1">
+      <div class="pill grey" id="rateval">${Number(S.settings.rate).toFixed(2)}×</div>
+    </div>
+    <button class="btn ghost sm" style="margin-top:10px;width:100%" data-act="testsay">Dengarkan contoh</button>
+  </div>
+  <div class="card">
+    <div style="font-weight:600;margin-bottom:9px">Target harian</div>
+    <div class="row between" style="margin-bottom:9px"><div class="small">Kartu ulangan</div>
+      <input type="number" id="drev" min="5" max="100" step="5" value="${S.settings.dailyReview}" style="width:84px;padding:8px 10px"></div>
+    <div class="row between"><div class="small">Kata baru</div>
+      <input type="number" id="dnew" min="0" max="40" step="5" value="${S.settings.dailyNew}" style="width:84px;padding:8px 10px"></div>
+  </div>
+  <div class="card">
+    <div style="font-weight:600;margin-bottom:6px">Data</div>
+    <div class="tiny mut" style="margin-bottom:10px">Semua progres tersimpan di HP ini saja. Ekspor dulu sebelum hapus aplikasi.</div>
+    <button class="btn ghost" data-act="export">Salin data progres (JSON)</button>
+    <button class="btn ghost" data-act="reset" style="margin-top:9px;border-color:#6d3030;color:#f6a6a6">Hapus semua progres</button>
+  </div>
+  <div class="footer-note">Belajar Bahasa Inggris · v1.0<br>${LESSONS.length} pelajaran · ${VOCAB.length} kata</div>`;
+}
+
+/* ---------- tingkat kesulitan ---------- */
+function diffOf(l) {
+  if (l.level === 'A1') return l.n <= 5 ? 'mudah' : 'sedang';
+  if (l.level === 'A2') return 'sedang';
+  if (l.level === 'B1') return l.n <= 3 ? 'sedang' : 'susah';
+  return 'susah';
+}
+function diffTag(l) {
+  const d = diffOf(l);
+  const style = d === 'mudah' ? '' : d === 'sedang' ? 'background:#3a2d0c;color:#fbbf24' : 'background:#3a1d1d;color:#f87171';
+  return `<span class="pill" style="${style}">${d}</span>`;
+}
+
+/* ---------- sesi bicara ---------- */
+function wordsOf(t) {
+  return norm(t).replace(/[^a-z' ]/g, ' ').split(/\s+/).filter(Boolean);
+}
+function scoreSpeech(target, said) {
+  const tw = wordsOf(target), pool = wordsOf(said);
+  let hit = 0; const miss = [];
+  tw.forEach(w => { const i = pool.indexOf(w); if (i >= 0) { hit++; pool.splice(i, 1); } else miss.push(w); });
+  return { pct: Math.round((hit / tw.length) * 100), miss, said };
+}
+function scrSpeak() {
+  const f = route.arg || 'semua';
+  const list = SPEAKING.filter(s => f === 'semua' || s.diff === f);
+  const tabs = ['semua', 'mudah', 'sedang', 'susah'].map(x =>
+    `<button class="btn ghost sm ${x === f ? 'on' : ''}" data-act="go" data-href="#/speak/${x}">${x}</button>`).join(' ');
+  return `<div class="head"><button class="back" data-act="go" data-href="#/home">←</button>
+      <div><h1 style="margin:0;font-size:1.3rem">Sesi bicara</h1>
+      <div class="tiny mut">Dengar → ucapkan → lihat skormu</div></div></div>
+    <div class="row" style="gap:6px;flex-wrap:wrap;margin:12px 0">${tabs}</div>
+    ${list.map(s => `<div class="card tight" id="card-${s.id}">
+      <div class="row between"><span class="pill ${s.diff === 'mudah' ? '' : s.diff === 'sedang' ? 'warn' : 'grey'}">${s.diff}</span>
+        <span class="tiny mut">${S.speakBest && S.speakBest[s.id] != null ? 'terbaik ' + S.speakBest[s.id] + '%' : 'belum dicoba'}</span></div>
+      <div class="en" style="margin:8px 0 2px;font-size:1.02rem">${esc(s.en)}</div>
+      <div class="tr">${esc(s.id_)}</div>
+      <div class="row" style="margin-top:10px;gap:8px">
+        <button class="speak" data-act="say" data-t="${esc(s.en)}">🔊</button>
+        <button class="btn sm" data-act="mic" data-id="${s.id}" style="flex:1">🎤 Ucapkan</button>
+      </div>
+      <div id="res-${s.id}"></div>
+    </div>`).join('')}
+    <div class="footer-note">Mikrofon memakai pengenal suara Chrome. Kalau tidak tersedia, kamu akan diminta mengetik apa yang diucapkan.</div>`;
+}
+function showSpeechResult(s, alts) {
+  const best = alts.map(a => scoreSpeech(s.en, a)).sort((a, b) => b.pct - a.pct)[0];
+  S.speakBest = S.speakBest || {};
+  S.speakBest[s.id] = Math.max(S.speakBest[s.id] || 0, best.pct);
+  save();
+  const color = best.pct >= 80 ? 'var(--good)' : best.pct >= 50 ? 'var(--warn)' : 'var(--bad)';
+  const el = document.getElementById('res-' + s.id);
+  if (el) el.innerHTML = `<div class="tip" style="margin-top:10px">
+      <b style="color:${color}">Skor ${best.pct}%</b> ${best.pct >= 80 ? '· bagus!' : '· coba lagi'}
+      <div class="small" style="margin-top:4px">Kamu ucap: <i>${esc(best.said || '(kosong)')}</i></div>
+      ${best.miss.length ? `<div class="small" style="margin-top:4px">Belum terdengar: <b>${esc(best.miss.join(', '))}</b></div>` : ''}
+    </div>`;
+  if (best.pct >= 80) speak(s.en);
+}
+function micFor(id) {
+  const s = SPEAKING.find(x => x.id === id);
+  if (!s) return;
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) {
+    const t = window.prompt('Mikrofon tidak tersedia. Ketik apa yang kamu ucapkan:');
+    if (t) showSpeechResult(s, [t]);
+    return;
+  }
+  const r = new SR();
+  r.lang = 'en-US'; r.interimResults = false; r.maxAlternatives = 3;
+  r.onresult = e => showSpeechResult(s, [...e.results[0]].map(a => a.transcript));
+  r.onerror = e => toast(e.error === 'not-allowed' ? 'Izin mikrofon ditolak' : 'Gagal mendengar, coba lagi');
+  try { r.start(); toast('Silakan ucapkan...'); } catch (e) { toast('Mikrofon sedang dipakai'); }
+}
+
+/* ============================================================
+   RENDER + EVENTS
+   ============================================================ */
+const app = $('#app');
+const TAB_OF = { home: 'home', level: 'home', lesson: 'home', quiz: 'home', practice: 'home', vocab: 'vocab', vocabquiz: 'vocab', progress: 'progress', settings: 'settings', speak: 'home' };
+
+function render() {
+  document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === TAB_OF[route.name]));
+  if (route.name === 'home') app.innerHTML = scrHome();
+  else if (route.name === 'level') app.innerHTML = scrLevel(route.arg);
+  else if (route.name === 'lesson') app.innerHTML = scrLesson(route.arg);
+  else if (route.name === 'quiz') app.innerHTML = scrQuiz();
+  else if (route.name === 'vocab') app.innerHTML = scrVocab();
+  else if (route.name === 'vocabquiz') app.innerHTML = scrVocabQuiz();
+  else if (route.name === 'practice') app.innerHTML = scrPractice();
+  else if (route.name === 'progress') app.innerHTML = scrProgress();
+  else if (route.name === 'settings') app.innerHTML = scrSettings();
+  else if (route.name === 'speak') app.innerHTML = scrSpeak();
+  else app.innerHTML = scrHome();
+  bindInputs();
+}
+
+function bindInputs() {
+  const rate = $('#rate');
+  if (rate) {
+    rate.addEventListener('input', () => {
+      S.settings.rate = parseFloat(rate.value);
+      $('#rateval').textContent = S.settings.rate.toFixed(2) + '×';
+      save();
+    });
+  }
+  const drev = $('#drev');
+  if (drev) drev.addEventListener('change', () => { S.settings.dailyReview = Math.max(5, Math.min(100, +drev.value || 20)); save(); toast('Tersimpan'); });
+  const dnew = $('#dnew');
+  if (dnew) dnew.addEventListener('change', () => { S.settings.dailyNew = Math.max(0, Math.min(40, +dnew.value || 10)); save(); toast('Tersimpan'); });
+  const ans = $('#ans');
+  if (ans) {
+    ans.focus({ preventScroll: true });
+    ans.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); checkAns(); } });
+  }
+}
+
+function currentQ() { return Q ? Q.list[Q.i] : null; }
+
+function afterAnswer(ok, explain) {
+  const fb = $('#fb');
+  if (fb) fb.innerHTML = feedback(ok, explain);
+  if (Q) { if (ok) Q.correct++; if (Q.mode === 'practice' && P) P.correct = Q.correct; }
+  const d = today(); d.total++; if (ok) d.correct++; save();
+  setTimeout(() => {
+    if (!Q) return;
+    Q.i++;
+    if (Q.mode === 'practice' && P) { P.i = Q.i; if (Q.i >= Q.list.length) { P.correct = Q.correct; Q = null; render(); return; } }
+    if (Q.mode === 'practice') { Q = null; render(); return; }
+    render();
+  }, ok ? 850 : 1900);
+}
+
+function pickOption(i) {
+  const q = currentQ();
+  if (!q) return;
+  const btns = document.querySelectorAll('[data-act="pick"]');
+  if (btns[0].dataset.locked) return;
+  btns.forEach((b, j) => {
+    b.dataset.locked = '1';
+    b.classList.add(j === q.answer ? 'right' : (j === i ? 'wrong' : 'dim'));
+  });
+  afterAnswer(i === q.answer, q.explain);
+}
+
+function checkAns() {
+  const q = currentQ(); if (!q) return;
+  const inp = $('#ans'); if (!inp) return;
+  if (inp.dataset.locked) return;
+  inp.dataset.locked = '1';
+  const ok = checkBlank(q, inp.value);
+  inp.style.borderColor = ok ? 'var(--good)' : 'var(--bad)';
+  const extra = ok ? '' : `<br><span class="small">Jawaban: <b>${esc((q.answers || [q.answer])[0])}</b></span>`;
+  afterAnswer(ok, (q.explain || '') + extra);
+}
+
+document.body.addEventListener('click', e => {
+  const t = e.target.closest('[data-act]');
+  if (!t) return;
+  const act = t.dataset.act;
+
+  if (act === 'go') { location.hash = t.dataset.href; return; }
+  if (act === 'mic') { micFor(t.dataset.id); return; }
+  if (act === 'back') { history.length > 1 ? history.back() : (location.hash = '#/home'); return; }
+  if (act === 'say') { speak(t.dataset.t); return; }
+
+  if (act === 'pick') { pickOption(+t.dataset.i); return; }
+  if (act === 'check') { checkAns(); return; }
+  if (act === 'quit') { Q = null; location.hash = '#/home'; return; }
+  if (act === 'again') { const lid = t.dataset.lid; startQuiz(lid); render(); return; }
+
+  if (act === 'startvocab') {
+    const cards = buildSession();
+    if (!cards.length) return toast('Tidak ada kartu untuk sekarang. Kembali besok!');
+    V = { cards, i: 0, revealed: false };
+    render();
+    if (S.settings.autoSpeak) speak(cards[0].en);
+    return;
+  }
+  if (act === 'reveal') { V.revealed = true; render(); return; }
+  if (act === 'grade') {
+    const w = V.cards[V.i];
+    grade(w.k, t.dataset.g);
+    const d = today(); d.reviews++; save(); touchStreak();
+    V.i++; V.revealed = false;
+    render();
+    if (S.settings.autoSpeak && V && V.cards[V.i]) speak(V.cards[V.i].en);
+    return;
+  }
+  if (act === 'skipvocab') { V = null; location.hash = '#/home'; return; }
+
+  if (act === 'vqpick') {
+    const q = VQ.list[VQ.i];
+    const i = +t.dataset.i;
+    const btns = document.querySelectorAll('[data-act="vqpick"]');
+    if (btns[0].dataset.locked) return;
+    btns.forEach((b, j) => { b.dataset.locked = '1'; b.classList.add(j === q.answer ? 'right' : (j === i ? 'wrong' : 'dim')); });
+    const ok = i === q.answer;
+    if (ok) VQ.correct++;
+    const d = today(); d.total++; if (ok) d.correct++; save(); touchStreak();
+    $('#fb').innerHTML = feedback(ok, q.explain);
+    setTimeout(() => { if (VQ) { VQ.i++; render(); } }, ok ? 800 : 1800);
+    return;
+  }
+  if (act === 'quitvq') { VQ = null; location.hash = '#/vocab'; return; }
+  if (act === 'vqagain') { VQ = null; startVocabQuiz(); render(); return; }
+
+  if (act === 'pracagain') { P = null; startPractice(); render(); return; }
+
+  if (act === 'toggleauto') { S.settings.autoSpeak = !S.settings.autoSpeak; save(); render(); return; }
+  if (act === 'testsay') { speak('Practice makes perfect. Listen and repeat.'); return; }
+  if (act === 'export') {
+    const txt = JSON.stringify(S);
+    if (navigator.clipboard) navigator.clipboard.writeText(txt).then(() => toast('Data disalin ke clipboard'), () => toast('Gagal menyalin'));
+    else toast('Clipboard tidak tersedia');
+    return;
+  }
+  if (act === 'reset') {
+    if (t.dataset.confirm) {
+      S = JSON.parse(JSON.stringify(DEFAULT)); save(); toast('Progres dihapus'); location.hash = '#/home'; render();
+    } else {
+      t.dataset.confirm = '1'; t.textContent = 'Ketuk lagi untuk hapus permanen';
+    }
+    return;
+  }
+});
+
+document.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () => {
+  V = null; Q = null; VQ = null; P = null;
+  location.hash = '#/' + b.dataset.tab;
+}));
+
+/* boot */
+LESSONS.sort((a, b) => (LEVELS.findIndex(l => l.id === a.level) - LEVELS.findIndex(l => l.id === b.level)) || a.n - b.n);
+if (!location.hash) location.hash = '#/home';
+parseHash(); render();
+
+</script>
+<script>
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script>
+</body>
+</html>
