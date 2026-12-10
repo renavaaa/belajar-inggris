@@ -133,6 +133,46 @@ input[type=text]{-webkit-appearance:none}
   background:conic-gradient(var(--acc) calc(var(--p)*1%), #262b38 0);font-weight:800;font-size:.8rem}
 .ring>span{width:50px;height:50px;border-radius:50%;background:var(--card);display:grid;place-items:center}
 
+/* ---- v2: visual polish ---- */
+body{background:radial-gradient(1100px 560px at 8% -12%,#1a2d3d 0%,transparent 60%),radial-gradient(900px 520px at 112% 2%,#2b1f40 0%,transparent 55%),var(--bg);background-attachment:fixed}
+.hero{position:relative;overflow:hidden;border-radius:22px;padding:20px 18px;margin:6px 0 14px;
+  background:linear-gradient(135deg,#124135 0%,#17202e 58%,#2b1f40 100%);border:1px solid #245a4e;
+  box-shadow:0 14px 40px rgba(0,0,0,.38)}
+.hero:after{content:"";position:absolute;right:-50px;top:-50px;width:180px;height:180px;border-radius:50%;
+  background:radial-gradient(circle,rgba(110,231,183,.28),transparent 70%);pointer-events:none}
+.hero h1{font-size:1.5rem;margin:2px 0}
+.hero .sub{color:#b9d9cc;font-size:.88rem}
+.chips{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;position:relative;z-index:1}
+.chip{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);border-radius:99px;padding:5px 11px;font-size:.8rem;color:#e6f3ee}
+.ring{box-shadow:0 0 26px rgba(110,231,183,.2)}
+.section-title{display:flex;align-items:center;justify-content:space-between;margin:22px 0 2px}
+.section-title h2{margin:0}
+.card{box-shadow:0 4px 18px rgba(0,0,0,.18)}
+.lvlcard{position:relative;overflow:hidden;transition:transform .12s ease,border-color .2s;box-shadow:0 4px 16px rgba(0,0,0,.16)}
+.lvlcard:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--lc,#6ee7b7)}
+.lvlcard:active{transform:scale(.985)}
+.lvlcard[data-lv=A1]{--lc:#6ee7b7}.lvlcard[data-lv=A2]{--lc:#60a5fa}.lvlcard[data-lv=B1]{--lc:#fbbf24}
+.lvlcard[data-lv=B2]{--lc:#fb923c}.lvlcard[data-lv=C1]{--lc:#c084fc}
+.lvlcard .bar>i{background:linear-gradient(90deg,var(--lc,#6ee7b7),#ffffff55)}
+.lessonitem.done .dot{box-shadow:0 0 14px rgba(52,211,153,.35)}
+.btn{box-shadow:0 6px 20px rgba(110,231,183,.22)}
+.btn.ghost{box-shadow:none}
+.flash{position:relative;overflow:hidden}
+.flash:before{content:"";position:absolute;inset:0;background:radial-gradient(420px 180px at 50% 0%,rgba(110,231,183,.14),transparent 70%);pointer-events:none}
+.choice{transition:transform .08s,background .15s,border-color .15s}
+.choice:active{transform:scale(.99)}
+.choice.right{box-shadow:0 0 0 1px var(--good) inset}
+.choice.wrong{animation:shake .32s}
+@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.tip,.warn-box{animation:fade .25s ease}
+.tabbar{box-shadow:0 -8px 30px rgba(0,0,0,.35)}
+.tab{position:relative}
+.tab.active:before{content:"";position:absolute;top:0;left:30%;right:30%;height:3px;border-radius:0 0 4px 4px;background:var(--acc)}
+.tab .ico{width:38px;height:26px;display:grid;place-items:center;border-radius:99px;transition:background .2s}
+.tab.active .ico{background:var(--acc-d)}
+.speak{transition:transform .1s}
+.speak:active{transform:scale(.92)}
+
 </style>
 </head>
 <body>
@@ -891,36 +931,33 @@ const lessonById = id => LESSONS.find(l => l.id === id);
 function scrHome() {
   const nx = nextLesson();
   const d = today();
-  const goal = S.settings.dailyNew + S.settings.dailyReview;
-  const pct = Math.min(100, Math.round(((d.reviews * 1 + d.lessons * 3) / Math.max(1, goal * 0.6)) * 100));
   const totalDone = Object.keys(S.completed).length;
   const due = dueCards().length, newc = unseen().length;
+  const pctAll = Math.round((totalDone / Math.max(1, LESSONS.length)) * 100);
+  const hour = new Date().getHours();
+  const greet = hour < 11 ? 'Selamat pagi' : hour < 15 ? 'Selamat siang' : hour < 19 ? 'Selamat sore' : 'Selamat malam';
 
   return `
-  <div class="head between">
-    <div>
-      <h1 style="margin:0">Belajar Inggris</h1>
-      <div class="small mut">${totalDone} dari ${LESSONS.length} pelajaran selesai</div>
+  <div class="hero fade">
+    <div class="row between" style="position:relative;z-index:1">
+      <div class="grow">
+        <div class="sub">${greet} 👋</div>
+        <h1>Belajar Inggris</h1>
+        <div class="sub">${totalDone} dari ${LESSONS.length} pelajaran selesai</div>
+      </div>
+      <div class="ring" style="--p:${pctAll}"><span>${pctAll}%</span></div>
     </div>
-    <div class="pill warn">🔥 ${S.streak.count} hari</div>
-  </div>
-
-  <div class="card">
-    <div class="row between" style="margin-bottom:10px">
-      <div class="small mut">Target hari ini</div>
-      <div class="small"><b style="color:var(--acc)">${d.reviews}</b> kata · ${d.lessons} pelajaran</div>
-    </div>
-    <div class="bar"><i style="width:${pct}%"></i></div>
-    <div class="grid3" style="margin-top:14px">
-      <div class="stat"><div class="v">${due}</div><div class="l">Jatuh tempo</div></div>
-      <div class="stat"><div class="v">${newc}</div><div class="l">Kata baru</div></div>
-      <div class="stat"><div class="v">${Object.keys(S.srs).length}</div><div class="l">Diingat</div></div>
+    <div class="chips">
+      <span class="chip">🔥 ${S.streak.count} hari</span>
+      <span class="chip">⏰ ${due} jatuh tempo</span>
+      <span class="chip">🆕 ${newc} kata baru</span>
+      <span class="chip">📝 ${d.reviews} kata hari ini</span>
     </div>
   </div>
 
-  ${nx ? `<button class="card" data-act="go" data-href="#/lesson/${nx.id}" style="width:100%;text-align:left;color:inherit;border-color:#1f6b4f;background:#131b1a">
-      <div class="tiny mut" style="letter-spacing:.06em;text-transform:uppercase">Lanjutkan</div>
-      <div style="font-weight:700;margin:3px 0 2px">${esc(nx.title)}</div>
+  ${nx ? `<button class="card" data-act="go" data-href="#/lesson/${nx.id}" style="width:100%;text-align:left;color:inherit;border-color:#1f6b4f;background:linear-gradient(135deg,#131b1a,#14202b)">
+      <div class="tiny" style="color:var(--acc);letter-spacing:.08em;text-transform:uppercase;font-weight:700">▶ Lanjutkan</div>
+      <div style="font-weight:800;font-size:1.08rem;margin:4px 0 2px">${esc(nx.title)}</div>
       <div class="small mut">${nx.level} · ${nx.minutes} menit</div>
       <div class="btn" style="margin-top:12px">Mulai pelajaran</div>
     </button>`
@@ -929,27 +966,30 @@ function scrHome() {
       <div class="small mut" style="margin-top:4px">Terus ulangi kosakata supaya tidak lupa.</div>
     </div>`}
 
-  <div class="btnrow">
-    <button class="btn ghost" data-act="go" data-href="#/vocab">▦ Ulangi kosakata</button>
-    <button class="btn ghost" data-act="go" data-href="#/practice">✎ Latihan bebas</button>
+  <div class="grid3" style="margin-top:4px">
+    <button class="card tight" data-act="go" data-href="#/vocab" style="text-align:center;color:inherit;margin:0">
+      <div style="font-size:1.4rem">▦</div><div class="small" style="font-weight:600">Kosakata</div></button>
+    <button class="card tight" data-act="go" data-href="#/speak" style="text-align:center;color:inherit;margin:0">
+      <div style="font-size:1.4rem">🎤</div><div class="small" style="font-weight:600">Bicara</div></button>
+    <button class="card tight" data-act="go" data-href="#/practice" style="text-align:center;color:inherit;margin:0">
+      <div style="font-size:1.4rem">✎</div><div class="small" style="font-weight:600">Latihan</div></button>
   </div>
 
-  <button class="btn ghost" style="margin-bottom:4px" data-act="go" data-href="#/speak">🎤 Sesi bicara</button>
-
-  <h2>Kurikulum</h2>
+  <div class="section-title"><h2>Kurikulum</h2><span class="tiny mut">mudah → susah</span></div>
   ${LEVELS.map(L => {
     const list = lessonsOf(L.id), done = doneCount(L.id);
     const p = Math.round((done / Math.max(1, list.length)) * 100);
-    return `<button class="lvlcard" data-act="go" data-href="#/level/${L.id}">
+    return `<button class="lvlcard" data-lv="${L.id}" data-act="go" data-href="#/level/${L.id}">
       <div class="top">
         <div><div class="name">${L.name}</div><div class="tiny mut">${L.desc}</div></div>
-        <div class="tiny mut" style="white-space:nowrap">${done}/${list.length}</div>
+        <div class="pill grey" style="white-space:nowrap">${done}/${list.length}</div>
       </div>
       <div class="bar"><i style="width:${p}%"></i></div>
     </button>`;
   }).join('')}
   <div class="footer-note">Berjalan offline · progres tersimpan di perangkat ini</div>`;
 }
+
 
 function scrLevel(id) {
   const L = LEVELS.find(x => x.id === id);
