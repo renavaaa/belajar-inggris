@@ -1194,6 +1194,192 @@ window.LESSONS = (window.LESSONS || []).concat([
 
 </script>
 <script>
+/* Tambahan contoh kalimat untuk pelajaran yang belum punya contoh.
+   Dimuat SETELAH data-lessons-8.js dan SEBELUM data-extra.js,
+   supaya latihan dengar otomatis ikut dibuat dari kalimat di sini. */
+(function () {
+  // Isi bagian yang tadinya hanya judul (belum ada teks).
+  const FILL = {
+    "b2-10": {
+      "Contoh paragraf singkat": [
+        "<i>On the one hand, working from home saves two hours of commuting. On the other hand, it can make teamwork harder. All things considered, two days in the office seems like a fair balance.</i>",
+        "Perhatikan alurnya: ungkapan pembuka → sisi lain → kesimpulan. Pola ini yang membuat pendapat terdengar tertata, bukan sekadar daftar alasan."
+      ]
+    }
+  };
+
+  // Bagian baru yang ditambahkan di akhir tiap pelajaran.
+  const ADD = {
+    "a1-05": [
+      { h: "Angka dalam kehidupan sehari-hari", p: [
+        "Angka dipakai untuk umur, harga, nomor telepon, dan jumlah. Belasan (13–19) berakhiran <b>-teen</b>, puluhan (20–90) berakhiran <b>-ty</b>. Untuk gabungan, tulis puluhan lalu satuan dengan tanda hubung: <b>twenty-one</b>, <b>forty-five</b>."
+      ], ex: [
+        ["I am twenty years old.", "Saya berumur dua puluh tahun."],
+        ["This book costs fifty thousand rupiah.", "Buku ini harganya lima puluh ribu rupiah."],
+        ["There are thirty students in my class.", "Ada tiga puluh murid di kelas saya."],
+        ["My phone number is zero eight one two.", "Nomor telepon saya nol delapan satu dua."],
+        ["She has two brothers and one sister.", "Dia punya dua saudara laki-laki dan satu saudara perempuan."],
+        ["The meeting starts at seven thirty.", "Rapatnya mulai jam tujuh tiga puluh."]
+      ], tip: "Untuk uang dan jumlah besar, orang Indonesia sering mencampur: <i>fifty thousand</i>, bukan <i>fifty thousands</i>—tanpa -s." }
+    ],
+    "a1-14": [
+      { h: "Contoh dalam kalimat", p: [
+        "Perhatikan bahwa yang menentukan pilihan bukan terjemahan Indonesianya, tapi jenis waktunya: jam → <b>at</b>, hari/tanggal → <b>on</b>, bulan/tahun/bagian hari → <b>in</b>."
+      ], ex: [
+        ["I wake up at six in the morning.", "Saya bangun jam enam pagi."],
+        ["We have a test on Friday.", "Kami ada ujian hari Jumat."],
+        ["Her birthday is in August.", "Ulang tahunnya bulan Agustus."],
+        ["He is at the office now.", "Dia di kantor sekarang."],
+        ["The keys are on the table.", "Kuncinya ada di atas meja."],
+        ["They live in Bandung.", "Mereka tinggal di Bandung."]
+      ], tip: "Perhatikan <i>at night</i> tapi <i>in the morning</i>. Ini pengecualian yang harus dihafal, bukan ditebak." }
+    ],
+    "b1-03": [
+      { h: "Empat bentuk, empat tugas", p: [
+        "Pilih berdasarkan <i>jenis</i> rencananya, bukan terjemahan 'akan'. Keputusan spontan → <b>will</b>. Rencana yang sudah dipikirkan → <b>going to</b>. Jadwal yang sudah pasti dan terikat orang lain → <b>present continuous</b>. Kejadian yang sedang berlangsung di titik waktu tertentu nanti → <b>will be + V-ing</b>."
+      ], ex: [
+        ["I'll get the door.", "Aku buka pintunya. (spontan, baru diputuskan)"],
+        ["We're going to sell the car next year.", "Kami akan menjual mobil tahun depan. (sudah direncanakan)"],
+        ["Look at that sky. It's going to rain.", "Lihat langitnya. Sebentar lagi hujan. (ada tandanya)"],
+        ["I'm meeting Dr. Hartono at nine tomorrow.", "Saya bertemu Dr. Hartono jam sembilan besok. (sudah dijadwalkan)"],
+        ["This time next week, I'll be sitting on a beach.", "Minggu depan jam ini, saya sedang duduk di pantai."],
+        ["I think prices will go up.", "Saya kira harga akan naik. (prediksi)"]
+      ] }
+    ],
+    "b1-10": [
+      { h: "Contoh pemakaian", p: [
+        "Perhatikan kata bantunya: <b>are</b> → <b>aren't</b>, <b>does</b> → <b>doesn't</b>, <b>have</b> → <b>haven't</b>. Kalau kalimatnya tidak punya kata bantu, pakai <b>do/does/did</b>."
+      ], ex: [
+        ["You're from Medan, aren't you?", "Kamu dari Medan, kan?"],
+        ["She doesn't drink coffee, does she?", "Dia tidak minum kopi, kan?"],
+        ["They have finished, haven't they?", "Mereka sudah selesai, kan?"],
+        ["We should leave now, shouldn't we?", "Kita harus pergi sekarang, kan?"],
+        ["You didn't call him, did you?", "Kamu tidak meneleponnya, kan?"],
+        ["It's cold today, isn't it?", "Hari ini dingin, ya? (basa-basi, tidak benar-benar bertanya)"]
+      ], tip: "Kalau hanya basa-basi, nadanya turun (↘) dan lawan bicara cukup mengangguk. Jangan dijawab panjang." }
+    ],
+    "b2-09": [
+      { h: "Contoh pemakaian", p: [
+        "Belajar kolokasi berarti menghafal satu paket, bukan satu kata. <b>Make a decision</b> bukan <b>do a decision</b>, walaupun 'decision' artinya 'keputusan' dan 'do' artinya 'melakukan'."
+      ], ex: [
+        ["We need to make a decision today.", "Kita harus mengambil keputusan hari ini."],
+        ["She did me a favour.", "Dia menolong saya."],
+        ["He takes everything too seriously.", "Dia menganggap semuanya terlalu serius."],
+        ["There was heavy traffic this morning.", "Pagi ini lalu lintas padat."],
+        ["I need some strong coffee.", "Aku butuh kopi yang kuat."],
+        ["Let's take a short break.", "Ayo istirahat sebentar."]
+      ] }
+    ],
+    "b2-10": [
+      { h: "Contoh kalimat", p: [
+        "Ungkapan ini dipakai berurutan dalam satu jawaban: akui dulu sudut pandang lawan, baru bawa keberatan, lalu tutup dengan kesimpulan."
+      ], ex: [
+        ["In my view, the fee is too high for a small team.", "Menurut saya, biayanya terlalu tinggi untuk tim kecil."],
+        ["I see your point, but the deadline is unrealistic.", "Saya paham maksud Anda, tapi tenggatnya tidak realistis."],
+        ["On the one hand it saves time; on the other hand it costs more.", "Di satu sisi hemat waktu; di sisi lain lebih mahal."],
+        ["There is something to be said for both options.", "Kedua pilihan punya alasannya masing-masing."],
+        ["All things considered, we should wait one more month.", "Setelah mempertimbangkan semuanya, sebaiknya kita tunggu satu bulan lagi."]
+      ] }
+    ],
+    "c1-01": [
+      { h: "Contoh pemakaian", p: [
+        "Perhatikan bahwa pasangan yang benar biasanya lebih pendek dan lebih sederhana. Kalau terjemahanmu terasa 'berat', kemungkinan besar itu bukan kolokasinya."
+      ], ex: [
+        ["The new policy made a real difference.", "Kebijakan baru itu benar-benar membawa perubahan."],
+        ["They reached an agreement after two hours.", "Mereka mencapai kesepakatan setelah dua jam."],
+        ["She has a broad knowledge of the field.", "Dia punya pengetahuan luas di bidang itu."],
+        ["Heavy reliance on one supplier is risky.", "Ketergantungan besar pada satu pemasok itu berisiko."],
+        ["We take clean water for granted.", "Kita menganggap air bersih sebagai hal biasa."],
+        ["The report drew a clear distinction between the two cases.", "Laporan itu membedakan kedua kasus dengan jelas."]
+      ] }
+    ],
+    "c1-02": [
+      { h: "Contoh tiga gaya", p: [
+        "Isi pesannya sama, yang berubah hanya jarak sosialnya. Di email kerja, memilih gaya yang salah bisa terbaca kurang sopan atau justru kaku."
+      ], ex: [
+        ["I would be grateful if you could confirm receipt. (formal)", "Saya akan berterima kasih bila Anda berkenan mengonfirmasi penerimaan."],
+        ["Could you confirm once you receive it? (netral)", "Bisa dikonfirmasi begitu sudah diterima?"],
+        ["Just let me know when you get it. (informal)", "Kabari saja kalau sudah sampai."],
+        ["We regret to inform you that the position has been filled. (formal)", "Dengan menyesal kami sampaikan bahwa posisi tersebut sudah terisi."],
+        ["Thanks for applying, but we went with someone else. (informal)", "Terima kasih sudah melamar, tapi kami pilih orang lain."],
+        ["I'm afraid I won't be able to attend. (netral, sopan)", "Sepertinya saya tidak bisa hadir."]
+      ], tip: "Penanda gaya paling cepat: kontraksi. <i>I'm, don't, let's</i> = santai. <i>I am, do not, let us</i> = formal." }
+    ],
+    "c1-03": [
+      { h: "Contoh dalam kalimat", p: [
+        "Idiom bekerja paling baik saat terasa wajar, bukan dipaksakan—satu idiom dalam satu percakapan sudah cukup. Perhatikan juga bahwa idiom hampir selalu <i>informal</i>: jangan dipakai di laporan resmi atau email formal pertama ke klien baru."
+      ], ex: [
+        ["He told a joke to break the ice.", "Dia melontarkan lelucon untuk mencairkan suasana."],
+        ["I'll bite the bullet and call the bank.", "Saya akan menelan pil pahit dan menelepon bank."],
+        ["The ball is in your court now.", "Sekarang giliranmu memutuskan."],
+        ["You hit the nail on the head.", "Kamu tepat sasaran."],
+        ["Let's call it a day.", "Kita sudahi sampai di sini."],
+        ["She let the cat out of the bag.", "Dia membocorkan rahasianya."]
+      ] }
+    ],
+    "c1-06": [
+      { h: "Contoh pemakaian", p: [
+        "Perhatikan bahwa kata bantu pindah ke depan subjek: <i>did I sign</i>, bukan <i>I did sign</i>. Tanpa inversi, penekanannya hilang dan kalimatnya jadi salah."
+      ], ex: [
+        ["Only after I had read the contract did I sign it.", "Hanya setelah membaca kontraknya, saya menandatanganinya."],
+        ["No sooner had she entered than it started to rain.", "Baru saja dia masuk, hujan turun."],
+        ["Not until midnight did the storm finish.", "Baru tengah malam badainya reda."],
+        ["Under no circumstances should you leave the building.", "Dalam keadaan apa pun Anda tidak boleh meninggalkan gedung."],
+        ["Rarely have I seen such a calm response.", "Jarang sekali saya melihat tanggapan setenang itu."],
+        ["Little did he know that the offer had expired.", "Dia sama sekali tidak tahu tawarannya sudah kedaluwarsa."]
+      ], tip: "Ini gaya tulisan formal dan pidato. Dalam obrolan sehari-hari, orang lebih memilih kalimat biasa." }
+    ],
+    "c1-08": [
+      { h: "Contoh pemakaian", p: [
+        "Perhatikan bedanya: <b>The data show</b> menyatakan fakta, <b>The data suggest</b> menyatakan tafsiran. Di tulisan akademis, pilihan kedua hampir selalu lebih aman."
+      ], ex: [
+        ["The data suggest a mild decline.", "Data menunjukkan penurunan ringan."],
+        ["This may explain the difference.", "Ini mungkin menjelaskan perbedaannya."],
+        ["Prices tend to rise in December.", "Harga cenderung naik pada Desember."],
+        ["It is unclear whether the policy will work.", "Belum jelas apakah kebijakan itu akan berhasil."],
+        ["The results appear to support our hypothesis.", "Hasilnya tampak mendukung hipotesis kami."],
+        ["One could argue that the sample is too small.", "Orang bisa berargumen bahwa sampelnya terlalu kecil."]
+      ] }
+    ],
+    "c1-10": [
+      { h: "Contoh pemakaian", p: [
+        "Participle clause menggantikan klausa lengkap, jadi kalimatnya lebih ringkas dan lebih formal. Cek selalu: siapa yang melakukan aksi itu? Subjeknya harus sama dengan subjek kalimat utama."
+      ], ex: [
+        ["Walking home, I met an old friend.", "Saat pulang, saya bertemu teman lama."],
+        ["Built in 1900, the house is still strong.", "Dibangun tahun 1900, rumah itu masih kokoh."],
+        ["Having finished the report, she went home.", "Setelah menyelesaikan laporan, dia pulang."],
+        ["Not knowing the answer, he stayed silent.", "Karena tidak tahu jawabannya, dia diam."],
+        ["The man standing by the door is my uncle.", "Pria yang berdiri di dekat pintu itu pamanku."],
+        ["Faced with two offers, we chose the smaller one.", "Dihadapkan pada dua tawaran, kami memilih yang lebih kecil."]
+      ] }
+    ]
+  };
+
+  const LS = window.LESSONS || [];
+  const strip = s => String(s).replace(/<[^>]+>/g, "");
+
+  LS.forEach(l => {
+    const fill = FILL[l.id];
+    if (fill) {
+      (l.sections || []).forEach(s => {
+        if (!s.p && !s.table && fill[s.h]) s.p = fill[s.h];
+      });
+    }
+    const add = ADD[l.id];
+    if (!add) return;
+    // jangan tambahkan dua kali
+    if ((l.sections || []).some(s => s._extra)) return;
+    add.forEach(s => {
+      const copy = Object.assign({}, s);
+      copy._extra = true;
+      l.sections.push(copy);
+      (copy.ex || []).forEach(e => { if (strip(e[0]).indexOf("<") >= 0) console.warn("contoh berisi tag:", l.id, e[0]); });
+    });
+  });
+})();
+
+</script>
+<script>
 /* Latihan dengar tambahan (sampai 2 per pelajaran), dibuat dari kalimat contoh pelajaran itu.
    Harus dimuat SETELAH semua data-lessons-*.js */
 (function () {
