@@ -182,6 +182,7 @@ body{background:radial-gradient(1100px 560px at 8% -12%,#1a2d3d 0%,transparent 6
 <nav id="tabbar" class="tabbar">
   <button data-tab="home" class="tab active"><span class="ico">▤</span><span>Belajar</span></button>
   <button data-tab="vocab" class="tab"><span class="ico">▦</span><span>Kosakata</span></button>
+  <button data-tab="ref" class="tab"><span class="ico">☰</span><span>Referensi</span></button>
   <button data-tab="progress" class="tab"><span class="ico">▣</span><span>Progres</span></button>
   <button data-tab="settings" class="tab"><span class="ico">⚙</span><span>Setelan</span></button>
 </nav>
@@ -3009,6 +3010,202 @@ window.SPEAKING = (window.SPEAKING || []).concat([
 
 </script>
 <script>
+/* Referensi cepat: kata kerja tak beraturan, phrasal verb, dan frasa situasional.
+   Bukan pelajaran—hanya tabel rujukan yang bisa dibuka kapan saja. */
+(function () {
+
+  // [base, past, past participle, arti]
+  const IRREGULAR = [
+    ["be", "was / were", "been", "adalah; berada"],
+    ["become", "became", "become", "menjadi"],
+    ["begin", "began", "begun", "memulai"],
+    ["break", "broke", "broken", "memecahkan"],
+    ["bring", "brought", "brought", "membawa"],
+    ["build", "built", "built", "membangun"],
+    ["buy", "bought", "bought", "membeli"],
+    ["catch", "caught", "caught", "menangkap"],
+    ["choose", "chose", "chosen", "memilih"],
+    ["come", "came", "come", "datang"],
+    ["cost", "cost", "cost", "berharga"],
+    ["cut", "cut", "cut", "memotong"],
+    ["do", "did", "done", "melakukan"],
+    ["draw", "drew", "drawn", "menggambar"],
+    ["drink", "drank", "drunk", "minum"],
+    ["drive", "drove", "driven", "mengemudi"],
+    ["eat", "ate", "eaten", "makan"],
+    ["fall", "fell", "fallen", "jatuh"],
+    ["feel", "felt", "felt", "merasa"],
+    ["fight", "fought", "fought", "berkelahi"],
+    ["find", "found", "found", "menemukan"],
+    ["fly", "flew", "flown", "terbang"],
+    ["forget", "forgot", "forgotten", "lupa"],
+    ["forgive", "forgave", "forgiven", "memaafkan"],
+    ["get", "got", "gotten / got", "mendapat"],
+    ["give", "gave", "given", "memberi"],
+    ["go", "went", "gone", "pergi"],
+    ["grow", "grew", "grown", "tumbuh"],
+    ["have", "had", "had", "punya"],
+    ["hear", "heard", "heard", "mendengar"],
+    ["hide", "hid", "hidden", "menyembunyikan"],
+    ["hold", "held", "held", "memegang"],
+    ["keep", "kept", "kept", "menyimpan; terus"],
+    ["know", "knew", "known", "tahu"],
+    ["lead", "led", "led", "memimpin"],
+    ["leave", "left", "left", "meninggalkan"],
+    ["lend", "lent", "lent", "meminjamkan"],
+    ["lose", "lost", "lost", "kehilangan"],
+    ["make", "made", "made", "membuat"],
+    ["mean", "meant", "meant", "berarti"],
+    ["meet", "met", "met", "bertemu"],
+    ["pay", "paid", "paid", "membayar"],
+    ["put", "put", "put", "meletakkan"],
+    ["read", "read", "read", "membaca"],
+    ["ride", "rode", "ridden", "mengendarai"],
+    ["ring", "rang", "rung", "berbunyi"],
+    ["rise", "rose", "risen", "naik"],
+    ["run", "ran", "run", "berlari"],
+    ["say", "said", "said", "berkata"],
+    ["see", "saw", "seen", "melihat"],
+    ["sell", "sold", "sold", "menjual"],
+    ["send", "sent", "sent", "mengirim"],
+    ["set", "set", "set", "menetapkan"],
+    ["show", "showed", "shown", "menunjukkan"],
+    ["sing", "sang", "sung", "menyanyi"],
+    ["sit", "sat", "sat", "duduk"],
+    ["sleep", "slept", "slept", "tidur"],
+    ["speak", "spoke", "spoken", "berbicara"],
+    ["spend", "spent", "spent", "menghabiskan"],
+    ["stand", "stood", "stood", "berdiri"],
+    ["steal", "stole", "stolen", "mencuri"],
+    ["swim", "swam", "swum", "berenang"],
+    ["take", "took", "taken", "mengambil"],
+    ["teach", "taught", "taught", "mengajar"],
+    ["tell", "told", "told", "memberi tahu"],
+    ["think", "thought", "thought", "berpikir"],
+    ["throw", "threw", "thrown", "melempar"],
+    ["understand", "understood", "understood", "memahami"],
+    ["wake", "woke", "woken", "bangun"],
+    ["wear", "wore", "worn", "memakai"],
+    ["win", "won", "won", "menang"],
+    ["write", "wrote", "written", "menulis"]
+  ];
+
+  // [phrasal verb, arti, contoh]
+  const PHRASAL = [
+    ["look after", "menjaga; merawat", "She looks after her little brother."],
+    ["look for", "mencari", "I am looking for my keys."],
+    ["look forward to", "menantikan", "I look forward to your reply."],
+    ["look up", "mencari (informasi)", "Look up the word in a dictionary."],
+    ["turn on", "menyalakan", "Turn on the light, please."],
+    ["turn off", "mematikan", "Turn off the phone during class."],
+    ["turn down", "menolak; mengecilkan", "He turned down the offer."],
+    ["turn up", "datang; membesarkan", "She turned up an hour late."],
+    ["give up", "menyerah", "Do not give up after one mistake."],
+    ["give back", "mengembalikan", "Please give back my book."],
+    ["pick up", "menjemput; mengambil", "I will pick you up at seven."],
+    ["drop off", "mengantar; menurunkan", "He dropped me off at the station."],
+    ["put off", "menunda", "They put off the meeting until Friday."],
+    ["put up with", "menahan; bersabar dengan", "I cannot put up with the noise."],
+    ["set up", "menyiapkan; mendirikan", "We set up the room before the guests."],
+    ["take off", "lepas landas; melepas", "The plane took off on time."],
+    ["take over", "mengambil alih", "She took over the project last month."],
+    ["take care of", "mengurus", "Who takes care of the plants?"],
+    ["find out", "mengetahui", "I found out the truth later."],
+    ["figure out", "memahami; menemukan cara", "I cannot figure out this form."],
+    ["point out", "menunjukkan; menyebut", "He pointed out one mistake."],
+    ["work out", "berhasil; berolahraga", "The plan worked out well."],
+    ["carry out", "melaksanakan", "They carried out the survey."],
+    ["bring up", "membesarkan; mengangkat topik", "She brought up a good question."],
+    ["come up with", "memunculkan (ide)", "He came up with a simple solution."],
+    ["get along", "cocok; akur", "I get along with my colleagues."],
+    ["get over", "pulih dari", "It took him a week to get over the flu."],
+    ["get rid of", "menyingkirkan", "We got rid of the old chairs."],
+    ["go over", "memeriksa ulang", "Let us go over the numbers."],
+    ["go on", "berlanjut", "The meeting went on for two hours."],
+    ["run out of", "kehabisan", "We ran out of paper."],
+    ["run into", "bertemu tak sengaja", "I ran into an old friend downtown."],
+    ["break down", "rusak; mogok", "My car broke down on the way."],
+    ["check in", "mendaftar masuk", "We checked in at three o'clock."],
+    ["check out", "keluar (hotel); memeriksa", "Check out is at noon."],
+    ["fill in", "mengisi (formulir)", "Fill in your name and address."],
+    ["fill out", "mengisi (formulir, Am.)", "Fill out this form, please."],
+    ["hand in", "menyerahkan", "Hand in your essay by Friday."],
+    ["hold on", "menunggu sebentar", "Hold on, I will check."],
+    ["keep up", "mengejar; mempertahankan", "It is hard to keep up with the class."],
+    ["pay back", "membayar kembali", "I will pay you back tomorrow."],
+    ["show up", "muncul; datang", "He showed up without calling."]
+  ];
+
+  // [kategori, frasa, arti]
+  const PHRASES = [
+    ["Telepon", "Could I speak to Mr. Tanaka, please?", "Bisa bicara dengan Pak Tanaka?"],
+    ["Telepon", "This is Rina from the finance team.", "Ini Rina dari tim keuangan."],
+    ["Telepon", "Sorry, the line is bad. Could you repeat that?", "Maaf, sambungannya buruk. Bisa diulang?"],
+    ["Telepon", "Can I take a message?", "Boleh saya titip pesan?"],
+    ["Telepon", "I will call you back in ten minutes.", "Saya akan menelepon balik sepuluh menit lagi."],
+    ["Email", "I am writing to ask about ...", "Saya menulis untuk menanyakan ..."],
+    ["Email", "Please find the file attached.", "Berkasnya terlampir."],
+    ["Email", "Could you confirm whether ...?", "Bisa dikonfirmasi apakah ...?"],
+    ["Email", "Let me know if that works for you.", "Beri tahu kalau itu cocok untukmu."],
+    ["Email", "Thanks in advance.", "Terima kasih sebelumnya."],
+    ["Rapat", "Can we go back to the previous point?", "Bisa kembali ke poin sebelumnya?"],
+    ["Rapat", "Just to make sure I understand ...", "Supaya saya yakin paham ..."],
+    ["Rapat", "I would like to add one thing.", "Saya ingin menambahkan satu hal."],
+    ["Rapat", "Shall we move on to the next item?", "Kita lanjut ke agenda berikutnya?"],
+    ["Rapat", "Let us take that offline.", "Kita bahas itu di luar rapat."],
+    ["Bandara", "I would like to check in for the flight to Bali.", "Saya mau check-in untuk penerbangan ke Bali."],
+    ["Bandara", "Is this the gate for the flight to Singapore?", "Apakah ini gerbang untuk penerbangan ke Singapura?"],
+    ["Bandara", "My flight has been delayed. What are my options?", "Penerbangan saya tertunda. Apa pilihannya?"],
+    ["Hotel", "I have a reservation under the name Sari.", "Saya punya pemesanan atas nama Sari."],
+    ["Hotel", "Could I have a late check-out?", "Bisa check-out lebih lambat?"],
+    ["Restoran", "Could we have the bill, please?", "Boleh minta tagihannya?"],
+    ["Restoran", "Does this dish contain nuts?", "Apakah hidangan ini mengandung kacang?"],
+    ["Restoran", "I think there is a mistake with my order.", "Sepertinya ada kesalahan dengan pesanan saya."],
+    ["Dokter", "I have had a headache for three days.", "Saya sakit kepala tiga hari."],
+    ["Dokter", "I am allergic to penicillin.", "Saya alergi penisilin."],
+    ["Dokter", "Do I need a prescription for this?", "Apakah ini perlu resep?"],
+    ["Kantor", "Could you send me the latest version?", "Bisa kirim versi terbaru?"],
+    ["Kantor", "I will get back to you by Friday.", "Saya kabari sebelum Jumat."],
+    ["Kantor", "Sorry, I did not catch that. Could you say it again?", "Maaf, saya tidak menangkap. Bisa diulang?"],
+    ["Kantor", "That is a fair point.", "Itu poin yang masuk akal."],
+    ["Sosial", "How is it going?", "Bagaimana kabarnya?"],
+    ["Sosial", "Long time no see.", "Lama tidak bertemu."],
+    ["Sosial", "I am afraid I have to go.", "Sepertinya saya harus pergi."],
+    ["Sosial", "Let us keep in touch.", "Mari tetap berhubungan."],
+    ["Kelas", "Could you explain that once more, slowly?", "Bisa dijelaskan sekali lagi, pelan-pelan?"],
+    ["Kelas", "How do you spell that?", "Bagaimana ejaannya?"],
+    ["Kelas", "What does this word mean?", "Apa arti kata ini?"],
+    ["Kelas", "Is this correct?", "Apakah ini benar?"]
+  ];
+
+  // [bunyi, IPA, contoh kata, catatan untuk penutur Indonesia]
+  const SOUNDS = [
+    ["th (tidak bersuara)", "/θ/", "think, three, bath, month", "Lidah menyentuh ujung gigi atas, udara lewat. Jangan diganti 't' atau 's'."],
+    ["th (bersuara)", "/ð/", "this, that, mother, breathe", "Posisi sama, tapi pita suara bergetar. Jangan diganti 'd'."],
+    ["v", "/v/", "very, voice, save, love", "Gigi atas menyentuh bibir bawah. Berbeda dari 'w' (very vs wary)."],
+    ["w", "/w/", "want, water, swim, away", "Bibir dibulatkan, tanpa menyentuh gigi. Berbeda dari 'v'."],
+    ["f", "/f/", "five, off, coffee, life", "Gigi atas di bibir bawah, tidak bergetar. 'p' bukan pengganti."],
+    ["panjang vs pendek", "/iː/ vs /ɪ/", "sheep vs ship, seat vs sit", "Vokal panjang ditarik; pendek santai. Salah di sini sering mengubah arti."],
+    ["vokal /æ/", "/æ/", "cat, bad, man, happy", "Mulut lebih terbuka dari 'e'. Bukan 'ek' atau 'a' biasa."],
+    ["vokal /ʌ/", "/ʌ/", "cup, but, love, money", "Pendek dan santai, bukan 'a' panjang."],
+    ["konsonan akhir", "/-t, -d, -k, -p/", "asked, walked, helped, stopped", "Akhiran ini sering hilang. Ucapkan dengan jelas; arti bergantung padanya."],
+    ["gugus konsonan", "/-sts, -skt, -ŋks/", "tests, asked, thinks", "Jangan tambah vokal di tengah: bukan 'tes-tes'."],
+    ["r di akhir", "/r/ (non-rhotic)", "car, water, teacher", "Dalam aksen British, r akhir tidak diucapkan. Pilih satu aksen dan konsisten."],
+    ["tekanan kata", "ˈ", "PREsent (kata benda) vs preSENT (kata kerja)", "Banyak kata dua suku berubah arti karena tekanan: REcord/reCORD, OBject/obJECT."],
+    ["akhiran -ed", "/t/, /d/, /ɪd/", "walked /t/, played /d/, wanted /ɪd/", "Tiga bunyi berbeda; jangan selalu 'id'."],
+    ["akhiran -s", "/s/, /z/, /ɪz/", "books /s/, dogs /z/, buses /ɪz/", "Menyesuaikan bunyi sebelumnya, bukan selalu 's'."]
+  ];
+
+  window.REF = {
+    irregular: IRREGULAR.map(r => ({ base: r[0], past: r[1], pp: r[2], id: r[3] })),
+    phrasal: PHRASAL.map(r => ({ pv: r[0], id: r[1], ex: r[2] })),
+    phrases: PHRASES.map(r => ({ cat: r[0], en: r[1], id: r[2] })),
+    sounds: SOUNDS.map(r => ({ sound: r[0], ipa: r[1], words: r[2], tip: r[3] }))
+  };
+})();
+
+</script>
+<script>
 /* ============================================================
    Belajar Bahasa Inggris — engine
    state · SRS · speech · router · screens
@@ -3593,6 +3790,78 @@ function scrProgress() {
 }
 
 /* ---------- settings ---------- */
+/* ---------- referensi cepat ---------- */
+function scrRef() {
+  const R = window.REF || { irregular: [], phrasal: [], phrases: [] };
+  const q = (REFQ || '').toLowerCase().trim();
+  const hit = t => !q || String(t).toLowerCase().indexOf(q) >= 0;
+  const irr = R.irregular.filter(r => hit(r.base) || hit(r.id));
+  const pv = R.phrasal.filter(r => hit(r.pv) || hit(r.id));
+  const ph = R.phrases.filter(r => hit(r.cat) || hit(r.en) || hit(r.id));
+  const snd = (R.sounds || []).filter(r => hit(r.sound) || hit(r.words) || hit(r.tip));
+  const cats = [...new Set(R.phrases.map(p => p.cat))];
+
+  return `<h1 style="margin-bottom:2px">Referensi</h1>
+  <div class="small mut" style="margin-bottom:12px">Tabel rujukan, bukan hafalan. Buka saat menulis atau ragu.</div>
+  <input type="text" id="refq" value="${esc(REFQ)}" placeholder="Cari kata atau frasa..." autocomplete="off"
+    style="margin-bottom:14px">
+
+  <div class="card tight">
+    <div class="row between" style="margin-bottom:8px">
+      <div style="font-weight:700">Kata kerja tak beraturan</div>
+      <div class="pill grey">${irr.length}</div>
+    </div>
+    <div class="tiny mut" style="margin-bottom:8px">V1 → V2 → V3. Yang ini paling sering dipakai, bukan daftar lengkap semua kata.</div>
+    ${irr.length ? `<table><thead><tr><th>V1</th><th>V2</th><th>V3</th><th>Arti</th></tr></thead><tbody>
+      ${irr.map(r => `<tr><td><b>${esc(r.base)}</b></td><td>${esc(r.past)}</td><td>${esc(r.pp)}</td><td class="tr">${esc(r.id)}</td></tr>`).join('')}
+    </tbody></table>` : `<div class="small mut">Tidak ada yang cocok.</div>`}
+  </div>
+
+  <div class="card tight">
+    <div class="row between" style="margin-bottom:8px">
+      <div style="font-weight:700">Phrasal verb</div>
+      <div class="pill grey">${pv.length}</div>
+    </div>
+    ${pv.length ? pv.map(r => `<div style="padding:8px 0;border-bottom:1px solid #232835">
+      <div class="row between"><span class="en">${esc(r.pv)}</span>
+        <button class="speak" data-act="say" data-t="${esc(r.pv)}" style="width:30px;height:30px;flex:0 0 30px;font-size:.8rem">🔊</button></div>
+      <div class="tr">${esc(r.id)}</div>
+      <div class="small mut" style="font-style:italic">${esc(r.ex)}</div>
+    </div>`).join('') : `<div class="small mut">Tidak ada yang cocok.</div>`}
+  </div>
+
+  <div class="card tight">
+    <div class="row between" style="margin-bottom:8px">
+      <div style="font-weight:700">Bunyi yang sering keliru</div>
+      <div class="pill grey">${snd.length}</div>
+    </div>
+    ${snd.length ? snd.map(r => `<div style="padding:8px 0;border-bottom:1px solid #232835">
+      <div class="row between"><span class="en">${esc(r.sound)}</span><span class="pill grey">${esc(r.ipa)}</span></div>
+      <div class="tiny" style="color:var(--acc);margin-top:2px">${esc(r.words)}</div>
+      <div class="small mut">${esc(r.tip)}</div>
+    </div>`).join('') : `<div class="small mut">Tidak ada yang cocok.</div>`}
+  </div>
+
+  <div class="card tight">
+    <div class="row between" style="margin-bottom:8px">
+      <div style="font-weight:700">Frasa siap pakai</div>
+      <div class="pill grey">${ph.length}</div>
+    </div>
+    ${cats.map(c => {
+      const list = ph.filter(p => p.cat === c);
+      if (!list.length) return '';
+      return `<div style="margin-bottom:10px">
+        <div class="tiny" style="color:var(--acc);text-transform:uppercase;letter-spacing:.06em;font-weight:700;margin:8px 0 4px">${esc(c)}</div>
+        ${list.map(p => `<div style="padding:6px 0;border-bottom:1px solid #232835">
+          <div class="row between"><span class="en" style="font-size:.93rem">${esc(p.en)}</span>
+            <button class="speak" data-act="say" data-t="${esc(p.en)}" style="width:30px;height:30px;flex:0 0 30px;font-size:.8rem">🔊</button></div>
+          <div class="tr">${esc(p.id)}</div>
+        </div>`).join('')}
+      </div>`;
+    }).join('') || `<div class="small mut">Tidak ada yang cocok.</div>`}
+  </div>`;
+}
+
 function scrSettings() {
   return `<h1 style="margin-bottom:14px">Setelan</h1>
   <div class="card">
@@ -3709,7 +3978,8 @@ function micFor(id) {
    RENDER + EVENTS
    ============================================================ */
 const app = $('#app');
-const TAB_OF = { home: 'home', level: 'home', lesson: 'home', quiz: 'home', practice: 'home', vocab: 'vocab', vocabquiz: 'vocab', progress: 'progress', settings: 'settings', speak: 'home', test: 'home' };
+const TAB_OF = { home: 'home', level: 'home', lesson: 'home', quiz: 'home', practice: 'home', vocab: 'vocab', vocabquiz: 'vocab', progress: 'progress', settings: 'settings', speak: 'home', test: 'home', ref: 'ref' };
+let REFQ = '';
 
 function render() {
   document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === TAB_OF[route.name]));
@@ -3724,6 +3994,7 @@ function render() {
   else if (route.name === 'settings') app.innerHTML = scrSettings();
   else if (route.name === 'speak') app.innerHTML = scrSpeak();
   else if (route.name === 'test') app.innerHTML = scrExam(route.arg);
+  else if (route.name === 'ref') app.innerHTML = scrRef();
   else app.innerHTML = scrHome();
   bindInputs();
 }
@@ -3753,6 +4024,14 @@ function bindInputs() {
     });
     wr.addEventListener('keydown', e => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); checkWrite(); } });
   }
+  const rq = $('#refq');
+  if (rq) rq.addEventListener('input', () => {
+    REFQ = rq.value;
+    const pos = rq.selectionStart;
+    render();
+    const again = $('#refq');
+    if (again) { again.focus({ preventScroll: true }); again.setSelectionRange(pos, pos); }
+  });
   const ans = $('#ans');
   if (ans) {
     ans.focus({ preventScroll: true });
