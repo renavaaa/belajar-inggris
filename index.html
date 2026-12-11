@@ -175,6 +175,26 @@ body{background:radial-gradient(1100px 560px at 8% -12%,#1a2d3d 0%,transparent 6
 .speak{transition:transform .1s}
 .speak:active{transform:scale(.92)}
 
+/* ---- dialog ---- */
+.dlg{display:flex;gap:9px;align-items:flex-start;margin:10px 0}
+.dlg .who{font-size:.68rem;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.05em;width:62px;flex:0 0 62px;padding-top:9px}
+.dlg .bubble{flex:1;min-width:0;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:.93rem;line-height:1.5}
+.dlg .bubble .tr{font-size:.82rem;margin-top:2px}
+.dlg.me .bubble{background:var(--acc-d);border-color:#1f6b4f}
+.dlg.me .bubble .tr{color:#a9d9c6}
+.dlg .speak{width:30px;height:30px;flex:0 0 30px;font-size:.8rem;margin-top:6px}
+
+/* ---- heatmap 5 minggu ---- */
+.heat{display:flex;gap:6px;margin-top:10px;max-width:280px;justify-content:space-between}
+.heat .dows{display:flex;flex-direction:column;gap:5px;flex:0 0 26px}
+.heat .wk{display:flex;flex-direction:column;gap:5px;flex:1;min-width:0}
+.heat .dow{height:24px;font-size:.58rem;color:var(--mut);font-weight:700;display:flex;align-items:center;justify-content:center}
+.heat .cell{height:24px;width:100%;border-radius:5px;background:#232835}
+.heat .cell.l1{background:#1f5c47}
+.heat .cell.l2{background:#2f9a74}
+.heat .cell.l3{background:var(--acc)}
+.heat .cell.f{background:transparent;border:1px dashed #242a36}
+
 </style>
 </head>
 <body>
@@ -2013,6 +2033,145 @@ window.LESSONS = (window.LESSONS || []).concat([
 
 </script>
 <script>
+/* Pelajaran dialog: percakapan dua arah dengan terjemahan per baris.
+   Lima pelajaran, satu per level. Bagian memakai kunci `dlg` (bukan `p`). */
+window.LESSONS = (window.LESSONS || []).concat([
+
+{ id:"a1-22", level:"A1", n:22, title:"Dialog: memesan di kafe", minutes:14,
+  goal:"Memesan minuman dan makanan dengan sopan, lalu membayar.",
+  sections:[
+    { h:"Percakapan", dlg:[
+      ["Barista","Hi, what can I get you?","Hai, mau pesan apa?"],
+      ["You","Can I have an iced tea, please?","Boleh minta es teh?"],
+      ["Barista","Sure. Anything to eat?","Boleh. Mau makan sesuatu?"],
+      ["You","Yes, one banana cake, please.","Ya, satu kue pisang."],
+      ["Barista","That's thirty-five thousand.","Totalnya tiga puluh lima ribu."],
+      ["You","Here you are.","Ini uangnya."],
+      ["Barista","Thank you. Your drink will be ready in five minutes.","Terima kasih. Minumannya siap lima menit lagi."]
+    ] },
+    { h:"Yang perlu diingat", p:["<b>Can I have ...?</b> adalah cara paling aman memesan. Tambahkan <b>please</b> di akhir.","Untuk menyebut jumlah: <b>one</b>, <b>two</b>, <b>a glass of</b>, <b>a cup of</b>."],
+      ex:[["Can I have a coffee, please?","Boleh minta kopi?"],["A cup of tea, please.","Satu cangkir teh."],["How much is it?","Berapa harganya?"]],
+      tip:"Kalau tidak yakin, tunjuk menunya dan bilang: <i>This one, please.</i>" }
+  ],
+  exercises:[
+    { type:"mcq", q:"Apa yang dipesan orang itu untuk diminum?", options:["kopi panas","es teh","jus jeruk","air mineral"], answer:1, explain:"Dialog: 'an iced tea'." },
+    { type:"mcq", q:"Cara paling sopan memesan adalah...", options:["Give me tea.","I want tea now.","Can I have a tea, please?","Tea!"], answer:2, explain:"Can I have ... please? = sopan." },
+    { type:"blank", q:"Lengkapi: '___ I have an iced tea?'", answer:"Can", explain:"Can I have ...? untuk memesan." },
+    { type:"blank", q:"Lengkapi: 'Your drink will be ___ in five minutes.' (siap)", answer:"ready", explain:"Will be ready = akan siap." },
+    { type:"listen", audio:"Can I have one banana cake, please?", options:["Can I have one banana cake, please?","Can I have one banana shake, please?","Can I have two banana cakes, please?","Can I have a banana cake later?"], answer:0, explain:"Satu kue pisang." }
+  ] },
+
+{ id:"a2-18", level:"A2", n:18, title:"Dialog: di apotek", minutes:16,
+  goal:"Menjelaskan keluhan, menanyakan dosis, dan memahami instruksi obat.",
+  sections:[
+    { h:"Percakapan", dlg:[
+      ["Pharmacist","Good afternoon. How can I help you?","Selamat siang. Ada yang bisa dibantu?"],
+      ["You","I have had a sore throat for three days.","Saya sakit tenggorokan tiga hari."],
+      ["Pharmacist","Do you have a fever or a cough?","Apakah demam atau batuk?"],
+      ["You","A little cough at night, but no fever.","Batuk sedikit malam, tapi tidak demam."],
+      ["Pharmacist","I suggest these lozenges. Take one every four hours.","Saya sarankan permen ini. Minum satu tiap empat jam."],
+      ["You","Can I take them with other medicine?","Boleh diminum bersama obat lain?"],
+      ["Pharmacist","Yes, but not with antibiotics. Are you allergic to anything?","Boleh, tapi tidak dengan antibiotik. Ada alergi?"],
+      ["You","I am allergic to penicillin.","Saya alergi penisilin."],
+      ["Pharmacist","Noted. If it gets worse after three days, see a doctor.","Dicatat. Kalau memburuk setelah tiga hari, ke dokter."]
+    ] },
+    { h:"Pola yang dipakai", p:["Menyebut durasi: <b>for + lama</b> (for three days) atau <b>since + titik waktu</b> (since Monday).","Menanyakan izin: <b>Can I ...?</b> Menanyakan keamanan: <b>Is it safe to ...?</b>"],
+      ex:[["I have had a headache since Monday.","Saya sakit kepala sejak Senin."],["Is it safe to take this with coffee?","Aman diminum dengan kopi?"],["Take one tablet after meals.","Minum satu tablet setelah makan."]],
+      tip:"Untuk obat, kata kerja yang biasa dipakai adalah <b>take</b>, bukan <b>drink</b>." }
+  ],
+  exercises:[
+    { type:"mcq", q:"Berapa lama sakit tenggorokannya?", options:["tiga jam","tiga hari","tiga minggu","tiga bulan"], answer:1, explain:"'for three days'." },
+    { type:"mcq", q:"Apa alergi orang itu?", options:["kacang","debu","penisilin","susu"], answer:2, explain:"'I am allergic to penicillin'." },
+    { type:"mcq", q:"Berapa sering obat diminum?", options:["tiap dua jam","tiap empat jam","tiap enam jam","sekali sehari"], answer:1, explain:"'one every four hours'." },
+    { type:"blank", q:"Lengkapi: 'Take one tablet ___ meals.' (setelah)", answer:"after", explain:"After meals = setelah makan." },
+    { type:"blank", q:"Lengkapi: 'I have had a cough ___ Monday.'", answer:"since", explain:"Since + titik waktu." },
+    { type:"listen", audio:"I am allergic to penicillin.", options:["I am allergic to penicillin.","I am allergic to peanuts.","I am allergic to pollution.","I am allergic to pollen."], answer:0, explain:"Alergi penisilin." }
+  ] },
+
+{ id:"b1-19", level:"B1", n:19, title:"Dialog: mengeluh soal parkir ke tetangga", minutes:18,
+  goal:"Menyampaikan keluhan dengan tegas tapi tetap sopan, lalu mencari solusi.",
+  sections:[
+    { h:"Percakapan", dlg:[
+      ["You","Hi, sorry to bother you. Do you have a minute?","Hai, maaf mengganggu. Ada waktu sebentar?"],
+      ["Neighbor","Sure, what's up?","Boleh, ada apa?"],
+      ["You","I noticed your car has been blocking my gate for two days.","Saya lihat mobil Anda menutup gerbang saya dua hari."],
+      ["Neighbor","Oh, I'm sorry. I didn't realise it was in the way.","Oh, maaf. Saya tidak sadar itu menghalangi."],
+      ["You","It's fine, but I couldn't get my motorbike out this morning.","Tidak apa-apa, tapi pagi ini saya tidak bisa keluar."],
+      ["Neighbor","That's my fault. The visitor parking was full.","Itu salah saya. Parkir tamu penuh."],
+      ["You","I understand. Could you move it before seven tomorrow?","Saya paham. Bisa dipindah sebelum jam tujuh besok?"],
+      ["Neighbor","Of course. I'll park on the street instead.","Tentu. Saya parkir di jalan saja."],
+      ["You","Thanks, I appreciate that.","Terima kasih, saya hargai itu."]
+    ] },
+    { h:"Bahasa untuk mengeluh", p:["Mulai dengan pelunak: <b>Sorry to bother you</b>, <b>I don't want to make a fuss, but ...</b>","Sebutkan fakta, bukan tuduhan: <b>I noticed ...</b>, <b>It seems that ...</b> Bukan 'You always block my gate'."],
+      ex:[["Sorry to bother you, but there is a problem with the noise.","Maaf mengganggu, tapi ada masalah dengan kebisingan."],["I noticed the bin has not been collected.","Saya lihat sampahnya belum diambil."],["Would you mind moving it a little?","Bisa dipindah sedikit?"]],
+      tip:"<b>Would you mind + -ing</b> adalah permintaan paling halus: Would you mind closing the window?" }
+  ],
+  exercises:[
+    { type:"mcq", q:"Apa masalahnya?", options:["Mobil tetangga menutup gerbang.","Sampah tidak diambil.","Anjing menggonggong.","Lampu rusak."], answer:0, explain:"'blocking my gate'." },
+    { type:"mcq", q:"Kalimat mana yang paling sopan untuk meminta?", options:["Move your car now.","You must move it.","Would you mind moving it?","Why is your car there?"], answer:2, explain:"Would you mind + -ing = paling halus." },
+    { type:"blank", q:"Lengkapi: 'Sorry to ___ you, but there is a problem.'", answer:"bother", explain:"Sorry to bother you." },
+    { type:"blank", q:"Lengkapi: 'I ___ (notice) your car has been there for two days.'", answer:"noticed", explain:"Kejadian lampau: noticed." },
+    { type:"mcq", q:"'I couldn't get my motorbike out' artinya...", options:["Saya tidak bisa mengeluarkan motor.","Saya tidak punya motor.","Motor saya rusak.","Saya menjual motor."], answer:0, explain:"Get out = mengeluarkan." },
+    { type:"listen", audio:"Could you move it before seven tomorrow?", options:["Could you move it before seven tomorrow?","Could you move it before eleven tomorrow?","Would you move it after seven tomorrow?","Could you move it before seven today?"], answer:0, explain:"Sebelum jam tujuh besok." }
+  ] },
+
+{ id:"b2-18", level:"B2", n:18, title:"Dialog: negosiasi harga sewa", minutes:20,
+  goal:"Bernegosiasi dengan sopan: mengajukan tawaran, memberi alasan, dan menutup kesepakatan.",
+  sections:[
+    { h:"Percakapan", dlg:[
+      ["Agent","The monthly rent is seven million, excluding utilities.","Sewa bulanannya tujuh juta, di luar utilitas."],
+      ["You","That is above my budget. What does the price include?","Itu di atas anggaran saya. Harga itu termasuk apa?"],
+      ["Agent","It includes the furniture and one parking space.","Termasuk perabot dan satu tempat parkir."],
+      ["You","I see. Would you consider six million if I sign for a year?","Begini. Bisa dipertimbangkan enam juta kalau saya kontrak setahun?"],
+      ["Agent","A one-year contract does help. Let me check with the owner.","Kontrak setahun memang membantu. Saya cek dulu ke pemilik."],
+      ["You","Thank you. I can also pay three months in advance.","Terima kasih. Saya juga bisa bayar tiga bulan di muka."],
+      ["Agent","In that case, I think six point five is possible.","Kalau begitu, saya rasa enam setengah bisa."],
+      ["You","Six point five with the parking included, and we have a deal.","Enam setengah termasuk parkir, dan kita sepakat."],
+      ["Agent","Agreed. I'll prepare the draft this afternoon.","Sepakat. Saya siapkan draftnya sore ini."]
+    ] },
+    { h:"Bahasa negosiasi", p:["Ajukan tawaran dengan syarat: <b>Would you consider ... if ...?</b> Ini membuka ruang tanpa terkesan menekan.","Sebutkan apa yang kamu bawa ke meja: kontrak lebih panjang, pembayaran di muka, penyewa yang tenang.","Tutup dengan syarat jelas: <b>... and we have a deal.</b>"],
+      ex:[["Would you consider a lower price if we pay upfront?","Bisa dipertimbangkan harga lebih rendah kalau bayar di muka?"],["That works for me, provided the repairs are finished first.","Itu cocok, asalkan perbaikannya selesai dulu."],["I'm afraid that's slightly beyond my budget.","Sepertinya itu sedikit di luar anggaran saya."]],
+      tip:"'Slightly' dan 'a bit' melembutkan penolakan. 'That's too expensive' terasa kasar dalam negosiasi formal." }
+  ],
+  exercises:[
+    { type:"mcq", q:"Apa yang ditawarkan penyewa untuk mendapat harga lebih rendah?", options:["membayar bulanan","kontrak setahun dan bayar tiga bulan di muka","membawa perabot sendiri","mengurangi parkir"], answer:1, explain:"'if I sign for a year' + 'pay three months in advance'." },
+    { type:"mcq", q:"Harga akhir yang disepakati?", options:["tujuh juta","enam juta","enam setengah juta","lima juta"], answer:2, explain:"'six point five is possible'." },
+    { type:"mcq", q:"Frasa mana yang paling sopan untuk menolak harga?", options:["Too expensive.","No way.","I'm afraid that's slightly beyond my budget.","You are cheating me."], answer:2, explain:"Hedging + slightly = sopan." },
+    { type:"blank", q:"Lengkapi: 'Would you ___ six million if I sign for a year?'", answer:"consider", explain:"Would you consider ...? = menawarkan." },
+    { type:"blank", q:"Lengkapi: 'That works for me, ___ the repairs are finished first.' (asalkan)", answer:"provided", explain:"Provided (that) = asalkan." },
+    { type:"listen", audio:"The rent excludes utilities.", options:["The rent excludes utilities.","The rent includes utilities.","The rent excludes furniture.","The rent includes parking."], answer:0, explain:"Excludes = tidak termasuk." }
+  ] },
+
+{ id:"c1-16", level:"C1", n:16, title:"Dialog: rapat darurat proyek", minutes:22,
+  goal:"Menyampaikan masalah, mengajukan jalan keluar, dan menutup dengan keputusan.",
+  sections:[
+    { h:"Percakapan", dlg:[
+      ["Lead","Thanks for joining at short notice. Where are we with the migration?","Terima kasih sudah bergabung mendadak. Bagaimana migrasinya?"],
+      ["You","To be blunt, we are two weeks behind. The vendor's API changed without notice.","Terus terang, kita tertinggal dua minggu. API vendor berubah tanpa pemberitahuan."],
+      ["Lead","How much of the work is affected?","Berapa banyak pekerjaan yang terdampak?"],
+      ["You","Roughly a third. The rest is unaffected, but testing has stalled.","Sekitar sepertiga. Sisanya aman, tapi pengujian terhenti."],
+      ["Lead","What are our options?","Apa pilihannya?"],
+      ["You","Two. Either we hold the June launch and fix the integration properly, or we ship the unaffected modules now and phase the rest.","Dua. Entah menahan peluncuran Juni dan memperbaiki integrasi dengan benar, atau merilis modul yang aman sekarang lalu bertahap."],
+      ["Lead","Which would you recommend?","Mana yang kamu sarankan?"],
+      ["You","The second, provided we communicate the gap clearly to clients. Shipping nothing buys us risk, not time.","Yang kedua, asalkan kita komunikasikan celahnya jelas ke klien. Tidak merilis apa pun hanya membeli risiko, bukan waktu."],
+      ["Lead","Agreed. Draft the client note by Thursday; we'll decide Friday.","Sepakat. Susun catatan untuk klien sebelum Kamis; kita putuskan Jumat."]
+    ] },
+    { h:"Bahasa rapat", p:["Menyampaikan masalah tanpa drama: <b>To be blunt</b>, <b>The short version is ...</b>, <b>Roughly a third</b> (perkiraan yang jujur).","Menawarkan pilihan: <b>Either we ... or we ...</b> Lalu rekomendasi dengan syarat: <b>..., provided ...</b>","Menutup: <b>Agreed</b>, <b>Let's go with that</b>, <b>I'll own that action.</b>"],
+      ex:[["To be blunt, the timeline is no longer realistic.","Terus terang, jadwalnya tidak lagi realistis."],["Either we cut scope or we move the date.","Entah kita potong cakupan atau geser tanggalnya."],["I'll own that action and report back Friday.","Saya yang pegang langkah itu dan lapor Jumat."]],
+      tip:"Hindari 'maybe' dan 'perhaps' berulang dalam rapat keputusan. Satu hedging cukup; setelah itu ambil posisi." }
+  ],
+  exercises:[
+    { type:"mcq", q:"Mengapa proyek tertinggal?", options:["tim kurang orang","API vendor berubah tanpa pemberitahuan","anggaran habis","klien membatalkan"], answer:1, explain:"'The vendor's API changed without notice'." },
+    { type:"mcq", q:"Berapa bagian pekerjaan yang terdampak?", options:["seperempat","sepertiga","setengah","seluruhnya"], answer:1, explain:"'Roughly a third'." },
+    { type:"mcq", q:"Apa rekomendasi yang diberikan?", options:["menunda semua sampai September","merilis modul yang aman lalu bertahap","membatalkan proyek","mengganti vendor"], answer:1, explain:"'ship the unaffected modules now and phase the rest'." },
+    { type:"mcq", q:"'Shipping nothing buys us risk, not time' berarti...", options:["Tidak merilis menghemat waktu.","Tidak merilis menambah risiko tanpa menghemat waktu.","Rilis cepat lebih berisiko.","Klien tidak butuh rilis."], answer:1, explain:"Membeli risiko, bukan waktu." },
+    { type:"blank", q:"Lengkapi: 'To be ___, we are two weeks behind.' (terus terang)", answer:"blunt", explain:"To be blunt = terus terang." },
+    { type:"blank", q:"Lengkapi: 'Either we hold the launch ___ we ship in phases.'", answer:"or", explain:"Either ... or ..." }
+  ] }
+]);
+
+</script>
+<script>
 /* Latihan dengar tambahan (sampai 2 per pelajaran), dibuat dari kalimat contoh pelajaran itu.
    Harus dimuat SETELAH semua data-lessons-*.js */
 (function () {
@@ -2091,7 +2250,16 @@ window.LESSONS = (window.LESSONS || []).concat([
       explain: "Nyatakan posisi, syarat, lalu batas atau risiko." },
     "c1-15": { q: "Dalam 80 kata: jelaskan perbedaan antara pengetahuan yang pindah dan yang hilang, lalu sebut implikasinya bagi program revitalisasi.", minWords: 80,
       model: "The text distinguishes between knowledge that moves into a dominant language and knowledge that is lost altogether. When speakers shift, plant names or navigation routes may survive as borrowings, even if their original system of distinctions disappears. When they do not, the knowledge may vanish with the last speaker. The distinction matters for revitalisation because it changes the goal: a programme might preserve a working vocabulary, reconstruct categories, or focus on intergenerational transmission. Treating every loss as total would misdirect resources toward documentation rather than living use.",
-      explain: "Buat pembedaan konseptual, lalu tarik implikasi praktis." }
+      explain: "Buat pembedaan konseptual, lalu tarik implikasi praktis." },
+    "a1-22": { q: "Tulis dialog pendek di kafe: kamu memesan dua barang dan menanyakan harganya.", minWords: 20,
+      model: "You: Can I have an iced tea, please? Barista: Sure. Anything else? You: Yes, one banana cake. How much is it? Barista: Thirty-five thousand. You: Here you are.",
+      explain: "Pakai Can I have ...? dan How much is it?" },
+    "b1-19": { q: "Tulis pesan sopan ke tetangga soal mobil yang menghalangi gerbang, lalu usulkan solusi.", minWords: 40,
+      model: "Hi, sorry to bother you. I noticed your car has been parked in front of my gate for two days. I could not get my motorbike out this morning. I understand the visitor parking is often full, but would you mind moving it before seven tomorrow? Thanks, I really appreciate it.",
+      explain: "Pelunak → fakta → permintaan → terima kasih." },
+    "c1-16": { q: "Tulis 80 kata ringkasan rapat: masalah, dua pilihan, rekomendasi, dan langkah berikutnya.", minWords: 80,
+      model: "The migration is two weeks behind because the vendor changed its API without notice, which stalled testing on roughly a third of the work. Two options were discussed: holding the June launch to fix the integration properly, or shipping the unaffected modules now and phasing the rest. I recommended the second, provided the gap is communicated clearly to clients, since shipping nothing buys risk rather than time. The lead agreed to decide on Friday, and I will draft the client note by Thursday.",
+      explain: "Gunakan kalimat pasif dan provided untuk syarat." }
   };
 
   (window.LESSONS || []).forEach(l => {
@@ -3220,7 +3388,7 @@ const dkey = (d = new Date()) => d.getFullYear() + '-' + pad2(d.getMonth() + 1) 
 const KEY = 'el_state_v2';
 const DEFAULT = {
   completed: {}, srs: {}, daily: {}, scores: {},
-  streak: { count: 0, last: '' },
+  streak: { count: 0, last: '' }, mistakes: {},
   settings: { rate: 0.8, voice: '', dailyNew: 10, dailyReview: 20, autoSpeak: true }
 };
 let S = (function load() {
@@ -3378,6 +3546,16 @@ function scrHome() {
       <div class="small mut" style="margin-top:4px">Terus ulangi kosakata supaya tidak lupa.</div>
     </div>`}
 
+  ${(function () {
+    const n = mistakePool().length;
+    if (!n) return '';
+    return `<button class="card tight" data-act="go" data-href="#/mistakes" style="width:100%;text-align:left;color:inherit;border-color:#6d3030;background:#20161a">
+      <div class="row between"><div>
+        <div class="tiny" style="color:#f6a6a6;letter-spacing:.08em;text-transform:uppercase;font-weight:700">Ulangi kesalahan</div>
+        <div class="small mut" style="margin-top:2px">${n} soal yang pernah salah</div>
+      </div><div class="mut">›</div></div></button>`;
+  })()}
+
   <div class="grid3" style="margin-top:4px">
     <button class="card tight" data-act="go" data-href="#/vocab" style="text-align:center;color:inherit;margin:0">
       <div style="font-size:1.4rem">▦</div><div class="small" style="font-weight:600">Kosakata</div></button>
@@ -3442,6 +3620,11 @@ function scrLesson(id) {
     if (sec.ex) h += sec.ex.map(e =>
       `<div class="ex"><div class="row between"><span><span class="en">${e[0]}</span><br><span class="tr">${e[1]}</span></span>
         <button class="speak" data-act="say" data-t="${esc(e[0])}">🔊</button></div></div>`).join('');
+    if (sec.dlg) h += sec.dlg.map(d => `<div class="dlg ${d[0] === 'You' ? 'me' : ''}">
+      <div class="who">${esc(d[0])}</div>
+      <div class="bubble"><span class="en">${esc(d[1])}</span><br><span class="tr">${esc(d[2])}</span></div>
+      <button class="speak" data-act="say" data-t="${esc(d[1])}">🔊</button>
+    </div>`).join('');
     if (sec.table) h += `<table><thead><tr>${sec.table.head.map(x => `<th>${x}</th>`).join('')}</tr></thead>
       <tbody>${sec.table.rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
     if (sec.tip) h += `<div class="tip">💡 ${sec.tip}</div>`;
@@ -3471,7 +3654,8 @@ let Q = null;
 function startQuiz(lessonId) {
   const l = lessonById(lessonId);
   if (!l || !l.exercises || !l.exercises.length) return false;
-  Q = { list: l.exercises.slice(), i: 0, correct: 0, answered: false, lid: lessonId, sel: null, mode: 'lesson' };
+  const list = l.exercises.map((e, idx) => ({ ...e, _lid: l.id, _idx: idx, _key: l.id + ':' + idx }));
+  Q = { list, i: 0, correct: 0, answered: false, lid: lessonId, sel: null, mode: 'lesson' };
   return true;
 }
 function renderQuestion() {
@@ -3572,6 +3756,10 @@ function scrVocab() {
   if (V) return runVocab();
   const due = dueCards().length, nw = unseen().length;
   const learned = Object.keys(S.srs).length;
+  const q = (VQ_Q || '').toLowerCase().trim();
+  const lv = VQ_LV || 'semua';
+  const shown = VOCAB.filter(w => (lv === 'semua' || w.level === lv) &&
+    (!q || w.en.toLowerCase().includes(q) || w.id.toLowerCase().includes(q)));
   return `
   <h1 style="margin-bottom:2px">Kosakata</h1>
   <div class="small mut" style="margin-bottom:14px">${VOCAB.length} kata · ${learned} sudah dipelajari</div>
@@ -3585,7 +3773,17 @@ function scrVocab() {
     <button class="btn ghost" style="margin-top:9px" data-act="go" data-href="#/vocabquiz">Kuis pilihan ganda</button>
   </div>
   <h2>Daftar kata</h2>
-  ${LEVELS.map(L => {
+  <input type="text" id="vq" value="${esc(VQ_Q || '')}" placeholder="Cari kata (Inggris atau Indonesia)..." autocomplete="off" style="margin-bottom:10px">
+  <div class="row" style="gap:6px;flex-wrap:wrap;margin-bottom:12px">
+    ${['semua', ...LEVELS.map(L => L.id)].map(x => `<button class="btn ghost sm ${lv === x ? 'on' : ''}" data-act="vfilter" data-lv="${x}" style="width:auto;padding:6px 12px;font-size:.8rem">${x}</button>`).join('')}
+    <span class="pill grey">${shown.length} kata</span>
+  </div>
+  ${(q || lv !== 'semua') ? (shown.length ? `<div class="card tight">${shown.map(w => `<div class="row between" style="padding:7px 0;border-bottom:1px solid #232835">
+      <div class="grow"><span class="en" style="font-size:.94rem">${esc(w.en)}</span>
+        <span class="tr"> — ${esc(w.id)}</span><div class="tiny mut">${esc(w.ex || '')}</div></div>
+      <button class="speak" data-act="say" data-t="${esc(w.en)}" style="width:32px;height:32px;flex:0 0 32px;font-size:.85rem">🔊</button>
+    </div>`).join('')}</div>` : `<div class="card"><div class="small mut">Tidak ada kata yang cocok. Coba kata lain.</div></div>`) : ''}
+  ${(!q && lv === 'semua') ? LEVELS.map(L => {
     const words = VOCAB.filter(w => w.level === L.id);
     if (!words.length) return '';
     return `<div class="card tight">
@@ -3598,7 +3796,7 @@ function scrVocab() {
         <button class="speak" data-act="say" data-t="${esc(w.en)}" style="width:32px;height:32px;flex:0 0 32px;font-size:.85rem">🔊</button>
       </div>`).join('')}
     </div>`;
-  }).join('')}`;
+  }).join('') : ''}`;
 }
 
 function runVocab() {
@@ -3683,12 +3881,51 @@ function scrVocabQuiz() {
     <div id="fb"></div></div>`;
 }
 
+/* ---------- ulangi kesalahan ---------- */
+function mistakePool() {
+  const out = [];
+  const m = S.mistakes || {};
+  Object.keys(m).forEach(k => {
+    const l = lessonById(m[k].lid);
+    if (!l || !l.exercises || !l.exercises[m[k].i]) return;
+    const e = l.exercises[m[k].i];
+    out.push({ ...e, _lid: l.id, _idx: m[k].i, _key: k });
+  });
+  return out;
+}
+function scrMistakes() {
+  if (!Q || Q.mode !== 'mistakes') {
+    const pool = mistakePool();
+    if (!pool.length) {
+      return `<div class="center fade" style="padding-top:30px">
+        <div class="big">Belum ada kesalahan tercatat</div>
+        <div class="small mut" style="margin-top:6px">Soal yang kamu jawab salah akan muncul di sini untuk diulang.</div>
+        <button class="btn" style="margin-top:22px;width:auto" data-act="go" data-href="#/home">Kembali</button></div>`;
+    }
+    Q = { list: shuffle(pool.slice()).slice(0, 15), i: 0, correct: 0, answered: false, lid: null, mode: 'mistakes' };
+  }
+  if (Q.i >= Q.list.length) {
+    const pct = Math.round((Q.correct / Q.list.length) * 100);
+    const left = mistakePool().length;
+    Q = null;
+    return `<div class="center fade" style="padding-top:30px">
+      <div class="ring" style="--p:${pct};margin:0 auto 16px"><span>${pct}%</span></div>
+      <div class="big">Ulangan selesai</div>
+      <div class="small mut" style="margin-top:6px">Sisa kesalahan yang belum beres: ${left}</div>
+      <div class="btnrow" style="margin-top:22px">
+        <button class="btn ghost" data-act="go" data-href="#/home">Beranda</button>
+        <button class="btn" data-act="misagain">Ulangi lagi</button>
+      </div></div>`;
+  }
+  return `<div class="fade">${renderQuestion()}</div>`;
+}
+
 /* ---------- practice (mixed) ---------- */
 let P = null;
 function startPractice() {
   const done = LESSONS.filter(l => S.completed[l.id] || (l.exercises && l.exercises.length));
   const pool = [];
-  done.forEach(l => (l.exercises || []).forEach(e => pool.push({ ...e, _lid: l.id })));
+  done.forEach(l => (l.exercises || []).forEach((e, idx) => pool.push({ ...e, _lid: l.id, _idx: idx, _key: l.id + ':' + idx })));
   P = { list: shuffle(pool.slice()).slice(0, 10), i: 0, correct: 0 };
 }
 function scrPractice() {
@@ -3722,7 +3959,7 @@ function scrExam(levelId) {
   if (!L) return `<div class="card">Level tidak ditemukan.</div>`;
   if (!Q || Q.mode !== 'exam' || Q.lv !== levelId) {
     const pool = [];
-    lessonsOf(levelId).forEach(l => (l.exercises || []).forEach(e => pool.push({ ...e, _lid: l.id })));
+    lessonsOf(levelId).forEach(l => (l.exercises || []).forEach((e, idx) => pool.push({ ...e, _lid: l.id, _idx: idx, _key: l.id + ':' + idx })));
     if (!pool.length) return `<div class="card">Belum ada soal untuk ${levelId}.</div>`;
     Q = { list: shuffle(pool.slice()).slice(0, 15), i: 0, correct: 0, answered: false, lid: null, mode: 'exam', lv: levelId };
   }
@@ -3768,6 +4005,39 @@ function scrProgress() {
   <div class="card">
     <div class="row between"><div style="font-weight:700">🔥 Rentetan</div><div class="pill warn">${S.streak.count} hari</div></div>
     <div class="small mut" style="margin-top:6px">Total ${days} hari belajar tercatat.</div>
+  </div>
+  <div class="card">
+    <div class="row between"><div style="font-weight:700">5 minggu terakhir</div>
+      <div class="tiny mut">${days} hari aktif</div></div>
+    ${(function () {
+      const DOW = ['Sen','Sel','Rab','Kam','Jum','Sab','Min'];
+      const today = new Date();
+      const mondayOffset = (today.getDay() + 6) % 7;
+      const thisMonday = new Date(today.getTime() - mondayOffset * DAY);
+      const firstMonday = new Date(thisMonday.getTime() - 4 * 7 * DAY);
+      const dows = DOW.map(d => `<div class="dow">${d}</div>`).join('');
+      const weeks = [];
+      for (let w = 0; w < 5; w++) {
+        let col = '';
+        for (let d = 0; d < 7; d++) {
+          const dt = new Date(firstMonday.getTime() + (w * 7 + d) * DAY);
+          const k = dkey(dt);
+          const future = dt > today;
+          const rec = S.daily[k];
+          const n = rec ? (rec.total || 0) : 0;
+          const lvl = future ? 'f' : n === 0 ? 'l0' : n < 6 ? 'l1' : n < 15 ? 'l2' : 'l3';
+          col += `<div class="cell ${lvl}" title="${k}: ${future ? 'belum' : n + ' soal'}"></div>`;
+        }
+        weeks.push(`<div class="wk">${col}</div>`);
+      }
+      const MON = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+      const first = firstMonday;
+      const last = new Date(thisMonday.getTime() + 6 * DAY);
+      const fmt = d => d.getDate() + ' ' + MON[d.getMonth()];
+      return `<div class="heat"><div class="dows">${dows}</div>${weeks.join('')}</div>
+        <div class="tiny mut" style="margin-top:6px">${fmt(first)} – ${fmt(last)} ${last.getFullYear()}</div>
+        <div class="tiny mut" style="margin-top:8px">Tiap kotak = satu hari. Makin terang, makin banyak soal dikerjakan.</div>`;
+    })()}
   </div>
   <h2>Per level</h2>
   ${LEVELS.map(L => {
@@ -3978,8 +4248,9 @@ function micFor(id) {
    RENDER + EVENTS
    ============================================================ */
 const app = $('#app');
-const TAB_OF = { home: 'home', level: 'home', lesson: 'home', quiz: 'home', practice: 'home', vocab: 'vocab', vocabquiz: 'vocab', progress: 'progress', settings: 'settings', speak: 'home', test: 'home', ref: 'ref' };
+const TAB_OF = { home: 'home', level: 'home', lesson: 'home', quiz: 'home', practice: 'home', mistakes: 'home', vocab: 'vocab', vocabquiz: 'vocab', progress: 'progress', settings: 'settings', speak: 'home', test: 'home', ref: 'ref' };
 let REFQ = '';
+let VQ_Q = '', VQ_LV = 'semua';
 
 function render() {
   document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === TAB_OF[route.name]));
@@ -3995,6 +4266,7 @@ function render() {
   else if (route.name === 'speak') app.innerHTML = scrSpeak();
   else if (route.name === 'test') app.innerHTML = scrExam(route.arg);
   else if (route.name === 'ref') app.innerHTML = scrRef();
+  else if (route.name === 'mistakes') app.innerHTML = scrMistakes();
   else app.innerHTML = scrHome();
   bindInputs();
 }
@@ -4024,6 +4296,14 @@ function bindInputs() {
     });
     wr.addEventListener('keydown', e => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); checkWrite(); } });
   }
+  const vsq = $('#vq');
+  if (vsq) vsq.addEventListener('input', () => {
+    VQ_Q = vsq.value;
+    const pos = vsq.selectionStart;
+    render();
+    const again = $('#vq');
+    if (again) { again.focus({ preventScroll: true }); again.setSelectionRange(pos, pos); }
+  });
   const rq = $('#refq');
   if (rq) rq.addEventListener('input', () => {
     REFQ = rq.value;
@@ -4044,7 +4324,18 @@ function currentQ() { return Q ? Q.list[Q.i] : null; }
 function afterAnswer(ok, explain) {
   const fb = $('#fb');
   if (fb) fb.innerHTML = feedback(ok, explain);
-  if (Q) { if (ok) Q.correct++; if (Q.mode === 'practice' && P) P.correct = Q.correct; }
+  if (Q) {
+    if (ok) Q.correct++;
+    if (Q.mode === 'practice' && P) P.correct = Q.correct;
+    const q0 = Q.list[Q.i];
+    const key = q0 && q0._key;
+    if (key) {
+      S.mistakes = S.mistakes || {};
+      if (ok) delete S.mistakes[key];
+      else S.mistakes[key] = { lid: q0._lid, i: q0._idx, at: Date.now() };
+      save();
+    }
+  }
   const d = today(); d.total++; if (ok) d.correct++; save();
   setTimeout(() => {
     if (!Q) return;
@@ -4104,6 +4395,8 @@ document.body.addEventListener('click', e => {
   if (act === 'pick') { pickOption(+t.dataset.i); return; }
   if (act === 'check') { checkAns(); return; }
   if (act === 'checkwrite') { checkWrite(); return; }
+  if (act === 'vfilter') { VQ_LV = t.dataset.lv; render(); return; }
+  if (act === 'misagain') { Q = null; render(); return; }
   if (act === 'quit') { Q = null; location.hash = '#/home'; return; }
   if (act === 'again') { const lid = t.dataset.lid; startQuiz(lid); render(); return; }
 
