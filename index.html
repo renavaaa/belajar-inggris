@@ -39,7 +39,12 @@
    ============================================================ */
 :root{
   /* --- permukaan --- */
-  --bg:#0f1117; --card:#171a23; --card2:#1e222d; --card3:#2a3140;
+  --bg:#0f1117; --card:#1d2230; --card2:#252b3a; --card3:#2e3648;
+  /* --card lama #171a23 hanya 1.09:1 di atas --bg: permukaan kartu praktis tidak
+     ada, yang terlihat cuma garis lip gelap di bawahnya. Itu sebabnya hero
+     (yang punya gradien + bayangan lunak) terasa hidup sementara semua kartu
+     lain terasa datar dan menempel. Tangga sekarang: bg 1.0 → card 1.19 →
+     card2 1.33, dan --mut-2 tetap 4.59:1 di atas card baru (lolos AA). */
   --line:#2a2f3d; --line2:#3a4152; --track:#252a36; --track2:#2c3242;
   --card2-line:#333a4a;
   /* --- teks --- */
@@ -73,11 +78,19 @@
   --shadow-2:0 4px 16px rgba(0,0,0,.16);
   --shadow-3:0 14px 40px rgba(0,0,0,.38);
   --shadow-4:0 -8px 30px rgba(0,0,0,.35);
+  /* Bayangan kartu: lip padat (yang memberi kesan tombol fisik) + ambien lunak
+     yang memisahkan permukaan dari latar. Lip saja terbaca sebagai garis tepi;
+     ambien saja terlalu tipis di atas latar gelap. Dipakai bersama, kartu
+     melayang tanpa kehilangan karakter "bisa ditekan".
+     Rim light di --rim meniru cahaya atas pada kaca: garis 1px lebih terang di
+     tepi atas permukaan, hilang di tepi bawah. */
+  --rim:rgba(255,255,255,.055);
+  --card-elev:inset 0 1px 0 var(--rim), 0 2px 4px rgba(0,0,0,.24), 0 10px 24px -6px rgba(0,0,0,.42);
   --knob:#8d95a8;
   --heat-0:#232835; --heat-1:#1f5c47; --heat-2:#2f9a74; --heat-f:#242a36;
   --radius:16px;
   /* "lip" 3D khas Duolingo: bayangan padat di bawah tombol, hilang saat ditekan */
-  --lip-card:#0b0d13; --lip-btn:#1f6b4f; --lip-ghost:#0c0f16; --lip-good:#1f6b4f; --lip-bad:#7f2b2b;
+  --lip-btn:#1f6b4f; --lip-ghost:#0c0f16; --lip-good:#1f6b4f; --lip-bad:#7f2b2b;
   color-scheme:dark;
 }
 
@@ -112,9 +125,14 @@ html[data-theme="light"]{
   --shadow-2:0 4px 16px rgba(22,38,70,.07);
   --shadow-3:0 14px 40px rgba(22,38,70,.10);
   --shadow-4:0 -8px 30px rgba(22,38,70,.08);
+  /* Tema terang: rim light nyaris tak terlihat di atas putih, jadi elevasi
+     dibawa oleh bayangan bertingkat — kontak tipis di tepi bawah (kartu
+     menyentuh halaman) ditambah sebaran lebar yang lembut (kartu terangkat). */
+  --rim:rgba(255,255,255,.9);
+  --card-elev:inset 0 1px 0 var(--rim), 0 1px 2px rgba(22,38,70,.06), 0 8px 22px -8px rgba(22,38,70,.18);
   --knob:#ffffff;
   --heat-0:#e8ecf4; --heat-1:#a7e6cf; --heat-2:#4cc79a; --heat-f:#dbe2ee;
-  --lip-card:#c8d3e6; --lip-btn:#065f43; --lip-ghost:#c9d3e4; --lip-good:#065f43; --lip-bad:#a82520;
+  --lip-btn:#065f43; --lip-ghost:#c9d3e4; --lip-good:#065f43; --lip-bad:#a82520;
   color-scheme:light;
 }
 
@@ -240,7 +258,7 @@ button{font-family:inherit;font-size:1rem;cursor:pointer}
 .tab .badge.warn{background:var(--warn);color:var(--on-warn)}
 @keyframes badgePop{0%{transform:scale(0)}70%{transform:scale(1.18)}100%{transform:scale(1)}}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
-  padding:16px;margin:12px 0}
+  padding:16px;margin:12px 0;box-shadow:var(--card-elev)}
 .card.tight{padding:13px 14px}
 .row{display:flex;gap:10px;align-items:center}
 .between{justify-content:space-between}
@@ -293,9 +311,10 @@ button{font-family:inherit;font-size:1rem;cursor:pointer}
 .lvlcard .name b{color:var(--lc,var(--acc));font-weight:800;font-variant-numeric:tabular-nums}
 .lessonitem{display:flex;align-items:center;gap:12px;padding:13px 14px;background:var(--card);
   border:1px solid var(--line);border-radius:14px;margin:8px 0;color:inherit;text-align:left;width:100%;
-  box-shadow:0 3px 0 var(--lip-card);
+  box-shadow:var(--card-elev);
   transition:transform .1s cubic-bezier(.22,1,.36,1),box-shadow .1s ease,background .15s}
-.lessonitem:active{background:var(--card2);transform:translateY(3px);box-shadow:0 0 0 var(--lip-card)}
+.lessonitem:active{background:var(--card2);transform:translateY(2px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.04), 0 1px 2px rgba(0,0,0,.22)}
 .lessonitem.done{border-color:var(--good-line);background:var(--good-bg-soft)}
 .dot{width:22px;height:22px;border-radius:50%;border:2px solid var(--line2);flex:0 0 22px;
   display:flex;align-items:center;justify-content:center;font-size:.78rem;color:var(--on-acc);font-weight:800}
@@ -354,9 +373,10 @@ table.ref td:last-child{font-size:.84rem}
 .ex .en{letter-spacing:.01em}
 .choice{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);
   color:var(--txt);border-radius:12px;padding:13px 15px;margin:8px 0;font-size:1rem;line-height:1.4;
-  position:relative;box-shadow:0 3px 0 var(--lip-card);
+  position:relative;box-shadow:var(--card-elev);
   transition:transform .1s cubic-bezier(.22,1,.36,1),box-shadow .1s ease,background .15s,border-color .15s}
-.choice:active:not(.right):not(.wrong){transform:translateY(3px);box-shadow:0 0 0 var(--lip-card)}
+.choice:active:not(.right):not(.wrong){transform:translateY(2px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.04), 0 1px 2px rgba(0,0,0,.22)}
 /* Setelah dinilai, tombol kehilangan lip: dia "lepas" dari lantai, tanda sudah
    tidak bisa ditekan lagi. */
 .choice.right,.choice.wrong{box-shadow:none}
@@ -559,7 +579,7 @@ html[data-theme="light"] .hero .step .sh{color:#24564a;opacity:.92}
    Empat kartu statistik berukuran sama sebelumnya membuat keempatnya setara,
    padahal "berapa banyak kurikulum selesai" adalah pertanyaan utamanya. */
 .hero-metric{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
-  padding:16px;box-shadow:var(--shadow-1)}
+  padding:16px;box-shadow:var(--card-elev)}
 .hero-metric .hm-top{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
 .hero-metric .hm-l{font-size:.76rem;text-transform:uppercase;letter-spacing:.06em;
   color:var(--mut);font-weight:700}
@@ -584,9 +604,10 @@ html[data-theme="light"] .hero .step .sh{color:#24564a;opacity:.92}
 .actions{gap:8px}
 .act{background:var(--card);border:1px solid var(--line);border-radius:14px;
   padding:12px 8px 11px;display:flex;flex-direction:column;align-items:center;gap:3px;
-  color:var(--txt);box-shadow:0 3px 0 var(--lip-card);
+  color:var(--txt);box-shadow:var(--card-elev);
   transition:transform .12s cubic-bezier(.22,1,.36,1),box-shadow .12s,border-color .2s}
-.act:active{transform:translateY(3px);box-shadow:0 0 0 var(--lip-card)}
+.act:active{transform:translateY(2px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.04), 0 1px 2px rgba(0,0,0,.2)}
 .act .ai{width:24px;height:24px;display:grid;place-items:center;color:var(--acc);margin-bottom:1px}
 .act .ai svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.85;
   stroke-linecap:round;stroke-linejoin:round}
@@ -604,11 +625,10 @@ html[data-theme="light"] .hero .step .sh{color:#24564a;opacity:.92}
    kembali jadi sinyal. */
 .ring[data-zero="1"]{box-shadow:none;--acc:var(--track)}
 .ring[data-zero="1"]>span{color:var(--mut);font-weight:700}
-.card{box-shadow:var(--shadow-1)}
 .lvlcard{position:relative;overflow:hidden;
   display:flex;align-items:center;gap:12px;min-height:84px;
   transition:transform .12s cubic-bezier(.22,1,.36,1),border-color .2s,box-shadow .12s;
-  box-shadow:0 3px 0 var(--lip-card)}
+  box-shadow:var(--card-elev)}
 /* Strip aksen 4px di tepi kiri adalah pola dashboard admin: ia hanya menandai
    baris tabel dan tidak memberi mata tempat mendarat. Diganti chip huruf level
    yang berwarna penuh — bentuk persegi bersudut lembut yang langsung dikenali
@@ -641,7 +661,8 @@ html[data-theme="light"] .hero .step .sh{color:#24564a;opacity:.92}
   border-color:transparent;width:52px;height:52px;border-radius:15px;
   box-shadow:0 3px 0 color-mix(in srgb,var(--lc,var(--acc)) 45%,#000)}
 .lvlcard.cur .name{font-size:1.04rem;font-weight:800}
-.lvlcard:active{transform:translateY(3px);box-shadow:0 1px 0 var(--lip-card)}
+.lvlcard:active{transform:translateY(2px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.04), 0 1px 2px rgba(0,0,0,.24)}
 .lvlcard[data-lv=A1]{--lc:#6ee7b7}.lvlcard[data-lv=A2]{--lc:#60a5fa}.lvlcard[data-lv=B1]{--lc:#fbbf24}
 .lvlcard[data-lv=B2]{--lc:#fb923c}.lvlcard[data-lv=C1]{--lc:#c084fc}
 /* Tema terang: aksen jenuh (mint #10b981, kuning #fbbf24) tidak mencapai 4.5:1
@@ -662,7 +683,8 @@ html[data-theme="dark"] .lvlcard.cur .lvbadge{color:var(--on-acc)}
    dirancang. Sekarang ia memakai tata letak yang sama dengan kartu level dan
    tile: badge ikon berwarna, label, sublabel, chevron. */
 .reviewcard{display:flex;align-items:center;gap:12px;width:100%;text-align:left;
-  color:inherit;border-color:var(--bad-line);background:var(--bad-bg-soft)}
+  color:inherit;border-color:var(--bad-line);background:var(--bad-bg-soft);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.05), 0 2px 4px rgba(0,0,0,.22), 0 10px 24px -6px rgba(0,0,0,.4)}
 .warnbadge{flex:0 0 auto;width:40px;height:40px;border-radius:12px;
   display:grid;place-items:center;color:var(--bad-txt);
   background:color-mix(in srgb,var(--bad) 13%,transparent);
