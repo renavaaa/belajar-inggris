@@ -41,14 +41,26 @@
   /* --- permukaan --- */
   --bg:#0f1117; --card:#171a23; --card2:#1e222d; --card3:#2a3140;
   --line:#2a2f3d; --line2:#3a4152; --track:#252a36; --track2:#2c3242;
+  --card2-line:#333a4a;
   /* --- teks --- */
-  --txt:#e7e9ef; --txt-2:#dfe2ea; --txt-strong:#ffffff; --mut:#9aa2b5; --mut-2:#6b7285;
+  --txt:#e7e9ef; --txt-2:#dfe2ea; --txt-strong:#ffffff; --mut:#9aa2b5; --mut-2:#818aa0;
   /* --- aksen --- */
   --acc:#6ee7b7; --acc-d:#134e3a; --on-acc:#06251c; --acc-glow:rgba(110,231,183,.22);
   --warn:#fbbf24; --warn-bg:#3a2d0c;
   --bad:#f87171; --bad-bg:#3a1d1d; --bad-bg-soft:#20161a; --bad-line:#6d3030; --bad-txt:#f6a6a6;
   --good:#34d399; --good-bg:#12261f; --good-bg-soft:#131b18; --good-line:#1f6b4f; --good-txt:#cfe9dd;
+  --good-glow:rgba(52,211,153,.45);
   /* --- khusus --- */
+  --on-warn:#241a00; --tab-glow:#155540;
+  /* Material kaca. Alpha 0.88 dipilih bukan karena selera: pada 0.80 label tab
+     hanya mencapai 3.87:1 saat teks terang lewat di belakang bar. 0.88 memberi
+     5.00:1 di kondisi terburuk — masih terlihat sebagai kaca, tapi teksnya
+     tidak pernah bergantung pada apa yang kebetulan lewat. */
+  --glass-a:.88; --glass-tint:22,25,34;
+  --glass-bg:rgba(var(--glass-tint),var(--glass-a));
+  --glass-edge:rgba(255,255,255,.14);
+  --glass-edge-hi:rgba(255,255,255,.30);
+  --glass-spec:rgba(255,255,255,.10);
   --tabbar-bg:rgba(20,23,31,.96);
   --chip-bg:#242a36; --chip-txt:#e6f3ee; --chip-line:rgba(255,255,255,.1); --chip-solid:rgba(255,255,255,.08);
   --glow-a:radial-gradient(1100px 560px at 8% -12%,#1a2d3d 0%,transparent 60%);
@@ -56,7 +68,6 @@
   --hero-bg:linear-gradient(135deg,#124135 0%,#17202e 58%,#2b1f40 100%);
   --hero-line:#245a4e; --hero-sub:#b9d9cc;
   --flash-bg:linear-gradient(160deg,#1b2029,#161a22);
-  --next-bg:linear-gradient(135deg,#131b1a,#14202b);
   --toast-bg:#e7e9ef; --toast-txt:#111;
   --shadow-1:0 4px 18px rgba(0,0,0,.18);
   --shadow-2:0 4px 16px rgba(0,0,0,.16);
@@ -65,25 +76,37 @@
   --knob:#8d95a8;
   --heat-0:#232835; --heat-1:#1f5c47; --heat-2:#2f9a74; --heat-f:#242a36;
   --radius:16px;
+  /* "lip" 3D khas Duolingo: bayangan padat di bawah tombol, hilang saat ditekan */
+  --lip-card:#0b0d13; --lip-btn:#1f6b4f; --lip-ghost:#0c0f16; --lip-good:#1f6b4f; --lip-bad:#7f2b2b;
   color-scheme:dark;
 }
 
 html[data-theme="light"]{
-  --bg:#f4f6fb; --card:#ffffff; --card2:#f1f4fa; --card3:#e8edf6;
+  --bg:#f4f6fb; --card:#ffffff; --card2:#e4ecf7; --card3:#e8edf6;
   --line:#e2e7f1; --line2:#ccd4e3; --track:#e8ecf4; --track2:#dbe2ee;
-  --txt:#111726; --txt-2:#2b3245; --txt-strong:#000000; --mut:#4e5a70; --mut-2:#78839a;
+  --card2-line:#cfd9e8;
+  --txt:#111726; --txt-2:#2b3245; --txt-strong:#000000; --mut:#4e5a70; --mut-2:#66708a;
   --acc:#0a7d58; --acc-d:#d8f4ea; --on-acc:#ffffff; --acc-glow:rgba(10,125,88,.16);
   --warn:#8a5306; --warn-bg:#fbeec6;
   --bad:#c9352f; --bad-bg:#fdeceb; --bad-bg-soft:#fdf3f2; --bad-line:#f0b6b2; --bad-txt:#c9352f;
   --good:#047857; --good-bg:#e6faf1; --good-bg-soft:#effbf5; --good-line:#9fdcc4; --good-txt:#0b5c42;
+  --good-glow:rgba(4,120,87,.30);
   --tabbar-bg:rgba(255,255,255,.96);
+  /* Di tema terang --acc-d terlalu pucat untuk terlihat sebagai cahaya, jadi
+     indikator tab punya token sendiri yang lebih pekat; teks lencana kuning
+     juga harus putih (#241a00 di atas cokelat cuma 2,7:1 — gagal). */
+  --on-warn:#ffffff; --tab-glow:#b6e8d5;
+  --glass-a:.88; --glass-tint:255,255,255;
+  --glass-bg:rgba(var(--glass-tint),var(--glass-a));
+  --glass-edge:rgba(16,32,64,.13);
+  --glass-edge-hi:rgba(255,255,255,.85);
+  --glass-spec:rgba(255,255,255,.55);
   --chip-bg:#eaeef7; --chip-txt:#1b3d33; --chip-line:rgba(14,158,112,.22); --chip-solid:rgba(14,158,112,.10);
   --glow-a:radial-gradient(1100px 560px at 8% -12%,#d9f2e7 0%,transparent 62%);
   --glow-b:radial-gradient(900px 520px at 112% 2%,#e6e2fb 0%,transparent 58%);
   --hero-bg:linear-gradient(135deg,#d4f3e5 0%,#f5f9ff 55%,#eae5fc 100%);
   --hero-line:#bfe6d7; --hero-sub:#2f6b5b;
   --flash-bg:linear-gradient(160deg,#ffffff,#f3f7fd);
-  --next-bg:linear-gradient(135deg,#effbf5,#f2f7ff);
   --toast-bg:#111726; --toast-txt:#ffffff;
   --shadow-1:0 4px 18px rgba(22,38,70,.07);
   --shadow-2:0 4px 16px rgba(22,38,70,.07);
@@ -91,6 +114,7 @@ html[data-theme="light"]{
   --shadow-4:0 -8px 30px rgba(22,38,70,.08);
   --knob:#ffffff;
   --heat-0:#e8ecf4; --heat-1:#a7e6cf; --heat-2:#4cc79a; --heat-f:#dbe2ee;
+  --lip-card:#c8d3e6; --lip-btn:#065f43; --lip-ghost:#c9d3e4; --lip-good:#065f43; --lip-bad:#a82520;
   color-scheme:light;
 }
 
@@ -98,9 +122,18 @@ html[data-theme="light"]{
 html,body{margin:0;padding:0;background:var(--bg);color:var(--txt);
   font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   font-size:16px;line-height:1.55;-webkit-text-size-adjust:100%}
-body{padding-bottom:calc(72px + env(safe-area-inset-bottom));overflow-x:hidden;
+/* Ruang bawah harus memuat kaca mengambang: tinggi bar (~65px) + celah 8px
+   + bayangan ambient 34px, supaya konten terakhir tidak pernah tersembunyi
+   di bawah material. */
+body{padding-bottom:calc(104px + env(safe-area-inset-bottom));overflow-x:hidden;
   transition:background .22s ease,color .22s ease}
 #app{max-width:760px;margin:0 auto;padding:18px 16px 32px}
+/* Ritme vertikal satu skala: 8 / 16 / 26. Sebelumnya jarak antar blok di layar
+   Belajar berderet 26, 16, 22, 10, 26 px — semuanya angka yang berbeda, jadi
+   jarak terbaca sebagai kebetulan tata letak, bukan sistem. */
+.section-title{display:flex;align-items:baseline;justify-content:space-between;
+  gap:12px;margin:26px 0 10px}
+.section-title h2{margin:0;font-size:1.06rem;letter-spacing:-.012em}
 h1{font-size:1.55rem;margin:.2em 0 .35em;letter-spacing:-.02em}
 h2{font-size:1.2rem;margin:1.4em 0 .5em;letter-spacing:-.01em}
 h3{font-size:1rem;margin:1.1em 0 .35em}
@@ -110,13 +143,102 @@ li{margin:.28em 0}
 small{color:var(--mut)}
 a{color:var(--acc)}
 button{font-family:inherit;font-size:1rem;cursor:pointer}
-.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;
-  background:var(--tabbar-bg);backdrop-filter:blur(12px);border-top:1px solid var(--line);
-  padding-bottom:env(safe-area-inset-bottom);transition:background .22s ease}
-.tab{flex:1;background:none;border:0;color:var(--mut);padding:9px 2px 11px;
-  display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.7rem;font-weight:600}
-.tab .ico{font-size:1.15rem;line-height:1.1}
+/* ============================================================
+   BAR BAWAH — liquid glass
+   Kapsul kaca mengambang: blur besar + saturasi, tint pekat, tepi
+   yang menangkap cahaya, dan satu lapis spesular di bibir atas.
+   Tiga gagasan lamanya tetap: satu lampu yang berpindah, ikon satu
+   keluarga, dan bar yang mengalah saat kamu menggulir ke bawah.
+   ============================================================ */
+.tabbar{position:fixed;left:10px;right:10px;z-index:20;
+  bottom:calc(8px + env(safe-area-inset-bottom));
+  display:flex;align-items:stretch;
+  border-radius:26px;
+  background:var(--glass-bg);
+  backdrop-filter:blur(30px) saturate(180%);
+  -webkit-backdrop-filter:blur(30px) saturate(180%);
+  border:1px solid var(--glass-edge);
+  /* Bayangan tiga lapis: kontak tipis di bawah (menempel ke layar),
+     ambient lebar (kaca terangkat), dan cincin dalam terang di bibir atas
+     yang berperan sebagai pantulan cahaya pada ketebalan kaca. */
+  box-shadow:
+    0 1px 2px rgba(0,0,0,.28),
+    0 12px 34px rgba(0,0,0,.30),
+    inset 0 1px 0 var(--glass-edge-hi),
+    inset 0 -1px 0 rgba(0,0,0,.14);
+  transition:transform .32s cubic-bezier(.22,1,.36,1),background .22s ease;
+  will-change:transform;
+  isolation:isolate}
+/* Lapis spesular: gradien terang di sepertiga atas, memudar ke bawah.
+   Ini yang membuat kaca terbaca sebagai benda, bukan sekadar kotak
+   setengah transparan. pointer-events:none supaya tidak mencuri ketukan. */
+.tabbar::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:linear-gradient(180deg,var(--glass-spec) 0%,transparent 62%);
+  border-radius:inherit}
+/* Kalau blur tidak didukung, kaca tembus pandang akan membuat teks konten
+   di belakang bar bercampur dengan label tab. Di situ tint dinaikkan jadi
+   pekat penuh — kaca palsu lebih baik daripada teks yang tidak terbaca. */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .tabbar{background:var(--card)}
+}
+/* Saat browser tidak bisa blur sama sekali (lama), tetap solid. */
+@media (prefers-reduced-transparency:reduce){
+  .tabbar{background:var(--card);backdrop-filter:none;-webkit-backdrop-filter:none}
+}
+/* Menyingkir saat membaca ke bawah, kembali saat naik. 60px ruang baca
+   yang tidak perlu dibayar terus-menerus. */
+.tabbar.hide{transform:translateY(calc(100% + 24px))}
+
+/* Cincin fokus tab digambar ke dalam: bar adalah kapsul dengan tepi
+   membulat, dan cincin 3px + offset 2px di tab terluar akan keluar dari
+   kapsul (terukur hanya 1px ruang). Offset negatif membuatnya tetap
+   terbaca sebagai fokus tanpa merusak siluet kaca. */
+.tab:focus-visible{outline-offset:-3px;border-radius:16px}
+
+/* Penanda tab aktif: bukan bentuk keras, tapi cahaya yang berpindah.
+   Alasan: lencana angka harus duduk di sudut ikon, dan setiap bentuk bertepi
+   akan terlihat "dipotong" oleh lencana itu. Cahaya tidak punya tepi, jadi
+   tidak ada siluet yang bisa rusak — dan mata tetap mengikuti benda bergerak.
+   Di atas kaca, cahaya ini diberi tepi lembut supaya terbaca sebagai
+   pantulan di dalam material, bukan tempelan. */
+.tabrail{position:absolute;top:6px;left:0;height:34px;width:44px;z-index:0;
+  background:radial-gradient(closest-side,var(--tab-glow) 0%,transparent 74%);
+  transition:transform .38s cubic-bezier(.34,1.3,.5,1),opacity .25s ease;
+  pointer-events:none;will-change:transform}
+
+.tab{position:relative;flex:1;background:none;border:0;color:var(--mut);
+  padding:10px 2px 11px;display:flex;flex-direction:column;align-items:center;gap:3px;
+  font-size:.68rem;font-weight:650;letter-spacing:.01em;
+  transition:color .2s ease}
+.tab .ico{position:relative;z-index:1;width:26px;height:26px;display:grid;place-items:center;
+  transition:transform .26s cubic-bezier(.34,1.4,.5,1)}
+.tab .ico svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;
+  stroke-linecap:round;stroke-linejoin:round;transition:stroke-width .2s ease}
+.tab .lbl{position:relative;z-index:1;transition:opacity .2s ease,transform .2s ease}
 .tab.active{color:var(--acc)}
+/* Ikon aktif naik sedikit dan lebih tebal — dua sinyal, keduanya terbaca
+   sebelum warna. */
+.tab.active .ico{transform:translateY(-1px) scale(1.06)}
+.tab.active .ico svg{stroke-width:2.15}
+.tab.active .lbl{font-weight:750}
+.tab:active .ico{transform:scale(.88)}
+.tab:active{color:var(--txt)}
+
+/* Lencana: hanya muncul kalau memang ada urusan, jadi artinya tidak kabur.
+   Duduk di sudut kanan-atas ikon dengan cincin selebar latar bar, sehingga
+   ia tidak menempel pada ikon dan tidak menambah bobot di tengah tab. */
+.tab .badge{position:absolute;z-index:2;top:-3px;right:-8px;min-width:15px;height:15px;
+  border-radius:99px;background:var(--acc);color:var(--on-acc);
+  font-size:.575rem;font-weight:800;font-style:normal;line-height:15px;
+  padding:0 3.5px;text-align:center;display:none;
+  box-shadow:0 0 0 2px var(--tabbar-bg);
+  animation:badgePop .3s cubic-bezier(.34,1.6,.5,1)}
+.tab .badge.on{display:block}
+/* Kuning dipakai khusus untuk hal yang perlu perhatian (soal yang pernah salah,
+   rentetan), jadi ia tidak bersaing dengan hijau: hijau = di mana kamu,
+   kuning = apa yang menunggumu. */
+.tab .badge.warn{background:var(--warn);color:var(--on-warn)}
+@keyframes badgePop{0%{transform:scale(0)}70%{transform:scale(1.18)}100%{transform:scale(1)}}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
   padding:16px;margin:12px 0}
 .card.tight{padding:13px 14px}
@@ -128,16 +250,32 @@ button{font-family:inherit;font-size:1rem;cursor:pointer}
 .tiny{font-size:.75rem}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;
   background:var(--acc);color:var(--on-acc);border:0;border-radius:12px;padding:13px 18px;
-  font-weight:700;width:100%;transition:transform .06s ease,opacity .15s}
-.btn:active{transform:scale(.985)}
-.btn.ghost{background:var(--card2);color:var(--txt);border:1px solid var(--line)}
+  font-weight:700;width:100%;position:relative;
+  box-shadow:0 4px 0 var(--lip-btn);
+  transition:transform .1s cubic-bezier(.22,1,.36,1),box-shadow .1s ease,opacity .15s}
+/* Saat ditekan tombol turun tepat setebal lip-nya, dan lip menghilang — jadi
+   terasa seperti tombol fisik yang benar-benar tenggelam (pola Duolingo). */
+.btn:active{transform:translateY(4px);box-shadow:0 0 0 var(--lip-btn)}
+.btn:disabled:active{transform:none;box-shadow:0 4px 0 var(--lip-btn)}
+.btn.ghost{background:var(--card2);color:var(--txt);border:1px solid var(--line);
+  box-shadow:0 4px 0 var(--lip-ghost)}
+.btn.ghost:active{box-shadow:0 0 0 var(--lip-ghost)}
 .btn.ghost.on{border-color:var(--acc);color:var(--acc)}
 .btn.sm{padding:9px 13px;font-size:.9rem;width:auto;border-radius:10px}
 .btn:disabled{opacity:.45}
 .btnrow{display:flex;gap:9px;margin-top:12px}
-.bar{height:7px;background:var(--track);border-radius:99px;overflow:hidden}
-.bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--good),var(--acc));border-radius:99px;
-  transition:width .3s ease}
+.bar{height:8px;background:var(--track);border-radius:99px;overflow:hidden;
+  box-shadow:inset 0 1px 2px rgba(0,0,0,.18)}
+/* Bar progres di daftar level hanya 8px dan isinya nol di awal — dua garis abu
+   tipis yang tidak memberi tahu apa pun. Bar yang kosong diberi penanda skala
+   samar supaya tetap terbaca sebagai "belum diisi", bukan sebagai garis mati. */
+.lvlcard .bar{position:relative}
+.lvlcard .bar[data-empty="1"]>i{background:var(--line2)}
+/* Isi bar memakai clip-path (pola Duolingo) bukan width: tidak memicu reflow,
+   jadi gerakannya mulus walau di HP lambat. */
+.bar>i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--good),var(--acc));
+  border-radius:99px;clip-path:inset(0 calc(100% - var(--p,0%)) 0 0 round 99px);
+  transition:clip-path .45s cubic-bezier(.22,1,.36,1)}
 .pill{display:inline-block;padding:3px 9px;border-radius:99px;font-size:.72rem;font-weight:700;
   background:var(--acc-d);color:var(--acc);letter-spacing:.02em}
 .pill.grey{background:var(--chip-bg);color:var(--mut)}
@@ -147,9 +285,17 @@ button{font-family:inherit;font-size:1rem;cursor:pointer}
 .lvlcard:active{background:var(--card2)}
 .lvlcard .top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:8px}
 .lvlcard .name{font-weight:700}
+/* Kode level (A1/A2/B1…) adalah label yang paling sering dicari mata saat
+   memindai daftar, jadi ia memakai warna levelnya sendiri — bukan abu-abu yang
+   sama dengan deskripsi di bawahnya. Nilainya diukur terhadap kartu, bukan
+   terhadap halaman: tema terang #10b981 hanya 2.54:1 di atas putih (gagal),
+   jadi tiap aksen digelapkan sampai ≥4.5:1 pada kartu DAN pada chip tint-nya. */
+.lvlcard .name b{color:var(--lc,var(--acc));font-weight:800;font-variant-numeric:tabular-nums}
 .lessonitem{display:flex;align-items:center;gap:12px;padding:13px 14px;background:var(--card);
-  border:1px solid var(--line);border-radius:14px;margin:8px 0;color:inherit;text-align:left;width:100%}
-.lessonitem:active{background:var(--card2)}
+  border:1px solid var(--line);border-radius:14px;margin:8px 0;color:inherit;text-align:left;width:100%;
+  box-shadow:0 3px 0 var(--lip-card);
+  transition:transform .1s cubic-bezier(.22,1,.36,1),box-shadow .1s ease,background .15s}
+.lessonitem:active{background:var(--card2);transform:translateY(3px);box-shadow:0 0 0 var(--lip-card)}
 .lessonitem.done{border-color:var(--good-line);background:var(--good-bg-soft)}
 .dot{width:22px;height:22px;border-radius:50%;border:2px solid var(--line2);flex:0 0 22px;
   display:flex;align-items:center;justify-content:center;font-size:.78rem;color:var(--on-acc);font-weight:800}
@@ -160,6 +306,10 @@ button{font-family:inherit;font-size:1rem;cursor:pointer}
 .tr{color:var(--mut);font-size:.9rem}
 .speak{border:1px solid var(--line);background:var(--card2);color:var(--acc);border-radius:10px;
   width:38px;height:38px;flex:0 0 38px;font-size:1rem;display:inline-flex;align-items:center;justify-content:center}
+/* Tombol speaker di dalam kartu .ex:dulu latarnya --card2, sama persis dengan
+   latar kartunya, jadi tombolnya lenyap dan hanya ikonnya yang tampak
+   mengambang. Sekarang tombol memakai permukaan yang berbeda dari kartu. */
+.ex .speak{background:var(--card);border-color:var(--card2-line,var(--line))}
 .speak:active{background:var(--card3)}
 table{width:100%;border-collapse:collapse;margin:12px 0;font-size:.9rem;table-layout:fixed}
 th,td{text-align:left;padding:8px 9px;border-bottom:1px solid var(--line);vertical-align:top;
@@ -179,14 +329,37 @@ html[data-theme="light"] table.ref tbody tr:nth-child(even){background:rgba(16,3
 table.ref th{position:sticky;top:0;z-index:2;background:var(--card);
   box-shadow:0 1px 0 var(--line)}
 table.ref td:last-child{font-size:.84rem}
-.tip{background:var(--good-bg);border-left:3px solid var(--good);border-radius:0 10px 10px 0;
+.tip{background:var(--good-bg);border-left:3px solid var(--good);border-radius:10px;
   padding:11px 13px;margin:12px 0;font-size:.92rem;color:var(--good-txt)}
-.warn-box{background:var(--warn-bg);border-left:3px solid var(--warn);border-radius:0 10px 10px 0;
+/* Ikon dalam kotak tip/warn: sejajar baris pertama teks, bukan baseline
+   glyph emoji yang ukurannya beda-beda antar font sistem. */
+.tip .ico-svg,.warn-box .ico-svg{width:15px;height:15px;vertical-align:-2px;
+  margin-right:6px;flex:none;stroke-width:2}
+.warn-box{background:var(--warn-bg);border-left:3px solid var(--warn);border-radius:10px;
   padding:11px 13px;margin:12px 0;font-size:.92rem;color:var(--warn)}
-.ex{background:var(--card2);border-radius:10px;padding:10px 12px;margin:8px 0;font-size:.94rem}
+/* Contoh frasa (mis. pasangan huruf/ejaan, kalimat + artinya).
+   Wadahnya harus TERLIHAT. Versi sebelumnya memakai --card2 yang di tema
+   terang hanya 1.02:1 terhadap latar halaman (#f1f4fa di atas #f4f6fb),
+   jadi kata-katanya tampak mengambang tanpa kotak dan terbaca sebagai
+   sambungan paragraf di atasnya. Tema gelap lolos (1.19:1) — itu sebabnya
+   cacat ini hanya muncul di tampilan terang. Sekarang wadahnya punya
+   latar yang lebih dalam DAN garis tepi, jadi batas kartu terbaca tanpa
+   bergantung pada selisih warna latar. */
+.ex{background:var(--card2);border:1px solid var(--card2-line,var(--line));border-radius:10px;
+  padding:10px 12px;margin:8px 0;font-size:.94rem}
 .ex b{color:var(--txt-strong)}
+/* Huruf yang dieja dibaca sebagai satu kesatuan bunyi, bukan rangkaian kata:
+   jarak antarhuruf sedikit dilebarkan supaya "A, B, C, D, E" tidak terbaca
+   seperti lima kata acak. */
+.ex .en{letter-spacing:.01em}
 .choice{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);
-  color:var(--txt);border-radius:12px;padding:13px 15px;margin:8px 0;font-size:1rem;line-height:1.4}
+  color:var(--txt);border-radius:12px;padding:13px 15px;margin:8px 0;font-size:1rem;line-height:1.4;
+  position:relative;box-shadow:0 3px 0 var(--lip-card);
+  transition:transform .1s cubic-bezier(.22,1,.36,1),box-shadow .1s ease,background .15s,border-color .15s}
+.choice:active:not(.right):not(.wrong){transform:translateY(3px);box-shadow:0 0 0 var(--lip-card)}
+/* Setelah dinilai, tombol kehilangan lip: dia "lepas" dari lantai, tanda sudah
+   tidak bisa ditekan lagi. */
+.choice.right,.choice.wrong{box-shadow:none}
 .choice:active{background:var(--card2)}
 .choice.sel{border-color:var(--acc);background:var(--acc-d)}
 .choice.right{border-color:var(--good);background:var(--good-bg)}
@@ -196,6 +369,25 @@ input[type=text],input[type=number],select{width:100%;background:var(--card2);co
   border:1px solid var(--line);border-radius:12px;padding:13px 14px;font-size:1rem;font-family:inherit}
 input[type=text]:focus,select:focus{outline:0;border-color:var(--acc)}
 input[type=text]{-webkit-appearance:none}
+
+/* Slider kecepatan: kontrol bawaan Chrome hanya 16px tinggi, di bawah
+   ambang WCAG 2.5.8 (24×24). Tinggi trek dinaikkan lewat padding
+   transparan — jempol tetap terlihat sama, area geser/tap jadi 44px. */
+input[type=range]{
+  -webkit-appearance:none;appearance:none;background:transparent;
+  height:44px;margin:0;cursor:pointer;touch-action:pan-y;
+}
+input[type=range]::-webkit-slider-runnable-track{
+  height:6px;border-radius:99px;background:var(--track2);border:1px solid var(--line);
+}
+input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;appearance:none;width:24px;height:24px;border-radius:50%;
+  background:var(--acc);border:2px solid var(--bg);margin-top:-10px;
+  box-shadow:0 1px 4px rgba(0,0,0,.35);
+}
+input[type=range]::-moz-range-track{height:6px;border-radius:99px;background:var(--track2)}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border:2px solid var(--bg);border-radius:50%;background:var(--acc)}
+input[type=range]:focus-visible{outline:3px solid var(--acc);outline-offset:4px;border-radius:8px}
 .center{text-align:center}
 .big{font-size:1.9rem;font-weight:800;letter-spacing:-.02em}
 .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px;text-align:center}
@@ -214,19 +406,95 @@ input[type=text]{-webkit-appearance:none}
   width:38px;height:38px;flex:0 0 38px;font-size:1.05rem}
 .divider{height:1px;background:var(--line);margin:16px 0}
 .scoreline{display:flex;justify-content:space-between;font-size:.85rem;color:var(--mut);margin-bottom:9px}
-.footer-note{color:var(--mut-2);font-size:.72rem;text-align:center;margin-top:26px;line-height:1.6}
-.switch{width:50px;height:29px;border-radius:99px;background:var(--track2);border:1px solid var(--line);
-  position:relative;flex:0 0 50px;transition:background .18s}
+.footer-note{color:var(--mut-2);font-size:.75rem;text-align:center;margin-top:26px;line-height:1.6}
+
+/* ============================================================
+   AKSESIBILITAS — tambahan hasil audit
+   ============================================================ */
+
+/* 1. Cincin fokus keyboard.
+   Sebelumnya nol aturan :focus-visible di seluruh stylesheet, dan
+   `outline:0` di input menghapus satu-satunya penanda. Pengguna keyboard
+   (dan switch access di Android) kehilangan posisi sama sekali.
+   `:focus-visible` saja — supaya sentuhan tidak memunculkan cincin. */
+:where(button,a,input,select,textarea,[data-act],[tabindex]):focus-visible{
+  outline:3px solid var(--acc);
+  outline-offset:2px;
+  border-radius:10px;
+}
+/* Di atas latar hero yang gelap-pekat, aksen hijau tipis bisa tenggelam. */
+.hero :where(button,a,[data-act]):focus-visible{outline-color:#ffffff;outline-offset:3px}
+/* Jangan pernah biarkan cincin terpotong container ber-hidden. */
+.lvlcard:focus-visible,.lessonitem:focus-visible,.act:focus-visible{outline-offset:-3px}
+
+/* 2. Target sentuh minimum 44px.
+   Audit: chip filter level 31px, tombol speaker rujukan 30px, tombol
+   kembali 38px, dan sebagian .btn.sm 31–40px. Visual boleh tetap kecil,
+   area ketuknya yang diperbesar lewat pseudo-element — tanpa mengubah
+   tata letak sama sekali. */
+.btn.sm,.back,.speak,.seg button,.tab{position:relative}
+.back::after,.btn.sm::after,.seg button::after{
+  content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:100%;height:100%;min-width:44px;min-height:44px;
+}
+.speak{overflow:visible}
+.speak::after{
+  content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:100%;height:100%;min-width:44px;min-height:44px;border-radius:99px;
+}
+/* Di dalam tabel rujukan, tombol speaker 24px berdiri di baris rapat —
+   area 44px akan saling menimpa baris atas/bawah. Di sana target 30px
+   sudah memenuhi WCAG 2.5.8 (24×24 CSS px) dan jarak antar target >8px. */
+table.ref .speak::after{min-width:0;min-height:0}
+
+/* 3. Teks khusus pembaca layar. */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+  clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* 4. Ikon SVG di dalam tombol: satu keluarga, satu ketebalan. */
+.ico-svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.85;
+  stroke-linecap:round;stroke-linejoin:round;display:block}
+.speak .ico-svg{width:18px;height:18px}
+.btn .ico-svg,.btn.sm .ico-svg{width:17px;height:17px;margin-right:1px}
+.speak.big-speak .ico-svg{width:34px;height:34px;stroke-width:1.7}
+.seg .ico-svg{width:18px;height:18px;margin:0 auto 2px}
+.warn-box .ico-svg{width:15px;height:15px;vertical-align:-2px;margin-right:5px;flex:none}
+
+/* 5. Sakelar: dulu <div> tanpa peran sama sekali. Sekarang <button
+   role="switch"> sehingga bisa dicapai Tab dan dibacakan keadaannya. */
+.switch{border:0;padding:0;cursor:pointer;background:none;font:inherit}
+.switch:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+/* Sakelar 50×29 juga perlu area ketuk 44px. */
+.switch::after{content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:100%;height:100%;min-width:54px;min-height:44px}
+
+/* 6. Hasil jawaban: penanda selain warna.
+   Hijau/merah saja gagal untuk pengguna buta warna — badge ✓/✕ sudah
+   memberi bentuk, tapi teks opsinya juga ditebalkan supaya bedanya
+   terbaca tanpa warna sama sekali. */
+.choice.right,.choice.wrong{font-weight:700}
+
+.switch{position:relative;width:50px;height:29px;border-radius:99px;background:var(--track2);border:1px solid var(--line);
+  flex:0 0 50px;transition:background .18s}
 .switch.on{background:var(--acc)}
 .switch i{position:absolute;top:2px;left:2px;width:23px;height:23px;border-radius:50%;background:var(--knob);
   box-shadow:0 1px 3px rgba(0,0,0,.22);transition:left .18s,background .18s}
 .switch.on i{left:23px;background:var(--on-acc)}
 .toast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));transform:translateX(-50%);
   background:var(--toast-bg);color:var(--toast-txt);padding:10px 18px;border-radius:99px;font-size:.88rem;font-weight:600;
-  z-index:80;box-shadow:0 8px 28px rgba(0,0,0,.3);animation:fade .18s ease}
+  z-index:80;box-shadow:0 8px 28px rgba(0,0,0,.3);animation:toastUp .32s cubic-bezier(.22,1,.36,1)}
+@keyframes toastUp{0%{opacity:0;transform:translate(-50%,150px)}
+  80%{opacity:1;transform:translate(-50%,-3px)}100%{opacity:1;transform:translate(-50%,0)}}
 .ring{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;flex:0 0 64px;
   background:conic-gradient(var(--acc) calc(var(--p)*1%), var(--track) 0);font-weight:800;font-size:.8rem}
 .ring>span{width:50px;height:50px;border-radius:50%;background:var(--card);display:grid;place-items:center}
+/* Angka "0/2" tanpa label tidak memberi tahu apa yang dihitung — pembaca harus
+   menebak apakah itu langkah, pelajaran, atau nyawa. Label kecil di bawahnya
+   menjawab itu tanpa menambah tinggi cincin. */
+.ring>span{display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:0;line-height:1.05}
+.ring-lbl{font-size:.5rem;font-weight:700;letter-spacing:.02em;opacity:.72;
+  text-transform:lowercase}
 
 /* ---- v2: visual polish ---- */
 body{background:var(--glow-a),var(--glow-b),var(--bg);background-attachment:fixed}
@@ -236,44 +504,300 @@ body{background:var(--glow-a),var(--glow-b),var(--bg);background-attachment:fixe
 .hero:after{content:"";position:absolute;right:-50px;top:-50px;width:180px;height:180px;border-radius:50%;
   background:radial-gradient(circle,var(--acc-glow),transparent 70%);pointer-events:none}
 .hero h1{font-size:1.5rem;margin:2px 0}
+/* Judul hero adalah kalimat, bukan nama produk — ukurannya harus cukup besar
+   untuk dibaca sekilas tapi tidak sampai mendorong langkah hari ini ke bawah. */
+.hero .hero-h{font-size:1.42rem;line-height:1.25;letter-spacing:-.015em;margin:3px 0 5px;font-weight:800;
+  text-wrap:balance;max-width:19ch}
+/* Tiga langkah hari ini. Sengaja bukan chip: chip dianggap "label status"
+   dan diabaikan, sedangkan baris dengan kotak centang terbaca sebagai
+   daftar yang bisa diselesaikan. */
+.steps{margin-top:14px;position:relative;z-index:1;display:flex;flex-direction:column;gap:1px}
+.step{display:grid;grid-template-columns:20px 1fr auto;align-items:center;gap:9px;
+  padding:7px 2px;font-size:.87rem;color:var(--hero-sub);
+  border-bottom:1px solid rgba(255,255,255,.07)}
+.step:last-child{border-bottom:0}
+.step .sd{width:17px;height:17px;border-radius:50%;border:1.6px solid currentColor;
+  display:grid;place-items:center;font-size:.62rem;font-weight:800;opacity:.55}
+.step.done .sd{background:var(--acc);border-color:var(--acc);color:var(--on-acc);opacity:1}
+.step .st b{font-weight:800;color:var(--txt-strong)}
+.step .sh{font-size:.74rem;opacity:.82;text-align:right;max-width:22ch;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* .sh kanan baris langkah adalah teks 11.8px yang masih di bawah ambang teks
+   besar, jadi 4.5:1 wajib. Diukur dengan opacity .72: tema gelap 4.72 (lolos
+   tipis), tema terang 3.26 (GAGAL) karena --hero-sub tema terang tidak cukup
+   gelap untuk latar hero yang hampir putih. .82 memberi 4.05 terang — masih
+   kurang, jadi temanya sendiri perlu digelapkan. */
+html[data-theme="light"] .hero .step .sh{color:#24564a;opacity:.92}
+.step.done .st{text-decoration:line-through;text-decoration-thickness:1.5px;opacity:.62}
+.hero .flame{display:inline-block}
+/* CTA tinggal DI DALAM hero, bukan di kartu terpisah di bawahnya. Sebelumnya
+   layar punya dua permukaan yang sama-sama mengaku sebagai titik masuk (hero
+   dengan headline besar + kartu "Lanjutkan" dengan tombol), dan judul
+   pelajaran yang sama diumumkan tiga kali sebelum pengguna menggulir. Sekarang
+   hero adalah satu-satunya titik masuk: judul pelajaran disebut sekali di baris
+   langkah, tombolnya di dalam kotak yang sama, dan kelas level+menit pindah ke
+   dalam tombol sebagai baris kedua yang lebih kecil. */
+.hero-cta{margin-top:18px;position:relative;z-index:1;
+  background:var(--acc);color:var(--on-acc);
+  box-shadow:0 4px 0 var(--lip-btn)}
+/* Subteks CTA TIDAK boleh diredupkan dengan opacity. Diukur: opacity .72 di
+   atas --acc tema terang hanya 3.46:1 — gagal WCAG untuk teks kecil, dan
+   ironisnya justru info yang paling dicari (level & durasi) yang jadi paling
+   sulit dibaca. Nilai .95 memberi 4.79:1 terang / 9.53:1 gelap, dan sisanya
+   dibedakan lewat ukuran + bobot, bukan lewat transparansi. */
+.hero-cta .cta-meta{display:block;font-size:.72rem;font-weight:600;opacity:.95;
+  letter-spacing:.01em;margin-top:3px}
+/* Tombol selebar hero dengan dua baris teks butuh tinggi eksplisit, kalau tidak
+   label kedua menekan padding dan tombolnya jadi lebih pendek dari .btn biasa —
+   terukur 42px, di bawah target sentuh 44px. */
+.btn.hero-cta{padding:12px 16px 11px;line-height:1.2;min-height:52px;
+  flex-direction:column;gap:1px}
+.btn.hero-cta:active{transform:translateY(4px);box-shadow:0 0 0 var(--lip-btn)}
+.hero-done{position:relative;z-index:1;margin-top:14px;font-size:.9rem;
+  color:var(--hero-sub);text-align:center}
+/* Metrik utama layar Progres: satu angka besar dengan bar selebar kartu.
+   Empat kartu statistik berukuran sama sebelumnya membuat keempatnya setara,
+   padahal "berapa banyak kurikulum selesai" adalah pertanyaan utamanya. */
+.hero-metric{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:16px;box-shadow:var(--shadow-1)}
+.hero-metric .hm-top{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+.hero-metric .hm-l{font-size:.76rem;text-transform:uppercase;letter-spacing:.06em;
+  color:var(--mut);font-weight:700}
+.hero-metric .hm-v{font-size:2rem;font-weight:800;letter-spacing:-.03em;line-height:1;color:var(--acc)}
+.hero-metric .hm-s{font-size:1rem;font-weight:700;color:var(--mut);letter-spacing:0}
+.hero-metric .hm-note{font-size:.76rem;color:var(--mut);margin-top:8px}
+/* Layar soal: pertanyaan adalah blok besar yang mengambil ruang atas, pilihan
+   mengisi ruang bawah. Sebelumnya pertanyaan hanya satu baris kecil di
+   langit-langit, jadi sisa ruang terbaca sebagai dua lubang kosong. Dengan
+   pertanyaan yang punya massa, jarak di bawahnya jadi bagian dari blok itu. */
+.qslide.qfill{display:flex;flex-direction:column;min-height:calc(100vh - 196px)}
+.qslide.qfill .qtop{flex:1 1 auto;display:flex;flex-direction:column;
+  justify-content:center;padding-top:4px}
+.qslide.qfill .qtxt{font-size:clamp(1.3rem,5.4vw,1.62rem);font-weight:700;
+  line-height:1.32;letter-spacing:-.015em;text-wrap:balance}
+.qslide.qfill .qbottom{flex:0 0 auto;padding-top:16px}
+.qslide.qfill .opts{display:flex;flex-direction:column;gap:10px}
+.qslide.qfill .choice{min-height:60px;display:flex;align-items:center}
+/* Tiga pintu masuk fitur. Ikon SVG satu keluarga supaya tidak bercampur emoji
+   dan glyph seperti sebelumnya; angka kecil di bawah label memberi tahu isi
+   pintunya sebelum dibuka — tanpa itu, ketiganya terasa sama saja. */
+.actions{gap:8px}
+.act{background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:12px 8px 11px;display:flex;flex-direction:column;align-items:center;gap:3px;
+  color:var(--txt);box-shadow:0 3px 0 var(--lip-card);
+  transition:transform .12s cubic-bezier(.22,1,.36,1),box-shadow .12s,border-color .2s}
+.act:active{transform:translateY(3px);box-shadow:0 0 0 var(--lip-card)}
+.act .ai{width:24px;height:24px;display:grid;place-items:center;color:var(--acc);margin-bottom:1px}
+.act .ai svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.85;
+  stroke-linecap:round;stroke-linejoin:round}
+.act .al{font-size:.82rem;font-weight:700;line-height:1.2}
+.act .as{font-size:.68rem;color:var(--mut);line-height:1.2}
 .brandline{display:flex;align-items:center;gap:11px}
 .brandmark{width:34px;height:34px;flex:none}
 .hero .sub{color:var(--hero-sub);font-size:.88rem}
 .chips{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;position:relative;z-index:1}
 .chip{background:var(--chip-solid);border:1px solid var(--chip-line);border-radius:99px;padding:5px 11px;font-size:.8rem;color:var(--chip-txt)}
 .ring{box-shadow:0 0 26px var(--acc-glow)}
-.section-title{display:flex;align-items:center;justify-content:space-between;margin:22px 0 2px}
-.section-title h2{margin:0}
+/* Cincin progres 64px dengan glow 26px adalah elemen paling "menyala" di hero,
+   jadi saat isinya masih 0 ia menarik mata ke angka yang belum berarti apa-apa.
+   Saat nol, glow dimatikan dan cincinnya diredupkan — setelah ada progres ia
+   kembali jadi sinyal. */
+.ring[data-zero="1"]{box-shadow:none;--acc:var(--track)}
+.ring[data-zero="1"]>span{color:var(--mut);font-weight:700}
 .card{box-shadow:var(--shadow-1)}
-.lvlcard{position:relative;overflow:hidden;transition:transform .12s ease,border-color .2s;box-shadow:var(--shadow-2)}
-.lvlcard:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--lc,#6ee7b7)}
-.lvlcard:active{transform:scale(.985)}
+.lvlcard{position:relative;overflow:hidden;
+  display:flex;align-items:center;gap:12px;min-height:84px;
+  transition:transform .12s cubic-bezier(.22,1,.36,1),border-color .2s,box-shadow .12s;
+  box-shadow:0 3px 0 var(--lip-card)}
+/* Strip aksen 4px di tepi kiri adalah pola dashboard admin: ia hanya menandai
+   baris tabel dan tidak memberi mata tempat mendarat. Diganti chip huruf level
+   yang berwarna penuh — bentuk persegi bersudut lembut yang langsung dikenali
+   sebagai "A1/A2/B1" sebelum teksnya dibaca, dan menjadi titik fokus kartu. */
+.lvbadge{flex:0 0 auto;width:44px;height:44px;border-radius:13px;
+  display:grid;place-items:center;font-weight:800;font-size:.86rem;
+  letter-spacing:.01em;font-variant-numeric:tabular-nums;
+  color:var(--lc,var(--acc));
+  background:color-mix(in srgb,var(--lc,var(--acc)) 14%,transparent);
+  border:1px solid color-mix(in srgb,var(--lc,var(--acc)) 34%,transparent);
+  transition:background .2s,border-color .2s}
+.lvinfo{flex:1 1 auto;min-width:0}
+.lvinfo .top{align-items:flex-start}
+/* Deskripsi dikunci satu baris dengan elipsis. Membiarkannya membungkus membuat
+   panjang teks menentukan tinggi kartu: "Cerita masa lalu, rencana, perbandingan"
+   jadi dua baris dan kartu A2 (101px) mengalahkan kartu fokus A1 (96px), jadi
+   hierarkinya terbalik oleh jumlah kata. Satu baris = tinggi seragam, dan
+   deskripsi di bawah ini dijaga cukup pendek sehingga tidak ada yang terpotong. */
+.lvinfo .tiny.mut{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lvchev{flex:0 0 auto;color:var(--mut-2);font-size:1.3rem;line-height:1;
+  margin-left:-4px}
+/* Level yang sedang berjalan lebih tinggi, lebih terang, dan chip-nya berisi
+   penuh — hierarki lewat massa, bukan lewat stripe. Tinggi dijadikan eksplisit:
+   tanpa min-height, kartu yang deskripsinya membungkus dua baris menjadi lebih
+   tinggi daripada kartu fokus, dan hierarkinya terbalik oleh panjang teks. */
+.lvlcard.cur{background:var(--card2);min-height:96px;
+  padding-top:17px;padding-bottom:17px;
+  border-color:color-mix(in srgb,var(--lc,var(--acc)) 38%,var(--line))}
+.lvlcard.cur .lvbadge{background:var(--lc,var(--acc));color:var(--on-acc);
+  border-color:transparent;width:52px;height:52px;border-radius:15px;
+  box-shadow:0 3px 0 color-mix(in srgb,var(--lc,var(--acc)) 45%,#000)}
+.lvlcard.cur .name{font-size:1.04rem;font-weight:800}
+.lvlcard:active{transform:translateY(3px);box-shadow:0 1px 0 var(--lip-card)}
 .lvlcard[data-lv=A1]{--lc:#6ee7b7}.lvlcard[data-lv=A2]{--lc:#60a5fa}.lvlcard[data-lv=B1]{--lc:#fbbf24}
 .lvlcard[data-lv=B2]{--lc:#fb923c}.lvlcard[data-lv=C1]{--lc:#c084fc}
-html[data-theme="light"] .lvlcard[data-lv=A1]{--lc:#10b981}
-html[data-theme="light"] .lvlcard[data-lv=A2]{--lc:#3b82f6}
-html[data-theme="light"] .lvlcard[data-lv=B1]{--lc:#d97706}
-html[data-theme="light"] .lvlcard[data-lv=B2]{--lc:#ea580c}
-html[data-theme="light"] .lvlcard[data-lv=C1]{--lc:#8b5cf6}
+/* Tema terang: aksen jenuh (mint #10b981, kuning #fbbf24) tidak mencapai 4.5:1
+   di atas permukaan terang — mint hanya 2.54:1. Versi gelap dari hue yang sama
+   dipakai untuk chip, dan chip diisi penuh memakai warna gelap itu dengan teks
+   putih, jadi kontras teks-di-chip tidak bergantung pada tint transparan. */
+html[data-theme="light"] .lvlcard[data-lv=A1]{--lc:#047857}
+html[data-theme="light"] .lvlcard[data-lv=A2]{--lc:#1d4ed8}
+html[data-theme="light"] .lvlcard[data-lv=B1]{--lc:#7a5607}
+html[data-theme="light"] .lvlcard[data-lv=B2]{--lc:#b23c0b}
+html[data-theme="light"] .lvlcard[data-lv=C1]{--lc:#6d28d9}
+html[data-theme="light"] .lvlcard.cur .lvbadge{color:#fff;
+  background:var(--lc,var(--acc));border-color:transparent}
+html[data-theme="dark"] .lvlcard.cur .lvbadge{color:var(--on-acc)}
 .lvlcard .bar>i{background:linear-gradient(90deg,var(--lc,#6ee7b7),var(--acc-glow))}
+/* Kartu "Ulangi kesalahan" semula kotak polos: teks oranye redup, chevron, tanpa
+   ikon — terbaca seperti alert box bawaan framework, bukan komponen yang
+   dirancang. Sekarang ia memakai tata letak yang sama dengan kartu level dan
+   tile: badge ikon berwarna, label, sublabel, chevron. */
+.reviewcard{display:flex;align-items:center;gap:12px;width:100%;text-align:left;
+  color:inherit;border-color:var(--bad-line);background:var(--bad-bg-soft)}
+.warnbadge{flex:0 0 auto;width:40px;height:40px;border-radius:12px;
+  display:grid;place-items:center;color:var(--bad-txt);
+  background:color-mix(in srgb,var(--bad) 13%,transparent);
+  border:1px solid color-mix(in srgb,var(--bad) 30%,transparent)}
+.warnbadge svg{width:20px;height:20px;fill:none;stroke:currentColor;
+  stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round}
+.warninfo{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:1px}
+.warnlabel{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;
+  font-weight:700;color:var(--bad-txt)}
+.warnsub{font-size:.82rem;color:var(--mut)}
+.warnchev{flex:0 0 auto;color:var(--bad-txt);opacity:.7;font-size:1.15rem;line-height:1}
 .lessonitem.done .dot{box-shadow:0 0 14px var(--acc-glow)}
-.btn{box-shadow:0 6px 20px var(--acc-glow)}
-.btn.ghost{box-shadow:none}
+/* Hanya lip padat, tanpa glow: glow berwarna + lip bertumpuk terbaca sebagai
+   smudge, bukan tombol fisik. Duolingo juga nol glow di tombolnya. */
+.btn{box-shadow:0 4px 0 var(--lip-btn)}
+.btn:active{box-shadow:0 0 0 var(--lip-btn)}
+.btn.ghost{box-shadow:0 4px 0 var(--lip-ghost)}
+.btn.ghost:active{box-shadow:0 0 0 var(--lip-ghost)}
 .flash{position:relative;overflow:hidden}
 .flash:before{content:"";position:absolute;inset:0;background:radial-gradient(420px 180px at 50% 0%,var(--acc-glow),transparent 70%);pointer-events:none}
-.choice{transition:transform .08s,background .15s,border-color .15s}
-.choice:active{transform:scale(.99)}
-.choice.right{box-shadow:0 0 0 1px var(--good) inset}
-.choice.wrong{animation:shake .32s}
-@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.choice{transition:transform .1s cubic-bezier(.22,1,.36,1),box-shadow .1s ease,background .15s,border-color .15s}
+
+/* ---- motion jawaban: benar vs salah ---- */
+/* Benar: versi kalibrasi "tengah" — 0.35s total, halo sangat tipis, badge ✓
+   kecil yang hanya memudar masuk (tanpa membesar). Mengacu pada Volingo
+   (0.18-0.22s, tanpa halo, tanpa badge) tapi tetap terbaca di HP. */
+.choice.right{animation:popGood .35s cubic-bezier(.22,1,.36,1),goodRing .42s ease-out;
+  position:relative;overflow:visible;border-color:var(--good);background:var(--good-bg)}
+@keyframes popGood{
+  0%{transform:scale(1)}
+  30%{transform:scale(1.05)}
+  62%{transform:scale(.994)}
+  100%{transform:scale(1)}
+}
+/* Halo menyebar dalam piksel dengan blur: seragam ke segala arah.
+   Kalibrasi tipis: blur maksimum 10px, spread 2px, opasitas ~1/3 versi lama. */
+@keyframes goodRing{
+  0%{box-shadow:0 0 0 0 rgba(52,211,153,.30),0 0 0 0 rgba(52,211,153,.14),inset 0 0 0 1px var(--good)}
+  45%{box-shadow:0 0 7px 1px rgba(52,211,153,.30),0 0 16px 3px rgba(52,211,153,.14),inset 0 0 0 1px var(--good)}
+  100%{box-shadow:0 0 10px 2px rgba(52,211,153,0),0 0 22px 6px rgba(52,211,153,0),inset 0 0 0 1px var(--good)}
+}
+/* Badge ✓ kecil di kanan atas: muncul tanpa membesar, hanya memudar + naik 3px. */
+.choice.right:after{content:"✓";position:absolute;top:-6px;right:-6px;
+  width:18px;height:18px;border-radius:50%;display:grid;place-items:center;
+  background:var(--good);color:var(--on-acc,#06251c);font-size:.62rem;font-weight:800;
+  box-shadow:0 2px 6px rgba(0,0,0,.32);pointer-events:none;
+  animation:badgeIn .28s ease-out .06s both}
+@keyframes badgeIn{
+  0%{opacity:0;transform:translateY(3px)}
+  100%{opacity:1;transform:none}
+}
+/* Haze hijau: dikurangi jadi jejak samar, bukan kilau. */
+.choice.right:before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:radial-gradient(140px 60px at 50% 50%,var(--good-glow),transparent 72%);
+  animation:goodGlow .38s ease-out forwards}
+@keyframes goodGlow{0%{opacity:0}26%{opacity:.45}100%{opacity:0}}
+
+/* Salah: goyang lebih lebar dan lebih lama, latar berkedip merah, badge ✕. */
+.choice.wrong{animation:shake .6s cubic-bezier(.36,.07,.19,.97),blinkBad .9s ease-out;
+  border-color:var(--bad);background:var(--bad-bg);position:relative}
+@keyframes shake{
+  0%,100%{transform:translateX(0)}
+  12%{transform:translateX(-8px)}
+  28%{transform:translateX(8px)}
+  44%{transform:translateX(-6px)}
+  60%{transform:translateX(5px)}
+  76%{transform:translateX(-2px)}
+}
+@keyframes blinkBad{0%,100%{background:var(--bad-bg)}30%{background:var(--bad-line)}}
+.choice.wrong:after{content:"✕";position:absolute;top:-6px;right:-6px;
+  width:18px;height:18px;border-radius:50%;display:grid;place-items:center;
+  background:var(--bad);color:#fff;font-size:.58rem;font-weight:800;
+  box-shadow:0 2px 6px rgba(0,0,0,.32);pointer-events:none;
+  animation:badgeIn .28s ease-out .05s both}
+
+/* Kolom jawaban ketik: goyang kalau salah, denyut jelas kalau benar. */
+input.ans-wrong{animation:shake .6s cubic-bezier(.36,.07,.19,.97)}
+input.ans-right{animation:popGood .35s cubic-bezier(.22,1,.36,1),goodRing .42s ease-out}
+
+/* ---- 1. transisi antar soal ---- */
+/* Pola Duolingo: geser 60px, lalu overshoot balik 2.5px (1/24 jarak) sebelum
+   diam. Overshoot itulah yang membuat gerakan terasa "hidup", bukan translasi
+   datar. Durasi 0.4s ease-out. */
+.qslide{animation:qIn .4s cubic-bezier(.22,1,.36,1)}
+@keyframes qIn{
+  0%{opacity:0;transform:translateX(60px)}
+  80%{opacity:1;transform:translateX(-2.5px);animation-timing-function:ease-in}
+  100%{opacity:1;transform:translateX(0)}
+}
+
+/* ---- 2. bar progres: warna berubah saat mendekati selesai ---- */
+.bar>i{position:relative;overflow:hidden}
+.bar>i:after{content:"";position:absolute;inset:0;
+  background:linear-gradient(100deg,transparent 20%,rgba(255,255,255,.32) 50%,transparent 80%);
+  transform:translateX(-100%);animation:sheen 3.6s ease-in-out infinite}
+@keyframes sheen{0%,65%{transform:translateX(-100%)}100%{transform:translateX(200%)}}
+.bar.done>i{background:linear-gradient(90deg,var(--good),var(--acc));box-shadow:0 0 12px var(--acc-glow)}
+.bar.done>i:after{animation:none;opacity:0}
+/* Bar di dalam kuis: makin dekat akhir makin hangat warnanya. */
+.bar.hot>i{background:linear-gradient(90deg,var(--acc),var(--warn))}
+
+/* ---- 3. rentetan (streak) ---- */
+.chip.tick{animation:tick .8s cubic-bezier(.34,1.56,.64,1)}
+@keyframes tick{0%{transform:scale(1)}35%{transform:scale(1.14);box-shadow:0 0 18px var(--warn)}
+  70%{transform:scale(1.03)}100%{transform:scale(1);box-shadow:none}}
+.chip .flame{display:inline-block}
+.chip.tick .flame{animation:flicker .8s ease-out}
+@keyframes flicker{0%,100%{transform:scale(1) rotate(0)}30%{transform:scale(1.28) rotate(-7deg)}
+  60%{transform:scale(1.12) rotate(6deg)}}
+
+/* ---- 4. kartu kosakata: flip 3D saat arti dibuka ---- */
+.flipwrap{perspective:1000px}
+.flipwrap .flash{transition:transform .8s cubic-bezier(.3,.9,.3,1);transform-style:preserve-3d;
+  backface-visibility:hidden}
+.flipwrap.doing .flash{animation:flipCard .8s cubic-bezier(.3,.9,.3,1)}
+@keyframes flipCard{0%{transform:rotateY(0)}48%{transform:rotateY(88deg)}
+  52%{transform:rotateY(-88deg)}100%{transform:rotateY(0)}}
+
+/* Kotak umpan balik: masuk dengan sedikit membesar, bukan cuma fade. */
 .tip,.warn-box{animation:fade .25s ease}
-.tabbar{box-shadow:var(--shadow-4)}
-.tab{position:relative}
-.tab.active:before{content:"";position:absolute;top:0;left:30%;right:30%;height:3px;border-radius:0 0 4px 4px;background:var(--acc)}
-.tab .ico{width:38px;height:26px;display:grid;place-items:center;border-radius:99px;transition:background .2s}
-.tab.active .ico{background:var(--acc-d)}
-.speak{transition:transform .1s}
-.speak:active{transform:scale(.92)}
+.tip{animation:fade .35s ease,riseIn .5s cubic-bezier(.34,1.56,.64,1)}
+@keyframes riseIn{from{transform:translateY(4px) scale(.985)}to{transform:none}}
+
+/* Hormati setelan sistem: matikan semua motion bila pengguna memintanya. */
+@media (prefers-reduced-motion:reduce){
+  *,*:before,*:after{animation-duration:.001ms!important;animation-iteration-count:1!important;
+    transition-duration:.001ms!important;scroll-behavior:auto!important}
+}
+.tabbar{box-shadow:
+  0 1px 2px rgba(0,0,0,.24),
+  0 12px 34px rgba(0,0,0,.28),
+  inset 0 1px 0 var(--glass-edge-hi),
+  inset 0 -1px 0 rgba(0,0,0,.12)}
+.speak{transition:transform .1s,box-shadow .1s;box-shadow:0 3px 0 var(--lip-ghost)}
+.speak:active{transform:translateY(3px) scale(.98);box-shadow:0 0 0 var(--lip-ghost)}
 
 /* ---- dialog ---- */
 .dlg{display:flex;gap:9px;align-items:flex-start;margin:10px 0}
@@ -313,19 +837,45 @@ html[data-theme="light"] .speak{background:#f1f4fa;border-color:#dfe5f0}
 html[data-theme="light"] .stat .v{color:#076a4c}
 html[data-theme="light"] .stat .l{color:#4e5a70}
 html[data-theme="light"] .hero .sub{color:#2c6355}
+/* Cincin centang pakai currentColor dengan opasitas; di tema terang 55% hanya
+   mencapai 2,7:1 pada latar hero, jadi opasitasnya dinaikkan khusus di sana. */
+html[data-theme="light"] .step .sd{opacity:.85}
+html[data-theme="light"] .step{border-bottom-color:rgba(15,60,48,.12)}
 html[data-theme="light"] .chip{color:#0a3a2c;background:#e8f7f1;border-color:#bfe6d7}
-html[data-theme="light"] .footer-note{color:#6f7a90}
+html[data-theme="light"] .footer-note{color:#66708a}
 
 </style>
 </head>
 <body>
 <div id="app"></div>
-<nav id="tabbar" class="tabbar">
-  <button data-tab="home" class="tab active"><span class="ico">▤</span><span>Belajar</span></button>
-  <button data-tab="vocab" class="tab"><span class="ico">▦</span><span>Kosakata</span></button>
-  <button data-tab="ref" class="tab"><span class="ico">☰</span><span>Referensi</span></button>
-  <button data-tab="progress" class="tab"><span class="ico">▣</span><span>Progres</span></button>
-  <button data-tab="settings" class="tab"><span class="ico">⚙</span><span>Setelan</span></button>
+<!-- Wilayah pengumuman untuk pembaca layar. Sebelumnya hasil jawaban
+     (Benar / Belum tepat) hanya berubah secara visual, dan toast hanya
+     teks yang muncul lalu hilang — keduanya tak pernah dibacakan.
+     Satu wilayah atomic, bukan satu per pesan, supaya tidak ada
+     pengumuman yang saling menimpa. -->
+<div id="live" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+<nav id="tabbar" class="tabbar" aria-label="Navigasi utama">
+  <span class="tabrail" aria-hidden="true"></span>
+  <button class="tab active" data-tab="home" aria-label="Belajar">
+    <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2V6Z"/><path d="M4 19a2 2 0 0 1 2-2h13"/></svg><i class="badge" id="tb-mis"></i></span>
+    <span class="lbl">Belajar</span>
+  </button>
+  <button class="tab" data-tab="vocab" aria-label="Kosakata">
+    <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7.2" height="7.2" rx="1.8"/><rect x="13.3" y="3.5" width="7.2" height="7.2" rx="1.8"/><rect x="3.5" y="13.3" width="7.2" height="7.2" rx="1.8"/><rect x="13.3" y="13.3" width="7.2" height="7.2" rx="1.8"/></svg><i class="badge" id="tb-due"></i></span>
+    <span class="lbl">Kosakata</span>
+  </button>
+  <button class="tab" data-tab="ref" aria-label="Referensi">
+    <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="7" r="1.15" fill="currentColor" stroke="none"/><circle cx="6" cy="12" r="1.15" fill="currentColor" stroke="none"/><circle cx="6" cy="17" r="1.15" fill="currentColor" stroke="none"/><path d="M10 7h9.5M10 12h9.5M10 17h9.5"/></svg></span>
+    <span class="lbl">Referensi</span>
+  </button>
+  <button class="tab" data-tab="progress" aria-label="Progres">
+    <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17.5l5-5.5 3.6 3.2L20 6.5"/><circle cx="20" cy="6.5" r="1.5" fill="currentColor" stroke="none"/></svg><i class="badge" id="tb-streak"></i></span>
+    <span class="lbl">Progres</span>
+  </button>
+  <button class="tab" data-tab="settings" aria-label="Setelan">
+    <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5h9M17 8.5h3M4 15.5h4M12 15.5h8"/><circle cx="15" cy="8.5" r="2.2"/><circle cx="10" cy="15.5" r="2.2"/></svg></span>
+    <span class="lbl">Setelan</span>
+  </button>
 </nav>
 
 <script>
@@ -337,7 +887,7 @@ window.LESSONS = (window.LESSONS || []).concat([
     { h:"Alfabet", p:["Bahasa Inggris memakai 26 huruf: A sampai Z. Lima huruf vokal: <b>A, E, I, O, U</b>. Huruf lain adalah konsonan."],
       ex:[["A, B, C, D, E","a, be, se, de, e"],["F, G, H, I, J","ef, ji, eich, ai, jei"]],
       tip:"Dengarkan tiap huruf lalu ucapkan dengan keras. Bunyi huruf Inggris tidak sama dengan huruf Indonesia." },
-    { h:"Mengeja nama", p:["Ketuk tombol 🔊 untuk mendengar, lalu ucapkan. Ini mengeja kata <b>HELLO</b>: H-E-L-L-O."],
+    { h:"Mengeja nama", p:["Ketuk tombol suara untuk mendengar, lalu ucapkan. Ini mengeja kata <b>HELLO</b>: H-E-L-L-O."],
       ex:[["H-E-L-L-O","halo (kata sapaan)"]] }
   ],
   exercises:[
@@ -3016,7 +3566,7 @@ window.LESSONS = (window.LESSONS || []).concat([
     "a1-01": { h:"Bunyi yang tidak ada di bahasa Indonesia", p:[
         "Masalah pertama belajar bahasa Inggris bukan kosakata, tapi bunyi. Bahasa Indonesia tidak punya bunyi <b>th</b> (baik yang bergetar di <i>this</i> maupun yang berdesir di <i>think</i>), tidak membedakan vokal panjang dan pendek, dan hampir tidak pernah mengakhiri kata dengan dua konsonan. Akibatnya <i>three</i> sering jadi 'tri', <i>ship</i> jadi sama dengan <i>sheep</i>.",
         "Cara memperbaikinya bukan menghafal fonetik, tapi melatih tiga hal: letakkan ujung lidah di antara gigi untuk <b>th</b>; panjangkan vokal pada <i>sheep, food, beat</i> dan pendekkan pada <i>ship, foot, bit</i>; dan jangan menambahkan vokal di akhir kata—<i>book</i> berakhir dengan bunyi k, bukan 'buku'.",
-        "Bunyi juga menjelaskan kenapa ejaan Inggris membingungkan: <i>read</i> sekarang dibaca 'riid', tapi <i>read</i> bentuk lampau dibaca 'red'. Karena itu setelah mengenal huruf, biasakan belajar kata baru sambil mendengar tombol 🔊, bukan hanya melihat tulisannya."
+        "Bunyi juga menjelaskan kenapa ejaan Inggris membingungkan: <i>read</i> sekarang dibaca 'riid', tapi <i>read</i> bentuk lampau dibaca 'red'. Karena itu setelah mengenal huruf, biasakan belajar kata baru sambil mendengar tombol suara, bukan hanya melihat tulisannya."
       ], ex:[
         ["Thank you for the three things.", "Terima kasih untuk tiga barang itu."],
         ["This is a thin book, that is a thick book.", "Ini buku tipis, itu buku tebal."],
@@ -4433,7 +4983,7 @@ window.LESSONS = (window.LESSONS || []).concat([
     l.sections = l.sections || [];
     if (l.sections.some(s => s._dlg2)) return;
     l.sections.push({ h: "Percakapan", _dlg2: true, dlg: lines,
-      tip: "Dengarkan tiap baris dengan tombol 🔊, lalu ulangi kalimatmu sendiri dengan keras. Baris bertanda 'You' adalah bagian yang harus kamu ucapkan." });
+      tip: "Dengarkan tiap baris dengan tombol suara, lalu ulangi kalimatmu sendiri dengan keras. Baris bertanda 'You' adalah bagian yang harus kamu ucapkan." });
   };
 
   /* ---------- A1 ---------- */
@@ -4562,6 +5112,337 @@ window.LESSONS = (window.LESSONS || []).concat([
     ["You", "Migrate in November, hold the copy for sixty days, review at the end of January. What I would not recommend is another month of discussion; deciding late now costs more than being wrong.", "Migrasi November, simpan salinan enam puluh hari, tinjau akhir Januari. Yang tidak saya sarankan adalah satu bulan diskusi lagi; memutuskan terlambat sekarang lebih mahal daripada salah."],
     ["Lead", "Agreed. Draft the client note by Thursday, and we decide Friday.", "Sepakat. Susun catatan klien sebelum Kamis, kita putuskan Jumat."],
     ["You", "One thing before we close: I want the decision written down, including what we are deliberately not doing. Otherwise we will have this conversation again in December.", "Satu hal sebelum kita tutup: saya mau keputusannya tertulis, termasuk apa yang sengaja tidak kita lakukan. Kalau tidak, kita akan mengulang percakapan ini di Desember."]
+  ]);
+})();
+
+</script>
+<script>
+/* Percakapan (dlg) tahap kedua: 30 pelajaran yang sebelumnya hanya punya
+   daftar contoh kalimat. Dipilih yang paling sering dipakai di kehidupan
+   nyata (toko, hotel, kantor, obrolan) dan pelajaran tata bahasa yang
+   langsung terpakai saat berbicara.
+   Ditandai _dlg3:true supaya idempoten, dan dilewati kalau pelajarannya
+   sudah punya dialog dari file lain.
+   Isi dlg dirender dengan esc(), jadi JANGAN pakai tag HTML di sini.
+   Dimuat setelah data-dialogs.js, sebelum data-shuffle.js. */
+(function () {
+  const L = window.LESSONS || [];
+  const find = id => L.find(x => x.id === id);
+  const add = (id, lines) => {
+    const l = find(id);
+    if (!l) return;
+    l.sections = l.sections || [];
+    if (l.sections.some(s => s.dlg || s._dlg3)) return;
+    l.sections.push({ h: "Percakapan", _dlg3: true, dlg: lines,
+      tip: "Dengarkan tiap baris dengan tombol suara, lalu ucapkan ulang baris 'You' tanpa melihat teks. Baris 'You' adalah bagianmu." });
+  };
+
+  /* ---------- A1 ---------- */
+  add("a1-02", [
+    ["Ben", "Hi, I'm Ben. Nice to meet you.", "Hai, saya Ben. Senang berkenalan."],
+    ["You", "Nice to meet you too. I'm Rani.", "Senang berkenalan juga. Saya Rani."],
+    ["Ben", "Are you new here?", "Kamu orang baru di sini?"],
+    ["You", "Yes, this is my first day.", "Ya, ini hari pertama saya."],
+    ["Ben", "How do you spell your name?", "Bagaimana mengeja namamu?"],
+    ["You", "R-A-N-I. Rani.", "R-A-N-I. Rani."],
+    ["Ben", "Thank you. See you tomorrow.", "Terima kasih. Sampai besok."],
+    ["You", "See you. Have a good day.", "Sampai jumpa. Semoga harimu baik."]
+  ]);
+
+  add("a1-09", [
+    ["You", "Excuse me, what time is it?", "Permisi, jam berapa sekarang?"],
+    ["Man", "It is half past three.", "Sekarang jam setengah empat."],
+    ["You", "Thank you. Is the meeting on Monday or Tuesday?", "Terima kasih. Rapatnya Senin atau Selasa?"],
+    ["Man", "On Tuesday, at ten in the morning.", "Selasa, jam sepuluh pagi."],
+    ["You", "And how long is the meeting?", "Dan berapa lama rapatnya?"],
+    ["Man", "About two hours. It usually finishes at twelve.", "Sekitar dua jam. Biasanya selesai jam dua belas."],
+    ["You", "Good. I will come early.", "Bagus. Saya akan datang lebih awal."]
+  ]);
+
+  add("a1-11", [
+    ["You", "What time do you start work?", "Jam berapa kamu mulai kerja?"],
+    ["Dita", "I start at eight. I usually take the bus.", "Saya mulai jam delapan. Biasanya naik bus."],
+    ["You", "Do you work on Saturday?", "Kamu kerja hari Sabtu?"],
+    ["Dita", "No, I don't. I only work from Monday to Friday.", "Tidak. Saya hanya kerja Senin sampai Jumat."],
+    ["You", "Does your office open early?", "Kantormu buka pagi-pagi?"],
+    ["Dita", "Yes, it opens at seven. The security guard comes at six.", "Ya, buka jam tujuh. Satpam datang jam enam."],
+    ["You", "My office is different. It never opens before nine.", "Kantorku beda. Tidak pernah buka sebelum jam sembilan."]
+  ]);
+
+  add("a1-14", [
+    ["You", "When is your birthday?", "Kapan ulang tahunmu?"],
+    ["Sari", "It is on the third of May.", "Tanggal tiga Mei."],
+    ["You", "Do you have a class in the evening?", "Kamu ada kelas sore hari?"],
+    ["Sari", "Yes, at seven. The class is on the second floor.", "Ya, jam tujuh. Kelasnya di lantai dua."],
+    ["You", "At seven? That is late.", "Jam tujuh? Itu sudah larut."],
+    ["Sari", "I know. But I am free in the morning, not at night.", "Saya tahu. Tapi saya bebas pagi, bukan malam."]
+  ]);
+
+  add("a1-15", [
+    ["You", "Hello, I would like to book a table for two, please.", "Halo, saya mau pesan meja untuk dua orang."],
+    ["Waiter", "For what time?", "Untuk jam berapa?"],
+    ["You", "At seven, this evening.", "Jam tujuh, nanti malam."],
+    ["Waiter", "Would you like a table near the window?", "Mau meja dekat jendela?"],
+    ["You", "Yes, please. And I would like the menu in English.", "Ya, tolong. Dan saya mau menunya dalam bahasa Inggris."],
+    ["Waiter", "Of course. And your name?", "Tentu. Dan nama Anda?"],
+    ["You", "Rina. Thank you very much.", "Rina. Terima kasih banyak."]
+  ]);
+
+  add("a1-26", [
+    ["You", "Do you have any brothers or sisters?", "Kamu punya saudara kandung?"],
+    ["Yoga", "I have one sister. She is older than me.", "Saya punya satu kakak perempuan."],
+    ["You", "What does she do?", "Dia kerja apa?"],
+    ["Yoga", "She is a nurse. She works at a hospital.", "Dia perawat. Kerja di rumah sakit."],
+    ["You", "Is she married?", "Dia sudah menikah?"],
+    ["Yoga", "Yes, she is married with two children.", "Ya, sudah menikah dan punya dua anak."],
+    ["You", "So you are an uncle.", "Jadi kamu sudah jadi om."],
+    ["Yoga", "That is right. Their names are Bima and Ayu.", "Betul. Nama mereka Bima dan Ayu."]
+  ]);
+
+  /* ---------- A2 ---------- */
+  add("a2-01", [
+    ["Dita", "How was your weekend?", "Bagaimana akhir pekanmu?"],
+    ["You", "It was good, thanks. I visited my parents on Saturday.", "Baik, terima kasih. Sabtu saya mengunjungi orang tua saya."],
+    ["Dita", "What did you do on Sunday?", "Hari Minggu kamu ngapain?"],
+    ["You", "I did not do much. I cleaned the house and watched a film.", "Tidak banyak. Saya bersih-bersih rumah dan nonton film."],
+    ["Dita", "Did you go anywhere?", "Kamu pergi ke suatu tempat?"],
+    ["You", "No, I stayed at home. I was very tired.", "Tidak, saya di rumah saja. Saya sangat lelah."],
+    ["Dita", "Why were you tired?", "Kenapa lelah?"],
+    ["You", "Because I worked late on Friday.", "Karena Jumat saya kerja sampai malam."]
+  ]);
+
+  add("a2-03", [
+    ["Tom", "Have you ever tried Indonesian food?", "Kamu pernah coba makanan Indonesia?"],
+    ["You", "Yes, I have. I tried nasi goreng last year.", "Pernah. Tahun lalu saya coba nasi goreng."],
+    ["Tom", "Did you like it?", "Kamu suka?"],
+    ["You", "I loved it. I have eaten it three times since then.", "Suka sekali. Sejak itu saya sudah makan tiga kali."],
+    ["Tom", "Have you ever cooked it yourself?", "Kamu pernah masak sendiri?"],
+    ["You", "No, I have not. But I would like to.", "Belum. Tapi saya ingin."],
+    ["Tom", "I have never tried cooking it either.", "Saya juga belum pernah mencoba memasaknya."]
+  ]);
+
+  add("a2-06", [
+    ["You", "What are you going to do next month?", "Bulan depan kamu mau ngapain?"],
+    ["Arif", "I am going to visit my brother in Surabaya.", "Saya mau mengunjungi kakak saya di Surabaya."],
+    ["You", "How long will you stay?", "Berapa lama kamu tinggal?"],
+    ["Arif", "About a week. I will take the train.", "Sekitar seminggu. Saya naik kereta."],
+    ["You", "Will you bring your laptop?", "Kamu bawa laptop?"],
+    ["Arif", "No. I am not going to check email on holiday.", "Tidak. Saya tidak akan buka email selama liburan."],
+    ["You", "Good plan. I might do the same in August.", "Rencana bagus. Mungkin Agustus saya lakukan hal yang sama."]
+  ]);
+
+  add("a2-07", [
+    ["You", "Can I leave early today?", "Saya boleh pulang lebih awal hari ini?"],
+    ["Boss", "You have to finish the report first.", "Kamu harus menyelesaikan laporannya dulu."],
+    ["You", "Should I send it to the client too?", "Haruskah saya kirim ke klien juga?"],
+    ["Boss", "No, you do not have to. Just send it to me.", "Tidak perlu. Kirim ke saya saja."],
+    ["You", "Understood. Can I go at four?", "Baik. Saya boleh pulang jam empat?"],
+    ["Boss", "Yes, if the report is ready. You should also tell the team.", "Boleh, kalau laporannya sudah jadi. Kamu juga sebaiknya memberi tahu tim."],
+    ["You", "I will do that. Thank you.", "Akan saya lakukan. Terima kasih."]
+  ]);
+
+  add("a2-12", [
+    ["You", "Good evening. I have a reservation under Wijaya.", "Selamat malam. Saya punya reservasi atas nama Wijaya."],
+    ["Receptionist", "One moment. Yes, a double room for two nights.", "Sebentar. Ya, kamar double untuk dua malam."],
+    ["You", "Could I have a room on a quieter floor?", "Bisa minta kamar di lantai yang lebih tenang?"],
+    ["Receptionist", "Of course. Room 504. Breakfast is from six to ten.", "Tentu. Kamar 504. Sarapan dari jam enam sampai sepuluh."],
+    ["You", "What time is check-out?", "Jam berapa check-out?"],
+    ["Receptionist", "Before twelve. You can leave your bags at reception.", "Sebelum jam dua belas. Tas bisa dititipkan di resepsionis."],
+    ["You", "Thank you. Is there a lift near here?", "Terima kasih. Ada lift di dekat sini?"],
+    ["Receptionist", "Just around the corner, on your left.", "Tepat di tikungan, sebelah kiri Anda."]
+  ]);
+
+  add("a2-20", [
+    ["You", "It is very hot today.", "Hari ini panas sekali."],
+    ["Mary", "It is. Too hot for me. Are you from here?", "Iya. Terlalu panas buat saya. Anda orang sini?"],
+    ["You", "No, I am visiting for a few days.", "Bukan, saya berkunjung beberapa hari."],
+    ["Mary", "How did you come? By train?", "Datangnya naik apa? Kereta?"],
+    ["You", "By plane. The flight was only an hour.", "Naik pesawat. Penerbangannya cuma satu jam."],
+    ["Mary", "That is quick. Is this your first time in Jakarta?", "Cepat sekali. Ini pertama kali ke Jakarta?"],
+    ["You", "Yes, it is. Everything is much bigger than I expected.", "Ya. Semuanya jauh lebih besar dari bayangan saya."],
+    ["Mary", "Well, have a nice stay. Maybe we will meet again at breakfast.", "Semoga betah. Mungkin kita bertemu lagi saat sarapan."]
+  ]);
+
+  add("a2-23", [
+    ["You", "What are you cooking? It smells great.", "Kamu masak apa? Baunya enak sekali."],
+    ["Ibu", "Chicken soup. I am adding ginger and garlic.", "Sup ayam. Saya sedang menambahkan jahe dan bawang putih."],
+    ["You", "Should I cut the onions?", "Saya potong bawang bombainya?"],
+    ["Ibu", "Yes, please. Cut them small. And do not add too much salt.", "Ya, tolong. Potong kecil-kecil. Dan jangan tambah terlalu banyak garam."],
+    ["You", "I would like to try some.", "Saya ingin coba sedikit."],
+    ["Ibu", "Wait ten minutes. It is not ready yet.", "Tunggu sepuluh menit. Belum matang."],
+    ["You", "Fine. I will prepare the plates.", "Oke. Saya siapkan piringnya."]
+  ]);
+
+  add("a2-24", [
+    ["You", "My phone is very slow today.", "Hari ini HP saya sangat lambat."],
+    ["Sari", "Have you restarted it?", "Sudah coba restart?"],
+    ["You", "Not yet. Should I do that first?", "Belum. Itu harus saya lakukan dulu?"],
+    ["Sari", "Yes. And check how much storage you have.", "Ya. Dan cek berapa sisa penyimpananmu."],
+    ["You", "My photos take a lot of space.", "Foto-foto saya makan banyak ruang."],
+    ["Sari", "Move them to the cloud, then delete the copies from the phone.", "Pindahkan ke cloud, lalu hapus salinannya dari HP."],
+    ["You", "Will the photos still be safe?", "Fotonya tetap aman?"],
+    ["Sari", "Yes, they will. Just check one folder before you delete anything.", "Aman. Cek satu folder dulu sebelum menghapus apa pun."]
+  ]);
+
+  /* ---------- B1 ---------- */
+  add("b1-04", [
+    ["Rina", "If I had more time, I would learn Japanese too.", "Kalau saya punya lebih banyak waktu, saya juga akan belajar bahasa Jepang."],
+    ["You", "And if you had started ten years ago?", "Dan kalau kamu mulai sepuluh tahun lalu?"],
+    ["Rina", "I would probably be fluent by now. I regret it.", "Mungkin sekarang saya sudah lancar. Saya menyesal."],
+    ["You", "You can still start. If I were you, I would try a short course.", "Kamu masih bisa mulai. Kalau jadi kamu, saya coba kursus pendek."],
+    ["Rina", "If I had not been so busy, I would have started in 2020.", "Kalau saja saya tidak sibuk, saya sudah mulai tahun 2020."],
+    ["You", "That is the past. If you start next month, you will thank yourself in 2028.", "Itu masa lalu. Kalau mulai bulan depan, 2028 kamu akan berterima kasih pada diri sendiri."]
+  ]);
+
+  add("b1-06", [
+    ["Boss", "Did you call the supplier?", "Kamu sudah menelepon pemasok?"],
+    ["You", "Yes. She said she would send the invoice on Friday.", "Sudah. Dia bilang akan mengirim tagihan hari Jumat."],
+    ["Boss", "And what about the delay?", "Kalau soal keterlambatannya?"],
+    ["You", "She told me they had already shipped the goods on Monday.", "Dia bilang mereka sudah mengirim barangnya hari Senin."],
+    ["Boss", "Good. Ask her if the delay will cost us anything.", "Bagus. Tanya apakah keterlambatan itu membebani kita biaya."],
+    ["You", "I already asked. She said it would not.", "Sudah saya tanya. Katanya tidak."],
+    ["Boss", "Then write it down and send it to me in an email.", "Kalau begitu catat dan kirim ke saya lewat email."]
+  ]);
+
+  add("b1-09", [
+    ["Boss", "Where is Ana? She is never late.", "Mana Ana? Dia tidak pernah terlambat."],
+    ["You", "She must be stuck in traffic.", "Dia pasti terjebak macet."],
+    ["Boss", "Maybe she is still at home.", "Mungkin dia masih di rumah."],
+    ["You", "She cannot be at home. She messaged me at eight.", "Tidak mungkin di rumah. Jam delapan dia sudah kirim pesan."],
+    ["Boss", "Then she might be close. Let us wait five minutes.", "Kalau begitu mungkin sudah dekat. Kita tunggu lima menit."],
+    ["You", "Actually, she may have gone to the other office.", "Sebenarnya dia mungkin sudah ke kantor satunya."],
+    ["Boss", "That is possible. Call her and check.", "Mungkin. Telepon dan cek."]
+  ]);
+
+  add("b1-10", [
+    ["Ben", "You are from Makassar, are you not?", "Kamu dari Makassar, kan?"],
+    ["You", "Yes, that is right. You have been there, have you not?", "Ya, betul. Kamu pernah ke sana, kan?"],
+    ["Ben", "Only once, in 2019. It is beautiful.", "Cuma sekali, tahun 2019. Indah."],
+    ["You", "You should come again. You like seafood, do you not?", "Kamu harus datang lagi. Kamu suka seafood, kan?"],
+    ["Ben", "I do. Let us plan something for next year.", "Suka. Ayo rencanakan sesuatu tahun depan."],
+    ["You", "Good. You will not forget, will you?", "Bagus. Kamu tidak akan lupa, kan?"],
+    ["Ben", "I will not. I will message you in December.", "Tidak. Saya kirim pesan Desember nanti."]
+  ]);
+
+  add("b1-17", [
+    ["Client", "When will the report be finished?", "Kapan laporannya selesai?"],
+    ["You", "It was sent yesterday, but the numbers are not in it yet.", "Sudah dikirim kemarin, tapi angkanya belum masuk."],
+    ["Client", "Was the budget included?", "Anggarannya sudah termasuk?"],
+    ["You", "No. It is being checked by finance now.", "Belum. Sekarang sedang diperiksa bagian keuangan."],
+    ["Client", "So the final figures have not been approved?", "Jadi angka finalnya belum disetujui?"],
+    ["You", "Not yet. They will be added tomorrow morning.", "Belum. Besok pagi akan ditambahkan."],
+    ["Client", "Please send it to me as soon as it is updated.", "Tolong kirim ke saya begitu sudah diperbarui."]
+  ]);
+
+  add("b1-21", [
+    ["You", "I love old films.", "Saya suka film lama."],
+    ["Dita", "So do I. I watch one every week.", "Saya juga. Saya tonton satu tiap minggu."],
+    ["You", "I do not like horror, though.", "Tapi saya tidak suka horor."],
+    ["Dita", "Neither do I. They give me nightmares.", "Saya juga tidak. Bikin mimpi buruk."],
+    ["You", "My sister cannot stand them either.", "Adik saya juga tidak tahan."],
+    ["Dita", "Really? Let us watch a comedy on Friday.", "Benarkah? Ayo nonton komedi hari Jumat."],
+    ["You", "So let us do that. I will buy the tickets.", "Ayo kita lakukan. Saya beli tiketnya."]
+  ]);
+
+  add("b1-22", [
+    ["Mary", "You speak English very well.", "Bahasa Inggrismu bagus sekali."],
+    ["You", "Thanks. I practise regularly, but I still speak slowly.", "Terima kasih. Saya rutin berlatih, tapi masih bicara lambat."],
+    ["Mary", "Slowly is better than quickly and wrongly.", "Lambat lebih baik daripada cepat tapi salah."],
+    ["You", "That is kind. I try to have one conversation every day, even briefly.", "Baik sekali. Saya coba satu percakapan tiap hari, walau singkat."],
+    ["Mary", "That is exactly the right habit. Do you practise listening too?", "Itu kebiasaan yang tepat. Kamu latihan mendengar juga?"],
+    ["You", "Every morning on the bus. I listen carefully to one short clip.", "Tiap pagi di bus. Saya dengarkan satu klip pendek dengan teliti."]
+  ]);
+
+  /* ---------- B2 ---------- */
+  add("b2-04", [
+    ["You", "Why is the meeting cancelled?", "Kenapa rapatnya dibatalkan?"],
+    ["Rina", "The manager must have forgotten to tell us.", "Manajernya pasti lupa memberi tahu kita."],
+    ["You", "I should have checked my email this morning.", "Saya seharusnya cek email pagi ini."],
+    ["Rina", "Do not worry. It might have been cancelled because the supplier has not arrived.", "Jangan khawatir. Mungkin dibatalkan karena pemasoknya belum datang."],
+    ["You", "Either way, we could have started the report earlier.", "Bagaimanapun, kita sebenarnya bisa mulai laporannya lebih awal."],
+    ["Rina", "We cannot have known. Nobody told us.", "Kita tidak mungkin tahu. Tidak ada yang memberi tahu."],
+    ["You", "True. Let us do it now while the office is quiet.", "Betul. Ayo kerjakan sekarang selagi kantor sepi."]
+  ]);
+
+  add("b2-06", [
+    ["You", "The presentation went well, although nobody asked questions.", "Presentasinya berjalan baik, walaupun tidak ada yang bertanya."],
+    ["Rina", "That might mean they did not understand, however.", "Tapi itu bisa berarti mereka tidak paham."],
+    ["You", "Despite the silence, I think they liked it.", "Meski sunyi, saya rasa mereka suka."],
+    ["Rina", "Nevertheless, let us send a summary today.", "Meski begitu, ayo kirim ringkasan hari ini."],
+    ["You", "Good idea. In spite of the delay at the start, we finished on time.", "Ide bagus. Meski tertunda di awal, kita selesai tepat waktu."],
+    ["Rina", "Even though the room was small, it was full.", "Walaupun ruangannya kecil, tetap penuh."],
+    ["You", "So the interest is there. We just have to make it easier to ask questions.", "Jadi minatnya ada. Kita cuma perlu memudahkan orang bertanya."]
+  ]);
+
+  add("b2-10", [
+    ["Boss", "What do you think about the advertising budget?", "Bagaimana pendapatmu soal anggaran iklan?"],
+    ["You", "In my view, we are spending too much for what we get back.", "Menurut saya, kita belanja terlalu besar untuk hasil yang didapat."],
+    ["Boss", "I take your point, but the sales numbers are rising.", "Saya paham, tapi angka penjualan naik."],
+    ["You", "That may be true. However, the cost per customer is rising too.", "Mungkin benar. Tapi biaya per pelanggan juga naik."],
+    ["Boss", "On balance, would you cut the budget?", "Secara keseluruhan, kamu akan memotong anggarannya?"],
+    ["You", "I would reduce it, not cut it. I would rather test a smaller campaign first.", "Saya kurangi, bukan potong. Saya lebih suka menguji kampanye lebih kecil dulu."],
+    ["Boss", "Fair enough. Bring me a short proposal by Friday.", "Wajar. Bawa proposal singkatnya sebelum Jumat."]
+  ]);
+
+  add("b2-13", [
+    ["You", "Good morning, this is Arya from Sentosa. I am calling about your email.", "Selamat pagi, ini Arya dari Sentosa. Saya menelepon soal email Anda."],
+    ["Client", "Ah yes, the quotation. Did you receive my message?", "Oh ya, penawarannya. Pesan saya sudah diterima?"],
+    ["You", "I received the email, but the attachment was missing.", "Emailnya masuk, tapi lampirannya tidak ada."],
+    ["Client", "I will resend it right now. Please confirm when you get it.", "Saya kirim ulang sekarang. Tolong konfirmasi kalau sudah masuk."],
+    ["You", "Of course. How long will the price be valid?", "Tentu. Harga itu berlaku berapa lama?"],
+    ["Client", "Thirty days from today. I will write that in the email too.", "Tiga puluh hari sejak hari ini. Akan saya tulis juga di emailnya."],
+    ["You", "That is helpful. Thank you for your time.", "Itu membantu. Terima kasih waktunya."]
+  ]);
+
+  add("b2-20", [
+    ["You", "We had better leave now, or we will miss the bus.", "Sebaiknya kita berangkat sekarang, kalau tidak ketinggalan bus."],
+    ["Dita", "I would rather take a taxi.", "Saya lebih suka naik taksi."],
+    ["You", "It costs the same at this hour. But you had better decide quickly.", "Jam segini biayanya sama. Tapi kamu sebaiknya cepat memutuskan."],
+    ["Dita", "Fine, the taxi. You would rather not be late, would you?", "Oke, taksi. Kamu memang tidak mau terlambat, kan?"],
+    ["You", "Not for this meeting. It is high time we left.", "Bukan untuk rapat ini. Sudah waktunya kita berangkat."],
+    ["Dita", "Agreed. I would rather arrive early and wait than rush.", "Setuju. Saya lebih suka datang awal dan menunggu daripada terburu-buru."]
+  ]);
+
+  /* ---------- C1 ---------- */
+  add("c1-05", [
+    ["Boss", "So where does that leave the proposal?", "Jadi bagaimana status proposalnya?"],
+    ["You", "I would argue the evidence is fairly strong, though not conclusive.", "Menurut saya buktinya cukup kuat, walau belum tuntas."],
+    ["Boss", "That is a little vague. Do you think it will be approved?", "Itu agak kabur. Menurutmu akan disetujui?"],
+    ["You", "On balance, yes, but I would not be surprised if they ask for more data.", "Secara keseluruhan ya, tapi saya tidak akan kaget kalau mereka minta data tambahan."],
+    ["Boss", "Let us say it is likely, then, not certain.", "Jadi kita sebut kemungkinan besar, bukan pasti."],
+    ["You", "To some extent, yes. I would rather we do not promise a date yet.", "Sampai batas tertentu, ya. Saya lebih suka kita belum menjanjikan tanggal."],
+    ["Boss", "Agreed. Hedging here protects us without weakening the case.", "Sepakat. Kehati-hatian di sini melindungi kita tanpa melemahkan argumennya."]
+  ]);
+
+  add("c1-09", [
+    ["Boss", "We lost half the clients this quarter.", "Kuartal ini kita kehilangan separuh klien."],
+    ["You", "That is not ideal.", "Itu kurang bagus."],
+    ["Boss", "Not ideal? That is a disaster.", "Kurang bagus? Ini bencana."],
+    ["You", "I appreciate that. Still, it could have been worse.", "Saya paham. Tetap saja, bisa lebih buruk."],
+    ["Boss", "How much worse could it be?", "Seberapa buruk lagi?"],
+    ["You", "At least the January contracts are already renewed.", "Setidaknya kontrak Januari sudah diperpanjang."],
+    ["Boss", "Fair. So the next step is damage control, not blame.", "Wajar. Jadi langkah berikutnya pengendalian kerusakan, bukan mencari kesalahan."]
+  ]);
+
+  add("c1-11", [
+    ["Lead", "So we launch next Monday. Any objections?", "Jadi kita rilis Senin depan. Ada keberatan?"],
+    ["You", "Sorry to jump in, but I do not think the timeline is realistic.", "Maaf menyela, tapi menurut saya jadwalnya tidak realistis."],
+    ["Lead", "Go ahead. What is the problem with it?", "Silakan. Apa masalahnya?"],
+    ["You", "We would have to test and launch in the same week, which we have never done.", "Kita harus uji dan rilis di minggu yang sama, dan itu belum pernah kita lakukan."],
+    ["Lead", "Point taken. What would you suggest instead?", "Saya paham. Lalu usulmu apa?"],
+    ["You", "Launch in stages: one region first, the rest two weeks later.", "Rilis bertahap: satu wilayah dulu, sisanya dua minggu kemudian."],
+    ["Lead", "That moves the deadline. Could we accept that?", "Itu menggeser tenggat. Bisa kita terima?"],
+    ["You", "I would rather move it than fix a launch that fails.", "Saya lebih suka menggeser daripada memperbaiki peluncuran yang gagal."]
+  ]);
+
+  add("c1-18", [
+    ["Rina", "She said the report was 'thin'.", "Dia bilang laporannya 'tipis'."],
+    ["You", "So she meant it lacked evidence, not that it was short.", "Jadi maksudnya kurang bukti, bukan pendek."],
+    ["Rina", "Exactly. And she called our plan 'ambitious'.", "Tepat. Dan dia menyebut rencana kita 'ambisius'."],
+    ["You", "That is usually polite for unrealistic.", "Itu biasanya cara sopan bilang tidak realistis."],
+    ["Rina", "Should I ask her to be more direct?", "Saya minta dia lebih terus terang?"],
+    ["You", "I would. Ask what evidence she would accept.", "Saya sarankan iya. Tanya bukti seperti apa yang dia terima."],
+    ["Rina", "Good. Neutral words hide the real objection.", "Bagus. Kata yang netral menyembunyikan keberatan sebenarnya."]
   ]);
 })();
 
@@ -10964,6 +11845,26 @@ const pad2 = n => String(n).padStart(2, '0');
 const dkey = (d = new Date()) => d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
 
 const KEY = 'el_state_v2';
+
+/* ============================================================
+   IKON — satu keluarga SVG, bukan emoji.
+   Emoji speaker/mic/sun/moon bergantung pada font sistem: di Android jadi
+   glyph berwarna yang berbeda-beda ketebalan dan ukuran optisnya,
+   tidak mengikuti currentColor, dan tidak bisa di-token. Satu
+   keluarga stroke 1.85px di viewBox 24 membuat baris tombol
+   terbaca sebagai satu set.
+   ============================================================ */
+const ICO = {
+  speaker: '<path d="M11 5.5 6.8 9H3.6v6h3.2L11 18.5V5.5Z"/><path d="M15 8.5a4.6 4.6 0 0 1 0 7"/><path d="M17.6 6a8 8 0 0 1 0 12"/>',
+  mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0"/><path d="M12 18v3"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2.8v2.2M12 19v2.2M4.5 4.5l1.6 1.6M17.9 17.9l1.6 1.6M2.8 12H5M19 12h2.2M4.5 19.5l1.6-1.6M17.9 6.1l1.6-1.6"/>',
+  moon: '<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/>',
+  half: '<circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17A8.5 8.5 0 0 0 12 3.5Z" fill="currentColor" stroke="none"/>',
+  warn: '<path d="M12 4.2 2.9 19.5h18.2L12 4.2Z"/><path d="M12 10v4.2"/><circle cx="12" cy="17" r=".9" fill="currentColor" stroke="none"/>',
+  bulb: '<path d="M9.2 16.4a6.2 6.2 0 1 1 5.6 0v1.9H9.2v-1.9Z"/><path d="M9.8 21h4.4"/>'
+};
+const icon = (name, cls = '') =>
+  `<svg class="ico-svg ${cls}" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${ICO[name] || ''}</svg>`;
 const DEFAULT = {
   completed: {}, srs: {}, daily: {}, scores: {},
   streak: { count: 0, last: '' }, mistakes: {},
@@ -11011,7 +11912,19 @@ if (mqDark) {
 
 /* ---------- toast ---------- */
 let toastT = null;
+/* ---------- pengumuman pembaca layar ---------- */
+/* Satu wilayah hidup untuk seluruh app. Mengosongkan dulu lalu menulis
+   pada frame berikutnya, supaya pengumuman kedua dengan teks yang sama
+   tetap dibacakan (kalau teksnya identik, banyak pembaca layar diam). */
+function announce(msg) {
+  const el = document.getElementById('live');
+  if (!el) return;
+  el.textContent = '';
+  setTimeout(() => { el.textContent = msg; }, 40);
+}
+
 function toast(msg) {
+  announce(msg);
   document.querySelectorAll('.toast').forEach(t => t.remove());
   const d = document.createElement('div');
   d.className = 'toast'; d.textContent = msg;
@@ -11056,12 +11969,20 @@ function speak(text) {
 }
 
 /* ---------- progress helpers ---------- */
+/* Penanda satu-kali: dipakai untuk memicu animasi yang hanya boleh jalan
+   sekali saat nilainya berubah (mis. rentetan bertambah), bukan tiap render. */
+let STREAK_TICK = false;
+let FLIP_ON = false;   /* kartu kosakata baru saja dibalik */
+
 function touchStreak() {
   const t = dkey();
-  if (S.streak.last === t) return;
+  if (S.streak.last === t) return false;
   const y = dkey(new Date(Date.now() - DAY));
+  const before = S.streak.count;
   S.streak.count = S.streak.last === y ? S.streak.count + 1 : 1;
   S.streak.last = t; save();
+  if (S.streak.count > before) STREAK_TICK = true;
+  return true;
 }
 function today() {
   const k = dkey();
@@ -11125,11 +12046,11 @@ window.addEventListener('hashchange', () => {
 });
 
 const LEVELS = [
-  { id: 'A1', name: 'A1 — Pemula mutlak', desc: 'Bunyi, sapaan, kalimat paling dasar' },
-  { id: 'A2', name: 'A2 — Dasar',         desc: 'Cerita masa lalu, rencana, perbandingan' },
+  { id: 'A1', name: 'A1 — Pemula mutlak', desc: 'Bunyi, sapaan, kalimat dasar' },
+  { id: 'A2', name: 'A2 — Dasar',         desc: 'Masa lalu, rencana, perbandingan' },
   { id: 'B1', name: 'B1 — Menengah',      desc: 'Ngobrol lancar, pengalaman, opini' },
   { id: 'B2', name: 'B2 — Menengah atas', desc: 'Kalimat kompleks, nuansa, argumen' },
-  { id: 'C1', name: 'C1 — Mahir',         desc: 'Idiom, gaya bahasa, wicara tersambung' }
+  { id: 'C1', name: 'C1 — Mahir',         desc: 'Idiom, gaya bahasa, wicara lancar' }
 ];
 const lessonById = id => LESSONS.find(l => l.id === id);
 
@@ -11142,72 +12063,98 @@ function scrHome() {
   const totalDone = Object.keys(S.completed).length;
   const due = dueCards().length, newc = unseen().length;
   const pctAll = Math.round((totalDone / Math.max(1, LESSONS.length)) * 100);
+  const totalEx = LESSONS.reduce((n, l) => n + (l.exercises || []).length, 0);
   const hour = new Date().getHours();
   const greet = hour < 11 ? 'Selamat pagi' : hour < 15 ? 'Selamat siang' : hour < 19 ? 'Selamat sore' : 'Selamat malam';
 
+  /* Baris yang memang tidak punya PR hari ini dibuang seluruhnya. Menampilkan
+     "tidak ada kata jatuh tempo" yang dicoret sebagai butir selesai itu janggal:
+     kamu tidak menyelesaikan sesuatu, memang tidak ada yang perlu dikerjakan. */
+  const revTarget = Math.min(due, S.settings.dailyReview);
+  const steps = [];
+  steps.push({ done: d.lessons > 0, n: '1', label: 'pelajaran', hint: nx ? esc(nx.title) : 'semua pelajaran selesai' });
+  if (revTarget) steps.push({ done: d.reviews >= revTarget, n: String(revTarget), label: 'kata diulang', hint: `${Math.min(d.reviews, revTarget)} dari ${revTarget}` });
+  steps.push({ done: d.total >= 10, n: '10', label: 'soal dijawab', hint: `${Math.min(d.total, 10)} dari 10` });
+  const stepsDone = steps.filter(s => s.done).length;
+  const fresh = totalDone === 0 && d.total === 0;
+  /* Kalimat sub hanya menyebutkan yang belum tercapai; kalau semuanya nol,
+     lebih baik diam daripada mengumumkan nol. */
+  const sub = totalDone
+    ? `${totalDone} pelajaran selesai · ${pctAll}% kurikulum`
+    : `${LESSONS.length} pelajaran menunggu · mulai dari yang paling dasar`;
+
   return `
   <div class="hero fade">
-    <div class="row between" style="position:relative;z-index:1">
+    <div class="row between" style="position:relative;z-index:1;align-items:flex-start">
       <div class="grow">
-        <div class="sub">${greet} 👋</div>
-        <div class="brandline">
-          <svg class="brandmark" viewBox="0 0 96 96" aria-hidden="true"><rect width="96" height="96" rx="22" fill="#6ee7b7"/><g fill="#0f1117"><rect x="21" y="24" width="12" height="48" rx="4"/><rect x="21" y="24" width="42" height="12" rx="4"/><rect x="21" y="42" width="49" height="12" rx="4"/><rect x="21" y="60" width="56" height="12" rx="4"/></g></svg>
-          <h1>Belajar Inggris</h1>
-        </div>
-        <div class="sub">${totalDone} dari ${LESSONS.length} pelajaran selesai</div>
+        <div class="sub">${greet}${S.streak.count > 1 ? ` · <span class="flame">🔥</span> ${S.streak.count} hari beruntun` : ''}</div>
+        <h1 class="hero-h">${fresh ? 'Mulai dari lima menit' : stepsDone >= steps.length ? 'Selesai untuk hari ini' : `${steps.length - stepsDone} langkah lagi hari ini`}</h1>
+        <div class="sub">${sub}</div>
       </div>
-      <div class="ring" style="--p:${pctAll}"><span>${pctAll}%</span></div>
+      <div class="ring" data-zero="${stepsDone === 0 ? 1 : 0}" style="--p:${Math.round((stepsDone / steps.length) * 100)}" aria-label="${stepsDone} dari ${steps.length} langkah hari ini"><span>${stepsDone}/${steps.length}<b class="ring-lbl">hari ini</b></span></div>
     </div>
-    <div class="chips">
-      <span class="chip">🔥 ${S.streak.count} hari</span>
-      <span class="chip">⏰ ${due} jatuh tempo</span>
-      <span class="chip">🆕 ${newc} kata baru</span>
-      <span class="chip">📝 ${d.reviews} kata hari ini</span>
+    <div class="steps">
+      ${steps.map(s => `<div class="step${s.done ? ' done' : ''}">
+        <span class="sd">${s.done ? '✓' : ''}</span>
+        <span class="st"><b>${s.n}</b> ${s.label}</span>
+        <span class="sh">${s.hint}</span>
+      </div>`).join('')}
     </div>
+    ${nx ? `<button class="btn hero-cta" data-act="go" data-href="#/lesson/${nx.id}">Mulai pelajaran<span class="cta-meta"><span aria-hidden="true"> · </span>${nx.level} · ${nx.minutes} menit</span></button>`
+      : `<div class="hero-done">🎉 Semua pelajaran selesai — terus ulangi kosakata supaya tidak lupa.</div>`}
   </div>
-
-  ${nx ? `<button class="card" data-act="go" data-href="#/lesson/${nx.id}" style="width:100%;text-align:left;color:inherit;border-color:var(--good-line);background:var(--next-bg)">
-      <div class="tiny" style="color:var(--acc);letter-spacing:.08em;text-transform:uppercase;font-weight:700">▶ Lanjutkan</div>
-      <div style="font-weight:800;font-size:1.08rem;margin:4px 0 2px">${esc(nx.title)}</div>
-      <div class="small mut">${nx.level} · ${nx.minutes} menit</div>
-      <div class="btn" style="margin-top:12px">Mulai pelajaran</div>
-    </button>`
-  : `<div class="card center" style="border-color:var(--good-line)">
-      <div style="font-weight:700">🎉 Semua pelajaran selesai</div>
-      <div class="small mut" style="margin-top:4px">Terus ulangi kosakata supaya tidak lupa.</div>
-    </div>`}
 
   ${(function () {
     const n = mistakePool().length;
     if (!n) return '';
-    return `<button class="card tight" data-act="go" data-href="#/mistakes" style="width:100%;text-align:left;color:inherit;border-color:var(--bad-line);background:var(--bad-bg-soft)">
-      <div class="row between"><div>
-        <div class="tiny" style="color:var(--bad-txt);letter-spacing:.08em;text-transform:uppercase;font-weight:700">Ulangi kesalahan</div>
-        <div class="small mut" style="margin-top:2px">${n} soal yang pernah salah</div>
-      </div><div class="mut">›</div></div></button>`;
+    return `<button class="card tight reviewcard" data-act="go" data-href="#/mistakes" aria-label="Ulangi kesalahan, ${n} soal">
+      <span class="warnbadge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.6 2.9 19.4h18.2L12 3.6Z"/><path d="M12 9v4.6"/><circle cx="12" cy="16.4" r=".9" fill="currentColor" stroke="none"/></svg></span>
+      <span class="warninfo">
+        <span class="warnlabel">Ulangi kesalahan</span>
+        <span class="warnsub">${n} soal yang pernah salah</span>
+      </span>
+      <span class="warnchev" aria-hidden="true">›</span>
+    </button>`;
   })()}
 
-  <div class="grid3" style="margin-top:4px">
-    <button class="card tight" data-act="go" data-href="#/vocab" style="text-align:center;color:inherit;margin:0">
-      <div style="font-size:1.4rem">▦</div><div class="small" style="font-weight:600">Kosakata</div></button>
-    <button class="card tight" data-act="go" data-href="#/speak" style="text-align:center;color:inherit;margin:0">
-      <div style="font-size:1.4rem">🎤</div><div class="small" style="font-weight:600">Bicara</div></button>
-    <button class="card tight" data-act="go" data-href="#/practice" style="text-align:center;color:inherit;margin:0">
-      <div style="font-size:1.4rem">✎</div><div class="small" style="font-weight:600">Latihan</div></button>
+  <div class="grid3 actions" style="margin-top:4px">
+    <button class="act" data-act="go" data-href="#/vocab">
+      <span class="ai"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7.2" height="7.2" rx="1.8"/><rect x="13.3" y="3.5" width="7.2" height="7.2" rx="1.8"/><rect x="3.5" y="13.3" width="7.2" height="7.2" rx="1.8"/><rect x="13.3" y="13.3" width="7.2" height="7.2" rx="1.8"/></svg></span>
+      <span class="al">Kosakata</span><span class="as">${newc.toLocaleString('id-ID')} kata</span></button>
+    <button class="act" data-act="go" data-href="#/speak">
+      <span class="ai"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.5"/></svg></span>
+      <span class="al">Bicara</span><span class="as">${SPEAKING.length} latihan</span></button>
+    <button class="act" data-act="go" data-href="#/practice">
+      <span class="ai"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5 8.5 18 19 7.5a2.1 2.1 0 0 0-3-3L5.5 15 4 19.5Z"/><path d="M14.5 6 18 9.5"/></svg></span>
+      <span class="al">Latihan</span><span class="as">${totalEx} soal</span></button>
   </div>
 
-  <div class="section-title"><h2>Kurikulum</h2><span class="tiny mut">mudah → susah</span></div>
-  ${LEVELS.map(L => {
-    const list = lessonsOf(L.id), done = doneCount(L.id);
-    const p = Math.round((done / Math.max(1, list.length)) * 100);
-    return `<button class="lvlcard" data-lv="${L.id}" data-act="go" data-href="#/level/${L.id}">
-      <div class="top">
-        <div><div class="name">${L.name}</div><div class="tiny mut">${L.desc}</div></div>
-        <div class="pill grey" style="white-space:nowrap">${done}/${list.length}</div>
-      </div>
-      <div class="bar"><i style="width:${p}%"></i></div>
-    </button>`;
-  }).join('')}
+  <div class="section-title"><h2>Kurikulum</h2><span class="tiny mut">${LEVELS.length} level · ${LESSONS.length} pelajaran</span></div>
+  ${(() => {
+    /* Satu level "sedang berjalan" (level berisi pelajaran berikutnya) diberi
+       bobot lebih besar; sisanya ringkas. Lima kartu dengan tinggi, radius, dan
+       isi identik hanya dibedakan oleh strip warna 4px terbaca sebagai tabel
+       admin, bukan alur belajar. */
+    const curLv = nx ? nx.level : null;
+    return LEVELS.map(L => {
+      const list = lessonsOf(L.id), done = doneCount(L.id);
+      const p = Math.round((done / Math.max(1, list.length)) * 100);
+      const isCur = L.id === curLv;
+      return `<button class="lvlcard${isCur ? ' cur' : ''}" data-lv="${L.id}" data-act="go" data-href="#/level/${L.id}"
+        aria-label="${L.id} ${L.name}, ${done} dari ${list.length} pelajaran${isCur ? ', sedang berjalan' : ''}">
+        <span class="lvbadge" aria-hidden="true">${L.id}</span>
+        <div class="lvinfo">
+          <div class="top">
+            <div><div class="name">${L.name.replace(L.id + ' — ', '')}</div>
+            <div class="tiny mut">${L.desc}</div></div>
+            <div class="pill grey" style="white-space:nowrap">${done}/${list.length}</div>
+          </div>
+          <div class="bar" data-empty="${p === 0 ? 1 : 0}"><i style="--p:${p}%"></i></div>
+        </div>
+        <span class="lvchev" aria-hidden="true">›</span>
+      </button>`;
+    }).join('');
+  })()}
   <div class="footer-note">Berjalan offline · progres tersimpan di perangkat ini</div>`;
 }
 
@@ -11218,11 +12165,11 @@ function scrLevel(id) {
   const list = lessonsOf(id);
   return `
   <div class="head">
-    <button class="back" data-act="back">←</button>
+    <button class="back" data-act="back" aria-label="Kembali">←</button>
     <div><h1 style="margin:0;font-size:1.3rem">${L.name}</h1>
     <div class="tiny mut">${doneCount(id)}/${list.length} selesai</div></div>
   </div>
-  <div class="bar"><i style="width:${Math.round((doneCount(id) / Math.max(1, list.length)) * 100)}%"></i></div>
+  <div class="bar"><i style="--p:${Math.round((doneCount(id) / Math.max(1, list.length)) * 100)}%"></i></div>
   <button class="btn ghost" style="margin:10px 0 4px" data-act="go" data-href="#/test/${id}">📝 Ujian akhir ${id} (15 soal, lulus 70%)</button>
   ${list.map(l => {
     const done = !!S.completed[l.id];
@@ -11250,22 +12197,22 @@ function scrLesson(id) {
     if (sec.p) h += sec.p.map(t => `<p>${t}</p>`).join('');
     if (sec.ex) h += sec.ex.map(e =>
       `<div class="ex"><div class="row between"><span><span class="en">${e[0]}</span><br><span class="tr">${e[1]}</span></span>
-        <button class="speak" data-act="say" data-t="${esc(e[0])}">🔊</button></div></div>`).join('');
+        <button class="speak" data-act="say" data-t="${esc(e[0])}" aria-label="Dengarkan">${icon('speaker')}</button></div></div>`).join('');
     if (sec.dlg) h += sec.dlg.map(d => `<div class="dlg ${d[0] === 'You' ? 'me' : ''}">
       <div class="who">${esc(d[0])}</div>
       <div class="bubble"><span class="en">${esc(d[1])}</span><br><span class="tr">${esc(d[2])}</span></div>
-      <button class="speak" data-act="say" data-t="${esc(d[1])}">🔊</button>
+      <button class="speak" data-act="say" data-t="${esc(d[1])}" aria-label="Dengarkan">${icon('speaker')}</button>
     </div>`).join('');
     if (sec.table) h += `<table><thead><tr>${sec.table.head.map(x => `<th>${x}</th>`).join('')}</tr></thead>
       <tbody>${sec.table.rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
-    if (sec.tip) h += `<div class="tip">💡 ${sec.tip}</div>`;
-    if (sec.warn) h += `<div class="warn-box">⚠️ ${sec.warn}</div>`;
+    if (sec.tip) h += `<div class="tip">${icon('bulb')}${sec.tip}</div>`;
+    if (sec.warn) h += `<div class="warn-box">${icon('warn')}${sec.warn}</div>`;
     return h;
   }).join('');
 
   return `
   <div class="head">
-    <button class="back" data-act="go" data-href="#/level/${l.level}">←</button>
+    <button class="back" data-act="go" data-href="#/level/${l.level}" aria-label="Kembali ke daftar pelajaran">←</button>
     <div><div class="tiny mut">${l.level} · pelajaran ${l.n} · ${diffOf(l)}</div>
     <div style="font-weight:700;font-size:1.02rem">${esc(l.title)}</div></div>
   </div>
@@ -11293,44 +12240,47 @@ function renderQuestion() {
   const q = Q.list[Q.i];
   const pct = Math.round((Q.i / Q.list.length) * 100);
   const head = `<div class="head">
-      <button class="back" data-act="quit">✕</button>
+      <button class="back" data-act="quit" aria-label="Keluar dari latihan">✕</button>
       <div class="grow"><div class="scoreline" style="margin:0">
         <span>Soal ${Q.i + 1} dari ${Q.list.length}</span><span>✓ ${Q.correct}</span></div></div></div>
-    <div class="bar" style="margin:10px 0 16px"><i style="width:${pct}%"></i></div>`;
+    <div class="bar${pct >= 90 ? ' done' : pct >= 60 ? ' hot' : ''}" style="margin:10px 0 16px"><i style="--p:${pct}%"></i></div>`;
 
   if (q.type === 'mcq') {
-    return head + `<div style="font-size:1.12rem;font-weight:600;margin-bottom:4px">${q.q}</div>
-      ${q.sub ? `<div class="small mut" style="margin-bottom:10px">${q.sub}</div>` : '<div style="height:12px"></div>'}
-      ${q.options.map((o, i) => `<button class="choice" data-act="pick" data-i="${i}">${esc(o)}</button>`).join('')}
-      <div id="fb" style="margin-top:6px"></div>`;
+    return head + `<div class="qslide qfill">` +
+      `<div class="qtop"><div class="qtxt">${q.q}</div>
+      ${q.sub ? `<div class="small mut" style="margin-top:8px">${q.sub}</div>` : ''}</div>
+      <div class="qbottom"><div class="opts">${q.options.map((o, i) => `<button class="choice" data-act="pick" data-i="${i}">${esc(o)}</button>`).join('')}</div>
+      <div id="fb" style="margin-top:6px"></div></div></div>`;
   }
   if (q.type === 'listen') {
-    return head + `<div class="center" style="margin:10px 0 18px">
-        <button class="speak" data-act="say" data-t="${esc(q.audio)}"
-          style="width:88px;height:88px;border-radius:50%;font-size:2rem;border-color:var(--acc)">🔊</button>
+    return head + `<div class="qslide qfill"><div class="qtop"><div class="center" style="margin:0 0 14px">
+        <button class="speak big-speak" data-act="say" data-t="${esc(q.audio)}"
+          style="width:88px;height:88px;border-radius:50%;border-color:var(--acc)" aria-label="Dengarkan">${icon('speaker')}</button>
         <div class="small mut" style="margin-top:10px">Ketuk untuk mendengar lagi</div></div>
-      <div class="${q.long ? '' : 'small'}" style="margin-bottom:8px;font-weight:${q.long ? 600 : 400}">${q.q ? esc(q.q) : 'Apa yang kamu dengar?'}</div>
-      ${q.long ? `<div class="tiny mut" style="margin-bottom:8px">Dengarkan seluruhnya (boleh diulang), lalu pilih jawaban yang benar.</div>` : ''}
-      ${q.options.map((o, i) => `<button class="choice" data-act="pick" data-i="${i}">${esc(o)}</button>`).join('')}
-      <div id="fb" style="margin-top:6px"></div>`;
+      <div class="${q.long ? 'qtxt' : 'small'}" style="font-weight:${q.long ? 700 : 400}">${q.q ? esc(q.q) : 'Apa yang kamu dengar?'}</div>
+      ${q.long ? `<div class="tiny mut" style="margin-top:8px">Dengarkan seluruhnya (boleh diulang), lalu pilih jawaban yang benar.</div>` : ''}</div>
+      <div class="qbottom"><div class="opts">${q.options.map((o, i) => `<button class="choice" data-act="pick" data-i="${i}">${esc(o)}</button>`).join('')}</div>
+      <div id="fb" style="margin-top:6px"></div></div></div>`;
   }
   if (q.type === 'write') {
     const need = q.minWords || 25;
-    return head + `<div style="font-size:1.12rem;font-weight:600;margin-bottom:6px">${q.q}</div>
+    return head + `<div class="qslide">` +
+      `<div style="font-size:1.12rem;font-weight:600;margin-bottom:6px">${q.q}</div>
       ${q.sub ? `<div class="small mut" style="margin-bottom:10px">${q.sub}</div>` : `<div class="small mut" style="margin-bottom:10px">Minimal ${need} kata. Tidak dinilai tata bahasanya—fokus ke berani menulis.</div>`}
-      <textarea id="wr" rows="5" spellcheck="false" placeholder="Tulis dalam bahasa Inggris..."
-        style="width:100%;margin-top:10px;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--tx);font:inherit"></textarea>
+      <textarea id="wr" rows="5" spellcheck="false" placeholder="Tulis dalam bahasa Inggris..." aria-label="Jawaban tertulis" aria-describedby="wc"
+        style="width:100%;margin-top:10px;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--txt);font:inherit"></textarea>
       <div class="tiny mut" id="wc" style="margin-top:6px">0 kata · minimal ${need}</div>
       <button class="btn" style="margin-top:10px" data-act="checkwrite">Periksa</button>
-      <div id="fb" style="margin-top:10px"></div>`;
+      <div id="fb" style="margin-top:10px"></div></div>`;
   }
   // blank
-  return head + `<div style="font-size:1.12rem;font-weight:600;margin-bottom:6px">${q.q}</div>
+  return head + `<div class="qslide">` +
+    `<div style="font-size:1.12rem;font-weight:600;margin-bottom:6px">${q.q}</div>
     ${q.sub ? `<div class="small mut" style="margin-bottom:10px">${q.sub}</div>` : ''}
     <input type="text" id="ans" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
-      placeholder="Tulis jawaban..." style="margin-top:12px">
+      placeholder="Tulis jawaban..." style="margin-top:12px" aria-label="Jawaban">
     <button class="btn" style="margin-top:10px" data-act="check">Periksa</button>
-    <div id="fb" style="margin-top:10px"></div>`;
+    <div id="fb" style="margin-top:10px"></div></div>`;
 }
 
 function norm(s) {
@@ -11417,15 +12367,15 @@ function scrVocab() {
     <button class="btn ghost" style="margin-top:9px" data-act="go" data-href="#/vocabquiz">Kuis pilihan ganda</button>
   </div>
   <h2>Daftar kata</h2>
-  <input type="text" id="vq" value="${esc(VQ_Q || '')}" placeholder="Cari kata (Inggris atau Indonesia)..." autocomplete="off" style="margin-bottom:10px">
+  <input type="text" id="vq" value="${esc(VQ_Q || '')}" placeholder="Cari kata (Inggris atau Indonesia)..." autocomplete="off" style="margin-bottom:10px" aria-label="Cari kata">
   <div class="row" style="gap:6px;flex-wrap:wrap;margin-bottom:12px">
-    ${['semua', ...LEVELS.map(L => L.id)].map(x => `<button class="btn ghost sm ${lv === x ? 'on' : ''}" data-act="vfilter" data-lv="${x}" style="width:auto;padding:6px 12px;font-size:.8rem">${x}</button>`).join('')}
+    ${['semua', ...LEVELS.map(L => L.id)].map(x => `<button class="btn ghost sm ${lv === x ? 'on' : ''}" data-act="vfilter" data-lv="${x}" aria-pressed="${lv === x}" style="width:auto;padding:6px 12px;font-size:.8rem">${x}</button>`).join('')}
     <span class="pill grey">${shown.length} kata</span>
   </div>
   ${(q || lv !== 'semua') ? (shown.length ? `<div class="card tight">${shown.map(w => `<div class="row between" style="padding:7px 0;border-bottom:1px solid var(--line)">
       <div class="grow"><span class="en" style="font-size:.94rem">${esc(w.en)}</span>
         <span class="tr"> — ${esc(w.id)}</span><div class="tiny mut">${esc(w.ex || '')}</div></div>
-      <button class="speak" data-act="say" data-t="${esc(w.en)}" style="width:32px;height:32px;flex:0 0 32px;font-size:.85rem">🔊</button>
+      <button class="speak" data-act="say" data-t="${esc(w.en)}" style="width:32px;height:32px;flex:0 0 32px;font-size:.85rem" aria-label="Dengarkan">${icon('speaker')}</button>
     </div>`).join('')}</div>` : `<div class="card"><div class="small mut">Tidak ada kata yang cocok. Coba kata lain.</div></div>`) : ''}
   ${(!q && lv === 'semua') ? LEVELS.map(L => {
     const words = VOCAB.filter(w => w.level === L.id);
@@ -11437,7 +12387,7 @@ function scrVocab() {
       ${words.map(w => `<div class="row between" style="padding:7px 0;border-bottom:1px solid var(--line)">
         <div class="grow"><span class="en" style="font-size:.94rem">${esc(w.en)}</span>
           <span class="tr"> — ${esc(w.id)}</span></div>
-        <button class="speak" data-act="say" data-t="${esc(w.en)}" style="width:32px;height:32px;flex:0 0 32px;font-size:.85rem">🔊</button>
+        <button class="speak" data-act="say" data-t="${esc(w.en)}" style="width:32px;height:32px;flex:0 0 32px;font-size:.85rem" aria-label="Dengarkan">${icon('speaker')}</button>
       </div>`).join('')}
     </div>`;
   }).join('') : ''}`;
@@ -11457,12 +12407,12 @@ function runVocab() {
   }
   const w = V.cards[V.i];
   const pct = Math.round((V.i / V.cards.length) * 100);
-  const front = `<div class="flash">
+  const front = `<div class="flipwrap${FLIP_ON ? ' doing' : ''}"><div class="flash">
       <div class="tiny mut">${V.revealed ? 'arti' : 'apa artinya?'} ${w.pos ? '· ' + w.pos : ''}</div>
       <div class="word">${esc(w.en)}</div>
       ${V.revealed ? `<div class="tr" style="font-size:1.15rem;color:var(--acc);margin-top:4px">${esc(w.id)}</div>
         <div class="small mut" style="margin-top:10px;font-style:italic">${esc(w.ex || '')}</div>` : ''}
-    </div>`;
+    </div></div>`;
   const btns = V.revealed
     ? `<div class="btnrow">
         <button class="btn ghost" data-act="grade" data-g="again" style="border-color:var(--bad-line);color:var(--bad-txt)">Ulangi</button>
@@ -11473,9 +12423,9 @@ function runVocab() {
   return `<div class="fade">
     <div class="row between" style="margin-bottom:10px">
       <div class="tiny mut">${V.i + 1} / ${V.cards.length}</div>
-      <button class="speak" data-act="say" data-t="${esc(w.en)}">🔊</button>
+      <button class="speak" data-act="say" data-t="${esc(w.en)}" aria-label="Dengarkan">${icon('speaker')}</button>
     </div>
-    <div class="bar" style="margin-bottom:16px"><i style="width:${pct}%"></i></div>
+    <div class="bar" style="margin-bottom:16px"><i style="--p:${pct}%"></i></div>
     ${front}
     ${btns}
     <div class="center" style="margin-top:14px">
@@ -11513,12 +12463,12 @@ function scrVocabQuiz() {
   const q = VQ.list[VQ.i];
   const pct = Math.round((VQ.i / VQ.list.length) * 100);
   return `<div class="fade">
-    <div class="head"><button class="back" data-act="quitvq">✕</button>
+    <div class="head"><button class="back" data-act="quitvq" aria-label="Keluar dari kuis kosakata">✕</button>
       <div class="grow"><div class="scoreline" style="margin:0"><span>${VQ.i + 1} / ${VQ.list.length}</span><span>✓ ${VQ.correct}</span></div></div></div>
-    <div class="bar" style="margin:10px 0 16px"><i style="width:${pct}%"></i></div>
+    <div class="bar" style="margin:10px 0 16px"><i style="--p:${pct}%"></i></div>
     <div class="center" style="margin:10px 0 4px">
       <div style="font-size:1.7rem;font-weight:800;letter-spacing:-.02em">${esc(q.q)}</div>
-      <button class="speak" data-act="say" data-t="${esc(q.q)}" style="margin-top:10px">🔊</button>
+      <button class="speak" data-act="say" data-t="${esc(q.q)}" style="margin-top:10px" aria-label="Dengarkan">${icon('speaker')}</button>
     </div>
     <div class="small mut center" style="margin:10px 0">Pilih arti yang tepat</div>
     ${q.options.map((o, i) => `<button class="choice" data-act="vqpick" data-i="${i}">${esc(o)}</button>`).join('')}
@@ -11651,20 +12601,34 @@ function scrProgress() {
   const total = LESSONS.length, done = Object.keys(S.completed).length;
   const learned = Object.keys(S.srs).length;
   const mature = Object.values(S.srs).filter(c => c.interval >= 7).length;
-  const days = Object.keys(S.daily).length;
+  /* "Hari belajar" hanya menghitung hari yang benar-benar ada aktivitas.
+     Kunci harian dibuat otomatis oleh today() begitu layar dibuka, jadi
+     menghitung kuncinya membuat "1 hari tercatat" muncul padahal rentetan
+     0 hari — dua angka yang saling membantah di layar yang sama. */
+  const activeDay = d => (d.lessons || 0) > 0 || (d.reviews || 0) > 0 || (d.total || 0) > 0;
+  const days = Object.values(S.daily).filter(activeDay).length;
   const allQ = Object.values(S.daily).reduce((a, d) => [a[0] + d.correct, a[1] + d.total], [0, 0]);
   const acc = allQ[1] ? Math.round((allQ[0] / allQ[1]) * 100) : 0;
+  const pctAll = Math.round((done / Math.max(1, total)) * 100);
 
   return `<h1 style="margin-bottom:14px">Progres</h1>
-  <div class="grid2">
-    <div class="stat"><div class="v">${done}/${total}</div><div class="l">Pelajaran</div></div>
+  <div class="hero-metric">
+    <div class="hm-top">
+      <span class="hm-l">Kurikulum selesai</span>
+      <span class="hm-v">${done}<span class="hm-s">/${total}</span></span>
+    </div>
+    <div class="bar" style="margin-top:12px"><i style="--p:${pctAll}%"></i></div>
+    <div class="hm-note">${pctAll ? `${pctAll}% dari seluruh pelajaran` : 'Belum ada pelajaran yang selesai. Mulai dari A1.'}</div>
+  </div>
+  <div class="grid3" style="margin-top:10px">
     <div class="stat"><div class="v">${learned}</div><div class="l">Kata dipelajari</div></div>
-    <div class="stat"><div class="v">${mature}</div><div class="l">Kata kuat (≥7 hari)</div></div>
-    <div class="stat"><div class="v">${acc}%</div><div class="l">Akurasi latihan</div></div>
+    <div class="stat"><div class="v">${mature}</div><div class="l">Kata kuat</div></div>
+    <div class="stat"><div class="v">${acc}%</div><div class="l">Akurasi</div></div>
   </div>
   <div class="card">
-    <div class="row between"><div style="font-weight:700">🔥 Rentetan</div><div class="pill warn">${S.streak.count} hari</div></div>
-    <div class="small mut" style="margin-top:6px">Total ${days} hari belajar tercatat.</div>
+    <div class="row between"><div style="font-weight:700"><span class="flame">🔥</span> Rentetan</div>
+      <div class="pill ${S.streak.count ? 'warn' : 'grey'}">${S.streak.count} hari</div></div>
+    <div class="small mut" style="margin-top:6px">${days ? `${days} hari ada aktivitas. Rentetan dihitung dari hari berurutan.` : 'Belum ada aktivitas tercatat.'}</div>
   </div>
   <div class="card">
     <div class="row between"><div style="font-weight:700">5 minggu terakhir</div>
@@ -11706,7 +12670,7 @@ function scrProgress() {
     return `<div class="card tight">
       <div class="row between"><div class="small" style="font-weight:600">${L.id}</div>
         <div class="tiny mut">${d}/${list.length}</div></div>
-      <div class="bar" style="margin-top:7px"><i style="width:${p}%"></i></div></div>`;
+      <div class="bar" style="margin-top:7px"><i style="--p:${p}%"></i></div></div>`;
   }).join('')}
   <h2>Kata yang perlu diulang</h2>
   ${(function () {
@@ -11757,7 +12721,7 @@ function scrRef() {
     </div>
     ${pv.length ? pv.map(r => `<div style="padding:8px 0;border-bottom:1px solid var(--line)">
       <div class="row between"><span class="en">${esc(r.pv)}</span>
-        <button class="speak" data-act="say" data-t="${esc(r.pv)}" style="width:30px;height:30px;flex:0 0 30px;font-size:.8rem">🔊</button></div>
+        <button class="speak" data-act="say" data-t="${esc(r.pv)}" style="width:30px;height:30px;flex:0 0 30px;font-size:.8rem" aria-label="Dengarkan">${icon('speaker')}</button></div>
       <div class="tr">${esc(r.id)}</div>
       <div class="small mut" style="font-style:italic">${esc(r.ex)}</div>
     </div>`).join('') : `<div class="small mut">Tidak ada yang cocok.</div>`}
@@ -11783,7 +12747,7 @@ function scrRef() {
     <div class="tiny mut" style="margin-bottom:4px">Pasangan yang dipakai penutur asli. Bukan aturan, tapi kebiasaan—dan yang salah terdengar janggal.</div>
     ${col.length ? col.map(r => `<div style="padding:6px 0;border-bottom:1px solid var(--line)">
       <div class="row between"><span class="en">${esc(r.pv)}</span>
-        <button class="speak" data-act="say" data-t="${esc(r.pv)}" style="width:30px;height:30px;flex:0 0 30px;font-size:.8rem">🔊</button></div>
+        <button class="speak" data-act="say" data-t="${esc(r.pv)}" style="width:30px;height:30px;flex:0 0 30px;font-size:.8rem" aria-label="Dengarkan">${icon('speaker')}</button></div>
       <div class="tr">${esc(r.id)}</div>
     </div>`).join('') : `<div class="small mut">Tidak ada yang cocok.</div>`}
   </div>
@@ -11812,7 +12776,7 @@ function scrRef() {
         <div class="tiny" style="color:var(--acc);text-transform:uppercase;letter-spacing:.06em;font-weight:700;margin:8px 0 4px">${esc(c)}</div>
         ${list.map(p => `<div style="padding:6px 0;border-bottom:1px solid var(--line)">
           <div class="row between"><span class="en" style="font-size:.93rem">${esc(p.en)}</span>
-            <button class="speak" data-act="say" data-t="${esc(p.en)}" style="width:30px;height:30px;flex:0 0 30px;font-size:.8rem">🔊</button></div>
+            <button class="speak" data-act="say" data-t="${esc(p.en)}" style="width:30px;height:30px;flex:0 0 30px;font-size:.8rem" aria-label="Dengarkan">${icon('speaker')}</button></div>
           <div class="tr">${esc(p.id)}</div>
         </div>`).join('')}
       </div>`;
@@ -11826,16 +12790,17 @@ function scrSettings() {
     <div style="font-weight:600;margin-bottom:4px">Tema tampilan</div>
     <div class="tiny mut" style="margin-bottom:10px">Pilih <b>Ikut sistem</b> supaya tema otomatis menyesuaikan mode terang/gelap HP.</div>
     <div class="seg">
-      <button data-act="theme" data-mode="light" class="${themeMode() === 'light' ? 'on' : ''}"><span class="si">☀</span>Cerah</button>
-      <button data-act="theme" data-mode="dark" class="${themeMode() === 'dark' ? 'on' : ''}"><span class="si">☾</span>Gelap</button>
-      <button data-act="theme" data-mode="system" class="${themeMode() === 'system' ? 'on' : ''}"><span class="si">◑</span>Ikut sistem</button>
+      <button data-act="theme" data-mode="light" class="${themeMode() === 'light' ? 'on' : ''}" aria-pressed="${themeMode() === 'light'}">${icon('sun')}Cerah</button>
+      <button data-act="theme" data-mode="dark" class="${themeMode() === 'dark' ? 'on' : ''}" aria-pressed="${themeMode() === 'dark'}">${icon('moon')}Gelap</button>
+      <button data-act="theme" data-mode="system" class="${themeMode() === 'system' ? 'on' : ''}" aria-pressed="${themeMode() === 'system'}">${icon('half')}Ikut sistem</button>
     </div>
     <div class="tiny mut" style="margin-top:8px">Sekarang: <b>${resolvedTheme() === 'light' ? 'cerah' : 'gelap'}</b>${themeMode() === 'system' ? ' (mengikuti HP)' : ''}</div>
   </div>
   <div class="card">
     <div class="row between"><div><div style="font-weight:600">Suara otomatis</div>
       <div class="tiny mut">Ucapkan kata saat kartu muncul</div></div>
-      <div class="switch ${S.settings.autoSpeak ? 'on' : ''}" data-act="toggleauto"><i></i></div></div>
+      <button class="switch ${S.settings.autoSpeak ? 'on' : ''}" data-act="toggleauto" role="switch"
+        aria-checked="${S.settings.autoSpeak ? 'true' : 'false'}" aria-label="Suara otomatis"><i></i></button></div></div>
   </div>
   <div class="card">
     <div style="font-weight:600;margin-bottom:4px">Suara</div>
@@ -11843,13 +12808,13 @@ function scrSettings() {
     <div class="tiny mut" style="margin-bottom:9px">Suara memakai mesin Text-to-Speech bawaan Android. Kalau tidak ada suara, pasang "Speech Services by Google" dari Play Store lalu buka lagi.</div>
     ` : `
     <div class="tiny mut" style="margin-bottom:9px">Pilih suara yang paling jelas di HP kamu. Suara bertanda (natural) atau (Google) biasanya lebih enak didengar.</div>
-    <select id="voicesel" style="margin-bottom:12px">
+    <select id="voicesel" style="margin-bottom:12px" aria-label="Pilih suara">
       ${(VOICES.length ? VOICES : []).map(v => `<option value="${esc(v.name)}" ${v.name === S.settings.voice ? 'selected' : ''}>${esc(voiceLabel(v))}</option>`).join('') || '<option>Suara tidak tersedia</option>'}
     </select>`}
     <div style="font-weight:600;margin-bottom:4px">Kecepatan suara</div>
     <div class="tiny mut" style="margin-bottom:9px">Coba pelan dulu: 0,7–0,9 paling enak untuk pemula.</div>
     <div class="row">
-      <input type="range" id="rate" min="0.5" max="1.3" step="0.05" value="${S.settings.rate}" style="flex:1">
+      <input type="range" id="rate" min="0.5" max="1.3" step="0.05" value="${S.settings.rate}" style="flex:1" aria-label="Kecepatan suara" aria-describedby="rateval">
       <div class="pill grey" id="rateval">${Number(S.settings.rate).toFixed(2)}×</div>
     </div>
     <button class="btn ghost sm" style="margin-top:10px;width:100%" data-act="testsay">Dengarkan contoh</button>
@@ -11857,9 +12822,9 @@ function scrSettings() {
   <div class="card">
     <div style="font-weight:600;margin-bottom:9px">Target harian</div>
     <div class="row between" style="margin-bottom:9px"><div class="small">Kartu ulangan</div>
-      <input type="number" id="drev" min="5" max="100" step="5" value="${S.settings.dailyReview}" style="width:84px;padding:8px 10px"></div>
+      <input type="number" id="drev" min="5" max="100" step="5" value="${S.settings.dailyReview}" style="width:84px;padding:8px 10px" aria-label="Target kartu ulangan per hari"></div>
     <div class="row between"><div class="small">Kata baru</div>
-      <input type="number" id="dnew" min="0" max="40" step="5" value="${S.settings.dailyNew}" style="width:84px;padding:8px 10px"></div>
+      <input type="number" id="dnew" min="0" max="40" step="5" value="${S.settings.dailyNew}" style="width:84px;padding:8px 10px" aria-label="Target kata baru per hari"></div>
   </div>
   <div class="card">
     <div style="font-weight:600;margin-bottom:6px">Data</div>
@@ -11897,8 +12862,8 @@ function scrSpeak() {
   const f = route.arg || 'semua';
   const list = SPEAKING.filter(s => f === 'semua' || s.diff === f);
   const tabs = ['semua', 'mudah', 'sedang', 'susah'].map(x =>
-    `<button class="btn ghost sm ${x === f ? 'on' : ''}" data-act="go" data-href="#/speak/${x}">${x}</button>`).join(' ');
-  return `<div class="head"><button class="back" data-act="go" data-href="#/home">←</button>
+    `<button class="btn ghost sm ${x === f ? 'on' : ''}" data-act="go" data-href="#/speak/${x}" aria-pressed="${x === f}">${x}</button>`).join(' ');
+  return `<div class="head"><button class="back" data-act="go" data-href="#/home" aria-label="Kembali ke beranda">←</button>
       <div><h1 style="margin:0;font-size:1.3rem">Sesi bicara</h1>
       <div class="tiny mut">Dengar → ucapkan → lihat skormu</div></div></div>
     <div class="row" style="gap:6px;flex-wrap:wrap;margin:12px 0">${tabs}</div>
@@ -11908,8 +12873,8 @@ function scrSpeak() {
       <div class="en" style="margin:8px 0 2px;font-size:1.02rem">${esc(s.en)}</div>
       <div class="tr">${esc(s.id_)}</div>
       <div class="row" style="margin-top:10px;gap:8px">
-        <button class="speak" data-act="say" data-t="${esc(s.en)}">🔊</button>
-        <button class="btn sm" data-act="mic" data-id="${s.id}" style="flex:1">🎤 Ucapkan</button>
+        <button class="speak" data-act="say" data-t="${esc(s.en)}" aria-label="Dengarkan">${icon('speaker')}</button>
+        <button class="btn sm" data-act="mic" data-id="${s.id}" style="flex:1">${icon('mic')}Ucapkan</button>
       </div>
       <div id="res-${s.id}"></div>
     </div>`).join('')}
@@ -11949,12 +12914,95 @@ function micFor(id) {
    RENDER + EVENTS
    ============================================================ */
 const app = $('#app');
-const TAB_OF = { home: 'home', level: 'home', lesson: 'home', quiz: 'home', practice: 'home', mistakes: 'home', vocab: 'vocab', vocabquiz: 'vocab', progress: 'progress', settings: 'settings', speak: 'home', test: 'home', ref: 'ref' };
+const TAB_OF = { home: 'home', learn: 'home', level: 'home', lesson: 'home', quiz: 'home', practice: 'home', mistakes: 'home', vocab: 'vocab', vocabquiz: 'vocab', progress: 'progress', settings: 'settings', speak: 'home', test: 'home', ref: 'ref' };
 let REFQ = '';
 let VQ_Q = '', VQ_LV = 'semua';
 
+/* ---------- bar bawah: lampu bergerak, lencana, menyingkir saat menggulir ---------- */
+const TABS = [...document.querySelectorAll('.tab')];
+const RAIL = document.querySelector('.tabrail');
+
+/* Kapsul diposisikan dari geometri tombol aktif, bukan dari indeks: kalau nanti
+   ada tab ditambah/dihapus, tidak ada angka yang perlu disesuaikan. */
+function moveRail(anim = true) {
+  const on = document.querySelector('.tab.active');
+  if (!on || !RAIL) return;
+  const bar = document.getElementById('tabbar');
+  const a = on.getBoundingClientRect(), b = bar.getBoundingClientRect();
+  if (!a.width) return;
+  /* Kapsul selebar ikonnya, bukan selebar tab — kalau selebar tab, kelima
+     kapsul akan bersambung dan terbaca sebagai satu strip, bukan satu penanda. */
+  const w = Math.min(48, Math.max(34, Math.round(a.width * 0.66)));
+  const x = Math.round(a.left - b.left + (a.width - w) / 2);
+  if (!anim) RAIL.style.transition = 'none';
+  RAIL.style.width = w + 'px';
+  RAIL.style.transform = `translateX(${x}px)`;
+  if (!anim) { RAIL.offsetWidth; RAIL.style.transition = ''; }
+}
+
+/* Lencana hanya untuk yang benar-benar punya urusan hari ini. Angka 0 berarti
+   tidak ada urusan, jadi tidak ditampilkan — lencana yang selalu ada kehilangan
+   arti dan berubah jadi hiasan. */
+function paintBadges() {
+  const due = dueCards().length;
+  const mis = mistakePool().length;
+  const streak = S.streak.count;
+  const set = (id, n, warn) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.classList.toggle('on', n > 0);
+    el.classList.toggle('warn', !!warn);
+    el.textContent = n > 99 ? '99+' : String(n);
+  };
+  set('tb-due', due);
+  set('tb-mis', mis, true);
+  set('tb-streak', streak > 1 ? streak : 0, true);
+}
+
+/* Bar menyingkir saat kamu membaca ke bawah, kembali begitu kamu naik.
+   Ambang 6px mencegah getaran saat gulir mikro. Dua pengecualian: layar sesi
+   (kuis/latihan/bicara/tes) di mana bar adalah satu-satunya jalan keluar, dan
+   halaman yang memang tidak cukup panjang untuk digulir — di situ menyembunyikan
+   bar hanya menghilangkan navigasi tanpa memberi ruang baca. */
+const NO_HIDE = { quiz: 1, practice: 1, vocabquiz: 1, speak: 1, test: 1 };
+let lastY = 0, barHidden = false;
+window.addEventListener('scroll', () => {
+  const y = window.scrollY || 0;
+  const bar = document.getElementById('tabbar');
+  if (!bar) return;
+  const long = document.documentElement.scrollHeight - innerHeight > 120;
+  if (y < 60 || !long || NO_HIDE[route.name]) {
+    if (barHidden) { bar.classList.remove('hide'); barHidden = false; }
+    lastY = y; return;
+  }
+  const dy = y - lastY;
+  if (Math.abs(dy) < 6) return;
+  if (dy > 0 && !barHidden) { bar.classList.add('hide'); barHidden = true; }
+  else if (dy < 0 && barHidden) { bar.classList.remove('hide'); barHidden = false; }
+  lastY = y;
+}, { passive: true });
+window.addEventListener('resize', () => moveRail(false));
+/* Font web bisa selesai dimuat setelah paint pertama dan mengubah lebar tab. */
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => moveRail(false));
+
 function render() {
-  document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === TAB_OF[route.name]));
+  /* Rute yang tidak dikenal tetap merender layar Belajar lewat cabang `else`
+     di bawah, tapi tanpa ini TAB_OF[route.name] bernilai undefined sehingga
+     TIDAK ADA tab yang aktif — bar bawahnya padam total, tanpa error apa pun.
+     Rute tak dikenal harus diperlakukan sebagai home, bukan sebagai "tidak ada
+     tab". */
+  const known = Object.prototype.hasOwnProperty.call(TAB_OF, route.name);
+  const activeTab = known ? TAB_OF[route.name] : 'home';
+  document.querySelectorAll('.tab').forEach(t => {
+    const on = t.dataset.tab === activeTab;
+    t.classList.toggle('active', on);
+    /* Penanda posisi juga untuk pembaca layar; warna saja bukan informasi
+       yang bisa dibaca semua orang. */
+    if (on) t.setAttribute('aria-current', 'page');
+    else t.removeAttribute('aria-current');
+  });
+  paintBadges();
+  moveRail();
   if (route.name === 'home') app.innerHTML = scrHome();
   else if (route.name === 'level') app.innerHTML = scrLevel(route.arg);
   else if (route.name === 'lesson') app.innerHTML = scrLesson(route.arg);
@@ -11969,6 +13017,10 @@ function render() {
   else if (route.name === 'ref') app.innerHTML = scrRef();
   else if (route.name === 'mistakes') app.innerHTML = scrMistakes();
   else app.innerHTML = scrHome();
+  /* Penanda animasi sudah terpakai saat template dibangun di atas;
+     dibersihkan sesudahnya supaya render berikutnya tidak memutar ulang. */
+  if (route.name === 'home') STREAK_TICK = false;
+  FLIP_ON = false;
   bindInputs();
 }
 
@@ -12025,6 +13077,14 @@ function currentQ() { return Q ? Q.list[Q.i] : null; }
 function afterAnswer(ok, explain) {
   const fb = $('#fb');
   if (fb) fb.innerHTML = feedback(ok, explain);
+  /* Jawaban yang sudah dinilai tidak diumumkan ke pembaca layar: badge ✓/✕
+     berupa pseudo-element (tidak ada di accessibility tree) dan #fb baru
+     ditambahkan tanpa fokus. Tanpa baris ini pengguna VoiceOver/TalkBack
+     tidak tahu benar atau salah sampai soal berganti. */
+  const qx = currentQ();
+  announce((ok ? 'Benar. ' : 'Belum tepat. ') +
+    (qx && !ok && qx.answers ? 'Jawaban: ' + qx.answers[0] + '. ' : '') +
+    (explain ? String(explain).replace(/<[^>]*>/g, ' ') : ''));
   if (Q) {
     if (ok) Q.correct++;
     if (Q.mode === 'practice' && P) P.correct = Q.correct;
@@ -12037,7 +13097,11 @@ function afterAnswer(ok, explain) {
       save();
     }
   }
-  const d = today(); d.total++; if (ok) d.correct++; save();
+  const d = today(); d.total++; if (ok) d.correct++; save(); touchStreak();
+  /* Lencana harus berubah saat itu juga, bukan menunggu soal berikutnya
+     dirender 1,4 detik kemudian — kalau telat, ia kehilangan makna
+     "kesalahanmu baru saja dicatat". */
+  paintBadges();
   setTimeout(() => {
     if (!Q) return;
     Q.i++;
@@ -12051,7 +13115,7 @@ function afterAnswer(ok, explain) {
     }
     if (Q.mode === 'practice') { Q = null; render(); return; }
     render();
-  }, ok ? 850 : 1900);
+  }, ok ? 1400 : 2000);
 }
 
 function pickOption(i) {
@@ -12073,6 +13137,7 @@ function checkAns() {
   inp.dataset.locked = '1';
   const ok = checkBlank(q, inp.value);
   inp.style.borderColor = ok ? 'var(--good)' : 'var(--bad)';
+  inp.classList.add(ok ? 'ans-right' : 'ans-wrong');
   const extra = ok ? '' : `<br><span class="small">Jawaban: <b>${esc((q.answers || [q.answer])[0])}</b></span>`;
   afterAnswer(ok, (q.explain || '') + extra);
 }
@@ -12128,7 +13193,7 @@ document.body.addEventListener('click', e => {
     if (S.settings.autoSpeak) speak(cards[0].en);
     return;
   }
-  if (act === 'reveal') { V.revealed = true; render(); return; }
+  if (act === 'reveal') { V.revealed = true; FLIP_ON = true; render(); return; }
   if (act === 'grade') {
     const w = V.cards[V.i];
     grade(w.k, t.dataset.g);
@@ -12149,8 +13214,9 @@ document.body.addEventListener('click', e => {
     const ok = i === q.answer;
     if (ok) VQ.correct++;
     const d = today(); d.total++; if (ok) d.correct++; save(); touchStreak();
+    paintBadges();
     $('#fb').innerHTML = feedback(ok, q.explain);
-    setTimeout(() => { if (VQ) { VQ.i++; render(); } }, ok ? 800 : 1800);
+    setTimeout(() => { if (VQ) { VQ.i++; render(); } }, ok ? 1400 : 2000);
     return;
   }
   if (act === 'quitvq') { VQ = null; location.hash = '#/vocab'; return; }
