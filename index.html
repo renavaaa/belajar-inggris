@@ -1064,7 +1064,6 @@ window.VOCAB = (window.VOCAB || []).concat([
 {k:"b2-mandatory",en:"mandatory",id:"wajib (aturan)",level:"B2",pos:"adj",ex:"Attendance is mandatory."},
 {k:"b2-deteriorate",en:"deteriorate",id:"memburuk",level:"B2",pos:"v",ex:"The weather began to deteriorate."},
 {k:"b2-circumstance",en:"circumstance",id:"keadaan",level:"B2",pos:"n",ex:"Under no circumstances should you panic."},
-{k:"b2-reduce",en:"reduce",id:"mengurangi",level:"B2",pos:"v",ex:"We need to reduce our costs."},
 {k:"b2-obtain",en:"obtain",id:"memperoleh",level:"B2",pos:"v",ex:"I obtained the license last year."},
 {k:"c1-scrutiny",en:"scrutiny",id:"pengawasan ketat / pemeriksaan teliti",level:"C1",pos:"n",ex:"The plan is under close scrutiny."},
 {k:"c1-undertake",en:"undertake",id:"melaksanakan / memikul",level:"C1",pos:"v",ex:"They undertook a major project."},
@@ -1141,11 +1140,9 @@ window.VOCAB = (window.VOCAB || []).concat([
 {k:"b2-allocate",en:"allocate",id:"mengalokasikan",level:"B2",pos:"v",ex:"The budget was allocated to training."},
 {k:"b2-viable",en:"viable",id:"layak / bisa dijalankan",level:"B2",pos:"adj",ex:"Is this plan viable?"},
 {k:"b2-drawback",en:"drawback",id:"kekurangan",level:"B2",pos:"n",ex:"The main drawback is the cost."},
-{k:"b2-advantage",en:"advantage",id:"keuntungan / kelebihan",level:"B2",pos:"n",ex:"The advantage of this method is speed."},
 {k:"b2-compromise",en:"compromise",id:"kompromi",level:"B2",pos:"n/v",ex:"We reached a compromise."},
 {k:"b2-tendency",en:"tendency",id:"kecenderungan",level:"B2",pos:"n",ex:"There is a tendency to overspend."},
 {k:"b2-accurate",en:"accurate",id:"akurat",level:"B2",pos:"adj",ex:"The forecast was accurate."},
-{k:"c1-hypothesis",en:"hypothesis",id:"hipotesis",level:"C1",pos:"n",ex:"The hypothesis was tested."},
 {k:"c1-undoubtedly",en:"undoubtedly",id:"tanpa diragukan",level:"C1",pos:"adv",ex:"It undoubtedly helped."},
 {k:"c1-inadequate",en:"inadequate",id:"tidak memadai",level:"C1",pos:"adj",ex:"The data is inadequate."},
 {k:"c1-sarcasm",en:"sarcasm",id:"sarkasme",level:"C1",pos:"n",ex:"His sarcasm was obvious."},
@@ -1873,6 +1870,10 @@ window.LESSONS = (window.LESSONS || []).concat([
     const m = MORE[l.id];
     if (!m) return;
     if ((l.sections || []).some(s => s._more)) return;
+    /* jangan tambah kalau isi yang sama sudah ada (dari data-lessons-9/10) */
+    const note = (m.note || "").trim();
+    if ((l.sections || []).some(s => (s.h || "").trim() === "Contoh tambahan" && ((s.p || [])[0] || "").trim() === note)) return;
+    if ((l.sections || []).some(s => (s.h || "").trim() === "Contoh pemakaian" && ((s.p || [])[0] || "").trim() === note)) return;
     const sec = { h: "Contoh tambahan", p: [m.note], ex: m.ex, _more: true };
     l.sections.push(sec);
   });
@@ -2129,6 +2130,1348 @@ window.LESSONS = (window.LESSONS || []).concat([
 
 </script>
 <script>
+/* Pelajaran penutup lubang topik (A1–B2) dan contoh kalimat untuk bacaan yang
+   belum punya `ex` (supaya latihan dengar otomatis ikut terbentuk).
+   Dimuat SEBELUM data-extra.js. */
+window.LESSONS = (window.LESSONS || []).concat([
+
+{ id:"a1-23", level:"A1", n:23, title:"There is dan there are: menyatakan ada", minutes:14,
+  goal:"Menyebut bahwa sesuatu ada di suatu tempat, dan menanyakan apakah ada.",
+  sections:[
+    { h:"Ada satu, ada banyak", p:[
+        "<b>There is</b> dipakai kalau bendanya satu (tunggal), <b>there are</b> kalau bendanya lebih dari satu (jamak). Kata <i>there</i> di sini tidak berarti 'di sana'—ia hanya penanda bahwa kita sedang menyebut keberadaan sesuatu.",
+        "Bandingkan dengan bahasa Indonesia: 'Ada kucing di dapur' → <b>There is a cat in the kitchen.</b> 'Ada tiga kucing di dapur' → <b>There are three cats in the kitchen.</b> Subjek yang menentukan is/are adalah benda setelahnya, bukan kata 'there'."
+      ],
+      ex:[["There is a bank near my house.","Ada bank dekat rumah saya."],
+        ["There are two windows in this room.","Ada dua jendela di ruangan ini."],
+        ["There is some water in the bottle.","Ada sedikit air di botol."],
+        ["There are many students in the yard.","Ada banyak murid di halaman."]],
+      tip:"Benda tak terhitung (water, rice, money, information) selalu memakai <b>there is</b>, walaupun jumlahnya banyak." },
+
+    { h:"Negatif dan tanya", p:[
+        "Negatif: tambahkan <b>not</b> → <i>There isn't a lift.</i> / <i>There aren't any chairs.</i> Tanya: balik urutannya → <i>Is there ...?</i> / <i>Are there ...?</i>",
+        "Perhatikan pasangan <b>some</b> dan <b>any</b>: pernyataan memakai some, negatif dan tanya memakai any. <i>There are some eggs. / Are there any eggs?</i>"
+      ],
+      ex:[["There isn't a lift in this building.","Tidak ada lift di gedung ini."],
+        ["There aren't any chairs left.","Tidak ada kursi yang tersisa."],
+        ["Is there a post office around here?","Apakah ada kantor pos di sekitar sini?"],
+        ["Are there any tickets for tonight?","Apakah ada tiket untuk malam ini?"]],
+      warn:"Jangan tertukar dengan <b>it is</b>. 'It is a cat' berarti 'itu seekor kucing' (menunjuk), sedangkan 'there is a cat' berarti 'ada seekor kucing' (menyebut keberadaan)." }
+  ],
+  exercises:[
+    { type:"mcq", q:"Lengkapi: '___ four people in my family.'", options:["There is","There are","It is","They are"], answer:1, explain:"Four people = jamak → there are." },
+    { type:"mcq", q:"Lengkapi: '___ some milk in the fridge.'", options:["There is","There are","There have","It have"], answer:0, explain:"Milk = tak terhitung → there is." },
+    { type:"blank", q:"Lengkapi: '___ there any coffee?' (bentuk tanya)", answer:"Is", explain:"Is there ...? untuk benda tunggal atau tak terhitung." },
+    { type:"blank", q:"Lengkapi: 'There ___ a small mosque behind the school.'", answer:"is", explain:"A small mosque = tunggal → is." }
+  ] },
+
+{ id:"a1-24", level:"A1", n:24, title:"Kalimat perintah: imperative", minutes:12,
+  goal:"Memberi petunjuk dan larangan dengan kalimat perintah yang jelas.",
+  sections:[
+    { h:"Perintah tanpa subjek", p:[
+        "Kalimat perintah bahasa Inggris selalu mulai dengan kata kerja dasar, tanpa subjek dan tanpa <i>to</i>: <b>Open the door.</b> <b>Sit down.</b> <b>Turn left.</b> Ini sama seperti bahasa Indonesia ('Buka pintunya'), jadi tidak ada tambahan rumus yang perlu dihafal.",
+        "Yang perlu diingat justru bentuk lainnya: larangan memakai <b>Don't</b> di depan, dan versi sopan menambahkan <b>please</b> di awal atau akhir kalimat. Nada suara menentukan apakah perintah itu terdengar ramah atau kasar."
+      ],
+      ex:[["Open the window, please.","Tolong buka jendelanya."],
+        ["Don't touch that cable.","Jangan sentuh kabel itu."],
+        ["Turn off your phone before the interview.","Matikan teleponmu sebelum wawancara."],
+        ["Please wait here for a moment.","Mohon tunggu di sini sebentar."]],
+      tip:"Untuk petunjuk arah dan resep, imperative adalah bentuk normal: <i>Mix the flour and the sugar. Then add two eggs.</i>" },
+
+    { h:"Versi sopan dan halus", p:[
+        "Perintah langsung bisa terasa memerintah atasan atau orang asing. Tiga cara melunakkannya: tambahkan <b>please</b>, ubah jadi pertanyaan (<b>Could you ...?</b>), atau awali dengan alasan (<b>It's cold—could you close the door?</b>).",
+        "Di tempat kerja, <i>Send me the file</i> terbaca seperti perintah ke bawahan. <i>Could you send me the file when you have a moment?</i> menyampaikan hal yang sama tanpa menekan."
+      ],
+      ex:[["Could you close the door, please?","Bisa tutup pintunya?"],
+        ["Please don't park in front of the gate.","Mohon jangan parkir di depan gerbang."],
+        ["Let's start with the first question.","Kita mulai dari pertanyaan pertama."]],
+      tip:"Untuk mengajak (bukan memerintah), pakai <b>Let's</b> + kata kerja dasar: <i>Let's go.</i>" }
+  ],
+  exercises:[
+    { type:"mcq", q:"Bentuk perintah yang benar:", options:["You open the door.","To open the door.","Open the door.","Opening the door."], answer:2, explain:"Imperative = kata kerja dasar tanpa subjek." },
+    { type:"mcq", q:"Cara paling sopan meminta rekan mengirim berkas:", options:["Send the file.","You must send the file.","Could you send the file, please?","Sending the file now."], answer:2, explain:"Could you ... please? = permintaan sopan." },
+    { type:"blank", q:"Lengkapi: '___ smoke here.' (larangan)", answer:"Don't", explain:"Don't + kata kerja dasar untuk larangan." },
+    { type:"blank", q:"Lengkapi: '___ down and relax.' (duduk)", answer:"Sit", explain:"Sit down = imperative dari sit." }
+  ] },
+
+{ id:"a2-19", level:"A2", n:17, title:"Phrasal verb dasar: kata kerja + partikel", minutes:16,
+  goal:"Memahami dan memakai phrasal verb yang paling sering muncul sehari-hari.",
+  sections:[
+    { h:"Kata kerja yang berubah arti", p:[
+        "Phrasal verb adalah kata kerja yang digabung partikel (up, off, on, out, in) sehingga artinya tidak bisa ditebak dari kata dasarnya. <b>Look</b> berarti 'melihat', tapi <b>look for</b> berarti 'mencari', <b>look after</b> berarti 'menjaga', dan <b>look up</b> berarti 'mencari di daftar atau kamus'.",
+        "Karena itu phrasal verb harus dihafal sebagai satu paket, seperti kosakata biasa. Yang menolong: belajar dari kalimat utuh, bukan dari daftar. Satu phrasal verb yang kamu pakai sendiri lebih kuat diingatan daripada sepuluh yang hanya dibaca."
+      ],
+      ex:[["I'm looking for my keys.","Saya sedang mencari kunci saya."],
+        ["She looks after her grandmother.","Dia merawat neneknya."],
+        ["Can you turn off the light?","Bisa matikan lampunya?"],
+        ["We need to fill in this form.","Kita perlu mengisi formulir ini."]],
+      table:{ head:["Phrasal verb","Arti","Contoh"],
+        rows:[["get up","bangun tidur","I get up at five."],
+          ["wake up","terbangun","I woke up late."],
+          ["turn on / off","menyalakan / mematikan","Turn on the fan."],
+          ["put on","memakai (pakaian)","Put on your jacket."],
+          ["take off","melepas / lepas landas","Take off your shoes."],
+          ["give up","menyerah","Don't give up yet."]] } },
+
+    { h:"Partikel yang bisa berpindah", p:[
+        "Sebagian phrasal verb bisa dipisah: objeknya boleh diletakkan di antara kata kerja dan partikel. <i>Turn off the light</i> dan <i>Turn the light off</i> sama-sama benar. Tapi kalau objeknya kata ganti (<b>it</b>, <b>them</b>, <b>him</b>), objek itu <b>wajib</b> di tengah: <i>Turn it off</i>, bukan <i>Turn off it</i>.",
+        "Phrasal verb lain tidak bisa dipisah sama sekali: <i>look after the baby</i> benar, <i>look the baby after</i> salah. Tidak ada aturan yang bisa ditebak—biasanya karena partikelnya sudah menyatu dengan arti."
+      ],
+      ex:[["Please turn it off.","Tolong matikan itu."],
+        ["I'll pick you up at seven.","Saya jemput kamu jam tujuh."],
+        ["She takes after her mother.","Dia mirip ibunya."],
+        ["Don't throw them away.","Jangan buang itu."]],
+      warn:"Kesalahan paling umum: <i>Turn off it</i>. Kata ganti selalu masuk ke tengah: <i>turn it off</i>." }
+  ],
+  exercises:[
+    { type:"mcq", q:"'I'm looking for my phone' artinya...", options:["Saya melihat telepon saya.","Saya sedang mencari telepon saya.","Saya merawat telepon saya.","Saya mematikan telepon saya."], answer:1, explain:"Look for = mencari." },
+    { type:"mcq", q:"Bentuk yang benar untuk kata ganti:", options:["Turn off it.","Turn it off.","Turn off them.","Off turn it."], answer:1, explain:"Kata ganti selalu di tengah: turn it off." },
+    { type:"blank", q:"Lengkapi: 'I get ___ at five every morning.' (bangun tidur)", answer:"up", explain:"Get up = bangun tidur." },
+    { type:"blank", q:"Lengkapi: 'Please ___ up your shoes.' (melepas)", answer:"take", explain:"Take off = melepas. Di sini objeknya di tengah." }
+  ] },
+
+{ id:"a2-20", level:"A2", n:18, title:"Small talk: basa-basi yang wajar", minutes:16,
+  goal:"Membuka dan menutup percakapan ringan tanpa terasa canggung.",
+  sections:[
+    { h:"Kenapa basa-basi ada", p:[
+        "Di banyak negara berbahasa Inggris, masuk langsung ke topik utama terasa kurang sopan—terutama dengan orang yang baru dikenal. Basa-basi (<i>small talk</i>) berfungsi membangun kepercayaan dulu, baru isi. Biasanya hanya dua sampai empat pertukaran, lalu selesai.",
+        "Topik aman: cuaca, perjalanan, makanan, pekerjaan secara umum, dan hal di sekitar kalian (antrean, ruangan, acara). Topik yang dihindari dengan orang baru: gaji, usia, agama, politik, dan penampilan tubuh."
+      ],
+      ex:[["How's it going?","Bagaimana kabarnya?"],
+        ["Lovely weather today, isn't it?","Cuacanya enak hari ini, ya?"],
+        ["Did you have any trouble finding the place?","Apakah sulit menemukan tempatnya?"],
+        ["How long have you been working here?","Sudah berapa lama kamu bekerja di sini?"]],
+      tip:"Jawaban satu kata membunuh percakapan. Setelah menjawab, tambahkan satu kalimat dan balik bertanya: <i>Pretty good, thanks—busy week. How about you?</i>" },
+
+    { h:"Menutup dengan rapi", p:[
+        "Basa-basi ditutup dengan penanda, bukan tiba-tiba diam. Pola yang lazim: beri alasan harus pergi, ucapkan senang bertemu, lalu salam. <i>Anyway, I should get back to work. It was nice talking to you.</i>",
+        "Di kantor, penutup yang sama dipakai sebelum masuk ke urusan sebenarnya: <i>Anyway, about the report you sent...</i> Kata <b>anyway</b> adalah penanda paling umum bahwa percakapan ringan selesai dan topik serius dimulai."
+      ],
+      ex:[["Anyway, I'd better get going.","Yah, saya harus pergi dulu."],
+        ["It was nice meeting you.","Senang bertemu denganmu."],
+        ["Let's catch up again soon.","Ayo ngobrol lagi kapan-kapan."],
+        ["Anyway, about the meeting tomorrow...","Ngomong-ngomong, soal rapat besok..."]],
+      tip:"<b>How do you do?</b> terdengar kaku dan sudah tua. Pakai <i>Nice to meet you</i>." }
+  ],
+  exercises:[
+    { type:"mcq", q:"Topik yang paling aman untuk small talk dengan orang baru:", options:["gaji bulanan","cuaca hari ini","berat badan","politik negara"], answer:1, explain:"Cuaca adalah topik netral yang paling umum." },
+    { type:"mcq", q:"Cara menutup small talk dengan rapi:", options:["(diam lalu pergi)","Anyway, I should get back to work.","Goodbye forever.","You talk too much."], answer:1, explain:"Beri alasan + salam penutup." },
+    { type:"blank", q:"Lengkapi: 'It was ___ meeting you.'", answer:"nice", explain:"Nice to meet you / It was nice meeting you." },
+    { type:"blank", q:"Lengkapi: 'How long have you ___ working here?'", answer:"been", explain:"Present perfect continuous: have been working." }
+  ] },
+
+{ id:"b1-20", level:"B1", n:19, title:"Pengucapan: tekanan kata dan intonasi", minutes:18,
+  goal:"Menempatkan tekanan pada suku kata dan kalimat yang benar supaya terdengar jelas.",
+  sections:[
+    { h:"Tekanan kata", p:[
+        "Setiap kata Inggris punya satu suku kata yang diucapkan lebih kuat dan lebih panjang. Salah menekan bukan hanya terdengar aneh—kata itu bisa tidak dikenali pendengar. <b>PREsent</b> (hadiah, kata benda) berbeda dengan <b>preSENT</b> (menyampaikan, kata kerja); <b>REcord</b> dan <b>reCORD</b> sama polanya.",
+        "Pola yang bisa dipegang: kata benda dan kata sifat dua suku kata biasanya ditekankan di depan (<b>TAble</b>, <b>HApy</b>), kata kerja dua suku kata biasanya di belakang (<b>deCIDE</b>, <b>forGET</b>). Kata berakhiran -tion, -sion, -ic selalu ditekankan tepat sebelum akhiran itu: <b>inforMAtion</b>, <b>ecoNOmic</b>."
+      ],
+      ex:[["I need to record the interview.","Saya perlu merekam wawancaranya."],
+        ["This is my favourite record.","Ini rekaman favorit saya."],
+        ["The information was clear.","Informasinya jelas."],
+        ["She works in a hotel.","Dia bekerja di hotel."]],
+      tip:"Vokal pada suku kata yang tidak ditekankan hampir selalu melemah menjadi bunyi 'e' samar (schwa), seperti pada <i>banana</i>: ba-NUH-nuh, bukan ba-NA-na." },
+
+    { h:"Intonasi kalimat", p:[
+        "Intonasi adalah naik-turunnya nada sepanjang kalimat. Pertanyaan yang bisa dijawab ya/tidak naik di akhir: <i>Are you coming? ↗</i> Pertanyaan dengan kata tanya turun: <i>Where are you going? ↘</i> Pernyataan turun di akhir, dan justru nada naik pada pernyataan membuatnya terdengar seperti masih ragu atau belum selesai.",
+        "Yang paling sering dikeluhkan pendengar: semua kata diberi tekanan sama sehingga kalimatnya terdengar datar dan cepat. Yang membawa makna hanya kata kunci—biasanya kata benda, kata kerja utama, kata sifat, dan angka. Kata seperti <i>the, a, of, to, is</i> diucapkan cepat dan samar."
+      ],
+      ex:[["I didn't say he stole the money.","Saya tidak bilang dia yang mencuri uang itu."],
+        ["Would you like some coffee?","Mau kopi?"],
+        ["I've already finished the report.","Saya sudah menyelesaikan laporannya."]],
+      warn:"Menaikkan nada di akhir pernyataan membuatnya terdengar seperti pertanyaan. Pendengar akan menunggu kelanjutannya." },
+
+    { h:"Ucapan tersambung", p:[
+        "Orang asli tidak memisahkan kata satu per satu. Akhiran konsonan menempel ke vokal kata berikutnya: <i>turn it off</i> terdengar seperti 'tur-ni-toff'. Ini sebabnya kalimat yang kamu hafal dari tulisan terasa terlalu cepat saat didengar.",
+        "Latihan paling berguna: dengar satu kalimat pendek, ucapkan dengan meniru nadanya (bukan hanya katanya), lalu rekam dan bandingkan. Aplikasi ini punya sesi bicara yang menilai kecocokan kata—pakai itu sebagai pengukur awal, tapi telinga tetap yang menentukan."
+      ],
+      ex:[["Can I have a glass of water?","Boleh minta segelas air?"],
+        ["What time does it start?","Jam berapa mulai?"],
+        ["I'll be there in a minute.","Saya ke sana sebentar lagi."]],
+      tip:"Kalau lawan bicara minta ulang, jangan mengulang lebih keras—ulangi lebih lambat dan lebih jelas." }
+  ],
+  exercises:[
+    { type:"mcq", q:"Kata kerja dua suku kata biasanya ditekankan di...", options:["suku kata pertama (TAble)","suku kata kedua (deCIDE)","keduanya sama kuat","tidak ada tekanan"], answer:1, explain:"Kata kerja dua suku kata umumnya ditekankan di belakang: deCIDE, forGET." },
+    { type:"mcq", q:"Kata berakhiran -tion ditekankan...", options:["di suku kata pertama","tepat sebelum -tion","di suku kata terakhir setelah -tion","tidak tentu"], answer:1, explain:"inforMAtion, eduCAtion: tekanan sebelum akhiran." },
+    { type:"mcq", q:"Pertanyaan ya/tidak biasanya berintonasi...", options:["turun di akhir","naik di akhir","datar","naik lalu turun tajam"], answer:1, explain:"Yes/no question naik di akhir; wh-question turun." },
+    { type:"blank", q:"Lengkapi nama benda: saya membeli kaset ___ band itu. (Inggris, dari reCORD)", answer:"record", explain:"Record (kata benda) ditekankan di depan: REcord." }
+  ] },
+
+{ id:"b2-19", level:"B2", n:17, title:"Tanda baca dan mekanik tulisan", minutes:18,
+  goal:"Memakai koma, titik dua, dan huruf kapital dengan benar dalam tulisan kerja dan akademik.",
+  sections:[
+    { h:"Koma yang mengubah arti", p:[
+        "Koma dalam bahasa Inggris bukan sekadar jeda napas—ia menandai struktur. Bandingkan <i>Let's eat, grandma</i> dengan <i>Let's eat grandma</i>. Perbedaan yang sama muncul di tulisan resmi: <i>The staff, who were tired, went home</i> (semua staf) berbeda dengan <i>The staff who were tired went home</i> (hanya yang lelah).",
+        "Tiga pemakaian yang paling sering dibutuhkan: (1) memisahkan klausa yang dihubungkan <i>but, and, so</i> dalam kalimat panjang; (2) mengapit keterangan di tengah kalimat; (3) setelah penanda urutan di awal kalimat (<i>However, ...</i> / <i>In 2020, ...</i>)."
+      ],
+      ex:[["The report was late, but nobody complained.","Laporannya terlambat, tapi tidak ada yang mengeluh."],
+        ["Our manager, who joined last year, approved it.","Manajer kami, yang bergabung tahun lalu, menyetujuinya."],
+        ["However, the data is incomplete.","Namun, datanya belum lengkap."]],
+      warn:"Jangan memakai koma untuk menggabung dua kalimat lengkap tanpa kata sambung (<i>comma splice</i>). '<i>The meeting ended, we went home</i>' salah. Ganti dengan titik, titik koma, atau tambahkan <i>and</i>." },
+
+    { h:"Titik dua, titik koma, dan huruf kapital", p:[
+        "<b>Titik dua (:)</b> dipakai untuk memperkenalkan daftar atau penjelasan: <i>We need three things: time, money, and people.</i> <b>Titik koma (;)</b> menyambung dua kalimat yang berhubungan erat tanpa kata sambung: <i>The deadline was moved; the budget was not.</i>",
+        "Huruf kapital dipakai untuk awal kalimat, nama diri, nama tempat, bahasa dan kebangsaan (<i>English, Indonesian</i>), hari dan bulan (<i>Monday, August</i>), dan gelar jabatan sebelum nama (<i>President Joko Widodo</i>). Tidak dipakai untuk musim (<i>summer</i>) dan arah mata angin kecuali bagian nama tempat (<i>North Jakarta</i>)."
+      ],
+      ex:[["We need three things: time, money, and people.","Kita butuh tiga hal: waktu, uang, dan orang."],
+        ["The deadline was moved; the budget was not.","Tenggatnya dipindah; anggarannya tidak."],
+        ["She speaks English and Indonesian.","Dia berbicara bahasa Inggris dan Indonesia."],
+        ["The office is in North Jakarta.","Kantornya di Jakarta Utara."]],
+      tip:"Daftar tiga hal atau lebih: pakai koma di antara butir, dan koma sebelum <i>and</i> (gaya Amerika) atau tanpa koma (gaya Inggris). Yang penting konsisten dalam satu dokumen." }
+  ],
+  exercises:[
+    { type:"mcq", q:"'The staff, who were tired, went home' berarti...", options:["hanya staf yang lelah yang pulang","semua staf pulang","tidak ada yang pulang","staf tidak lelah"], answer:1, explain:"Koma membuatnya keterangan tambahan, bukan pembatas." },
+    { type:"mcq", q:"Mana yang benar?", options:["The meeting ended, we went home.","The meeting ended. We went home.","The meeting ended we went home.","The meeting ended; and we went home."], answer:1, explain:"Dua kalimat lengkap tidak boleh digabung dengan koma saja." },
+    { type:"mcq", q:"Huruf kapital yang benar:", options:["I study english on monday.","I study English on Monday.","I Study English on monday.","i study English on Monday."], answer:1, explain:"Bahasa dan hari memakai huruf kapital." },
+    { type:"blank", q:"Lengkapi tanda baca: 'We need two things___ time and money.'", answer:":", explain:"Titik dua memperkenalkan daftar." }
+  ] }
+
+]);
+
+/* Bacaan yang teksnya hanya di `p` tidak punya bahan untuk latihan dengar.
+   Ditambahkan beberapa pasangan kalimat kunci + terjemahan supaya
+   data-extra.js bisa membangkitkan soal dengar. */
+(function () {
+  const EX = {
+    "a1-21": [
+      ["I am in Yogyakarta with my family.", "Saya di Yogyakarta bersama keluarga."],
+      ["We arrived yesterday by train.", "Kami tiba kemarin dengan kereta."],
+      ["The hotel is small but clean.", "Hotelnya kecil tapi bersih."],
+      ["Tomorrow we want to go to the beach.", "Besok kami mau ke pantai."],
+      ["I will send you a photo tonight.", "Nanti malam saya kirim fotonya."]
+    ],
+    "a2-17": [
+      ["She works in a shop during the day.", "Dia bekerja di toko pada siang hari."],
+      ["At first, she was nervous.", "Awalnya dia gugup."],
+      ["Her teacher said that age was not a problem.", "Gurunya bilang usia bukan masalah."],
+      ["She wrote three sentences every night.", "Dia menulis tiga kalimat setiap malam."],
+      ["Next month, she will take her first speaking test.", "Bulan depan dia ikut tes bicara pertamanya."]
+    ],
+    "b1-18": [
+      ["Arif has worked on a cargo ship for five years.", "Arif sudah bekerja di kapal kargo lima tahun."],
+      ["His job is to check the containers.", "Tugasnya memeriksa kontainer."],
+      ["He works four weeks on and two weeks off.", "Dia bekerja empat minggu lalu libur dua minggu."],
+      ["The pay is better than his old job.", "Gajinya lebih baik daripada pekerjaan lamanya."],
+      ["He wants to study logistics and find work near his home.", "Dia ingin belajar logistik dan bekerja dekat rumah."]
+    ],
+    "b2-17": [
+      ["The centre was congested and polluted.", "Pusat kota itu padat dan tercemar."],
+      ["The city did not ban cars everywhere at once.", "Kota itu tidak langsung melarang mobil di mana-mana."],
+      ["Shops in the centre reported more customers.", "Toko di pusat kota melaporkan lebih banyak pembeli."],
+      ["The model may not transfer easily to sprawling cities.", "Model itu mungkin sulit ditiru kota yang menyebar."],
+      ["Make alternatives work first, then restrict cars.", "Buat alternatifnya bekerja dulu, baru batasi mobil."]
+    ],
+    "c1-15": [
+      ["The deeper loss is a way of organising experience.", "Kerugian yang lebih dalam adalah cara mengorganisasi pengalaman."],
+      ["Many languages encode distinctions that English does not require.", "Banyak bahasa menyimpan pembedaan yang tidak diwajibkan bahasa Inggris."],
+      ["A dictionary is not a living speech community.", "Kamus bukan komunitas penutur yang hidup."],
+      ["A recording cannot argue with you.", "Rekaman tidak bisa berdebat denganmu."],
+      ["The difference changes what a programme should try to save.", "Perbedaan itu mengubah apa yang harus diselamatkan program."]
+    ]
+  };
+  (window.LESSONS || []).forEach(l => {
+    const ex = EX[l.id];
+    if (!ex) return;
+    (l.sections || []).forEach(s => {
+      if (s.ex && s.ex.length) return;
+      s.ex = ex;
+    });
+  });
+})();
+
+</script>
+<script>
+/* Penjelasan tambahan A1: menggemukkan pelajaran yang sebelumnya hanya
+   daftar + tabel. Dimuat SEBELUM data-extra.js supaya contoh kalimatnya
+   ikut jadi bahan latihan dengar. */
+(function () {
+  const ADD = {
+
+    "a1-01": { h:"Bunyi yang tidak ada di bahasa Indonesia", p:[
+        "Masalah pertama belajar bahasa Inggris bukan kosakata, tapi bunyi. Bahasa Indonesia tidak punya bunyi <b>th</b> (baik yang bergetar di <i>this</i> maupun yang berdesir di <i>think</i>), tidak membedakan vokal panjang dan pendek, dan hampir tidak pernah mengakhiri kata dengan dua konsonan. Akibatnya <i>three</i> sering jadi 'tri', <i>ship</i> jadi sama dengan <i>sheep</i>.",
+        "Cara memperbaikinya bukan menghafal fonetik, tapi melatih tiga hal: letakkan ujung lidah di antara gigi untuk <b>th</b>; panjangkan vokal pada <i>sheep, food, beat</i> dan pendekkan pada <i>ship, foot, bit</i>; dan jangan menambahkan vokal di akhir kata—<i>book</i> berakhir dengan bunyi k, bukan 'buku'.",
+        "Bunyi juga menjelaskan kenapa ejaan Inggris membingungkan: <i>read</i> sekarang dibaca 'riid', tapi <i>read</i> bentuk lampau dibaca 'red'. Karena itu setelah mengenal huruf, biasakan belajar kata baru sambil mendengar tombol 🔊, bukan hanya melihat tulisannya."
+      ], ex:[
+        ["Thank you for the three things.", "Terima kasih untuk tiga barang itu."],
+        ["This is a thin book, that is a thick book.", "Ini buku tipis, itu buku tebal."],
+        ["She sells sea shells.", "Dia menjual kerang laut. (latihan bunyi s dan sh)"],
+        ["I need a big book.", "Saya butuh buku besar. (akhiran dua konsonan)"]
+      ], tip:"Latihan lima menit sehari lebih berguna daripada satu jam sekali seminggu: baca ulang satu paragraf dengan keras, rekam, lalu bandingkan dengan suara aslinya." },
+
+    "a1-02": { h:"Sapaan menurut waktu dan situasi", p:[
+        "Bahasa Inggris membagi hari menjadi tiga sapaan: <b>Good morning</b> sampai kira-kira jam dua belas, <b>Good afternoon</b> sampai sekitar jam enam sore, lalu <b>Good evening</b>. Untuk perpisahan di malam hari dipakai <b>Good night</b>—ini bukan sapaan bertemu, tapi penutup sebelum tidur atau pulang.",
+        "Tingkat formalitas juga penting. <b>Good morning</b> dan <b>How do you do?</b> terasa resmi (wawancara, rapat pertama). <b>Hi</b>, <b>Hey</b>, dan <b>What's up?</b> hanya untuk teman sebaya. <b>How are you?</b> dijawab singkat: <i>Fine, thanks</i>, bukan cerita panjang—kecuali lawan bicara bertanya lagi.",
+        "Untuk memperkenalkan orang lain, urutannya: sebut orang yang dihormati lebih dulu. <i>Mr. Hartono, this is my colleague, Rina.</i> Setelah itu beri satu kalimat konteks (<i>She works in finance</i>) supaya percakapan punya pintu masuk."
+      ], ex:[
+        ["Good morning, Mr. Hartono. How are you today?", "Selamat pagi, Pak Hartono. Bagaimana kabar Anda hari ini?"],
+        ["Good evening. Nice to meet you.", "Selamat malam. Senang bertemu dengan Anda."],
+        ["Good night, see you tomorrow.", "Selamat malam, sampai besok."],
+        ["Rina, this is my brother, Adi.", "Rina, ini saudara saya, Adi."]
+      ], warn:"<b>Good night</b> bukan pengganti <b>Good evening</b>. Mengucapkan 'good night' saat baru bertemu malam hari terdengar seperti kamu mau pulang tidur." },
+
+    "a1-03": { h:"Kata ganti sebagai objek", p:[
+        "Tabel sebelumnya hanya memuat kata ganti subjek (yang melakukan). Bahasa Inggris punya bentuk kedua untuk objek—yang dikenai tindakan: <b>me, you, him, her, it, us, them</b>. Bentuk ini wajib dipakai setelah kata kerja dan setelah preposisi.",
+        "Bandingkan: <i>She called <b>me</b></i> bukan <i>She called I</i>; <i>This is for <b>them</b></i> bukan <i>for they</i>. Kesalahannya sangat menonjol bagi pendengar asli, karena bentuk subjek setelah kata kerja terdengar seperti kalimat yang belum selesai.",
+        "Satu hal yang sering dikira sepele: untuk benda dan hewan, bahasa Inggris memakai <b>it</b> dalam posisi apa pun. <i>I bought a phone. I use <b>it</b> every day.</i> Tidak ada pembedaan gender seperti <i>dia</i> laki-laki atau perempuan."
+      ], ex:[
+        ["She called me yesterday.", "Dia menelepon saya kemarin."],
+        ["Can you help us, please?", "Bisa bantu kami?"],
+        ["I gave him the key.", "Saya memberi dia kuncinya."],
+        ["This gift is for them.", "Hadiah ini untuk mereka."],
+        ["The bag is heavy. I can't carry it.", "Tasnya berat. Saya tidak bisa membawanya."]
+      ], tip:"Uji cepat: kalau kata ganti itu <i>pelaku</i> → I/he/they. Kalau <i>yang dikenai</i> atau setelah preposisi → me/him/them." },
+
+    "a1-04": { h:"Kapan am/is/are dipakai", p:[
+        "Kata kerja <i>to be</i> tidak setara dengan satu kata Indonesia. Ia muncul dalam tiga situasi: menyebut identitas (<i>I am a teacher</i>), menyebut keadaan atau sifat (<i>She is tired</i>, <i>The soup is hot</i>), dan menyebut tempat (<i>We are at home</i>).",
+        "Yang paling sering keliru: menghilangkannya. Dalam bahasa Indonesia 'Saya lelah' tidak butuh kata kerja, jadi banyak orang menulis 'I tired'. Dalam bahasa Inggris kalimat itu tidak punya kata kerja sama sekali. Aturannya sederhana: kalau tidak ada kata kerja lain, <b>to be</b> wajib ada.",
+        "Perhatikan juga bahwa <i>to be</i> + kata sifat tidak butuh kata benda. <i>He is happy</i> benar; <i>He is happy man</i> salah, karena 'man' butuh artikel: <i>He is a happy man</i>."
+      ], ex:[
+        ["I am a student and she is a teacher.", "Saya murid dan dia guru."],
+        ["The room is cold, but the blanket is warm.", "Ruangan itu dingin, tapi selimutnya hangat."],
+        ["They are not at the office today.", "Mereka tidak di kantor hari ini."],
+        ["Is your father at home?", "Apakah ayahmu di rumah?"]
+      ], warn:"Jangan campur <b>to be</b> dengan kata kerja biasa: <i>I am work</i> salah, <i>I work</i> benar. To be hanya untuk identitas, sifat, dan tempat." },
+
+    "a1-05": { h:"Angka urut dan angka dalam harga", p:[
+        "Selain angka biasa (one, two, three), bahasa Inggris punya angka urut untuk menyebut posisi: <b>first, second, third, fourth, fifth</b>, lalu berpola <b>-th</b> (sixth, seventh, tenth). Yang tidak beraturan hanya first, second, third, fifth, eighth, ninth, dan twelfth. Angka urut dipakai untuk tanggal, lantai, dan urutan bab.",
+        "Untuk uang dan jumlah besar, orang Indonesia dan orang Inggris sama-sama menyebut ribu: <i>fifty thousand rupiah</i>. Bedanya, bahasa Inggris tidak menambahkan <b>-s</b> pada angka yang diikuti benda: <i>two hundred people</i>, bukan <i>two hundreds people</i>. Ribuan baru mendapat -s kalau berdiri sendiri tanpa jumlah pasti: <i>hundreds of people</i>.",
+        "Untuk angka di atas seratus, jangan lupa <b>and</b> dalam gaya Inggris: <i>one hundred and twenty</i>. Gaya Amerika menghilangkannya, jadi <i>one hundred twenty</i> juga diterima—pilih satu dan konsisten."
+      ], ex:[
+        ["My birthday is on the second of May.", "Ulang tahun saya tanggal dua Mei."],
+        ["The office is on the fourth floor.", "Kantornya di lantai empat."],
+        ["Two hundred people came to the event.", "Dua ratus orang datang ke acara itu."],
+        ["Hundreds of people were waiting outside.", "Ratusan orang menunggu di luar."],
+        ["This phone costs three million rupiah.", "Telepon ini harganya tiga juta rupiah."]
+      ], tip:"Untuk membaca angka panjang seperti nomor telepon, sebut satu per satu: <i>zero eight one two</i>. Jangan digabung 'eighty-one twelve'." },
+
+    "a1-06": { h:"A, an, dan the: tiga kata yang paling sering hilang", p:[
+        "Bahasa Indonesia tidak punya artikel, jadi kata <i>a</i>, <i>an</i>, dan <i>the</i> paling sering terlupakan. Aturan dasarnya: <b>a/an</b> untuk benda tunggal yang belum pasti atau baru pertama disebut; <b>the</b> untuk benda yang sudah jelas bagi pendengar—karena sudah disebut sebelumnya, atau karena hanya ada satu.",
+        "Contoh urutannya: <i>I saw <b>a</b> dog. <b>The</b> dog was black.</i> Pertama kali disebut, pendengar belum tahu anjing yang mana, jadi <i>a</i>. Setelah itu sudah jelas, jadi <i>the</i>. Hal yang sama berlaku untuk <i>the sun</i>, <i>the door</i> (yang jelas di ruangan itu), dan <i>the government</i> (satu-satunya).",
+        "Bentuk jamak dan benda tak terhitung tidak memakai a/an: <i>books</i>, bukan <i>a books</i>; <i>water</i>, bukan <i>a water</i>. Kalau ingin menyebut satuannya, tambahkan wadah atau ukuran: <i>a bottle of water</i>, <i>a piece of information</i>."
+      ], ex:[
+        ["I need a pen. Do you have one?", "Saya butuh pena. Kamu punya?"],
+        ["She bought an umbrella and a bag.", "Dia membeli payung dan tas."],
+        ["The bag she bought is blue.", "Tas yang dia beli berwarna biru."],
+        ["I'd like a glass of water, please.", "Saya mau segelas air."],
+        ["The sun rises in the east.", "Matahari terbit di timur."]
+      ], warn:"<b>An</b> dipakai berdasarkan bunyi, bukan huruf: <i>an hour</i> (bunyi huruf h tidak diucapkan), tapi <i>a university</i> (bunyi 'yu')." },
+
+    "a1-07": { h:"Urutan kata sifat", p:[
+        "Kalau satu benda punya beberapa sifat, bahasa Inggris punya urutan tetap: <b>ukuran → usia → warna → asal → bahan</b>. Jadi <i>a big old brown wooden table</i>, bukan <i>a brown big old wooden table</i>. Orang Indonesia sering membaliknya karena kebiasaan 'meja kayu coklat besar', menghasilkan kalimat yang bisa dipahami tapi terasa janggal.",
+        "Kabar baiknya: urutan ini hanya penting saat kata sifatnya tiga atau lebih. Dengan dua kata sifat hampir semua urutan diterima, dan yang paling aman adalah meletakkan kata sifat yang paling ingin ditekankan paling dekat dengan bendanya: <i>a wooden table, big and old.</i>",
+        "Selain warna dan sifat umum, hafalkan pasangan lawan yang sering muncul: big/small, hot/cold, cheap/expensive, clean/dirty, easy/difficult, light/heavy. Sepuluh pasang ini menutupi sebagian besar kebutuhan percakapan sehari-hari."
+      ], ex:[
+        ["She has a small old wooden desk.", "Dia punya meja kayu tua yang kecil."],
+        ["We stayed in a beautiful new hotel.", "Kami menginap di hotel baru yang indah."],
+        ["This bag is light and cheap.", "Tas ini ringan dan murah."],
+        ["The soup is hot, but the tea is cold.", "Sopnya panas, tapi tehnya dingin."]
+      ], tip:"Kalau ragu soal urutan, potong jadi dua kalimat: <i>The table is old. It is wooden and small.</i> Lebih baik benar dan sederhana daripada panjang tapi terbalik." },
+
+    "a1-08": { h:"Kepemilikan: dari have ke 's dan mine", p:[
+        "Ada empat cara menyatakan kepemilikan, dan masing-masing punya tempat. <b>Have/has</b> menyatakan bahwa kamu pemiliknya: <i>I have a car.</i> <b>My/your/his/her/our/their</b> menempel pada benda: <i>my car</i>. <b>'s</b> menempel pada orang: <i>Rina's car</i>. <b>Mine/yours/his/hers/ours/theirs</b> berdiri sendiri tanpa benda: <i>This car is mine.</i>",
+        "Kesalahan umum: memakai <i>have</i> untuk sifat fisik. <i>I have twenty years old</i> salah; umur memakai <i>to be</i> → <i>I am twenty years old</i>. Begitu juga lapar dan haus: <i>I am hungry</i>, bukan <i>I have hungry</i>.",
+        "Untuk <b>'s</b>, urutannya pemilik dulu baru bendanya—kebalikan bahasa Indonesia. 'rumah Rina' menjadi <i>Rina's house</i>. Untuk benda mati, biasanya dipakai <i>of</i>: <i>the colour of the wall</i>, bukan <i>the wall's colour</i>."
+      ], ex:[
+        ["I have two brothers and one sister.", "Saya punya dua saudara laki-laki dan satu saudara perempuan."],
+        ["This is Rina's laptop, not mine.", "Ini laptop Rina, bukan punya saya."],
+        ["Their house is bigger than ours.", "Rumah mereka lebih besar dari rumah kami."],
+        ["My mother's name is Sri.", "Nama ibu saya Sri."],
+        ["The door of the car is broken.", "Pintu mobilnya rusak."]
+      ], warn:"Jangan gabung dua bentuk sekaligus: <i>my Rina's book</i> salah. Pilih satu—<i>my book</i> atau <i>Rina's book</i>." },
+
+    "a1-09": { h:"Menyebut jam dengan benar", p:[
+        "Ada dua cara menyebut jam. Cara langsung, yang paling aman: <i>seven fifteen</i>, <i>nine forty-five</i>—sebut jam lalu menit, seperti bahasa Indonesia. Cara kedua memakai <b>past</b> (lewat) dan <b>to</b> (menuju jam berikutnya): <i>a quarter past seven</i> (07.15), <i>a quarter to eight</i> (07.45), <i>half past seven</i> (07.30).",
+        "Perhatikan bahwa <b>half past seven</b> berarti 07.30, bukan 06.30. Ini sering tertukar karena bahasa Indonesia bilang 'setengah delapan' untuk 07.30—kebetulan sama—tapi bahasa Jerman dan beberapa bahasa lain memakai arti sebaliknya, jadi pastikan tidak mencampur.",
+        "Penanda waktu yang wajib dihafal: <b>a.m.</b> dari tengah malam sampai siang, <b>p.m.</b> dari siang sampai tengah malam. Untuk jadwal resmi, format 24 jam lebih jelas: <i>The train leaves at 19.45.</i>"
+      ], ex:[
+        ["The meeting starts at nine thirty.", "Rapatnya mulai jam sembilan tiga puluh."],
+        ["I wake up at a quarter to five.", "Saya bangun jam lima kurang seperempat."],
+        ["The shop closes at half past eight p.m.", "Tokonya tutup jam delapan tiga puluh malam."],
+        ["My class is from seven to nine in the evening.", "Kelas saya dari jam tujuh sampai sembilan malam."]
+      ], tip:"Kalau ragu, pakai cara langsung (jam + menit). Tidak ada orang yang salah paham dengan <i>seven forty-five</i>." },
+
+    "a1-10": { h:"Urutan kata dalam pertanyaan", p:[
+        "Pertanyaan bahasa Inggris punya urutan tetap: <b>kata tanya → kata bantu → subjek → kata kerja</b>. Contoh: <i>Where <b>do</b> you live?</i> Bukan <i>Where you live?</i> Kesalahan menghilangkan <i>do/does/did</i> adalah yang paling sering dilakukan penutur Indonesia, karena bahasa Indonesia cukup menaikkan nada.",
+        "Bedanya dengan kalimat yang memakai <i>to be</i>: kalau predikatnya <i>am/is/are/was/were</i>, kata bantu dan kata kerja menyatu, jadi tidak perlu <i>do</i>. <i>Where <b>is</b> the station?</i> benar; <i>Where does the station?</i> salah karena tidak ada kata kerja biasa.",
+        "Untuk menanyakan jumlah dipakai dua bentuk berbeda: <b>how many</b> + benda yang bisa dihitung (<i>how many books</i>), <b>how much</b> + benda tak terhitung atau harga (<i>how much water</i>, <i>how much is it</i>). Untuk frekuensi: <b>how often</b>."
+      ], ex:[
+        ["Where do you work?", "Di mana kamu bekerja?"],
+        ["What does she want?", "Apa yang dia inginkan?"],
+        ["Why is the door open?", "Kenapa pintunya terbuka?"],
+        ["How many children do they have?", "Berapa anak mereka?"],
+        ["How often do you exercise?", "Seberapa sering kamu olahraga?"]
+      ], warn:"Jangan dobel: <i>Where do you are?</i> salah. Kalau sudah ada <b>is/are</b>, jangan tambahkan <b>do</b>." },
+
+    "a1-11": { h:"Akhiran -s dan pemakaian do/does", p:[
+        "Present simple punya satu perubahan bentuk saja, tapi justru itu yang paling sering lupa: untuk <b>he, she, it</b>, kata kerja mendapat <b>-s</b>. <i>I work</i> tapi <i>she work<b>s</b></i>. Aturan ejaannya: berakhiran -s, -sh, -ch, -x, -o → tambah <b>-es</b> (<i>watch → watches</i>, <i>go → goes</i>); berakhiran konsonan + y → y jadi <b>-ies</b> (<i>study → studies</i>).",
+        "Untuk negatif dan tanya, <b>-s</b> itu pindah ke kata bantu: <i>She <b>doesn't</b> work</i>, bukan <i>She doesn't works</i>. Begitu juga pertanyaan: <i><b>Does</b> she work here?</i> Satu kalimat hanya boleh punya satu tanda jamak—entah di kata kerja, entah di kata bantu.",
+        "Penanda waktu yang menandakan present simple: <i>every day, usually, always, never, on Mondays, once a week</i>. Kalau kalimat memuat salah satunya, hampir pasti bentuknya present simple, bukan continuous."
+      ], ex:[
+        ["She goes to the office by bus every day.", "Dia ke kantor naik bus setiap hari."],
+        ["He doesn't drink coffee at night.", "Dia tidak minum kopi malam hari."],
+        ["Does your brother study English?", "Apakah saudaramu belajar bahasa Inggris?"],
+        ["My father watches the news at seven.", "Ayah saya menonton berita jam tujuh."],
+        ["They usually play football on Sundays.", "Mereka biasanya bermain bola pada hari Minggu."]
+      ], warn:"<i>He don't</i> salah; <i>he doesn't</i> benar. Dan setelah <b>doesn't</b>, kata kerja kembali ke bentuk dasar: <i>doesn't work</i>." },
+
+    "a1-12": { h:"Ejaan -ing dan kata kerja yang tidak dipakai", p:[
+        "Membentuk <b>-ing</b> terlihat sederhana, tapi ada empat aturan ejaan yang harus diikuti. (1) Umumnya tambah langsung: <i>read → reading</i>. (2) Berakhiran <b>-e</b> mati: huruf e dibuang (<i>write → writing</i>, <i>make → making</i>). (3) Satu vokal + satu konsonan di akhir kata pendek: konsonan digandakan (<i>run → running</i>, <i>sit → sitting</i>). (4) Berakhiran <b>-ie</b>: berubah jadi <b>-ying</b> (<i>lie → lying</i>).",
+        "Yang juga perlu diingat: beberapa kata kerja hampir tidak pernah dipakai dalam bentuk -ing karena menyatakan keadaan, bukan tindakan. Contoh: <b>know, want, need, like, love, hate, believe, understand, belong</b>. Jadi <i>I am knowing</i> salah; <i>I know</i> benar.",
+        "Perbedaan makna yang perlu dijaga: present continuous boleh dipakai untuk rencana yang sudah pasti (<i>I'm meeting him tomorrow</i>), tapi tidak untuk kebiasaan (<i>I'm going to work by bus</i> terdengar seperti sementara)."
+      ], ex:[
+        ["He is writing a letter now.", "Dia sedang menulis surat sekarang."],
+        ["They are running in the park.", "Mereka sedang berlari di taman."],
+        ["I know the answer, but I'm not saying it.", "Saya tahu jawabannya, tapi tidak mengatakannya."],
+        ["We are meeting the client tomorrow morning.", "Kami bertemu klien besok pagi."]
+      ], tip:"Kata kerja yang menyatakan perasaan, pikiran, dan kepemilikan hampir selalu memakai bentuk simple, bukan -ing." },
+
+    "a1-13": { h:"Posisi kata keterangan frekuensi", p:[
+        "Urutan dari paling sering ke paling jarang: <b>always, usually, often, sometimes, occasionally, rarely, never</b>. Posisinya bergantung pada jenis predikat. Kalau ada kata kerja biasa, kata keterangan masuk <i>sebelum</i> kata kerja: <i>I always drink tea.</i> Kalau predikatnya <b>to be</b>, ia masuk <i>setelah</i> to be: <i>She is always late.</i>",
+        "Untuk kalimat dengan kata bantu, posisinya setelah kata bantu pertama: <i>I have never been there</i>, <i>He doesn't usually call.</i> Ini pola yang paling tidak intuitif, tapi juga yang paling sering muncul di ujian.",
+        "Beberapa keterangan frekuensi berupa frasa dan boleh diletakkan di awal atau akhir kalimat: <i>once a week</i>, <i>every day</i>, <i>twice a month</i>, <i>from time to time</i>. Contoh: <i>I go to the gym twice a week.</i>"
+      ], ex:[
+        ["She is usually at home in the evening.", "Dia biasanya di rumah pada malam hari."],
+        ["I have never eaten durian.", "Saya belum pernah makan durian."],
+        ["We sometimes work on Saturdays.", "Kami kadang bekerja pada hari Sabtu."],
+        ["He doesn't often travel for work.", "Dia jarang bepergian untuk kerja."],
+        ["I go to the gym twice a week.", "Saya ke gym dua kali seminggu."]
+      ], warn:"<b>Never</b> sudah bermakna negatif. Jangan digabung dengan <b>not</b>: <i>I don't never go</i> salah; <i>I never go</i> benar." },
+
+    "a1-14": { h:"Pengecualian dan frasa tetap", p:[
+        "Aturan jam/hari/bulan sudah jelas, tapi sebagian besar kesalahan justru terjadi pada pengecualian yang tidak bisa ditebak dari terjemahan. Yang wajib dihafal: <b>at night</b> (bukan <i>in the night</i>), <b>in the morning / afternoon / evening</b> (dengan <i>the</i>), <b>on the weekend</b> (Amerika) atau <b>at the weekend</b> (Inggris), dan <b>at Christmas</b> tapi <b>on Christmas Day</b>.",
+        "Untuk transportasi: <b>on the bus, on the train, on the plane</b>—bukan <i>in</i>. Tapi untuk mobil dan taksi dipakai <b>in</b>: <i>in the car</i>. Logikanya, kendaraan yang bisa kamu berjalan di dalamnya memakai <i>on</i>.",
+        "Untuk tempat umum, <b>at</b> menandai titik atau fungsi (<i>at the station</i> = di stasiun sebagai titik temu), <b>in</b> menandai berada di dalam (<i>in the station</i> = di dalam gedungnya). Perbedaan ini halus, tapi membuat kalimatmu terdengar lebih presisi."
+      ], ex:[
+        ["I usually read at night.", "Saya biasanya membaca malam hari."],
+        ["She is always busy in the morning.", "Dia selalu sibuk pagi hari."],
+        ["We'll meet at the station at six.", "Kita bertemu di stasiun jam enam."],
+        ["He is on the train now.", "Dia sedang di kereta sekarang."],
+        ["I'll see you on Monday morning.", "Sampai jumpa Senin pagi."]
+      ], tip:"Kalau menyebut hari <i>dan</i> bagian hari, hanya hari yang mendapat preposisi: <i>on Monday morning</i>, bukan <i>on in Monday morning</i>." },
+
+    "a1-15": { h:"Would like, want, dan like: tiga yang berbeda", p:[
+        "Tiga bentuk ini sering tertukar karena bahasa Indonesia memakai satu kata, 'mau' atau 'suka'. <b>Want</b> menyatakan keinginan langsung dan agak keras. <b>Would like</b> menyatakan keinginan yang sama dengan cara sopan—ini yang dipakai saat memesan atau berbicara dengan orang baru. <b>Like</b> bukan keinginan, melainkan kesukaan yang sifatnya tetap.",
+        "Perhatikan bentuk setelahnya: <b>would like + to + kata kerja</b> (<i>I'd like to book a room</i>), <b>like + -ing</b> (<i>I like reading</i>), dan <b>would like + kata benda</b> (<i>I'd like a coffee</i>). Jadi <i>I would like reading a book</i> salah; <i>I would like to read a book</i> benar.",
+        "Singkatan <b>'d</b> adalah bentuk yang paling sering dipakai dalam percakapan: <i>I'd like</i>, <i>You'd like</i>. Dalam tulisan resmi, tulis lengkap: <i>I would like</i>."
+      ], ex:[
+        ["I'd like a table for two, please.", "Saya mau meja untuk dua orang."],
+        ["Would you like to join us?", "Mau ikut dengan kami?"],
+        ["She likes cooking, but she doesn't like washing dishes.", "Dia suka memasak, tapi tidak suka mencuci piring."],
+        ["I want to leave early today.", "Saya mau pulang lebih awal hari ini."]
+      ], warn:"<b>Do you like ...?</b> menanyakan kesukaan umum. <b>Would you like ...?</b> menawarkan sesuatu. Menjawab 'Yes, I like' untuk tawaran adalah kesalahan yang sangat terasa." },
+
+    "a1-16": { h:"Jumlah, satuan, dan kembalian", p:[
+        "Di toko, angka jarang berdiri sendiri—selalu ada satuan. Untuk benda yang dihitung: <i>two bottles, three kilos, four packets</i>. Untuk benda tak terhitung, satuan wajib: <i>a kilo of rice</i>, <i>a litre of oil</i>, <i>a packet of sugar</i>, <i>a piece of cake</i>. Menghilangkan satuan menghasilkan <i>I want two rice</i> yang tidak dipahami penjual.",
+        "Frasa transaksi yang menutupi hampir semua situasi: <b>Do you have ...?</b> (menanyakan stok), <b>How much is it?</b> (harga), <b>Can I pay by card?</b> (pembayaran), <b>Here you are</b> (menyerahkan uang), <b>Keep the change</b> (tidak perlu kembalian), <b>Could I have a receipt?</b> (minta struk).",
+        "Kalau harga terasa terlalu tinggi, menawar dilakukan dengan pelunak, bukan penolakan langsung: <i>Is there any discount?</i> atau <i>Could you do a better price?</i> Di toko berlabel harga tetap, pertanyaan ini tetap sopan sebagai pertanyaan, bukan tuntutan."
+      ], ex:[
+        ["I'd like a kilo of rice and two bottles of water.", "Saya mau sekilo beras dan dua botol air."],
+        ["Do you have this shirt in a larger size?", "Apakah ada kemeja ini ukuran lebih besar?"],
+        ["How much is it altogether?", "Berapa total semuanya?"],
+        ["Here you are. Keep the change.", "Ini uangnya. Kembaliannya ambil saja."],
+        ["Could I have a receipt, please?", "Boleh minta struknya?"]
+      ], tip:"'Kembalian' dalam bahasa Inggris adalah <b>change</b>. Jangan pakai <i>return</i>—itu berarti mengembalikan barang." },
+
+    "a1-17": { h:"Memberi arah dengan landmark", p:[
+        "Petunjuk arah tanpa patokan sulit diikuti. Orang asli hampir selalu menyebut <i>landmark</i>: <b>next to</b> (di sebelah), <b>opposite / across from</b> (di seberang), <b>behind</b> (di belakang), <b>in front of</b> (di depan), <b>between A and B</b> (di antara), <b>at the corner of</b> (di pojok). Contoh lengkap: <i>Go straight and turn left at the traffic light. It's next to the bank, opposite the mosque.</i>",
+        "Untuk jarak, jawaban lazim: <i>It's about five minutes on foot</i>, <i>It's a ten-minute walk</i>, <i>It's two blocks from here</i>. Menyebut waktu tempuh lebih berguna daripada menyebut meter.",
+        "Kalau tidak paham, lebih baik mengulang daripada berpura-pura mengerti: <b>Sorry, could you say that again?</b> / <b>Could you speak more slowly, please?</b> / <b>Do you mean left or right?</b> Pertanyaan terakhir sangat berguna karena <i>left</i> dan <i>right</i> mudah tertukar saat didengar."
+      ], ex:[
+        ["Go straight and turn right at the corner.", "Lurus, lalu belok kanan di pojok jalan."],
+        ["It's between the pharmacy and the bakery.", "Letaknya di antara apotek dan toko roti."],
+        ["It's a ten-minute walk from here.", "Sepuluh menit jalan kaki dari sini."],
+        ["Sorry, do you mean left or right?", "Maaf, maksudnya kiri atau kanan?"]
+      ], warn:"<b>In front of</b> (di depan sesuatu) berbeda dengan <b>opposite</b> (di seberang). Menukarnya membuat orang berjalan ke sisi yang salah." },
+
+    "a1-20": { h:"Kata kerja yang tidak boleh dipakai -ing", p:[
+        "Perbedaan simple dan continuous tampak sederhana sampai bertemu kata kerja yang menyatakan keadaan. Kata kerja seperti <b>know, understand, believe, want, need, like, love, hate, prefer, belong, contain, mean</b> hampir selalu memakai bentuk simple, walaupun keadaannya sedang berlangsung sekarang. <i>I am understanding</i> dan <i>I am wanting</i> salah.",
+        "Alasannya: bentuk -ing menekankan proses yang berjalan dan bisa berubah, sedangkan kata kerja tersebut menyatakan keadaan yang tetap. Kamu tidak 'sedang tahu'—kamu tahu. Kamu tidak 'sedang memiliki'—kamu memiliki.",
+        "Ada pengecualian yang perlu dikenal: <b>think</b> bisa keduanya dengan arti berbeda. <i>I think it's a good idea</i> (pendapat) vs <i>I'm thinking about it</i> (sedang memikirkan). Begitu juga <b>have</b>: <i>I have a car</i> (milik) vs <i>I'm having lunch</i> (sedang makan)."
+      ], ex:[
+        ["I understand the question, but I need time.", "Saya mengerti pertanyaannya, tapi butuh waktu."],
+        ["She wants to change her schedule.", "Dia ingin mengubah jadwalnya."],
+        ["This box contains old photos.", "Kotak ini berisi foto lama."],
+        ["I'm thinking about your offer.", "Saya sedang memikirkan tawaranmu."],
+        ["We're having dinner now, can I call you back?", "Kami sedang makan malam, bisa saya telepon balik?"]
+      ], tip:"Kalau ragu, pakai bentuk simple. Kesalahan memakai simple jarang mengubah makna; kesalahan memakai -ing pada kata kerja keadaan langsung terdengar salah." },
+
+    "a1-21": { h:"Kosakata kunci pesan ini", p:[
+        "Pesan pendek seperti ini mengandalkan kata penanda waktu untuk membangun urutan cerita. Di teks tadi penandanya: <b>yesterday</b> (lampau), <b>this morning</b> (sudah lewat hari ini), <b>tomorrow</b> (rencana), <b>tonight</b> (rencana malam ini), <b>next week</b>. Dengan mengenali penanda ini, kamu bisa tahu sebuah kalimat bercerita tentang masa lalu atau rencana tanpa memahami setiap kata.",
+        "Kata lain yang sering muncul di pesan perjalanan: <b>arrive</b> (tiba), <b>stay</b> (menginap), <b>the staff</b> (para petugas—selalu jamak), <b>friendly</b> (ramah), <b>the weather report</b> (prakiraan cuaca), <b>may</b> (mungkin), <b>if</b> (jika). Perhatikan bahwa <i>may rain</i> berarti kemungkinan, sedangkan <i>will rain</i> berarti kepastian—perbedaan ini menentukan jawaban soal pemahaman.",
+        "Pola kalimat yang berguna untuk dibalas: <i>Thanks for your message. I'm fine. Is ...? I will ... . See you ...</i> Empat baris itu sudah cukup untuk pesan yang sopan dan lengkap."
+      ], ex:[
+        ["We arrived yesterday and we are staying for three nights.", "Kami tiba kemarin dan menginap tiga malam."],
+        ["The staff were very friendly.", "Para petugasnya sangat ramah."],
+        ["It may rain tomorrow, so bring an umbrella.", "Besok mungkin hujan, jadi bawa payung."],
+        ["I will call you tonight.", "Saya telepon kamu nanti malam."]
+      ], tip:"<b>Staff</b> adalah kata jamak. <i>The staff is friendly</i> terdengar salah dalam bahasa Inggris standar; pakai <i>the staff are friendly</i>." },
+
+    "a1-22": { h:"Ukuran, tambahan, dan membayar", p:[
+        "Saat memesan, urutan yang paling wajar: minuman/makanan → ukuran → tambahan → cara bayar. <i>Can I have a large iced tea with less sugar, please?</i> Untuk tambahan dipakai <b>with</b> (pakai) dan <b>without</b> (tanpa): <i>without ice</i>, <i>with extra milk</i>.",
+        "Untuk dibawa pulang, jangan menerjemahkan 'bungkus' secara langsung. Yang dipakai: <b>takeaway</b> (Inggris) atau <b>to go</b> (Amerika): <i>Is that for here or to go?</i> Jawab: <i>To go, please.</i> Di kafe, <b>for here</b> berarti dimakan di tempat.",
+        "Saat membayar, tiga frasa sudah cukup: <b>How much is it?</b>, <b>Can I pay by card?</b>, dan <b>Here you are</b>. Kalau ingin memisah tagihan: <i>Could we have separate bills?</i>—frasa yang sangat berguna saat makan berkelompok."
+      ], ex:[
+        ["Can I have a large iced tea without sugar, please?", "Boleh minta es teh besar tanpa gula?"],
+        ["Is that for here or to go?", "Dimakan di sini atau dibawa pulang?"],
+        ["Could we have separate bills, please?", "Boleh tagihannya dipisah?"],
+        ["Can I pay by card?", "Bisa bayar dengan kartu?"]
+      ], warn:"Jangan bilang <i>I want to wrap it</i>. Untuk makanan dibungkus, pakai <b>to go</b> atau <b>takeaway</b>." }
+  };
+
+  (window.LESSONS || []).forEach(l => {
+    const a = ADD[l.id];
+    if (!a) return;
+    if ((l.sections || []).some(s => s._deep)) return;
+    const sec = { h: a.h, p: a.p, ex: a.ex || [], _deep: true };
+    if (a.tip) sec.tip = a.tip;
+    if (a.warn) sec.warn = a.warn;
+    if (a.table) sec.table = a.table;
+    l.sections.push(sec);
+  });
+})();
+
+</script>
+<script>
+/* Penjelasan tambahan A2. */
+(function () {
+  const ADD = {
+
+    "a2-01": { h:"Ejaan -ed dan kesalahan 'did'", p:[
+        "Akhiran <b>-ed</b> punya aturan ejaan yang sama seperti -ing tapi terbalik. (1) Umumnya tambah langsung: <i>work → worked</i>. (2) Berakhiran <b>-e</b>: cukup tambah <b>-d</b> (<i>live → lived</i>). (3) Satu vokal + satu konsonan, kata pendek: konsonan digandakan (<i>stop → stopped</i>, <i>plan → planned</i>). (4) Berakhiran konsonan + <b>y</b>: y jadi <b>-ied</b> (<i>study → studied</i>, <i>carry → carried</i>).",
+        "Kesalahan yang paling sering: menambahkan <b>did</b> dan <b>-ed</b> sekaligus. <i>I didn't went</i> dan <i>Did you worked?</i> sama-sama salah. Aturannya: kalau kalimat sudah punya <b>did</b> atau <b>didn't</b>, kata kerja kembali ke bentuk dasar—<i>did</i> sudah membawa makna lampau.",
+        "Cara mengucapkan <b>-ed</b> juga berbeda tiga macam: /t/ setelah bunyi tak bergetar (<i>worked</i>, <i>stopped</i>), /d/ setelah bunyi bergetar (<i>played</i>, <i>lived</i>), dan /ɪd/ hanya setelah t atau d (<i>wanted</i>, <i>needed</i>). Menambahkan bunyi 'id' pada semua kata adalah ciri khas yang paling terdengar."
+      ], ex:[
+        ["I studied for three hours and then stopped.", "Saya belajar tiga jam lalu berhenti."],
+        ["She didn't come to the meeting yesterday.", "Dia tidak datang ke rapat kemarin."],
+        ["Did you call the office this morning?", "Apakah kamu menelepon kantor pagi ini?"],
+        ["We planned the trip two months ago.", "Kami merencanakan perjalanan itu dua bulan lalu."]
+      ], warn:"Setelah <b>did</b> atau <b>didn't</b>, jangan pakai bentuk lampau: <i>did you went</i> salah, <i>did you go</i> benar." },
+
+    "a2-02": { h:"Kelompok kata kerja tak beraturan", p:[
+        "Ada sekitar dua ratus kata kerja tak beraturan, tapi tujuh puluh yang paling sering sudah menutupi sebagian besar percakapan. Cara menghafalnya bukan satu per satu, tapi berkelompok berdasarkan pola perubahan: (1) ketiga bentuk sama—<i>cut, cut, cut</i>; <i>put, put, put</i>. (2) bentuk kedua dan ketiga sama—<i>buy, bought, bought</i>; <i>think, thought, thought</i>. (3) ketiganya berbeda—<i>go, went, gone</i>; <i>write, wrote, written</i>.",
+        "Kelompok kedua adalah yang paling banyak dan paling produktif: <i>bring/brought, catch/caught, teach/taught, fight/fought, sell/sold, tell/told, find/found, pay/paid, say/said, make/made, have/had, hear/heard, keep/kept, sleep/slept, feel/felt, leave/left, meet/met, send/sent, spend/spent, build/built</i>. Perhatikan bahwa hampir semuanya berakhir dengan bunyi t atau d.",
+        "Yang paling sering salah dalam tulisan: <i>loose</i> (longgar) vs <i>lose</i> (kehilangan, lampau <i>lost</i>); <i>lied</i> (berbohong) vs <i>lay</i> (berbaring); <i>fell</i> (jatuh) vs <i>felt</i> (merasa)."
+      ], ex:[
+        ["I bought two books and read one of them.", "Saya membeli dua buku dan membaca salah satunya."],
+        ["She taught English for ten years.", "Dia mengajar bahasa Inggris sepuluh tahun."],
+        ["They caught the last train.", "Mereka mengejar kereta terakhir."],
+        ["He lost his wallet, but he found it later.", "Dia kehilangan dompetnya, tapi menemukannya kemudian."]
+      ], tip:"Tabel lengkap 72 kata kerja tak beraturan ada di tab Referensi aplikasi ini. Hafalkan sepuluh per minggu, bukan semuanya sekaligus." },
+
+    "a2-03": { h:"Ever, never, already, yet, just", p:[
+        "Present perfect hampir selalu datang bersama lima kata penanda ini, dan masing-masing punya posisi tetap. <b>Ever</b> dan <b>never</b> masuk di antara <i>have</i> dan kata kerja ketiga: <i>Have you <b>ever</b> been? / I have <b>never</b> been.</i> <b>Already</b> juga di tengah, menandakan sesuatu lebih cepat dari perkiraan: <i>She has <b>already</b> left.</i>",
+        "<b>Yet</b> selalu di akhir kalimat dan hanya dipakai dalam negatif dan tanya: <i>I haven't finished <b>yet</b>. / Have you finished <b>yet</b>?</i> <b>Just</b> di tengah, menandakan baru saja: <i>They have <b>just</b> arrived.</i>",
+        "Perbedaan yang menentukan dengan past simple: present perfect dipakai kalau <i>kapan</i> kejadiannya tidak penting atau tidak disebut. Begitu kamu menyebut waktu lampau yang spesifik (<i>yesterday, last year, in 2020</i>), bentuknya wajib past simple. <i>I have seen him yesterday</i> salah; <i>I saw him yesterday</i> benar."
+      ], ex:[
+        ["Have you ever travelled alone?", "Apakah kamu pernah bepergian sendiri?"],
+        ["I have never tried sushi.", "Saya belum pernah mencoba sushi."],
+        ["She has already sent the report.", "Dia sudah mengirim laporannya."],
+        ["They haven't replied yet.", "Mereka belum membalas."],
+        ["We have just finished the meeting.", "Kami baru saja selesai rapat."]
+      ], warn:"<i>I have seen him yesterday</i> salah. Kalau ada waktu lampau yang jelas, pakai past simple." },
+
+    "a2-04": { h:"When, while, dan dua kejadian bersamaan", p:[
+        "Past continuous hampir selalu muncul untuk melukiskan latar, sementara past simple menyampaikan kejadian yang memotong latar itu. Pola: <b>was/were + -ing ... when + past simple</b>. <i>I <b>was walking</b> home when it <b>started</b> to rain.</i> Yang panjang adalah latar; yang pendek adalah pemutusnya.",
+        "<b>While</b> menandai durasi dan biasanya diikuti -ing: <i>While I <b>was cooking</b>, the phone rang.</i> <b>When</b> bisa diikuti keduanya, jadi lebih longgar. Untuk dua kejadian yang benar-benar bersamaan dan sama panjang, keduanya bisa continuous: <i>She was reading while he was cooking.</i>",
+        "Kata kerja keadaan (know, want, believe, belong) tetap tidak dipakai dalam bentuk -ing, termasuk di masa lampau: <i>I was knowing</i> salah; <i>I knew</i> benar."
+      ], ex:[
+        ["I was sleeping when you called.", "Saya sedang tidur saat kamu menelepon."],
+        ["While they were waiting, the lights went out.", "Saat mereka menunggu, lampunya padam."],
+        ["What were you doing at eight last night?", "Apa yang kamu lakukan jam delapan tadi malam?"],
+        ["He was driving too fast when the police stopped him.", "Dia mengemudi terlalu cepat saat polisi menghentikannya."]
+      ], tip:"Uji cepat: kalau kejadiannya bisa digambarkan sebagai 'sedang ...' → continuous. Kalau bisa digambarkan 'lalu ...' → simple." },
+
+    "a2-06": { h:"Will vs going to vs present continuous", p:[
+        "Tiga bentuk ini sama-sama diterjemahkan 'akan', tapi dipakai untuk situasi berbeda. <b>Will</b> untuk keputusan yang dibuat saat bicara, janji, dan prediksi berdasarkan pendapat: <i>I'll help you. / I think it will rain.</i> <b>Going to</b> untuk rencana yang sudah dipikirkan sebelum bicara, dan prediksi berdasarkan bukti yang terlihat: <i>I'm going to sell my car. / Look at those clouds—it's going to rain.</i>",
+        "<b>Present continuous</b> untuk rencana yang sudah diatur dan melibatkan orang atau jadwal lain: <i>I'm meeting the doctor at four.</i> Perbedaannya dengan going to halus: present continuous menekankan bahwa pengaturannya sudah pasti, going to menekankan niat.",
+        "Yang perlu diingat: setelah <b>when, if, before, after, as soon as</b> untuk masa depan, bahasa Inggris memakai bentuk <i>present</i>, bukan <i>will</i>. <i>When I arrive, I'll call you</i>—bukan <i>when I will arrive</i>."
+      ], ex:[
+        ["I'll get the phone.", "Saya angkat teleponnya. (spontan)"],
+        ["We're going to move to Surabaya next year.", "Kami akan pindah ke Surabaya tahun depan. (sudah direncanakan)"],
+        ["I'm seeing the dentist on Thursday.", "Saya ke dokter gigi hari Kamis. (sudah dijadwalkan)"],
+        ["If it rains, we'll stay inside.", "Kalau hujan, kami di dalam saja."]
+      ], warn:"Jangan pakai <b>will</b> setelah <i>when/if/before</i> untuk masa depan: <i>when I will finish</i> salah, <i>when I finish</i> benar." },
+
+    "a2-08": { h:"Zero, first, dan unless", p:[
+        "<b>Zero conditional</b> menyatakan hal yang selalu benar: <i>If you heat water to 100 degrees, it boils.</i> Kedua bagian memakai present simple, dan <i>if</i> di sini bisa diganti <i>when</i> tanpa mengubah makna. Ini yang dipakai untuk fakta, aturan, dan instruksi.",
+        "<b>First conditional</b> menyatakan kemungkinan nyata di masa depan: <i>If it rains, we will cancel the trip.</i> Polanya <b>if + present simple, will + kata kerja dasar</b>. Yang salah dan sangat sering: <i>if it will rain</i>. Setelah <i>if</i>, tidak boleh ada <i>will</i>.",
+        "<b>Unless</b> berarti <i>if not</i>, jadi jangan digabung: <i>Unless you hurry, we'll be late</i> = <i>If you don't hurry, we'll be late.</i> Menulis <i>unless you don't hurry</i> menghasilkan negatif ganda yang membingungkan."
+      ], ex:[
+        ["If you press this button, the machine stops.", "Kalau kamu tekan tombol ini, mesinnya berhenti."],
+        ["If we leave now, we'll catch the early bus.", "Kalau kita berangkat sekarang, kita dapat bus pagi."],
+        ["Unless you book early, the tickets will be expensive.", "Kalau tidak memesan lebih awal, tiketnya akan mahal."],
+        ["I'll call you if I need help.", "Saya telepon kalau butuh bantuan."]
+      ], tip:"Koma dipakai hanya kalau <i>if</i> ada di awal kalimat. Kalau <i>if</i> di tengah, tidak perlu koma: <i>We'll cancel the trip if it rains.</i>" },
+
+    "a2-09": { h:"Perbandingan yang tidak beraturan dan 'the same as'", p:[
+        "Sebagian besar kata sifat memakai <b>-er/-est</b> (pendek: <i>cheap → cheaper</i>) atau <b>more/most</b> (panjang, dua suku kata atau lebih: <i>expensive → more expensive</i>). Tapi ada kelompok yang sama sekali tidak mengikuti aturan: <b>good → better → best</b>, <b>bad → worse → worst</b>, <b>far → further/farther → furthest</b>, <b>little → less → least</b>, <b>much/many → more → most</b>.",
+        "Perhatikan juga kata yang berubah ejaan: berakhiran konsonan + y → y jadi i (<i>happy → happier</i>, <i>easy → easier</i>); satu vokal + satu konsonan → konsonan digandakan (<i>big → bigger</i>, <i>hot → hotter</i>); berakhiran -e → cukup tambah r (<i>large → larger</i>).",
+        "Selain <i>as ... as</i> (sama), ada tiga pola lain yang sering dipakai: <b>not as ... as</b> (tidak sesempurna), <b>less ... than</b> (lebih sedikit), dan <b>the same ... as</b> (sama dengan). Yang terakhir sering salah: <i>the same like</i> salah; <i>the same as</i> benar."
+      ], ex:[
+        ["This room is bigger than the other one.", "Ruangan ini lebih besar dari yang lain."],
+        ["The traffic today is worse than yesterday.", "Lalu lintas hari ini lebih buruk dari kemarin."],
+        ["My phone is not as fast as yours.", "Telepon saya tidak secepat punyamu."],
+        ["She has the same bag as me.", "Dia punya tas yang sama dengan saya."],
+        ["This is the most difficult question in the test.", "Ini pertanyaan tersulit dalam ujian."]
+      ], warn:"Jangan dobel: <i>more better</i> dan <i>most easiest</i> salah. Pilih satu bentuk saja." },
+
+    "a2-10": { h:"Some, any, much, many, a few, a little", p:[
+        "Pembagian pertama adalah hitung vs tak hitung. Untuk yang bisa dihitung (books, chairs, people) memakai <b>many, a few, a number of</b>. Untuk tak terhitung (water, money, time, information) memakai <b>much, a little, an amount of</b>. Yang berlaku untuk keduanya: <b>some, any, a lot of, plenty of, no</b>.",
+        "Pembagian kedua adalah positif vs negatif/tanya. <b>Some</b> untuk pernyataan positif: <i>I have some money.</i> <b>Any</b> untuk negatif dan tanya: <i>I don't have any money. / Do you have any money?</i> Pengecualian yang perlu diingat: <i>some</i> dipakai dalam tawaran dan permintaan sopan—<i>Would you like some tea?</i>—karena jawabannya diharapkan 'ya'.",
+        "<b>Much</b> jarang dipakai dalam pernyataan positif (terdengar kaku); orang lebih memilih <i>a lot of</i>. Tapi <b>much</b> wajib setelah <i>too, so, how</i>: <i>too much sugar</i>, <i>how much time</i>. Begitu juga <b>many</b> setelah <i>too, so, how</i>."
+      ], ex:[
+        ["There are a few chairs left.", "Masih ada beberapa kursi."],
+        ["I need a little more time.", "Saya butuh sedikit lagi waktu."],
+        ["How much does it cost?", "Berapa harganya?"],
+        ["Would you like some coffee?", "Mau kopi?"],
+        ["We don't have any information yet.", "Kami belum punya informasi apa pun."]
+      ], tip:"<b>A few</b> = beberapa (cukup). <b>Few</b> tanpa a = sedikit dan kurang: <i>Few people came</i> berarti sepi, mengecewakan." },
+
+    "a2-11": { h:"Kalimat yang menyelamatkan di bandara", p:[
+        "Di bandara, masalah yang paling sering bukan kosakata, tapi kepanikan. Lima kalimat ini menutupi hampir semua situasi: <b>Where is the check-in counter for ...?</b> / <b>I think I'm at the wrong gate.</b> / <b>My flight was cancelled—what are my options?</b> / <b>Can I change to a later flight?</b> / <b>My luggage hasn't arrived.</b>",
+        "Kosakata yang sering salah dipahami: <b>boarding pass</b> (kartu naik pesawat), <b>carry-on</b> (tas kabin), <b>checked baggage</b> (bagasi), <b>baggage claim</b> (pengambilan bagasi), <b>transfer</b> (ganti pesawat tanpa keluar bandara), <b>layover</b> (waktu tunggu antarpenerbangan). <b>Delay</b> berarti tertunda; <b>cancelled</b> berarti dibatalkan—dua hal yang berbeda dan penanganannya berbeda.",
+        "Frasa yang perlu dihafal untuk hal tak terduga: <b>I missed my connecting flight because of the delay.</b> Kalimat ini membuka jalan untuk minta penerbangan pengganti tanpa biaya, karena penyebabnya bukan kesalahanmu."
+      ], ex:[
+        ["Where is the check-in counter for Bali?", "Di mana loket check-in ke Bali?"],
+        ["My flight was cancelled. Can I change to a later one?", "Penerbangan saya dibatalkan. Bisa ganti ke yang lebih lambat?"],
+        ["My luggage hasn't arrived yet.", "Bagasi saya belum tiba."],
+        ["Is this the right gate for the flight to Medan?", "Apakah ini gerbang yang benar untuk penerbangan ke Medan?"]
+      ], warn:"<b>Delayed</b> (tertunda) masih akan berangkat. <b>Cancelled</b> tidak akan berangkat sama sekali. Jangan tertukar saat menanyakan penerbangan pengganti." },
+
+    "a2-12": { h:"Jenis kamar dan keluhan yang efektif", p:[
+        "Kosakata kamar hotel: <b>single</b> (satu tempat tidur), <b>double</b> (satu tempat tidur besar), <b>twin</b> (dua tempat tidur terpisah), <b>suite</b> (kamar dengan ruang tamu terpisah). Fasilitas: <b>en-suite</b> (kamar mandi dalam), <b>air conditioning</b>, <b>Wi-Fi is included</b>, <b>room service</b>, <b>laundry</b>. Untuk jangka waktu: <i>for two nights</i>, <i>until Sunday</i>, <i>from the twelfth to the fifteenth</i>.",
+        "Keluhan yang berhasil punya tiga bagian: sebut masalahnya tanpa emosi, sebut dampaknya, lalu minta tindakan. <i>The air conditioner isn't working. The room is very hot, so I couldn't sleep. Could you send someone to check it, or move me to another room?</i> Ini jauh lebih efektif daripada <i>the room is bad</i>.",
+        "Untuk meminta ganti kamar, gunakan <b>Would it be possible to ...?</b>—bentuk paling sopan untuk permintaan yang tidak sederhana. <i>Would it be possible to move to a quieter room?</i>"
+      ], ex:[
+        ["I'd like to book a twin room for three nights.", "Saya mau memesan kamar twin untuk tiga malam."],
+        ["Is there a shuttle to the airport?", "Apakah ada antar-jemput ke bandara?"],
+        ["Would it be possible to move to a quieter room?", "Apakah bisa pindah ke kamar yang lebih tenang?"],
+        ["The shower is leaking. Could you send someone up?", "Showernya bocor. Bisa kirim petugas?"]
+      ], tip:"Sebutkan nomor kamar di awal keluhan. <i>I'm in room 402, and the shower is leaking.</i> Ini mempercepat penanganan." },
+
+    "a2-13": { h:"Alergi, preferensi, dan tagihan", p:[
+        "Kalau ada bahan yang tidak boleh dimakan, sampaikan tegas sejak awal: <b>I'm allergic to peanuts—does this dish contain any?</b> Menyebut alergi lebih diperhatikan daripada menyebut tidak suka. Untuk preferensi biasa cukup: <b>Could I have it without chili?</b> / <b>Is the soup spicy?</b>",
+        "Kosakata menu yang sering salah dipahami: <b>starter</b> (makanan pembuka), <b>main course</b> (hidangan utama), <b>side dish</b> (pelengkap), <b>still water / sparkling water</b> (air tanpa gas / ber gas), <b>rare / medium / well-done</b> (tingkat kematangan daging). <i>Rare</i> berarti hampir mentah, bukan 'jarang'.",
+        "Untuk tagihan: <b>Could we have the bill, please?</b> (Inggris) atau <b>check</b> (Amerika). Untuk layanan, tip biasanya disebut <b>service charge</b>; kalau sudah termasuk, itu tercantum di struk—periksa dulu sebelum menambahkan."
+      ], ex:[
+        ["I'm allergic to nuts. Is this safe for me?", "Saya alergi kacang. Apakah ini aman untuk saya?"],
+        ["Could I have the sauce on the side?", "Boleh sausnya dipisah?"],
+        ["Could we have the bill, please?", "Boleh minta tagihannya?"],
+        ["Does the price include service charge?", "Apakah harganya sudah termasuk service charge?"]
+      ], warn:"<b>Rare</b> dalam tingkat kematangan daging berarti hampir mentah. Kalau kamu ingin matang, minta <b>well-done</b>." },
+
+    "a2-18": { h:"Dosis, kemasan, dan instruksi obat", p:[
+        "Instruksi obat memakai pola yang sangat tetap: <b>twice a day</b> (dua kali sehari), <b>three times a day after meals</b> (tiga kali sehari setelah makan), <b>every eight hours</b>, <b>before bed</b>, <b>on an empty stomach</b> (perut kosong), <b>apply to the affected area</b> (oleskan pada bagian yang sakit). Memahami satu pola berarti memahami hampir semua label.",
+        "Kemasan dan bentuk: <b>tablet, capsule, syrup, cream, drops, injection</b>. Untuk membeli tanpa resep, sebut <b>over the counter</b> atau langsung tanya: <i>Do I need a prescription for this?</i>",
+        "Tiga pertanyaan yang sebaiknya selalu ditanyakan: <b>How often should I take it?</b>, <b>Are there any side effects?</b>, <b>Can I take it with other medicine?</b> Pertanyaan terakhir penting karena interaksi obat adalah bahaya nyata, bukan formalitas."
+      ], ex:[
+        ["Take one tablet three times a day after meals.", "Minum satu tablet tiga kali sehari setelah makan."],
+        ["Do I need a prescription for this?", "Apakah ini butuh resep?"],
+        ["Are there any side effects?", "Apakah ada efek samping?"],
+        ["I've had this cough for five days.", "Saya batuk sudah lima hari."]
+      ], tip:"Untuk durasi keluhan, pakai <b>for</b> + lama waktu: <i>for three days</i>. Jangan pakai <i>since</i>—itu untuk titik waktu (<i>since Monday</i>)." }
+  };
+
+  (window.LESSONS || []).forEach(l => {
+    const a = ADD[l.id];
+    if (!a) return;
+    if ((l.sections || []).some(s => s._deep)) return;
+    const sec = { h: a.h, p: a.p, ex: a.ex || [], _deep: true };
+    if (a.tip) sec.tip = a.tip;
+    if (a.warn) sec.warn = a.warn;
+    l.sections.push(sec);
+  });
+})();
+
+</script>
+<script>
+/* Penjelasan tambahan B1. */
+(function () {
+  const ADD = {
+
+    "b1-01": { h:"Kapan present perfect continuous, kapan present perfect", p:[
+        "Bedanya bukan durasi, tapi <i>apa yang ingin ditekankan</i>. Present perfect continuous menekankan <b>proses</b> yang masih berjalan: <i>I have been reading that book</i> (masih membaca). Present perfect menekankan <b>hasil</b> atau jumlah yang sudah selesai: <i>I have read that book</i> (sudah selesai).",
+        "Konsekuensi praktisnya: kalau kalimat menyebut jumlah hasil, pakai perfect. <i>She has written three reports</i> benar; <i>she has been writing three reports</i> janggal, karena proses menulis tidak dihitung per batang. Sebaliknya kalau menyebut durasi tanpa hasil, continuous lebih wajar: <i>She has been writing since morning.</i>",
+        "Kata kerja keadaan tetap ditolak: <i>I have been knowing him</i> salah; <i>I have known him for years</i> benar. Dan untuk menanyakan durasi, pola tetap: <b>How long have you been + -ing?</b>"
+      ], ex:[
+        ["I have been waiting for the bus for twenty minutes.", "Saya sudah menunggu bus dua puluh menit."],
+        ["She has written three emails this morning.", "Dia sudah menulis tiga email pagi ini."],
+        ["They have been living here since 2019.", "Mereka tinggal di sini sejak 2019."],
+        ["How long have you been studying English?", "Sudah berapa lama kamu belajar bahasa Inggris?"]
+      ], tip:"<b>For</b> + durasi (for two hours), <b>since</b> + titik awal (since Monday). Menukarnya adalah kesalahan yang paling sering muncul." },
+
+    "b1-02": { h:"Past perfect vs past simple: urutan yang tersirat", p:[
+        "Past perfect (<b>had + V3</b>) dipakai untuk menunjukkan mana kejadian yang lebih dulu, ketika dua kejadian lampau disebut dalam satu kalimat atau berdekatan. <i>When I arrived, the film had started.</i> Film mulai dulu, saya datang kemudian. Kalau urutannya sudah jelas dari kata sambung (<i>before, after</i>), past perfect boleh dihilangkan: <i>After the film started, I arrived</i>—tapi ini bisa berarti saya sengaja datang terlambat.",
+        "Untuk negatif dan tanya, pola tetap: <i>hadn't finished</i>, <i>Had you finished?</i> Tidak ada perubahan bentuk—<i>had</i> berlaku untuk semua subjek.",
+        "Yang paling sering dikeluhkan pembaca: memakai past perfect berlebihan. Kalau urutan sudah jelas dari konteks atau penanda waktu, past simple cukup. <i>I woke up, had breakfast, and went to work</i> benar tanpa satu pun past perfect, karena urutannya berurutan."
+      ], ex:[
+        ["By the time we arrived, they had left.", "Saat kami tiba, mereka sudah pergi."],
+        ["She had never seen the sea before that trip.", "Dia belum pernah melihat laut sebelum perjalanan itu."],
+        ["I realised I had forgotten my passport.", "Saya sadar saya sudah lupa paspor."],
+        ["Had you met him before the meeting?", "Apakah kamu sudah bertemu dia sebelum rapat?"]
+      ], tip:"Uji: kalau bisa disisipi kata 'sudah' dalam bahasa Indonesia, kemungkinan besar butuh past perfect." },
+
+    "b1-03": { h:"Future perfect dan future continuous", p:[
+        "Dua bentuk yang jarang diajarkan tapi sering muncul di email kerja. <b>Future continuous</b> (<i>will be + -ing</i>) menyatakan sesuatu yang sedang berlangsung di titik waktu tertentu nanti: <i>At eight tomorrow, I'll be driving to Bandung.</i> <b>Future perfect</b> (<i>will have + V3</i>) menyatakan sesuatu yang sudah selesai sebelum titik waktu itu: <i>By eight tomorrow, I'll have arrived in Bandung.</i>",
+        "Penanda yang membedakan: future continuous sering bersama <b>at</b> + jam (<i>at this time tomorrow</i>), future perfect bersama <b>by</b> + waktu (<i>by Friday</i>, <i>by the end of the month</i>). <i>By</i> berarti 'paling lambat pada', bukan 'selama'.",
+        "Keduanya juga dipakai untuk kesopanan: <i>Will you be using the car tonight?</i> terdengar lebih halus daripada <i>Will you use the car tonight?</i> karena menanyakan keadaan, bukan meminta izin."
+      ], ex:[
+        ["By the end of this month, we will have finished the project.", "Pada akhir bulan ini, kami sudah menyelesaikan proyeknya."],
+        ["At this time tomorrow, I'll be sitting on the train.", "Besok jam ini, saya sedang duduk di kereta."],
+        ["Will you be joining the meeting?", "Apakah kamu akan ikut rapat?"],
+        ["She will have left before we get there.", "Dia sudah pergi sebelum kami sampai."]
+      ], warn:"<b>By</b> vs <b>until</b>: <i>by Friday</i> = paling lambat Jumat; <i>until Friday</i> = terus sampai Jumat. Menukarnya mengubah tenggat jadi durasi." },
+
+    "b1-04": { h:"Kesalahan umum pada conditional 2 dan 3", p:[
+        "Tiga kesalahan yang paling sering muncul, dan semuanya bisa dihindari dengan satu aturan: <b>jangan pernah memakai will atau would di bagian if</b>. <i>If I would have known</i> salah; yang benar <i>if I had known</i>. Bagian <i>if</i> selalu memakai bentuk lampau (past simple atau past perfect), bukan modal.",
+        "Kesalahan kedua: memakai <b>was</b> untuk semua subjek di conditional 2. Dalam bahasa Inggris formal, <i>if I were you</i> (bukan <i>if I was you</i>) adalah bentuk yang diterima. Dalam percakapan, <i>was</i> sering dipakai, tapi untuk ujian pilih <i>were</i>.",
+        "Kesalahan ketiga: mencampur tipe. <i>If I studied harder, I would have passed</i> mencampur conditional 2 dan 3 dan menghasilkan makna yang kacau. Pilih satu: conditional 2 untuk sekarang (<i>if I studied harder, I would pass</i>) atau conditional 3 untuk masa lalu (<i>if I had studied harder, I would have passed</i>)."
+      ], ex:[
+        ["If I had more time, I would learn another language.", "Kalau saya punya lebih banyak waktu, saya akan belajar bahasa lain."],
+        ["If I were you, I would take the offer.", "Kalau saya jadi kamu, saya ambil tawaran itu."],
+        ["If they had left earlier, they would have caught the train.", "Kalau mereka berangkat lebih awal, mereka dapat keretanya."],
+        ["We wouldn't have missed the flight if the taxi had come on time.", "Kami tidak akan ketinggalan pesawat kalau taksinya datang tepat waktu."]
+      ], warn:"<i>If I would have known</i> salah. Yang benar: <i>If I had known</i>." },
+
+    "b1-07": { h:"Kata kerja yang berubah arti menurut bentuknya", p:[
+        "Beberapa kata kerja memiliki dua arti berbeda tergantung memakai gerund (-ing) atau infinitive (to). Yang wajib dikenal karena maknanya benar-benar berubah: <b>stop</b> (<i>stop smoking</i> = berhenti merokok; <i>stop to smoke</i> = berhenti sejenak untuk merokok), <b>remember</b> (<i>remember locking</i> = ingat sudah mengunci; <i>remember to lock</i> = ingat untuk mengunci), <b>try</b> (<i>try opening</i> = coba cara itu; <i>try to open</i> = berusaha membuka).",
+        "Kelompok kedua: kata kerja yang hanya menerima gerund—<b>enjoy, avoid, finish, mind, suggest, keep, practise, consider, admit, deny</b>. <i>I enjoy reading</i>, bukan <i>I enjoy to read</i>. Ini daftar yang harus dihafal karena tidak ada logika yang bisa diturunkan.",
+        "Kelompok ketiga: hanya menerima infinitive—<b>want, need, decide, hope, promise, plan, agree, refuse, manage, offer</b>. <i>We decided to move</i>, bukan <i>we decided moving</i>.",
+        "Setelah preposisi, selalu gerund: <i>good at cooking</i>, <i>interested in learning</i>, <i>before leaving</i>. Ini aturan yang paling konsisten dan paling berguna."
+      ], ex:[
+        ["She stopped smoking last year.", "Dia berhenti merokok tahun lalu."],
+        ["He stopped to check his phone.", "Dia berhenti sejenak untuk memeriksa teleponnya."],
+        ["I remember locking the door.", "Saya ingat sudah mengunci pintunya."],
+        ["Please remember to lock the door.", "Tolong ingat untuk mengunci pintunya."],
+        ["I'm interested in learning Portuguese.", "Saya tertarik belajar bahasa Portugis."]
+      ], tip:"Kalau diikuti preposisi (at, in, of, for, before, after), hampir pasti gerund. Ini menyelesaikan sebagian besar keraguan." },
+
+    "b1-08": { h:"Used to, be used to, dan would", p:[
+        "Tiga bentuk ini hampir sama bunyinya tapi artinya berbeda jauh. <b>Used to + kata kerja dasar</b> menyatakan kebiasaan atau keadaan lampau yang sekarang sudah tidak berlaku: <i>I used to smoke.</i> <b>Be used to + -ing</b> berarti sudah terbiasa: <i>I'm used to waking up early.</i> <b>Get used to + -ing</b> berarti sedang menjadi terbiasa: <i>I'm getting used to the traffic here.</i>",
+        "Negatif dan tanya pada <i>used to</i> memakai <b>did</b>: <i>I didn't use to like coffee</i> (tanpa d di use), <i>Did you use to live here?</i> Sementara <i>be used to</i> mengikuti pola to be: <i>She isn't used to this weather.</i>",
+        "<b>Would</b> bisa menggantikan <i>used to</i> hanya untuk tindakan berulang, tidak untuk keadaan. <i>We would play football every Sunday</i> benar. Tapi <i>I would have a bicycle</i> untuk menyatakan kepemilikan di masa lalu salah; harus <i>I used to have a bicycle</i>."
+      ], ex:[
+        ["I used to live in Bandung.", "Dulu saya tinggal di Bandung."],
+        ["She isn't used to working night shifts.", "Dia belum terbiasa kerja shift malam."],
+        ["We would visit our grandmother every holiday.", "Dulu kami mengunjungi nenek setiap libur."],
+        ["Did you use to play the guitar?", "Apakah kamu dulu bermain gitar?"]
+      ], warn:"<i>I'm used to wake up early</i> salah. Setelah <i>be used to</i> selalu bentuk -ing: <i>I'm used to waking up early</i>." },
+
+    "b1-09": { h:"Tingkat keyakinan dan penanda bukti", p:[
+        "Modal deduksi disusun sebagai skala. <b>Must</b> = hampir pasti (keyakinan tinggi karena bukti kuat): <i>He must be tired—he worked all night.</i> <b>Might / may / could</b> = mungkin (keyakinan sedang): <i>She might be at lunch.</i> <b>Can't</b> = hampir pasti tidak: <i>He can't be at home; I just saw him here.</i> Perhatikan bahwa negatif dari <i>must</i> bukan <i>mustn't</i> (itu berarti larangan), melainkan <b>can't</b>.",
+        "Yang membuat kalimat deduksi terasa meyakinkan adalah buktinya. Tanpa bukti, <i>must</i> terdengar seperti memaksa: <i>You must be joking</i> hanya wajar kalau sebelumnya ada pernyataan yang memang mengejutkan. Sebut alasannya, dan deduksimu terdengar masuk akal.",
+        "Untuk kejadian yang sedang berlangsung, pakai <b>modal + be + -ing</b>: <i>He must be sleeping.</i> Untuk keadaan, cukup <b>modal + be</b>: <i>She must be tired.</i>"
+      ], ex:[
+        ["The lights are off—they must be away.", "Lampunya mati—mereka pasti sedang pergi."],
+        ["She might be in a meeting.", "Dia mungkin sedang rapat."],
+        ["He can't be serious.", "Dia tidak mungkin serius."],
+        ["They could be waiting at the wrong gate.", "Mereka mungkin menunggu di gerbang yang salah."]
+      ], tip:"<b>Mustn't</b> berarti larangan ('tidak boleh'), bukan 'pasti tidak'. Untuk 'pasti tidak', pakai <b>can't</b>." },
+
+    "b1-12": { h:"Too, enough, dan so ... that", p:[
+        "Tiga pola yang semuanya menerjemahkan 'terlalu' atau 'cukup', tapi posisinya berbeda. <b>Too</b> selalu <i>sebelum</i> kata sifat: <i>too expensive</i>. <b>Enough</b> selalu <i>setelah</i> kata sifat: <i>good enough</i>. Ini kebalikan yang sering tertukar. Untuk kata benda, <b>enough</b> di depan: <i>enough money</i>, dan <b>too much / too many</b> juga di depan: <i>too much sugar</i>, <i>too many people</i>.",
+        "Kalau ingin menyambung akibat, pakai <b>too ... to</b> dan <b>enough ... to</b>: <i>It's too heavy to carry.</i> / <i>It's light enough to carry.</i> Perhatikan bahwa pola <i>too ... to</i> sudah bermakna negatif—tidak perlu menambahkan <i>not</i>. <i>It's too heavy not to carry</i> salah.",
+        "Pola lain yang berguna: <b>so + kata sifat + that</b> untuk akibat yang butuh kalimat penuh: <i>It was so hot that we stayed inside.</i> Bedanya dengan <i>too</i>: <i>too</i> cukup dengan <i>to + kata kerja</i>, sedangkan <i>so ... that</i> butuh subjek dan kata kerja."
+      ], ex:[
+        ["This jacket is too big for me.", "Jaket ini terlalu besar untuk saya."],
+        ["The room isn't warm enough.", "Ruangan ini tidak cukup hangat."],
+        ["We don't have enough time.", "Kami tidak punya cukup waktu."],
+        ["It was so crowded that we left early.", "Begitu ramai sampai kami pulang lebih awal."],
+        ["He's old enough to drive.", "Dia cukup umur untuk mengemudi."]
+      ], warn:"<i>Enough big</i> salah; <i>big enough</i> benar. Untuk kata sifat, enough selalu di belakang." },
+
+    "b1-13": { h:"Frasa telepon yang tidak bisa diterjemahkan langsung", p:[
+        "Telepon berbahasa Inggris punya rumus yang kaku, dan menerjemahkan dari bahasa Indonesia menghasilkan kalimat yang membingungkan. <b>This is Rina</b> (bukan <i>I am Rina</i>) untuk memperkenalkan diri. <b>Who's calling, please?</b> untuk menanyakan siapa. <b>Could I speak to ...?</b> (bukan <i>Can I talk with</i>). <b>Hold on a moment, please</b> untuk meminta tunggu. <b>I'll put you through</b> untuk menyambungkan.",
+        "Untuk meninggalkan pesan: <b>Could I leave a message?</b> / <b>Could you ask him to call me back?</b> Untuk mengakhiri: <b>Thanks, I'll call back later</b> atau <b>I'll try again later</b>. Jangan menutup dengan 'ok bye' mendadak—selalu beri satu kalimat penutup.",
+        "Kalau sambungan buruk, sebutkan masalahnya dan minta pengulangan: <b>Sorry, the line is bad. Could you repeat that?</b> Atau tawarkan alternatif: <b>Can I call you back? The signal is weak here.</b>"
+      ], ex:[
+        ["Hello, this is Rina from the finance team.", "Halo, ini Rina dari tim keuangan."],
+        ["Could I speak to Mr. Tanaka, please?", "Bisa bicara dengan Pak Tanaka?"],
+        ["Hold on a moment, please. I'll put you through.", "Tunggu sebentar. Saya sambungkan."],
+        ["Sorry, the line is bad. Could you repeat that?", "Maaf, sambungannya buruk. Bisa diulang?"]
+      ], tip:"<b>I'll call you back</b> (saya akan menelepon balik) berbeda dengan <b>I'll call you later</b> (nanti saya telepon). Yang pertama lebih tegas." },
+
+    "b1-14": { h:"Nyeri, durasi, dan riwayat", p:[
+        "Cara menyebut nyeri berbeda menurut jenisnya. <b>I have a headache / a stomachache / a sore throat / a backache</b> untuk keluhan umum. Untuk nyeri yang tajam: <b>I have a sharp pain in my chest.</b> Untuk nyeri yang menjalar: <b>it hurts when I move</b>. Untuk demam: <b>I have a temperature</b> atau <b>a fever</b>; <b>I feel dizzy</b> untuk pusing berputar, <b>I have a headache</b> untuk sakit kepala.",
+        "Durasi memakai <b>for</b> + lama: <i>for three days</i>. Titik awal memakai <b>since</b>: <i>since Monday</i>. Kesalahan yang paling sering: <i>I have a cough since three days</i>—seharusnya <i>for three days</i>.",
+        "Untuk riwayat, dokter akan bertanya: <b>Are you allergic to anything?</b> / <b>Are you taking any medication?</b> / <b>Have you had this before?</b> Jawaban singkat tapi lengkap lebih berguna daripada kalimat panjang: <i>Yes, penicillin. No other medication. This is the first time.</i>"
+      ], ex:[
+        ["I've had a sore throat for three days.", "Saya sakit tenggorokan sudah tiga hari."],
+        ["It hurts when I breathe deeply.", "Sakit kalau saya tarik napas dalam-dalam."],
+        ["I'm allergic to penicillin.", "Saya alergi penisilin."],
+        ["Do I need to come back for a check-up?", "Apakah saya perlu kembali untuk kontrol?"]
+      ], warn:"Nyeri dada yang tajam dan sesak napas adalah kondisi darurat. Dalam situasi itu, langsung ke IGD atau telepon ambulans, bukan menunggu jadwal dokter." },
+
+    "b1-16": { h:"Unless, in case, dan as long as", p:[
+        "Tiga penghubung yang sering dianggap sama padahal berbeda. <b>Unless</b> = if not: <i>Unless you book now, you won't get a seat.</i> <b>In case</b> = sebagai persiapan untuk kemungkinan: <i>Take an umbrella in case it rains.</i> Perhatikan bahwa <i>in case</i> tidak berarti 'kalau'—kalimat <i>I'll call you in case I'm late</i> berarti menelepon sebagai persiapan, bukan hanya jika terlambat. <b>As long as</b> = dengan syarat: <i>You can go as long as you're back by ten.</i>",
+        "Kesalahan yang sering terjadi: memakai <b>will</b> setelah ketiganya. Sama seperti <i>if</i>, mereka diikuti present simple: <i>unless you book</i>, bukan <i>unless you will book</i>.",
+        "Untuk conditional 1 dan 2, perbedaan maknanya nyata. <i>If I have time, I'll call you</i> (mungkin terjadi) vs <i>If I had time, I'd call you</i> (tidak mungkin sekarang—saya sedang sibuk). Kalau kamu memakai bentuk kedua, pendengar langsung tahu ini hanya andaikan."
+      ], ex:[
+        ["Unless you finish the report, we can't submit it.", "Kalau kamu tidak menyelesaikan laporannya, kami tidak bisa mengirimkannya."],
+        ["Take some cash in case the machine is broken.", "Bawa uang tunai untuk jaga-jaga kalau mesinnya rusak."],
+        ["You can borrow the car as long as you drive carefully.", "Kamu boleh pinjam mobilnya asal mengemudi dengan hati-hati."],
+        ["If I were you, I'd ask for a discount.", "Kalau saya jadi kamu, saya minta diskon."]
+      ], tip:"<b>In case</b> diikuti situasi yang ingin dicegah; <b>if</b> diikuti kondisi yang menentukan. 'Take an umbrella in case it rains' ≠ 'Take an umbrella if it rains'." },
+
+    "b1-19": { h:"Bahasa komplain tanpa memutus hubungan", p:[
+        "Keluhan yang berhasil menyampaikan tiga hal: fakta, dampak, dan permintaan—tanpa menuduh. Contoh lengkap: <i>Sorry to bother you. Your car has been in front of my gate since yesterday, so I couldn't get out this morning. Would you mind moving it before seven tomorrow?</i> Perhatikan bahwa tidak ada satu pun kata menyalahkan; yang ada hanya urutan fakta.",
+        "Frasa pelunak yang sangat berguna: <b>Sorry to bother you</b>, <b>I don't want to make a fuss, but ...</b>, <b>I'm not sure you're aware, but ...</b>, <b>I understand it's difficult, but ...</b>. Setelah itu barulah fakta, bukan tuduhan. <i>You always park there</i> memancing permusuhan; <i>the car has been there for two days</i> tidak.",
+        "Penutup menentukan hasil. Setelah meminta, beri jalan keluar dan apresiasi: <b>Would you mind ...?</b> lalu <b>Thanks, I really appreciate it.</b> Kalau masalah berlanjut, naikkan nada dengan sopan: <i>I mentioned this yesterday—could we agree on a solution today?</i>"
+      ], ex:[
+        ["Sorry to bother you, but the music is quite loud.", "Maaf mengganggu, tapi musiknya agak keras."],
+        ["Would you mind moving your car before seven?", "Apakah keberatan memindahkan mobilnya sebelum jam tujuh?"],
+        ["I'm not sure you're aware, but there's water leaking into my ceiling.", "Mungkin Anda belum tahu, tapi ada air merembes ke plafon saya."],
+        ["Thanks, I really appreciate it.", "Terima kasih, saya sangat menghargainya."]
+      ], warn:"<b>Would you mind + -ing</b> berarti 'apakah keberatan'. Menjawab 'yes' berarti <b>keberatan</b>. Kalau setuju, jawab <i>Not at all</i> atau <i>Sure, no problem</i>." }
+  };
+
+  (window.LESSONS || []).forEach(l => {
+    const a = ADD[l.id];
+    if (!a) return;
+    if ((l.sections || []).some(s => s._deep)) return;
+    const sec = { h: a.h, p: a.p, ex: a.ex || [], _deep: true };
+    if (a.tip) sec.tip = a.tip;
+    if (a.warn) sec.warn = a.warn;
+    l.sections.push(sec);
+  });
+})();
+
+</script>
+<script>
+/* Penjelasan tambahan B2. */
+(function () {
+  const ADD = {
+
+    "b2-02": { h:"Wish vs hope, dan mixed conditional", p:[
+        "<b>Wish</b> dipakai untuk hal yang <i>tidak</i> terjadi atau tidak mungkin: <i>I wish I had more time</i> (kenyataannya tidak punya). <b>Hope</b> dipakai untuk hal yang mungkin terjadi: <i>I hope you pass</i>. Menukarnya mengubah makna secara total—<i>I wish you pass</i> berarti kamu meragukan bahkan berharap sebaliknya.",
+        "Bentuk setelah <b>wish</b> mundur satu langkah waktu. Untuk keadaan sekarang: past simple (<i>I wish I knew</i>). Untuk kemampuan: <i>could</i> (<i>I wish I could swim</i>). Untuk penyesalan masa lalu: past perfect (<i>I wish I had studied</i>). Untuk keluhan tentang orang lain: <i>I wish he would stop calling</i>.",
+        "<b>Mixed conditional</b> mencampur dua waktu dalam satu kalimat. Pola paling berguna: <i>If I had + V3, I would + kata kerja sekarang</i> — masa lalu yang menentukan keadaan sekarang. <i>If I had studied medicine, I would be a doctor now.</i> Ini berbeda dari conditional 3 murni (<i>would have been</i>), yang keduanya masa lalu."
+      ], ex:[
+        ["I wish I had more free time.", "Saya berharap punya lebih banyak waktu luang."],
+        ["I hope you get the job.", "Saya harap kamu dapat pekerjaannya."],
+        ["I wish I had taken that offer.", "Saya menyesal tidak mengambil tawaran itu."],
+        ["If I had saved more, I would be travelling now.", "Kalau saya menabung lebih banyak, sekarang saya sedang jalan-jalan."]
+      ], warn:"<i>I wish I have</i> salah. Setelah <b>wish</b>, bentuknya selalu mundur: <i>I wish I had</i>." },
+
+    "b2-03": { h:"Inversi lain dan kapan dipakai", p:[
+        "Selain kata negatif di awal, inversi juga muncul setelah <b>only</b> + keterangan: <i>Only after the meeting did we understand the problem.</i> Setelah <b>not until</b>: <i>Not until midnight did the storm stop.</i> Setelah <b>so/such ... that</b> di awal: <i>So quickly did he speak that nobody followed.</i> Semua pola ini menukar subjek dengan kata bantu.",
+        "Conditional juga bisa diinversi dengan membuang <i>if</i>: <i>Had I known, I would have called</i> (= if I had known). <i>Were I you, I would wait</i> (= if I were you). <i>Should you need anything, call me</i> (= if you should need). Yang terakhir sangat sering dipakai di email kerja formal dan terdengar rapi tanpa terasa berlebihan.",
+        "Batasan yang perlu dijaga: inversi terasa formal. Dalam percakapan santai, <i>Never have I seen</i> terdengar seperti pidato. Pakai di tulisan, presentasi, atau situasi formal—dan jangan lebih dari satu dalam satu paragraf."
+      ], ex:[
+        ["Had I known about the deadline, I would have started earlier.", "Kalau saya tahu tenggatnya, saya mulai lebih awal."],
+        ["Should you need help, please contact the office.", "Jika Anda butuh bantuan, hubungi kantor."],
+        ["Only then did we realise the mistake.", "Baru saat itu kami sadar kesalahannya."],
+        ["Rarely does she complain about the workload.", "Jarang sekali dia mengeluh soal beban kerja."]
+      ], tip:"<b>Should you need ...</b> adalah cara paling aman memakai inversi di email kerja. Pendek, sopan, dan dipakai luas." },
+
+    "b2-04": { h:"Modal + have: penyesalan dan penilaian", p:[
+        "Untuk kejadian masa lalu, modal digabung dengan <b>have + V3</b>, dan tiap modal memberi nuansa berbeda. <b>Must have</b> = hampir pasti terjadi: <i>She must have left early.</i> <b>Might have / could have</b> = mungkin terjadi: <i>He might have forgotten.</i> <b>Can't have</b> = hampir pasti tidak: <i>They can't have finished already.</i> <b>Should have</b> = seharusnya dilakukan tapi tidak: <i>I should have called.</i> <b>Could have</b> juga bisa berarti 'sebenarnya bisa tapi tidak': <i>We could have won.</i>",
+        "Perhatikan tiga pengucapan yang berbeda jauh: <i>should have</i> (penyesalan), <i>shouldn't have</i> (seharusnya tidak dilakukan), dan <i>needn't have</i> (dilakukan padahal tidak perlu). Yang terakhir sangat berguna: <i>You needn't have waited</i> berarti kamu sudah menunggu, padahal tidak perlu.",
+        "Untuk penilaian atas tindakan orang lain, nada menentukan segalanya. <i>You should have told me</i> bisa terdengar menyalahkan. Versi yang lebih lunak: <i>It would have been helpful if you had told me</i>."
+      ], ex:[
+        ["She must have missed the train.", "Dia pasti ketinggalan kereta."],
+        ["I should have checked the numbers before sending.", "Saya seharusnya memeriksa angkanya sebelum mengirim."],
+        ["They can't have arrived that early.", "Mereka tidak mungkin tiba secepat itu."],
+        ["You needn't have brought anything.", "Kamu tidak perlu membawa apa pun (padahal sudah membawa)."]
+      ], warn:"<b>Mustn't have</b> hampir tidak dipakai. Untuk 'pasti tidak' di masa lalu, pakai <b>can't have</b>." },
+
+    "b2-05": { h:"Causative: have, get, make, let", p:[
+        "Causative dipakai ketika kamu tidak melakukan sesuatu sendiri. <b>Have/get something done</b> = menyuruh orang lain mengerjakan: <i>I had my hair cut</i> (bukan saya yang memotong). <b>Get</b> lebih informal dan sering dipakai untuk hasil yang mengejutkan atau tidak diinginkan: <i>I got my phone stolen.</i>",
+        "Tiga kata kerja lain punya pola berbeda dan ini yang paling sering tertukar. <b>Make + orang + kata kerja dasar</b> = memaksa: <i>She made me wait.</i> <b>Let + orang + kata kerja dasar</b> = mengizinkan: <i>He let me use his car.</i> <b>Get + orang + to + kata kerja</b> = membujuk: <i>I got him to help.</i> Perhatikan bahwa <i>get</i> butuh <b>to</b>, sementara <i>make</i> dan <i>let</i> tidak.",
+        "Untuk bentuk pasif, <b>make</b> justru butuh <b>to</b>: <i>I was made to wait.</i> Ini pengecualian yang sering muncul di ujian."
+      ], ex:[
+        ["I'm having my car serviced tomorrow.", "Besok mobil saya diservis (oleh orang lain)."],
+        ["She got her hair dyed last week.", "Dia mengecat rambutnya minggu lalu."],
+        ["They made him apologise.", "Mereka memaksanya minta maaf."],
+        ["Let me know when you're ready.", "Beri tahu saya kalau sudah siap."]
+      ], tip:"Uji: kalau kamu bisa menyebut siapa yang benar-benar mengerjakan, causative <i>have/get something done</i> yang dipakai—bukan kalimat aktif." },
+
+    "b2-06": { h:"Although, despite, however: beda kelas kata", p:[
+        "Tiga kata yang semuanya berarti 'meskipun', tapi punya bentuk gramatikal berbeda dan tidak bisa ditukar. <b>Although</b> diikuti klausa lengkap (subjek + kata kerja): <i>Although it rained, we went out.</i> <b>Despite / in spite of</b> diikuti kata benda atau -ing: <i>Despite the rain, we went out.</i> <b>However</b> berdiri sebagai penghubung antarkalimat dan diikuti koma: <i>It rained. However, we went out.</i>",
+        "Kesalahan yang paling sering: <i>despite of</i>. Hanya ada <i>despite</i> atau <i>in spite of</i>—jangan digabung. Kesalahan kedua: <i>although the rain</i>, yang butuh klausa lengkap: <i>although it rained</i>.",
+        "Untuk kontras yang lebih kuat, ada <b>even though</b> (fakta yang mengejutkan) dan <b>whereas / while</b> (membandingkan dua hal berbeda): <i>He prefers tea, whereas she drinks coffee.</i> Sementara <b>nevertheless</b> sama posisinya dengan <i>however</i> tapi lebih formal—cocok untuk laporan, tidak untuk email santai."
+      ], ex:[
+        ["Although the price was high, we bought it.", "Meskipun harganya tinggi, kami membelinya."],
+        ["Despite the traffic, we arrived on time.", "Meskipun macet, kami tiba tepat waktu."],
+        ["The plan looks good. However, the cost is a problem.", "Rencananya bagus. Namun, biayanya jadi masalah."],
+        ["He kept working even though he was tired.", "Dia terus bekerja meskipun lelah."]
+      ], warn:"<i>Despite of</i> salah. Pilih <b>despite</b> atau <b>in spite of</b>." },
+
+    "b2-07": { h:"Passive dengan modal dan perfect", p:[
+        "Bentuk pasif selalu <b>be + V3</b>, dan bagian yang berubah mengikuti waktunya. Dengan modal: <b>modal + be + V3</b> — <i>The form must be signed.</i> Dengan perfect: <b>have been + V3</b> — <i>The report has been submitted.</i> Dengan keduanya: <b>modal + have been + V3</b> — <i>The report should have been submitted.</i>",
+        "Kapan pasif dipakai? Bukan karena ingin terdengar formal, tapi karena tiga alasan nyata: pelakunya tidak diketahui (<i>My bike was stolen</i>), pelakunya tidak penting (<i>The road was closed</i>), atau yang ingin ditekankan adalah objeknya (<i>The decision was made by the board</i>). Kalau pelakunya penting, kalimat aktif lebih jelas.",
+        "Kesalahan yang sering muncul: mencampur dua bentuk—<i>has been submitted</i> (benar) vs <i>has submitted been</i> (salah); dan melupakan <b>be</b> setelah modal—<i>must signed</i> salah, <i>must be signed</i> benar."
+      ], ex:[
+        ["All applications must be submitted by Friday.", "Semua lamaran harus dikirim sebelum Jumat."],
+        ["The bridge has been repaired.", "Jembatannya sudah diperbaiki."],
+        ["The error should have been detected earlier.", "Kesalahannya seharusnya terdeteksi lebih awal."],
+        ["English is spoken in many countries.", "Bahasa Inggris dituturkan di banyak negara."]
+      ], tip:"Untuk tulisan kerja, pasif berguna saat kamu tidak ingin menyalahkan siapa pun: <i>The file was not attached</i> lebih netral daripada <i>You forgot to attach the file</i>." },
+
+    "b2-08": { h:"Past perfect continuous dan penanda durasi", p:[
+        "Bentuk <b>had been + -ing</b> menyatakan kegiatan yang sudah berlangsung selama beberapa waktu <i>sebelum</i> kejadian lampau lain. <i>He had been working for ten hours when he stopped.</i> Fokusnya pada proses dan durasinya, bukan hasilnya.",
+        "Bedanya dengan past continuous: past continuous hanya menyebut latar yang sedang berlangsung (<i>I was working when she called</i>), sedangkan past perfect continuous menyiratkan kegiatan itu sudah berjalan cukup lama sebelum titik itu (<i>I had been working for six hours when she called</i>). Penanda durasi (<i>for, since, all day</i>) hampir selalu hadir.",
+        "Untuk kata kerja keadaan, tetap dipakai past perfect biasa: <i>I had known him for years</i>, bukan <i>had been knowing</i>. Dan untuk hasil yang selesai, past perfect lebih tepat: <i>She had written three chapters</i>."
+      ], ex:[
+        ["They had been waiting since noon when the bus finally came.", "Mereka sudah menunggu sejak siang ketika bus akhirnya datang."],
+        ["I had been learning English for two years before I moved abroad.", "Saya sudah belajar bahasa Inggris dua tahun sebelum pindah ke luar negeri."],
+        ["It had been raining all night, so the road was flooded.", "Hujan turun sepanjang malam, jadi jalannya banjir."],
+        ["He was tired because he had been driving since dawn.", "Dia lelah karena sudah mengemudi sejak subuh."]
+      ], warn:"<b>Since</b> + titik waktu (since Monday), <b>for</b> + durasi (for three hours). Kesalahan ini tetap yang paling sering, bahkan di level B2." },
+
+    "b2-09": { h:"Kolokasi dengan make, do, take, have", p:[
+        "Empat kata kerja ini menutupi sebagian besar kolokasi bahasa Inggris, dan pembagiannya tidak selalu logis. <b>Make</b> untuk sesuatu yang dihasilkan: <i>make a decision, make a mistake, make progress, make an effort, make a plan, make a difference, make money, make a phone call</i>. <b>Do</b> untuk tugas dan aktivitas: <i>do homework, do business, do research, do a favour, do the dishes, do your best, do damage</i>.",
+        "<b>Take</b> untuk tindakan yang melibatkan waktu atau pengambilan: <i>take a break, take a shower, take a photo, take a risk, take responsibility, take notes, take time</i>. <b>Have</b> untuk pengalaman dan konsumsi: <i>have breakfast, have a shower, have a look, have a conversation, have a problem, have a good time</i>. Perhatikan bahwa <i>take a shower</i> (Amerika) dan <i>have a shower</i> (Inggris) sama-sama benar.",
+        "Cara belajar yang bekerja: hafalkan dalam potongan tiga kata, bukan dua. <i>Make a decision about the budget</i>, bukan hanya <i>make a decision</i>. Konteks yang lebih panjang membuat pasangannya menempel."
+      ], ex:[
+        ["We need to make a decision about the budget.", "Kita perlu mengambil keputusan soal anggaran."],
+        ["She did me a favour yesterday.", "Dia menolong saya kemarin."],
+        ["Let's take a short break.", "Ayo istirahat sebentar."],
+        ["I had a long conversation with the client.", "Saya berbincang lama dengan klien."],
+        ["There was heavy traffic this morning.", "Pagi ini lalu lintas padat."]
+      ], tip:"Untuk kata sifat, hafalkan pasangan tetap: <b>heavy</b> traffic/rain, <b>strong</b> coffee/wind, <b>high</b> price/temperature, <b>big</b> mistake/difference. <i>Strong rain</i> salah." },
+
+    "b2-11": { h:"Future perfect vs future perfect continuous", p:[
+        "<b>Future perfect</b> (<i>will have + V3</i>) menyatakan sesuatu selesai sebelum titik waktu: <i>By June, I will have finished the course.</i> <b>Future perfect continuous</b> (<i>will have been + -ing</i>) menyatakan berapa lama sesuatu sudah berjalan pada titik itu: <i>By June, I will have been working here for five years.</i>",
+        "Penanda waktunya hampir selalu <b>by</b> + waktu, atau <b>by the time</b> + klausa present simple: <i>By the time you arrive, I will have finished.</i> Perhatikan bahwa setelah <i>by the time</i> dipakai present simple, bukan will—aturan yang sama dengan <i>when/if</i>.",
+        "Bentuk ini paling berguna untuk tenggat dan proyeksi. Dalam laporan: <i>By the end of Q3, we will have completed three of the five milestones.</i> Kalimat seperti ini menyampaikan komitmen tanpa menjanjikan tanggal pasti, dan itu sebabnya sering dipakai di dokumen kerja."
+      ], ex:[
+        ["By next Friday, we will have sent all the invoices.", "Jumat depan, kami sudah mengirim semua tagihan."],
+        ["By the time you read this, I will have left.", "Saat kamu membaca ini, saya sudah pergi."],
+        ["By December, she will have been teaching for ten years.", "Desember nanti, dia sudah mengajar sepuluh tahun."],
+        ["Will you have finished the report by then?", "Apakah laporannya sudah selesai saat itu?"]
+      ], tip:"<b>By</b> + waktu = paling lambat saat itu. <b>Until</b> + waktu = terus sampai saat itu. Untuk future perfect, hampir selalu <b>by</b>." },
+
+    "b2-12": { h:"Pertanyaan sulit dan cara menjawabnya", p:[
+        "Tiga pertanyaan yang paling sering membuat kandidat gugup punya pola jawaban yang bisa disiapkan. <b>Tell me about yourself</b>: jangan riwayat hidup—beri 60 detik tentang sekarang, keahlian utama, dan kenapa posisi ini. <b>What's your biggest weakness?</b>: sebut kelemahan nyata yang sedang kamu perbaiki, bukan kelemahan palsu (<i>I work too hard</i> terbaca sebagai jawaban menghindar). <b>Why do you want to leave?</b>: bicara tentang apa yang kamu tuju, bukan apa yang buruk di tempat lama.",
+        "Pola <b>STAR</b> (Situation, Task, Action, Result) berguna untuk pertanyaan pengalaman: sebutkan situasinya dalam satu kalimat, tugasmu, tindakan konkret, lalu hasil yang terukur. Tanpa bagian <i>result</i>, jawabanmu terdengar seperti cerita tanpa ujung.",
+        "Untuk meminta klarifikasi, jangan ragu: <b>Could you say a bit more about what the role involves day to day?</b> Pertanyaan balik yang baik menunjukkan kamu sudah memikirkan posisinya, bukan hanya mencari kerja.",
+        "Soal gaji, jawab dengan rentang dan data, bukan angka tunggal: <i>Based on my experience and the market range for this role, I'm looking at somewhere between X and Y, but I'm flexible depending on the whole package.</i>"
+      ], ex:[
+        ["I've spent five years in logistics, mainly on process improvement.", "Saya lima tahun di logistik, terutama perbaikan proses."],
+        ["In that role, I reduced delivery delays by about twenty percent.", "Di posisi itu, saya menurunkan keterlambatan pengiriman sekitar dua puluh persen."],
+        ["Could you tell me more about the team I'd be working with?", "Bisa ceritakan lebih lanjut tentang tim yang akan saya masuki?"],
+        ["I'm looking for a role where I can grow into a lead position.", "Saya mencari posisi yang bisa berkembang ke peran lead."]
+      ], tip:"Siapkan tiga cerita STAR sebelum wawancara—satu soal konflik, satu soal kegagalan, satu soal keberhasilan. Ketiganya bisa dipakai ulang untuk hampir semua pertanyaan perilaku." },
+
+    "b2-13": { h:"Email kerja: subjek, panjang, dan penolakan", p:[
+        "Subjek menentukan apakah email dibaca hari ini atau minggu depan. Yang bekerja: subjek yang menyebut tindakan dan tenggat—<i>Budget file: please confirm by Friday</i>. Yang gagal: <i>Halo</i>, <i>Quick question</i>, atau subjek kosong. Untuk email lanjutan, pertahankan utas yang sama dan ubah subjeknya: <i>Re: Budget file — follow-up</i>.",
+        "Panjang ideal untuk email kerja internal: satu layar tanpa menggulir. Empat bagian: konteks satu baris, permintaan jelas, tenggat, penutup. Kalau isinya lebih dari itu, kemungkinan besar sebaiknya jadi dokumen terlampir dengan ringkasan di badan email.",
+        "Menolak tanpa menutup pintu punya rumus tiga bagian: apresiasi, penolakan jelas, alternatif. <i>Thanks for thinking of us. Unfortunately we can't take this on before June. If the timeline moves to July, we'd be glad to revisit it.</i> Menolak tanpa alternatif meninggalkan kesan dingin; menolak dengan alternatif menjaga hubungan."
+      ], ex:[
+        ["Subject: Budget file — please confirm by Friday", "Subjek: Berkas anggaran — mohon konfirmasi sebelum Jumat"],
+        ["I'm writing to follow up on my message from last week.", "Saya menulis untuk menindaklanjuti pesan saya minggu lalu."],
+        ["Unfortunately, we can't take this on right now.", "Sayangnya, kami belum bisa mengambil ini sekarang."],
+        ["Please let me know if that works for you.", "Beri tahu saya kalau itu cocok untuk Anda."]
+      ], warn:"Hindari <i>ASAP</i> dan huruf kapital semua. Keduanya terbaca sebagai desakan atau kemarahan, bukan urgensi." },
+
+    "b2-18": { h:"Menawar: angka, syarat, dan diam", p:[
+        "Negosiasi bukan soal keberanian menekan, tapi soal urutan. Tiga langkah yang bekerja: (1) ajukan angka dengan alasan, bukan tanpa konteks—<i>I can offer 4.5 million if I sign for two years.</i> (2) beri syarat yang membuat angka itu masuk akal—<i>if the furniture stays</i>, <i>if payment is monthly</i>. (3) diam setelah mengajukan. Diam adalah alat paling kuat dalam negosiasi; mengisi jeda dengan penjelasan tambahan justru melemahkan tawaranmu.",
+        "Frasa yang membuka ruang tanpa menekan: <b>Would you consider ...?</b>, <b>Is there any flexibility on ...?</b>, <b>What would it take to ...?</b> Yang terakhir sangat berguna karena memindahkan beban mencari solusi ke pihak lain.",
+        "Untuk menerima dengan syarat: <b>We can agree to that, provided the deposit is refundable.</b> Untuk menolak dengan sopan: <b>That's a bit above what we budgeted. Could we meet somewhere in the middle?</b> Perhatikan bahwa hampir semua kalimat negosiasi memakai bentuk lampau atau modal—bukan karena waktunya lampau, tapi karena terdengar lebih halus."
+      ], ex:[
+        ["Would you consider a six-month contract at that price?", "Apakah Anda mempertimbangkan kontrak enam bulan dengan harga itu?"],
+        ["Is there any flexibility on the deposit?", "Apakah ada kelonggaran soal uang muka?"],
+        ["We can agree, provided the repairs are done first.", "Kami setuju, asalkan perbaikannya dilakukan dulu."],
+        ["That's above our budget. Could we meet in the middle?", "Itu di atas anggaran kami. Bisa kita cari jalan tengah?"]
+      ], tip:"Jangan menyebut angka pertamamu sebagai angka bulat sempurna. <i>4.7 million</i> terdengar seperti hasil perhitungan, bukan tebakan—dan lebih sulit dibantah." }
+  };
+
+  (window.LESSONS || []).forEach(l => {
+    const a = ADD[l.id];
+    if (!a) return;
+    if ((l.sections || []).some(s => s._deep)) return;
+    const sec = { h: a.h, p: a.p, ex: a.ex || [], _deep: true };
+    if (a.tip) sec.tip = a.tip;
+    if (a.warn) sec.warn = a.warn;
+    l.sections.push(sec);
+  });
+})();
+
+</script>
+<script>
+/* Penjelasan tambahan C1. */
+(function () {
+  const ADD = {
+
+    "c1-01": { h:"Kolokasi yang paling sering salah bagi penutur Indonesia", p:[
+        "Kesalahan kolokasi paling sering datang dari menerjemahkan langsung kata Indonesia yang punya dua arti. 'Kuat' bisa berarti kuat fisik (strong) atau kuat dalam makanan (strong coffee) — tapi untuk hujan, bahasa Inggris memakai <b>heavy rain</b>, bukan <i>strong rain</i>. 'Besar' bisa big, large, great, atau high: <b>high price</b>, <b>big mistake</b>, <b>great success</b>, <b>large amount</b>.",
+        "Kelompok kedua yang sering keliru adalah kata kerja + benda: <b>pay attention</b> (bukan <i>give attention</i>), <b>make progress</b> (bukan <i>do progress</i>), <b>take part in</b> (bukan <i>join in</i>), <b>raise a question</b> (bukan <i>ask up a question</i>), <b>keep a promise</b> (bukan <i>hold a promise</i>).",
+        "Cara mendeteksi kolokasi salah pada tulisan sendiri: cari gabungan yang terasa seperti terjemahan kata per kata. Kalau kamu bisa menunjuk kata Indonesianya satu per satu, kemungkinan besar itu bukan pasangan alami. Sistem yang lebih andal: cari frasanya di mesin pencari dengan tanda kutip, lalu lihat apakah hasilnya datang dari penutur asli."
+      ], ex:[
+        ["We had heavy rain for three days.", "Kami mengalami hujan deras tiga hari."],
+        ["Please pay attention to the safety instructions.", "Mohon perhatikan instruksi keselamatannya."],
+        ["She made significant progress this term.", "Dia membuat kemajuan berarti semester ini."],
+        ["The high price is the main drawback.", "Harganya yang tinggi adalah kekurangan utamanya."]
+      ], tip:"<b>Do</b> a favour, <b>make</b> a decision, <b>take</b> a risk, <b>have</b> a look. Empat pasangan ini menutupi banyak kesalahan umum." },
+
+    "c1-02": { h:"Register dalam satu dokumen", p:[
+        "Kesalahan register bukan soal salah kata, tapi soal <i>campuran</i>. Satu email yang memuat <i>We regret to inform you</i> lalu <i>Just let me know if you need anything</i> terbaca tidak konsisten. Pilih satu tingkat dan jaga sampai akhir: untuk konteks formal, gunakan kata kerja penuh (<i>request</i>, bukan <i>ask for</i>; <i>require</i>, bukan <i>need</i>), kalimat pasif, dan tanpa singkatan.",
+        "Yang paling aman untuk email kerja lintas budaya adalah <b>register netral</b>: sopan tapi tidak kaku. <i>Could you confirm ...?</i> aman untuk siapa pun. <i>Kindly revert</i> terdengar kuno dan Asia Selatan; <i>Please get back to me</i> lebih normal. <i>Please do the needful</i> adalah frasa yang sangat ditandai sebagai non-pribumi—hindari.",
+        "Untuk menurunkan register (lebih santai), yang berubah bukan hanya kata tapi panjang kalimat. Register informal memakai kalimat pendek, singkatan (<i>I'm, don't</i>), dan partikel percakapan (<i>anyway, by the way</i>). Register formal memakai kalimat panjang, tanpa singkatan, dan penghubung eksplisit (<i>furthermore, consequently</i>)."
+      ], ex:[
+        ["We would be grateful if you could confirm receipt.", "Kami akan berterima kasih bila Anda mengonfirmasi penerimaan. (formal)"],
+        ["Could you confirm once you receive it?", "Bisa konfirmasi begitu diterima? (netral)"],
+        ["Just let me know when you get it.", "Kabari saja kalau sudah sampai. (informal)"],
+        ["Please get back to me by Friday.", "Mohon balas sebelum Jumat. (netral, aman)"]
+      ], warn:"Hindari <i>please do the needful</i> dan <i>kindly revert</i>. Keduanya menandai penulis sebagai non-pribumi dan sering disalahpahami." },
+
+    "c1-03": { h:"Idiom: kapan dipakai, kapan dihindari", p:[
+        "Idiom adalah bagian bahasa yang paling sering disalahgunakan pembelajar tingkat lanjut: cukup satu idiom yang salah tempat untuk membuat seluruh tulisan terdengar dipaksakan. Aturannya sederhana: <b>satu idiom per percakapan</b>, dan hanya kalau maknanya memang lebih tepat daripada versi biasa.",
+        "Idiom yang aman dan sering muncul dalam konteks kerja: <b>get the ball rolling</b> (memulai), <b>on the same page</b> (satu pemahaman), <b>in the loop</b> (ikut mendapat informasi), <b>cut corners</b> (mengurangi mutu demi cepat), <b>touch base</b> (menghubungi singkat), <b>back to square one</b> (kembali ke awal), <b>a lot on my plate</b> (banyak pekerjaan).",
+        "Idiom yang sebaiknya dihindari dalam tulisan kerja: yang mengandung olahraga atau perjudian (<i>ballpark figure</i> masih diterima, <i>drop the ball</i> berisiko), yang terlalu kiasan (<i>it's raining cats and dogs</i>—terdengar seperti pelajaran sekolah), dan yang sudah usang (<i>at the end of the day</i>, <i>think outside the box</i>)."
+      ], ex:[
+        ["Let's get the ball rolling on the proposal.", "Ayo mulai kerjakan proposalnya."],
+        ["I want to make sure we're on the same page.", "Saya ingin memastikan kita satu pemahaman."],
+        ["Keep me in the loop, please.", "Tolong terus kabari saya."],
+        ["We shouldn't cut corners on testing.", "Kita tidak boleh mengurangi mutu pada pengujian."]
+      ], tip:"Uji idiom dengan menggantinya dengan versi biasa. Kalau maknanya tetap sama dan versi biasa lebih jelas, pakai versi biasa." },
+
+    "c1-08": { h:"Hedging bertingkat dan kapan melemahkan", p:[
+        "Hedging bukan sekadar menambahkan <i>may</i>. Ia punya tingkatan, dan memilih tingkatnya adalah keterampilan akademik tersendiri. Keyakinan tinggi: <i>The data clearly show ...</i> Keyakinan sedang: <i>The data suggest ... / This appears to ...</i> Keyakinan rendah: <i>It is possible that ... / There is some indication that ...</i> Keyakinan sangat rendah: <i>It could arguably be claimed that ...</i>",
+        "Kesalahan umum pembelajar Indonesia justru sebaliknya: hedging berlebihan sampai klaimnya hilang. <i>It might possibly be suggested that perhaps the policy could be somewhat effective</i> tidak menyatakan apa pun. Satu penanda per klaim sudah cukup—dua atau lebih membuat tulisan terasa ragu tanpa alasan.",
+        "Hedging juga dipakai untuk melindungi diri dari klaim yang tidak bisa dibuktikan: <i>tends to</i>, <i>is likely to</i>, <i>in most cases</i>, <i>under these conditions</i>. Ini bukan kelemahan, tapi kejujuran metodologis—dan penguji akademik menilainya sebagai tanda kedewasaan berpikir."
+      ], ex:[
+        ["The findings suggest a link between the two variables.", "Temuan menunjukkan kaitan antara dua variabel itu."],
+        ["This tends to happen in larger organisations.", "Hal ini cenderung terjadi di organisasi yang lebih besar."],
+        ["It is unlikely that the policy alone caused the decline.", "Kecil kemungkinan kebijakan itu sendiri menyebabkan penurunan."],
+        ["There is some evidence, though limited, for this claim.", "Ada sedikit bukti, meski terbatas, untuk klaim ini."]
+      ], warn:"Jangan menumpuk hedging: <i>it might possibly be suggested that perhaps</i>. Satu penanda per klaim." },
+
+    "c1-09": { h:"Nada dan konteks: mengapa understatement bekerja", p:[
+        "Understatement bekerja karena pendengar mengisi sendiri tingkat emosinya. <i>That could have gone better</i> setelah presentasi yang kacau menyampaikan kekecewaan yang lebih kuat daripada <i>that was terrible</i>, karena pembicara menahan diri—dan penahanan itu sendiri yang menyampaikan pesannya. Ini sangat umum dalam budaya kerja Inggris dan Australia.",
+        "Ironi ringan punya syarat: pendengar harus tahu konteksnya. <i>Great, another meeting</i> hanya terbaca ironis kalau kedua pihak tahu rapatnya tidak perlu. Tanpa konteks bersama, ironi gagal dan terdengar tulus—kesalahan yang paling berbahaya bagi penutur non-pribumi.",
+        "Yang perlu dihindari dalam tulisan: sarkasme tertulis hampir selalu salah dibaca. Tanpa nada suara, <i>Nice work on the report</i> bisa terbaca tulus atau mengejek, dan pembaca akan memilih tafsir yang paling menyakitkan. Untuk tulisan, pakai kata yang tepat daripada ironi."
+      ], ex:[
+        ["The results were not exactly what we hoped for.", "Hasilnya tidak persis seperti yang kami harapkan."],
+        ["I was rather disappointed, to be honest.", "Sejujurnya, saya agak kecewa."],
+        ["He's not the most patient person I've met.", "Dia bukan orang paling sabar yang pernah saya temui."],
+        ["Well, that could have gone better.", "Yah, itu bisa berjalan lebih baik."]
+      ], tip:"<b>Not exactly</b>, <b>rather</b>, <b>a bit</b>, <b>not the most</b> adalah empat alat understatement yang paling sering dipakai." },
+
+    "c1-10": { h:"Participle clause: syarat subjek yang sama", p:[
+        "Syarat mutlak participle clause adalah subjek kedua klausa harus sama. <i>Walking home, I saw a dog</i> benar karena yang berjalan dan yang melihat sama-sama <i>I</i>. <i>Walking home, the dog barked at me</i> salah—anjingnya tidak berjalan pulang; itu disebut <i>dangling participle</i> dan langsung menandai tulisan yang belum diperiksa.",
+        "Ada tiga jenis yang paling berguna. Untuk sebab: <i>Having finished the report, she went home.</i> Untuk keadaan bersamaan: <i>The man standing by the door is my uncle.</i> Untuk syarat: <i>If handled correctly, the situation can be resolved.</i> Perhatikan bahwa bentuk <b>-ed</b> dipakai untuk makna pasif, <b>-ing</b> untuk aktif.",
+        "Kelebihannya adalah ringkas, dan itu berguna di tulisan akademik dan laporan. Kekurangannya: kalau klausanya panjang atau subjeknya membingungkan, pembaca kehilangan jejak. Aturan praktisnya—kalau participle clause lebih panjang dari klausa utamanya, tulis ulang menjadi dua kalimat."
+      ], ex:[
+        ["Having reviewed the data, we changed our conclusion.", "Setelah meninjau datanya, kami mengubah kesimpulan."],
+        ["Faced with two offers, they chose the smaller one.", "Dihadapkan pada dua tawaran, mereka memilih yang lebih kecil."],
+        ["The report, written in 2019, is now outdated.", "Laporan itu, ditulis pada 2019, kini sudah usang."],
+        ["Not knowing the answer, he stayed silent.", "Karena tidak tahu jawabannya, dia diam."]
+      ], warn:"Periksa subjeknya. Kalau berbeda, jangan pakai participle clause—tulis dua kalimat penuh." },
+
+    "c1-11": { h:"Menyanggah dan menyimpulkan di rapat", p:[
+        "Menyanggah yang berhasil memisahkan ide dari orangnya. Frasa yang bekerja: <b>I see it differently</b>, <b>I'd push back on that a little</b>, <b>Can I offer another reading of the data?</b>, <b>I'm not sure that's the whole picture</b>. Yang gagal: <i>you're wrong</i>, <i>that doesn't make sense</i>—keduanya memindahkan percakapan dari masalah ke pribadi.",
+        "Untuk menyela, sebut nama atau posisi dulu, baru masuk: <i>Rina, just to build on that ...</i> Ini memberi tanda bahwa kamu tidak memotong, melainkan menyambung. Kalimat penyambung: <b>Can I add something here?</b>, <b>Sorry to jump in, but ...</b>, <b>Just to pick up on that point ...</b>",
+        "Menyimpulkan di akhir rapat butuh tiga unsur: keputusan, pemilik, tenggat. <b>So we've agreed to X. Rina will handle it by Friday. Anything I've missed?</b> Pertanyaan terakhir wajib—ia memberi ruang bagi yang masih keberatan, dan sekaligus mengunci kesepakatan di hadapan semua orang."
+      ], ex:[
+        ["I see it differently—the numbers suggest otherwise.", "Saya melihatnya berbeda—angkanya menunjukkan sebaliknya."],
+        ["Sorry to jump in, but there's a risk we haven't discussed.", "Maaf menyela, tapi ada risiko yang belum kita bahas."],
+        ["So we've agreed on the June launch. Anything I've missed?", "Jadi kita sepakat peluncuran Juni. Ada yang terlewat?"],
+        ["Let's park that and come back to it after lunch.", "Kita tunda itu dan kembali setelah makan siang."]
+      ], tip:"<b>Let's park that</b> adalah cara elegan menunda topik tanpa menolaknya—sangat berguna saat rapat melebar." },
+
+    "c1-14": { h:"Nominalisasi: kapan membantu, kapan merusak", p:[
+        "Nominalisasi mengubah kata kerja atau sifat menjadi kata benda: <i>decide → decision</i>, <i>implement → implementation</i>, <i>likely → likelihood</i>, <i>fail → failure</i>. Gunanya: membuat kalimat lebih padat dan bisa dibicarakan sebagai objek—<i>The implementation of the policy took two years</i> memungkinkan kita membahas implementasinya secara terpisah dari siapa yang melakukannya.",
+        "Bahayanya: nominalisasi berlebihan menghasilkan tulisan yang berat dan tanpa pelaku. <i>The utilisation of resources requires the consideration of priorities</i> bisa ditulis <i>We must consider priorities when we use resources.</i> Yang kedua lebih jelas dan lebih pendek. Aturan praktis: kalau satu kalimat memuat lebih dari dua nominalisasi, ubah salah satunya kembali jadi kata kerja.",
+        "Untuk tulisan akademik, nominalisasi memang diharapkan—ia menandai jarak penulis dari klaimnya. Tapi untuk email dan dokumen kerja, kata kerja langsung lebih efektif. Bedakan audiensnya, bukan tingkat kepandaiannya."
+      ], ex:[
+        ["The implementation of the new system took six months.", "Penerapan sistem baru itu memakan waktu enam bulan."],
+        ["There is a likelihood of further delays.", "Ada kemungkinan penundaan lebih lanjut."],
+        ["We need to consider the priorities before we use the resources.", "Kita perlu mempertimbangkan prioritas sebelum memakai sumber daya."],
+        ["Her refusal to sign delayed the contract.", "Keengganannya menandatangani menunda kontrak itu."]
+      ], tip:"Kalau satu kalimat punya lebih dari dua kata berakhiran -tion/-ment/-ity, sederhanakan. Itu tanda nominalisasi berlebihan." },
+
+    "c1-16": { h:"Bahasa untuk rapat mendadak", p:[
+        "Rapat darurat menuntut tiga hal dari bahasamu: ringkas, jelas soal angka, dan tegas soal pilihan. Untuk masalah: <b>To be blunt, we're two weeks behind.</b> / <b>The short version is this: ...</b> / <b>Where we stand is ...</b> Untuk ketidakpastian yang jujur: <b>Roughly a third</b>, <b>in the region of</b>, <b>my best estimate is</b>. Perkiraan yang diberi label lebih dipercaya daripada angka palsu yang presisi.",
+        "Untuk pilihan, bahasa yang memaksa keputusan: <b>We have two options. Either we ... or we ...</b> Setelah itu, sebut konsekuensi masing-masing dalam satu kalimat. Yang membuat rapat berlarut-larut biasanya bukan kurang data, tapi tidak ada yang menyatakan pilihan secara eksplisit.",
+        "Untuk merekomendasikan: <b>I'd recommend the second option, provided that ...</b> Kata <b>provided</b> memberi syarat yang jelas—jauh lebih kuat daripada <i>if possible</i>, yang tidak mengikat siapa pun. Dan untuk menutup: <b>So, to confirm: we hold the launch, I draft the client note by Thursday, and we decide on Friday.</b>"
+      ], ex:[
+        ["To be blunt, we're two weeks behind.", "Terus terang, kita tertinggal dua minggu."],
+        ["Roughly a third of the work is affected.", "Sekitar sepertiga pekerjaan terdampak."],
+        ["I'd recommend holding the launch, provided the gap is communicated.", "Saya menyarankan menunda peluncuran, asalkan celahnya dikomunikasikan."],
+        ["To confirm: I draft the note by Thursday.", "Untuk memastikan: saya menyusun catatannya sebelum Kamis."]
+      ], warn:"Hindari <i>maybe we should think about it</i> di rapat darurat. Kalau tidak ada keputusan, rapat itu harus diulang—dan itu biaya nyata." }
+  };
+
+  (window.LESSONS || []).forEach(l => {
+    const a = ADD[l.id];
+    if (!a) return;
+    if ((l.sections || []).some(s => s._deep)) return;
+    const sec = { h: a.h, p: a.p, ex: a.ex || [], _deep: true };
+    if (a.tip) sec.tip = a.tip;
+    if (a.warn) sec.warn = a.warn;
+    l.sections.push(sec);
+  });
+})();
+
+</script>
+<script>
+/* Penjelasan tambahan C1 (lanjutan) + dua pelajaran C1 baru supaya jumlah
+   per level lebih seimbang (C1 sebelumnya hanya 15, A1 sudah 24). */
+(function () {
+  const ADD = {
+    "c1-04": { h:"Cleft untuk menekankan bagian tertentu", p:[
+        "Kalimat belah memindahkan bagian yang ingin ditekankan ke posisi setelah <i>is/was</i>, dan sisanya masuk ke klausa <i>what</i> atau <i>that</i>. <i>What I need is a quiet room</i> menekankan <i>a quiet room</i>. Kalau kamu mengatakan <i>I need a quiet room</i> biasa saja, pendengar tidak tahu bagian mana yang kamu anggap penting. Inilah gunanya cleft: ia mengarahkan perhatian.",
+        "Ada tiga bentuk yang paling berguna. (1) <b>What ... is/was</b>: <i>What surprised us was the price.</i> (2) <b>It is/was ... that</b>: <i>It was the price that surprised us.</i> (3) <b>The thing/reason/place ... is</b>: <i>The reason we left was the noise.</i> Ketiganya bisa dipakai untuk masa kini dan masa lalu.",
+        "Kapan dipakai: saat membantah anggapan yang salah, saat menyimpulkan argumen panjang, dan saat mempersempit pilihan. <i>It's not the cost that worries me—it's the timeline.</i> Kalimat ini jauh lebih efektif daripada dua kalimat terpisah, karena penekanannya terasa.",
+        "Yang perlu dijaga: cleft terasa tegas. Kalau dipakai berulang, tulisanmu terdengar seperti pidato. Satu per paragraf sudah cukup."
+      ], ex:[
+        ["What we need is a clearer deadline.", "Yang kami butuhkan adalah tenggat yang lebih jelas."],
+        ["It was her decision, not mine.", "Itu keputusannya, bukan keputusan saya."],
+        ["The reason the plan failed was the timing.", "Alasan rencananya gagal adalah waktunya."],
+        ["What matters most is consistency.", "Yang paling penting adalah konsistensi."]
+      ], tip:"Untuk membantah anggapan, pola <b>It's not X that ... — it's Y</b> adalah yang paling kuat: <i>It's not the price that worries me—it's the timeline.</i>" },
+
+    "c1-07": { h:"Parafrase formal tanpa kehilangan makna", p:[
+        "Parafrase formal bukan mengganti kata sulit dengan kata lebih sulit. Ia mengganti pilihan kata sehari-hari dengan kata yang lebih netral dan tepat, sambil menjaga panjang kalimat tetap wajar. <i>We looked into the problem</i> → <i>We examined the issue.</i> <i>It got worse</i> → <i>The situation deteriorated.</i> <i>They said no</i> → <i>The proposal was rejected.</i>",
+        "Tiga teknik yang bisa langsung dipakai. (1) Ganti phrasal verb dengan kata kerja Latin: <i>find out → determine</i>, <i>set up → establish</i>, <i>go up → increase</i>, <i>put off → postpone</i>, <i>look at → examine</i>. (2) Ubah kata kerja menjadi nominalisasi saat ingin menyebut tindakan sebagai hal: <i>they decided → the decision</i>. (3) Pakai pasif saat pelakunya tidak relevan: <i>someone stole the data → the data was compromised</i>.",
+        "Yang harus dijaga: parafrase tidak boleh menambah klaim. <i>The results suggest</i> tidak boleh menjadi <i>the results prove</i>. Ini kesalahan paling serius dalam tulisan akademik, karena mengubah tingkat keyakinan penulis asli menjadi lebih kuat daripada yang ditulisnya.",
+        "Untuk mengujinya, baca ulang kalimat asli dan kalimat parafrasemu berdampingan, lalu tanyakan satu hal: apakah ada informasi baru atau hilang? Kalau ada, itu bukan parafrase—itu tafsir."
+      ], ex:[
+        ["The study examined the effects of the policy.", "Studi itu meneliti dampak kebijakan tersebut."],
+        ["The proposal was rejected by the committee.", "Usulan itu ditolak oleh komite."],
+        ["Costs increased significantly during the period.", "Biaya meningkat signifikan selama periode itu."],
+        ["The data indicate a moderate decline.", "Data menunjukkan penurunan sedang."]
+      ], warn:"<i>Suggest</i> tidak sama dengan <i>prove</i>. Parafrase yang mengubah tingkat keyakinan adalah distorsi, bukan penyuntingan." }
+  };
+
+  (window.LESSONS || []).forEach(l => {
+    const a = ADD[l.id];
+    if (!a) return;
+    if ((l.sections || []).some(s => s._deep)) return;
+    l.sections.push({ h: a.h, p: a.p, ex: a.ex || [], _deep: true, ...(a.tip ? { tip: a.tip } : {}), ...(a.warn ? { warn: a.warn } : {}) });
+  });
+})();
+
+window.LESSONS = (window.LESSONS || []).concat([
+
+{ id:"c1-17", level:"C1", n:16, title:"Menyusun argumen tertulis", minutes:24,
+  goal:"Membangun argumen yang utuh: klaim, alasan, bukti, dan bantahan yang dijawab.",
+  sections:[
+    { h:"Kerangka yang bekerja", p:[
+        "Argumen tertulis yang meyakinkan punya empat bagian, dan urutannya bukan selera: <b>klaim</b> (apa yang kamu minta pembaca percayai), <b>alasan</b> (mengapa klaim itu masuk akal), <b>bukti</b> (apa yang mendukung alasan), dan <b>bantahan</b> (keberatan yang mungkin muncul, beserta jawabanmu). Banyak tulisan gagal bukan karena alasannya lemah, tapi karena bagian keempat tidak ada—pembaca menemukan sendiri keberatannya, lalu berhenti percaya.",
+        "Kekuatan tulisan akademik terletak pada hubungan antarbagian itu, bukan pada kosakata. Kalimat <i>The policy reduced traffic by thirty percent</i> hanya bukti. Ia menjadi argumen ketika kamu menuliskan mengapa angka itu relevan: <i>This matters because the same policy is now being proposed for a denser city, where the baseline is very different.</i>",
+        "Untuk paragraf, satu paragraf satu gagasan. Kalau paragraf memuat dua klaim yang berbeda, penguji akan menyebutnya <i>unfocused</i>—bukan karena salah, tapi karena pembaca kehilangan tempat berpijak."
+      ],
+      ex:[
+        ["This essay argues that the ban should be introduced gradually.", "Esai ini berargumen bahwa larangan itu sebaiknya diperkenalkan bertahap."],
+        ["This matters because the baseline conditions are different.", "Hal ini penting karena kondisi awalnya berbeda."],
+        ["A common objection is that the cost is too high; however, ...", "Keberatan yang umum adalah biayanya terlalu tinggi; namun, ..."],
+        ["The evidence, though limited, points in one direction.", "Buktinya, meski terbatas, mengarah ke satu arah."]
+      ],
+      tip:"Tulis klaimmu dalam satu kalimat sebelum menulis apa pun. Kalau kalimat itu tidak muat, gagasanmu belum siap ditulis." },
+
+    { h:"Menghubungkan dan menandai posisi", p:[
+        "Penghubung bukan hiasan; ia memberi tahu pembaca jenis hubungan antara dua kalimat. Sebab: <b>because, since, as</b>. Akibat: <b>therefore, consequently, as a result</b>. Kontras: <b>however, nevertheless, whereas, by contrast</b>. Penambahan: <b>furthermore, moreover, in addition</b>. Contoh: <b>for instance, namely</b>. Kesimpulan: <b>in short, overall, on balance</b>.",
+        "Yang membedakan penulis mahir dari penulis menengah adalah kepadatan: satu penanda per hubungan, tidak lebih. <i>Moreover, in addition, furthermore, the cost is also high</i> memakai tiga penanda untuk satu hal, dan hasilnya terdengar seperti daftar, bukan argumen.",
+        "Untuk memposisikan diri, gunakan frasa yang menunjukkan jarak intelektual: <b>This paper argues ...</b>, <b>The evidence suggests ...</b>, <b>I would contend that ...</b>, <b>It is often assumed that ..., but ...</b> Yang terakhir sangat berguna untuk membuka ruang bagi argumenmu sendiri."
+      ],
+      ex:[
+        ["The cost is high; nevertheless, the long-term saving is larger.", "Biayanya tinggi; namun, penghematan jangka panjangnya lebih besar."],
+        ["It is often assumed that remote work reduces productivity, but ...", "Sering dianggap kerja jarak jauh menurunkan produktivitas, tetapi ..."],
+        ["For instance, Pontevedra saw shop revenue remain stable.", "Sebagai contoh, Pontevedra melihat pendapatan toko tetap stabil."],
+        ["On balance, the gradual approach is more defensible.", "Secara keseluruhan, pendekatan bertahap lebih bisa dipertahankan."]
+      ],
+      warn:"Jangan menumpuk penanda: <i>Moreover, in addition, furthermore</i> dalam satu kalimat menunjukkan penulis belum yakin hubungannya apa." },
+
+    { h:"Mengutip dan tidak menjiplak", p:[
+        "Mengutip bukan menempel kalimat orang lain. Tiga langkah yang aman: (1) pahami kalimatnya, (2) tutup sumbernya, (3) tulis ulang dari ingatan, lalu bandingkan. Kalau hasilnya masih terlalu mirip, kamu belum memahaminya—dan itu tanda untuk membaca ulang, bukan mengubah satu dua kata.",
+        "Bedakan kutipan langsung dan parafrase. Kutipan langsung memakai tanda petik dan hanya untuk kalimat yang kekuatannya justru ada di susunan katanya: <i>As the author puts it, \"a dictionary is not a living speech community.\"</i> Selebihnya, parafrase lebih baik karena menunjukkan pemahamanmu.",
+        "Untuk menghindari plagiarisme tak sengaja pada frasa teknis, pakai struktur kalimatmu sendiri. <i>The author argues that documentation cannot replace speakers</i> aman. <i>Documentation cannot replace speakers</i> tanpa atribusi berisiko—walau hanya tujuh kata, susunannya milik penulis lain."
+      ],
+      ex:[
+        ["As the author puts it, \"a dictionary is not a living speech community.\"", "Seperti kata penulisnya, \"kamus bukan komunitas penutur yang hidup\"."],
+        ["The author argues that documentation cannot replace living speakers.", "Penulis berargumen dokumentasi tidak bisa menggantikan penutur yang hidup."],
+        ["This view is supported by recent research on language shift.", "Pandangan ini didukung penelitian terbaru tentang pergeseran bahasa."],
+        ["The claim, however, is asserted more strongly than the evidence allows.", "Namun klaim itu dinyatakan lebih kuat daripada yang buktinya izinkan."]
+      ],
+      tip:"Kalau kamu tidak bisa menjelaskan kalimat yang kamu kutip dengan kata sendiri, jangan memakainya. Kutipan yang tidak dipahami selalu terbaca." },
+
+    { h:"Menutup tanpa mengulang", p:[
+        "Kesimpulan yang buruk mengulang pendahuluan dengan kata lain. Kesimpulan yang baik menjawab pertanyaan: <i>jadi apa?</i> Ia menyebut implikasi, batas, atau langkah berikutnya—bukan merangkum ulang.",
+        "Tiga penutup yang bekerja. (1) Implikasi: <i>If this holds, then cities with similar density should expect different results.</i> (2) Batas: <i>These findings apply to compact cities; extending them requires new data.</i> (3) Tindakan: <i>The next step is a pilot in one district, with air quality measured before and after.</i>",
+        "Hindari kalimat penutup kosong seperti <i>In conclusion, this is a very important topic</i>. Kalau kalimat terakhirmu bisa dipindahkan ke esai lain tanpa mengubah apa pun, ia tidak bekerja."
+      ],
+      ex:[
+        ["These findings apply to compact cities only.", "Temuan ini hanya berlaku untuk kota yang padat dan kecil."],
+        ["The next step is a pilot in one district.", "Langkah berikutnya adalah uji coba di satu kecamatan."],
+        ["If this holds, similar cities should expect different results.", "Kalau ini berlaku, kota serupa seharusnya mendapat hasil berbeda."],
+        ["On balance, the evidence supports a gradual approach.", "Secara keseluruhan, bukti mendukung pendekatan bertahap."]
+      ], warn:"Kalau kalimat penutupmu bisa dipindah ke esai lain tanpa berubah, ia belum menyimpulkan apa pun." }
+  ],
+  exercises:[
+    { type:"mcq", q:"Urutan bagian argumen yang paling bekerja:", options:["bukti → klaim → alasan","klaim → alasan → bukti → bantahan","bantahan → bukti → klaim","alasan → klaim → kesimpulan"], answer:1, explain:"Klaim dulu, lalu alasan, bukti, dan jawaban atas keberatan." },
+    { type:"mcq", q:"Mana yang menunjukkan jarak intelektual paling tepat?", options:["Everybody knows that...","It is obviously true that...","It is often assumed that..., but...","I am 100% sure that..."], answer:2, explain:"Frasa itu membuka ruang bagi argumen penulis." },
+    { type:"mcq", q:"Kesalahan pada 'Moreover, in addition, furthermore, the cost is high':", options:["terlalu formal","tiga penanda untuk satu hubungan","tidak ada subjek","salah tanda baca"], answer:1, explain:"Satu penanda cukup untuk satu hubungan." },
+    { type:"blank", q:"Lengkapi penghubung kontras: 'The cost is high; ___, the saving is larger.'", answer:"nevertheless", explain:"Nevertheless menandai kontras formal." },
+    { type:"blank", q:"Lengkapi: 'The next ___ is a pilot in one district.'", answer:"step", explain:"Langkah berikutnya = next step." },
+    { type:"write", q:"Tulis 90 kata: satu klaim tentang kerja jarak jauh, satu alasan, satu bukti, dan satu keberatan yang kamu jawab.", minWords:90,
+      model:"This essay argues that hybrid work should be the default for office jobs, not full remote work. The reason is that trust and informal learning depend on occasional presence: new staff learn faster when they can overhear how problems are handled. Studies of graduate hires consistently show slower onboarding in fully remote teams. A common objection is that hybrid arrangements favour employees who live near the office; that is a fair point, but it can be addressed by paying travel costs for scheduled on-site days rather than requiring daily attendance. On balance, the cost of occasional travel is smaller than the cost of a workforce that never meets.",
+      explain:"Klaim → alasan → bukti → keberatan + jawaban → penutup." }
+  ] },
+
+{ id:"c1-18", level:"C1", n:17, title:"Nuansa kata: konotasi dan ketepatan", minutes:22,
+  goal:"Memilih kata yang tidak hanya benar artinya, tetapi tepat nada dan kekuatannya.",
+  sections:[
+    { h:"Denotasi dan konotasi", p:[
+        "Denotasi adalah arti kamus; konotasi adalah nada yang menempel. <b>Thin</b> dan <b>slim</b> sama-sama berarti kurus, tapi <i>slim</i> positif dan <i>thin</i> netral sampai negatif. <b>Cheap</b> dan <b>affordable</b> sama-sama soal harga rendah, tapi <i>cheap</i> menyiratkan mutu buruk. <b>Determined</b> positif, <b>stubborn</b> negatif—padahal keduanya berarti tidak mau menyerah.",
+        "Pasangan yang paling sering menjebak dalam tulisan kerja: <i>childish</i> (negatif) vs <i>childlike</i> (positif); <i>curious</i> vs <i>nosy</i>; <i>confident</i> vs <i>arrogant</i>; <i>frugal</i> vs <i>stingy</i>; <i>firm</i> vs <i>rigid</i>. Memilih yang salah mengubah penilaian pembaca tanpa mengubah faktanya.",
+        "Untuk mengetes konotasi, tempatkan kata itu dalam kalimat yang menyebut orang. <i>She is frugal</i> memuji; <i>she is stingy</i> menghina. Kalau kamu tidak yakin sebuah kata memuji atau menghina, pilih kata yang lebih netral—dalam tulisan kerja, netral hampir selalu lebih aman."
+      ],
+      ex:[
+        ["She is determined, not stubborn.", "Dia gigih, bukan keras kepala."],
+        ["The hotel is affordable, though not cheap.", "Hotelnya terjangkau, meski tidak murah."],
+        ["He asked a lot of questions—curious, not nosy.", "Dia banyak bertanya—ingin tahu, bukan usil."],
+        ["The team was firm but not rigid.", "Tim itu tegas tapi tidak kaku."]
+      ],
+      tip:"Kalau satu kata bisa dibaca sebagai pujian atau hinaan, ganti dengan yang lebih netral. Dalam tulisan kerja, ambiguitas nada selalu merugikan penulis." },
+
+    { h:"Kekuatan kata dan klaim", p:[
+        "Kata punya tingkat kekuatan, dan mencampurnya dengan bukti adalah kesalahan yang paling merusak kredibilitas. <b>Prove</b> lebih kuat dari <b>show</b>, <b>show</b> lebih kuat dari <b>suggest</b>, <b>suggest</b> lebih kuat dari <b>hint at</b>. Kalau datamu hanya dari dua belas orang, <i>the study proves</i> adalah klaim berlebih; <i>the data suggest</i> jujur dan tetap kuat.",
+        "Kata penguat yang sering dipakai tanpa dasar: <b>very, extremely, highly, significantly, dramatically, completely</b>. Dalam tulisan akademik, <i>significantly</i> punya arti teknis (signifikansi statistik)—memakainya untuk 'cukup banyak' adalah kesalahan yang akan ditandai penguji.",
+        "Sebaliknya, kata yang melemahkan tanpa perlu: <b>quite, rather, somewhat, fairly</b>. Satu sudah cukup; dua membuat kalimatmu terdengar ragu. <i>It was quite rather difficult</i> bukan hanya salah, tapi juga menunjukkan penulis tidak memilih."
+      ],
+      ex:[
+        ["The data suggest a link, though the sample is small.", "Data menunjukkan kaitan, meski sampelnya kecil."],
+        ["Costs rose by twelve percent, a significant increase.", "Biaya naik dua belas persen, kenaikan yang signifikan."],
+        ["The plan is ambitious but achievable.", "Rencananya ambisius tapi bisa dicapai."],
+        ["This is the most defensible option available.", "Ini pilihan paling bisa dipertahankan yang tersedia."]
+      ], warn:"<b>Significantly</b> punya arti teknis dalam penelitian. Jangan pakai sebagai sinonim 'cukup banyak' di tulisan akademik." },
+
+    { h:"Kata yang sering salah dipilih", p:[
+        "Beberapa pasangan menghasilkan kesalahan yang tidak terdeteksi pemeriksa ejaan. <b>Economic</b> (soal ekonomi) vs <b>economical</b> (hemat). <b>Historic</b> (penting dalam sejarah) vs <b>historical</b> (berkaitan dengan sejarah). <b>Continual</b> (berulang dengan jeda) vs <b>continuous</b> (tanpa jeda). <b>Principal</b> (utama) vs <b>principle</b> (asas). <b>Affect</b> (kata kerja: memengaruhi) vs <b>effect</b> (kata benda: akibat).",
+        "Kelompok kedua adalah kata yang mirip tapi berbeda cakupan. <b>Fewer</b> untuk yang bisa dihitung, <b>less</b> untuk yang tidak: <i>fewer people</i>, <i>less time</i>. <b>Amount</b> untuk tak terhitung, <b>number</b> untuk terhitung: <i>a large amount of money</i>, <i>a large number of people</i>. <b>Between</b> untuk dua, <b>among</b> untuk lebih dari dua.",
+        "Untuk memilih dengan yakin, jangan mengandalkan ingatan pada aturan—pakai kalimat uji. Kalau kamu bisa menempelkan 'yang bisa dihitung' setelah bendanya, pakai <i>fewer</i>. Kalau tidak, <i>less</i>."
+      ],
+      ex:[
+        ["The economic situation improved, and the plan is economical.", "Situasi ekonomi membaik, dan rencananya hemat."],
+        ["This is a historic decision, recorded in historical archives.", "Ini keputusan bersejarah, tercatat di arsip sejarah."],
+        ["There were fewer applicants and less interest this year.", "Ada lebih sedikit pelamar dan minat yang lebih rendah tahun ini."],
+        ["The change affected the whole team; the effect was immediate.", "Perubahan itu memengaruhi seluruh tim; akibatnya langsung terasa."]
+      ], tip:"Kalau ragu antara <b>affect</b> dan <b>effect</b>: kalau butuh kata kerja, hampir selalu <i>affect</i>; kalau butuh kata benda dengan <i>the</i>, hampir selalu <i>effect</i>." }
+  ],
+  exercises:[
+    { type:"mcq", q:"Kata yang berkonotasi positif:", options:["stubborn","childish","determined","nosy"], answer:2, explain:"Determined = gigih (positif); stubborn = keras kepala." },
+    { type:"mcq", q:"Pilihan tepat: 'There were ___ applicants this year.'", options:["less","fewer","lesser","little"], answer:1, explain:"Applicants bisa dihitung → fewer." },
+    { type:"mcq", q:"'The study ___ that the policy works' — paling jujur untuk sampel kecil:", options:["proves","suggests","demands","insists"], answer:1, explain:"Sampel kecil hanya mendukung 'suggests'." },
+    { type:"mcq", q:"Manakah pasangan yang benar?", options:["economic = hemat","economical = soal ekonomi","historic = penting dalam sejarah","historical = bersejarah"], answer:2, explain:"Historic = penting dalam sejarah; historical = berkaitan dengan sejarah." },
+    { type:"blank", q:"Lengkapi: 'The change ___ the whole team.' (memengaruhi, kata kerja)", answer:"affected", explain:"Affect = kata kerja; effect = kata benda." },
+    { type:"write", q:"Tulis 80 kata: nilai dua pilihan kata pada kalimat berikut dan usulkan perbaikannya — 'The team was quite extremely stubborn and the plan was very cheap.'", minWords:80,
+      model:"The sentence fails on two counts. First, it stacks two intensifiers, quite and extremely, which cancel each other out: quite lowers the force and extremely raises it, so the reader cannot tell how strong the claim is meant to be. Second, stubborn and cheap carry negative connotations that may not be intended; if the writer means the team was firm and the plan was affordable, those words accuse the team unfairly. A more precise version would be: the team was firm about the deadline, and the plan was inexpensive but sound. That keeps the facts and drops the unintended judgement.",
+      explain:"Sebut masalah konotasi, masalah penguat ganda, lalu beri versi perbaikan." }
+  ] }
+
+]);
+
+</script>
+<script>
+/* Prosa tambahan untuk pelajaran yang paling tipis (masih < 80 kata prosa).
+   Dimuat setelah semua data-prose-*.js, sebelum data-dedupe.js. */
+(function () {
+  const ADD = {
+    "c1-06": { h:"Kapan inversi dipakai dan kapan berlebihan", p:[
+        "Inversi adalah alat penekanan, bukan gaya dasar. Dalam bahasa sehari-hari, <i>Never have I seen such a mess</i> terdengar dramatis; <i>I have never seen such a mess</i> lebih wajar. Inversi naik pangkat saat dipakai untuk: pembukaan pidato, kalimat pertama paragraf argumen, penutup yang tegas, dan tulisan akademik formal.",
+        "Yang perlu dijaga: setelah kata negatif di awal, susunan kalimat wajib terbalik seperti pertanyaan. <i>Rarely she complains</i> salah; <i>Rarely does she complain</i> benar. Untuk kalimat dengan <i>be</i>, kata kerjanya langsung pindah: <i>Rarely is she late.</i>",
+        "Batas pemakaiannya sederhana: satu inversi per paragraf. Lebih dari itu, teks berubah menjadi retorika, dan pembaca berhenti mempercayai isinya karena bentuknya terlalu diusahakan."
+      ], ex:[
+        ["Never have I seen such a badly prepared meeting.", "Belum pernah saya melihat rapat yang begitu tidak siap."],
+        ["Rarely does she complain about the workload.", "Jarang sekali dia mengeluh soal beban kerja."],
+        ["Not only did they miss the deadline, but they also lost the file.", "Bukan hanya melewatkan tenggat, mereka juga kehilangan filenya."],
+        ["Rarely is she late for a client call.", "Jarang sekali dia terlambat untuk panggilan klien."]
+      ], tip:"Kalau kalimatnya bisa ditulis normal tanpa kehilangan makna, tulis normal. Inversi hanya untuk kalimat yang memang perlu ditekankan." },
+
+    "b1-10": { h:"Tag yang sering keliru", p:[
+        "Tiga kesalahan paling umum. (1) Tag mengikuti kata bantu di kalimat utama, bukan waktu kalimatnya: <i>She has finished, hasn't she?</i>—bukan <i>doesn't she</i>. (2) Kalau kalimat utama memakai <i>I am</i>, tagnya <i>aren't I</i> dalam ragam lisan: <i>I am late, aren't I?</i> (3) Setelah <i>Let's</i>, tagnya selalu <i>shall we</i>: <i>Let's start, shall we?</i>",
+        "Untuk kalimat perintah, tagnya <i>will you</i>—dan nadanya menentukan apakah itu permintaan atau keluhan. <i>Close the door, will you?</i> dengan nada turun adalah permintaan; dengan nada naik, terdengar tidak sabar.",
+        "Tag juga dipakai untuk mencari persetujuan, bukan hanya bertanya. <i>Nice weather, isn't it?</i> tidak mengharapkan jawaban lengkap—ia membuka percakapan. Memahami ini penting dalam basa-basi kerja: jawab singkat sambil tersenyum, jangan menjawab seperti kuesioner."
+      ], ex:[
+        ["She has finished the report, hasn't she?", "Dia sudah menyelesaikan laporannya, bukan?"],
+        ["I am late, aren't I?", "Saya terlambat, ya?"],
+        ["Let's start the meeting, shall we?", "Mari kita mulai rapatnya, ya?"],
+        ["Close the door, will you?", "Tolong tutup pintunya, ya?"]
+      ], warn:"Setelah <b>Let's</b> selalu <b>shall we</b>, bukan <i>don't we</i>. Kesalahan ini paling sering muncul di tulisan formal." },
+
+    "b1-11": { h:"Penghubung di awal kalimat: boleh atau tidak", p:[
+        "Aturan lama melarang memulai kalimat dengan <i>and</i>, <i>but</i>, atau <i>so</i>. Aturan itu tidak berlaku dalam tulisan modern, tetapi ada batasnya: hindari di tulisan akademik formal, boleh di email kerja dan catatan. Yang benar-benar harus dihindari bukan kata sambungnya, melainkan hubungan yang tidak jelas.",
+        "Perbedaan penting: <b>however</b> adalah kata keterangan, bukan kata sambung. <i>The plan is good, however the budget is unclear</i> secara tanda baca salah; yang benar <i>The plan is good. However, the budget is unclear.</i> atau <i>The plan is good; however, the budget is unclear.</i> Sebaliknya <b>although</b> memang kata sambung: <i>Although the plan is good, the budget is unclear.</i>",
+        "Untuk tulisan kerja, pola paling aman: satu penghubung per kalimat, dan titik atau titik koma sebelum <i>however</i>."
+      ], ex:[
+        ["The plan is solid. However, the budget is still unclear.", "Rencananya kokoh. Namun, anggarannya masih belum jelas."],
+        ["Although the plan is solid, the budget is unclear.", "Meski rencananya kokoh, anggarannya belum jelas."],
+        ["We reduced the scope so that we could meet the deadline.", "Kami mengurangi lingkup agar bisa memenuhi tenggat."],
+        ["The team was small; nevertheless, the work was finished on time.", "Timnya kecil; namun, pekerjaannya selesai tepat waktu."]
+      ], tip:"<b>However</b> bukan kata sambung. Jangan sambung dua klausa dengannya tanpa titik atau titik koma." },
+
+    "b2-10": { h:"Struktur jawaban opini yang utuh", p:[
+        "Jawaban opini yang dianggap matang punya empat langkah, dan urutannya bisa diingat sebagai AKBK: <b>akui</b> sudut pandang lain, <b>kemukakan</b> posisimu, <b>beri</b> alasan atau bukti, lalu <b>kompromikan</b> atau tutup dengan batas. Tanpa langkah pertama, kamu terdengar tidak mendengar; tanpa langkah ketiga, kamu hanya bersuara.",
+        "Contoh utuh: <i>I see why people prefer full remote work—commuting is expensive and tiring. That said, I would argue hybrid is better for new staff, because most learning happens by overhearing. In our own team, the two graduates who joined on site needed half the time to become independent. So I would keep two days in the office, at least for the first six months.</i>",
+        "Kata yang berguna untuk tiap langkah: akui (<i>I see why, it's true that, to be fair</i>), posisi (<i>that said, I would argue, my view is</i>), alasan (<i>because, the reason is, in our case</i>), tutup (<i>so, on balance, at least</i>)."
+      ], ex:[
+        ["I see why people prefer remote work—commuting is expensive.", "Saya paham kenapa orang memilih kerja jarak jauh—komuter itu mahal."],
+        ["That said, I would argue hybrid is better for new staff.", "Meski begitu, saya berpendapat hybrid lebih baik untuk staf baru."],
+        ["In our team, the graduates on site needed half the time.", "Di tim kami, lulusan baru yang di kantor butuh separuh waktunya."],
+        ["On balance, I would keep two days in the office.", "Secara keseluruhan, saya akan pertahankan dua hari di kantor."]
+      ], tip:"Selalu akui sudut pandang lain lebih dulu. Opini yang langsung menyerang terdengar belum dipikirkan." },
+
+    "c1-05": { h:"Tingkat hedging dan akibatnya", p:[
+        "Hedging bukan tanda ragu; ia menunjukkan seberapa yakin penulis pada buktinya. Ada tiga tingkat yang berguna. Tinggi: <i>It may be that ..., It is possible that ...</i> Sedang: <i>The evidence suggests ..., It appears that ...</i> Rendah: <i>The data show ..., This indicates ...</i>",
+        "Kesalahan paling umum bukan memakai hedging, melainkan menumpuknya. <i>It might possibly be suggested that there could perhaps be a case for ...</i> tidak terdengar hati-hati, tetapi tidak berani—dan pembaca berhenti mencari isinya. Satu penanda per klaim.",
+        "Hedging juga dipakai untuk menyerang dengan halus. <i>I am not entirely convinced that the evidence supports this conclusion</i> lebih kuat daripada <i>this is wrong</i>, karena ia menyerang buktinya, bukan orangnya—dan itu yang membuat diskusi tetap berjalan."
+      ], ex:[
+        ["The evidence suggests a link, though the sample is small.", "Bukti menunjukkan kaitan, meski sampelnya kecil."],
+        ["I am not entirely convinced the evidence supports this.", "Saya belum sepenuhnya yakin buktinya mendukung ini."],
+        ["It may be that the delay was caused by the vendor.", "Mungkin saja keterlambatan itu disebabkan vendor."],
+        ["The data indicate a consistent pattern.", "Data menunjukkan pola yang konsisten."]
+      ], warn:"Jangan menumpuk tiga hedging dalam satu klaim. Satu penanda per klaim sudah menunjukkan porsi keyakinanmu." },
+
+    "b1-17": { h:"Kapan pasif justru lebih baik", p:[
+        "Pasif bukan bentuk yang lebih rendah dari aktif. Ia lebih baik dalam tiga keadaan. (1) Pelakunya tidak diketahui atau tidak penting: <i>My bike was stolen last night.</i> (2) Pelakunya sudah jelas dari konteks: <i>The bridge was repaired in 2019</i>—oleh siapa tidak perlu disebut. (3) Yang ingin ditekankan adalah objeknya: <i>The report was written by our intern</i>, saat yang penting justru bahwa interns yang menulisnya.",
+        "Pasif juga dipakai untuk menjaga nada impersonal dalam aturan dan prosedur: <i>All forms must be signed before Friday</i> lebih baik daripada <i>You must sign all forms</i>, karena yang disalahkan bukan orangnya kalau ada yang lupa.",
+        "Yang harus dihindari: pasif yang menyembunyikan pelaku secara sengaja. <i>Mistakes were made</i> dalam laporan resmi bukan sekadar formal—ia menghindari tanggung jawab, dan pembaca yang teliti akan menandainya."
+      ], ex:[
+        ["My bike was stolen last night, so I walked to work.", "Sepeda saya dicuri tadi malam, jadi saya jalan ke kantor."],
+        ["All forms must be signed before Friday.", "Semua formulir harus ditandatangani sebelum Jumat."],
+        ["The report was written by our intern, not by the manager.", "Laporannya ditulis oleh anak magang kami, bukan manajer."],
+        ["The road has been closed since the flood.", "Jalan itu ditutup sejak banjir."]
+      ], tip:"Kalau kamu tidak bisa menyebut pelakunya padahal kamu tahu, tanyakan pada diri sendiri: apakah ini pasif yang jujur, atau menghindari tanggung jawab?" }
+  };
+
+  (window.LESSONS || []).forEach(l => {
+    const a = ADD[l.id];
+    if (!a) return;
+    if ((l.sections || []).some(s => s._deep)) return;
+    l.sections.push({ h: a.h, p: a.p, ex: a.ex || [], _deep: true, ...(a.tip ? { tip: a.tip } : {}), ...(a.warn ? { warn: a.warn } : {}) });
+  });
+})();
+
+</script>
+<script>
+/* Buang section yang isinya sama persis (judul + prosa + contoh).
+   Muncul karena data-lessons-9/10 menambah "Contoh tambahan"/"Contoh pemakaian"
+   yang sudah ada di data-lessons-1..8. Dimuat paling akhir sebelum data-extra.js. */
+(function () {
+  const sig = s => (s.h || "").trim() + "|" + ((s.p || []).join("").replace(/\s+/g, " ").trim())
+    + "|" + JSON.stringify(s.ex || []);
+  let removed = 0;
+  (window.LESSONS || []).forEach(l => {
+    const secs = l.sections || [];
+    const seen = new Map();
+    const kept = [];
+    secs.forEach(s => {
+      const k = sig(s);
+      if (seen.has(k)) { removed++; return; }
+      seen.set(k, true);
+      kept.push(s);
+    });
+    l.sections = kept;
+  });
+  if (window.console && console.debug) console.debug("[dedupe] section dihapus:", removed);
+})();
+
+</script>
+<script>
 /* Latihan dengar tambahan (sampai 2 per pelajaran), dibuat dari kalimat contoh pelajaran itu.
    Harus dimuat SETELAH semua data-lessons-*.js */
 (function () {
@@ -2221,6 +3564,211 @@ window.LESSONS = (window.LESSONS || []).concat([
 
   (window.LESSONS || []).forEach(l => {
     const t = TASKS[l.id];
+    if (!t) return;
+    l.exercises = l.exercises || [];
+    if (l.exercises.some(e => e.type === 'write')) return;
+    l.exercises.push({ type: 'write', q: t.q, minWords: t.minWords, model: t.model, explain: t.explain });
+  });
+})();
+
+</script>
+<script>
+/* Tugas menulis untuk pelajaran yang belum punya.
+   Dinilai dari jumlah kata; contoh jawaban ditampilkan setelah diperiksa.
+   Dimuat setelah data-lessons-13.js. */
+(function () {
+  const T = {
+    "a1-01": { q:"Tulis 4 kalimat: eja namamu dan nama dua temanmu huruf per huruf.", minWords:15,
+      model:"My name is R I N A, Rina. My friend is B U D I, Budi. My other friend is S A R I, Sari. I can spell all three names.",
+      explain:"Eja dengan tanda hubung: R-I-N-A. Sebut huruf satu per satu." },
+    "a1-02": { q:"Tulis 3 kalimat perkenalan: sapaan, namamu, dan satu pertanyaan untuk orang baru.", minWords:15,
+      model:"Good morning. My name is Adi and I am from Bandung. What is your name?",
+      explain:"Urutan: sapaan → nama → pertanyaan." },
+    "a1-03": { q:"Tulis 4 kalimat tentang keluargamu memakai I, he, she, dan they.", minWords:15,
+      model:"I live with my family. My father works in a bank, so he leaves early. My mother is a teacher and she likes cooking. They are both at home on Sundays.",
+      explain:"Pastikan kata ganti sesuai orangnya, bukan diulang dengan nama terus." },
+    "a1-04": { q:"Tulis 4 kalimat dengan am, is, are: satu identitas, satu sifat, satu tempat, satu negatif.", minWords:15,
+      model:"I am a student. My room is small but clean. We are in Yogyakarta today. My brother is not at home.",
+      explain:"Setiap kalimat harus punya am/is/are; jangan hilangkan." },
+    "a1-05": { q:"Tulis 4 kalimat dengan angka: umur, harga, nomor telepon, dan jumlah.", minWords:15,
+      model:"I am twenty-three years old. This bag costs two hundred thousand rupiah. My phone number is zero eight one two three. There are thirty students in my class.",
+      explain:"Jangan tambahkan -s pada angka yang diikuti benda: two hundred rupiah." },
+    "a1-06": { q:"Tulis 4 kalimat menyebut benda di kamarmu memakai a, an, dan the.", minWords:15,
+      model:"There is a bed and a desk in my room. An old lamp stands next to the bed. The window is open because it is hot. I need a chair and an umbrella.",
+      explain:"Pakai a/an untuk pertama kali menyebut, the setelah benda itu sudah jelas." },
+    "a1-07": { q:"Tulis 4 kalimat menggambarkan benda: warna, ukuran, dan sifatnya.", minWords:15,
+      model:"I have a big black bag. My shoes are old but comfortable. The wall of my room is light blue. This bottle is small and cheap.",
+      explain:"Urutan kata sifat: ukuran → usia → warna. Cukup dua sifat per kalimat." },
+    "a1-08": { q:"Tulis 4 kalimat tentang kepemilikan: pakai have, my, dan 's.", minWords:15,
+      model:"I have two notebooks. My sister has a new phone. That is Rina's umbrella, not mine. Their house is near my school.",
+      explain:"Gunakan minimal tiga bentuk berbeda: have/has, my, dan 's." },
+    "a1-09": { q:"Tulis 4 kalimat dengan hari, bulan, dan jam.", minWords:15,
+      model:"My birthday is on the twelfth of May. I have a class on Monday at nine. The shop opens at eight in the morning and closes at nine at night. I will see the doctor on Friday afternoon.",
+      explain:"Hari → on, bulan → in, jam → at." },
+    "a1-10": { q:"Tulis 4 pertanyaan memakai what, where, who, dan how.", minWords:15,
+      model:"What is your job? Where do you live? Who is that woman near the door? How do you go to work every day?",
+      explain:"Urutan: kata tanya → kata bantu → subjek → kata kerja." },
+    "a1-12": { q:"Tulis 4 kalimat tentang apa yang sedang terjadi sekarang di sekitarmu.", minWords:15,
+      model:"I am sitting in my room and writing this. My sister is cooking in the kitchen. Our neighbour is washing a car outside. The rain is falling, so nobody is walking on the street.",
+      explain:"Semua kalimat memakai am/is/are + -ing." },
+    "a1-13": { q:"Tulis 4 kalimat memakai always, often, sometimes, dan never.", minWords:15,
+      model:"I always drink tea in the morning. I often walk to the office. I sometimes eat out on Friday. I never drink coffee at night because I cannot sleep.",
+      explain:"Kata keterangan diletakkan sebelum kata kerja utama." },
+    "a1-15": { q:"Tulis 4 kalimat: dua memesan dengan 'I'd like', dua menyatakan kesukaan.", minWords:15,
+      model:"I'd like a glass of water, please. I'd like to book a room for two nights. I like reading before bed. I love swimming, but I don't like running.",
+      explain:"I'd like + kata benda atau to + kata kerja. Like + -ing." },
+    "a1-17": { q:"Tulis 4 kalimat memberi arah dari rumahmu ke pasar terdekat.", minWords:20,
+      model:"From my house, go straight for about two hundred metres. Then turn left at the small mosque. Walk past the bakery and the market is on your right, next to the bank. It takes about five minutes on foot.",
+      explain:"Sebut patokan (landmark) supaya arahnya bisa diikuti." },
+    "a1-19": { q:"Tulis 4 kalimat memakai bentuk jamak dan artikel yang benar.", minWords:15,
+      model:"I bought two books and an apple. The books are for my sister. There are three chairs in the kitchen and a table near the window. The chairs are old but the table is new.",
+      explain:"Jamak tanpa a/an; the untuk benda yang sudah jelas." },
+    "a1-20": { q:"Tulis 4 kalimat: dua kebiasaan (simple) dan dua kejadian sekarang (continuous).", minWords:15,
+      model:"I usually study at night. Right now I am studying English. My brother goes to school every morning, but today he is staying at home because he is sick.",
+      explain:"Penanda waktu menentukan bentuknya: usually/every day vs now/right now." },
+    "a1-23": { q:"Tulis 4 kalimat dengan there is dan there are: dua positif, satu negatif, satu tanya.", minWords:15,
+      model:"There is a small park behind my house. There are two shops on my street. There isn't a hospital near here. Is there a bus stop around the corner?",
+      explain:"Is/are mengikuti benda setelahnya, bukan kata there." },
+    "a1-24": { q:"Tulis 4 kalimat perintah: dua petunjuk, satu larangan, satu permintaan sopan.", minWords:15,
+      model:"Open the window, please. Turn off the light before you leave. Don't park in front of the gate. Could you send me the file when you have time?",
+      explain:"Perintah = kata kerja dasar tanpa subjek." },
+
+    "a2-01": { q:"Tulis 5 kalimat tentang apa yang kamu lakukan kemarin, semua dalam past simple.", minWords:25,
+      model:"Yesterday I woke up at six. I made tea and ate bread for breakfast. Then I worked from home until noon. In the afternoon I met a friend at a small cafe. We talked for two hours and I got home at eight.",
+      explain:"Semua kata kerja dalam bentuk lampau. Periksa ejaan -ed dan kata kerja tak beraturan." },
+    "a2-02": { q:"Tulis 5 kalimat memakai lima kata kerja tak beraturan dalam bentuk lampau.", minWords:25,
+      model:"I bought a new bag last week. My friend taught me how to bake bread. We caught the last bus home. She left her umbrella at my house. I found it under the sofa the next morning.",
+      explain:"Buy-bought, teach-taught, catch-caught, leave-left, find-found." },
+    "a2-03": { q:"Tulis 5 kalimat pengalaman memakai have/has + V3 dan ever/never/already/yet.", minWords:25,
+      model:"I have visited three countries in Asia. I have never eaten durian, and I don't plan to. My sister has already finished her exam. We haven't decided where to go yet. Have you ever tried scuba diving?",
+      explain:"Jangan sebut waktu lampau spesifik seperti yesterday dengan present perfect." },
+    "a2-04": { q:"Tulis 4 kalimat dengan past continuous: dua sebagai latar, dua dengan kejadian yang memotong.", minWords:25,
+      model:"At nine last night I was reading a book. My brother was watching a film in the living room. While I was reading, my phone rang twice. When I finally answered, the caller had already hung up.",
+      explain:"Latar = was/were + -ing; pemutusnya = past simple." },
+    "a2-05": { q:"Tulis 4 kalimat: dua memakai present perfect, dua memakai past simple dengan waktu jelas.", minWords:25,
+      model:"I have worked in this company for three years. Last year I moved to a different department. I have just finished a training course. The course started in March and ended in June.",
+      explain:"Ada waktu jelas (last year, in March) → past simple." },
+    "a2-07": { q:"Tulis 5 kalimat memakai must, should, can, dan could.", minWords:25,
+      model:"You must show your ID at the gate. You should book the ticket early because it sells out fast. I can swim, but I can't dive. Could you help me carry this box? We must not use the lift during a fire.",
+      explain:"Must = kewajiban kuat, should = saran, could = permintaan sopan." },
+    "a2-09": { q:"Tulis 5 kalimat membandingkan dua kota atau dua barang.", minWords:25,
+      model:"Jakarta is much bigger than Bandung. The traffic in Jakarta is worse, and the air is not as clean. Bandung is cheaper for food and rent. However, Jakarta has the most complete public transport. For me, Bandung is the better place to live.",
+      explain:"Pakai -er, more, as...as, dan superlatif; minimal tiga bentuk." },
+    "a2-11": { q:"Tulis 4 kalimat dialog di bandara: check-in, gerbang, keterlambatan, dan bagasi.", minWords:25,
+      model:"Good morning, I would like to check in for the flight to Bali. Which gate does it leave from? My friend's flight was delayed by two hours. Where can I collect my luggage?",
+      explain:"Sebut empat situasi berbeda, masing-masing satu kalimat." },
+    "a2-12": { q:"Tulis 4 kalimat memesan kamar hotel dan menyampaikan satu keluhan.", minWords:25,
+      model:"I have a reservation under the name Sari for two nights. Is breakfast included in the price? Could I have a room on a higher floor? The air conditioner in my room isn't working, so could you send someone to check it?",
+      explain:"Could I ...? dan Could you ...? untuk permintaan sopan." },
+    "a2-18": { q:"Tulis 4 kalimat di apotek: keluhan, durasi, pertanyaan dosis, dan alergi.", minWords:25,
+      model:"I have had a sore throat for four days and a mild fever since Monday. Do I need a prescription for this medicine? How often should I take it? I am allergic to penicillin, so please check before you give me anything.",
+      explain:"For + durasi, since + titik waktu." },
+    "a2-19": { q:"Tulis 4 kalimat memakai phrasal verb: get up, look for, turn off, dan give up.", minWords:25,
+      model:"I get up at five every morning. Yesterday I looked for my keys for twenty minutes. Please turn off the fan before you leave. I wanted to give up on the course, but my teacher told me to continue.",
+      explain:"Phrasal verb dihafal sebagai satu paket; perhatikan posisi kata ganti." },
+    "a2-20": { q:"Tulis dialog small talk 4 baris: sapaan, jawaban singkat plus pertanyaan balik, topik netral, dan penutup.", minWords:25,
+      model:"A: How's it going? B: Pretty good, thanks—busy week. How about you? A: Same here. Lovely weather today, isn't it? B: It really is. Anyway, I should get back to work. It was nice talking to you.",
+      explain:"Setiap jawaban diberi satu kalimat tambahan + pertanyaan balik." },
+
+    "b1-01": { q:"Tulis 5 kalimat: tiga memakai present perfect continuous, dua memakai present perfect.", minWords:30,
+      model:"I have been learning English for two years. My colleague has been working on the same report since Monday. We have been waiting for the client's reply all morning. She has written four drafts, but none of them is final. I have read all of them, and the third is the best.",
+      explain:"Continuous = proses berjalan; perfect = hasil atau jumlah selesai." },
+    "b1-02": { q:"Tulis 5 kalimat memakai past perfect untuk menunjukkan urutan kejadian.", minWords:30,
+      model:"When I arrived at the station, the train had already left. I realised I had forgotten my ticket at home. By the time I got back, the office had closed. My manager had waited for me for an hour. I apologised and explained that the traffic had been terrible.",
+      explain:"Past perfect untuk kejadian yang lebih dulu; past simple untuk yang kemudian." },
+    "b1-03": { q:"Tulis 5 kalimat memakai will, going to, present continuous, dan future perfect.", minWords:30,
+      model:"I'll answer the phone. We're going to move to a smaller office next year. I'm meeting the supplier on Thursday at ten. By the end of this month, we will have sent all the invoices. At this time next week, I'll be travelling to Surabaya.",
+      explain:"Setiap bentuk untuk jenis rencana yang berbeda." },
+    "b1-06": { q:"Tulis 4 kalimat reported speech: dua pernyataan, satu pertanyaan, satu perintah.", minWords:30,
+      model:"She said she was tired and wanted to go home. He told me he would send the file later. They asked whether I had finished the report. The manager told us not to use the main entrance.",
+      explain:"Waktu mundur satu langkah: is → was, will → would, have → had." },
+    "b1-08": { q:"Tulis 5 kalimat memakai used to, would, dan be used to.", minWords:30,
+      model:"I used to live in a small town near Bogor. We would walk to the river every Sunday. My father used to have an old motorbike. Now I live in Jakarta, and I am used to the noise. It took me a year to get used to the traffic.",
+      explain:"Used to = kebiasaan/keadaan lampau; be used to + -ing = sudah terbiasa." },
+    "b1-09": { q:"Tulis 4 deduksi memakai must, might, dan can't, masing-masing dengan alasannya.", minWords:30,
+      model:"The office is dark, so everyone must have gone home. Her bag is still on the chair, so she might be in the building. He can't be at the airport yet because his flight was delayed. The light in the meeting room is on, so they must be having a discussion.",
+      explain:"Setiap deduksi butuh bukti; sebutkan alasannya dalam kalimat yang sama." },
+    "b1-10": { q:"Tulis 5 kalimat dengan question tag: dua positif, dua negatif, satu basa-basi.", minWords:30,
+      model:"You're from Medan, aren't you? She doesn't eat meat, does she? They have finished the report, haven't they? We didn't miss the deadline, did we? It's cold today, isn't it?",
+      explain:"Kalimat positif → tag negatif, dan sebaliknya." },
+    "b1-12": { q:"Tulis 4 kalimat memakai too, enough, dan so...that.", minWords:30,
+      model:"This jacket is too big for me, so I need a smaller size. The room isn't warm enough for a baby. We don't have enough chairs for ten people. The traffic was so heavy that we arrived an hour late.",
+      explain:"Too di depan kata sifat, enough di belakang kata sifat." },
+    "b1-14": { q:"Tulis 4 kalimat ke dokter: dua gejala dengan durasi, satu alergi, satu pertanyaan.", minWords:30,
+      model:"I have had a sore throat for three days and a headache since yesterday. It hurts when I swallow. I am allergic to penicillin. Do I need to come back for a check-up next week?",
+      explain:"For + durasi, since + titik waktu." },
+    "b1-16": { q:"Tulis 5 kalimat: dua conditional type 1, dua type 2, satu dengan unless.", minWords:30,
+      model:"If it rains tomorrow, we will move the event inside. If you finish early, call me. If I had a car, I would drive to work. If I were you, I would ask for a raise. Unless you book now, the tickets will be sold out.",
+      explain:"Jangan pakai will setelah if; type 2 memakai past simple + would." },
+    "b1-17": { q:"Tulis 4 kalimat pasif: satu present, satu past, satu dengan modal, satu dengan by.", minWords:30,
+      model:"English is spoken in many countries. The bridge was repaired last year. All forms must be signed before Friday. The decision was made by the board, not by the manager.",
+      explain:"Pola: be + V3; modal + be + V3." },
+    "b1-20": { q:"Tulis 4 kalimat yang kamu ucapkan dengan tekanan dan intonasi berbeda, lalu jelaskan bedanya.", minWords:30,
+      model:"I didn't say he stole the money. If I stress I, the meaning is that someone else said it. If I stress money, the meaning changes to what was stolen. For a yes/no question I raise my voice at the end: are you coming? For a wh-question it falls: where are you going?",
+      explain:"Sebut kata yang ditekankan dan bagaimana maknanya berubah." },
+
+    "b2-01": { q:"Tulis 4 kalimat dengan relative clause: dua defining, dua non-defining.", minWords:35,
+      model:"The woman who called this morning is our new supplier. The report that you sent yesterday has two errors. Our manager, who joined last year, approved the plan. The office, which was built in 1998, needs new wiring.",
+      explain:"Non-defining diapit koma; jangan pakai that di non-defining." },
+    "b2-03": { q:"Tulis 4 kalimat dengan inversi: dua dengan kata negatif, satu dengan only, satu conditional inversion.", minWords:35,
+      model:"Never have I seen such a disorganised meeting. Rarely does she complain about the workload. Only after the audit did we understand the scale of the problem. Had we known about the deadline, we would have started earlier.",
+      explain:"Inversi memindahkan kata bantu ke depan subjek." },
+    "b2-04": { q:"Tulis 5 kalimat memakai modal + have: must have, might have, should have, could have, needn't have.", minWords:35,
+      model:"She must have missed the last train. He might have forgotten about the meeting. I should have checked the numbers before sending them. We could have finished earlier if we had divided the work. You needn't have waited for me—I came by taxi.",
+      explain:"Modal + have + V3 untuk kejadian masa lalu." },
+    "b2-06": { q:"Tulis 4 kalimat memakai although, despite, however, dan whereas.", minWords:35,
+      model:"Although the price was high, we decided to buy it. Despite the heavy rain, the event went ahead. The plan looks solid. However, the budget is still unclear. My manager prefers short meetings, whereas our director likes long discussions.",
+      explain:"Although + klausa; despite + kata benda; however di awal kalimat." },
+    "b2-07": { q:"Tulis 4 kalimat pasif dengan modal dan perfect.", minWords:35,
+      model:"All applications must be submitted by Friday. The report has been sent to the client with the corrected figures. The error should have been detected earlier, and the review process has been updated since then. The new system will be installed next month, and all staff must be trained before that date.",
+      explain:"Modal + be + V3, dan have been + V3 untuk perfect." },
+    "b2-08": { q:"Tulis 4 kalimat memakai past perfect continuous dengan durasi.", minWords:35,
+      model:"He had been working for ten hours when he finally stopped. They had been waiting since noon when the bus came. It had been raining all night, so the road was flooded. She was tired because she had been driving since dawn.",
+      explain:"Had been + -ing + penanda durasi (for/since)." },
+    "b2-09": { q:"Tulis 5 kalimat memakai kolokasi make, do, take, dan have yang benar.", minWords:35,
+      model:"We need to make a decision about the budget today. She did me a favour last week. Let's take a short break before the next session. I had a long conversation with the client. There was heavy traffic on the way here, which made us late.",
+      explain:"Hafalkan pasangan tetapnya; jangan diterjemahkan kata per kata." },
+    "b2-11": { q:"Tulis 4 kalimat dengan future perfect dan future perfect continuous.", minWords:35,
+      model:"By next Friday, we will have sent all the invoices. By the time you read this, I will have left the office. By December, she will have been teaching for ten years. In June, I will have been working here for exactly five years.",
+      explain:"Will have + V3 dan will have been + -ing, dengan penanda by." },
+    "b2-12": { q:"Tulis jawaban wawancara 60 kata: 'Tell me about yourself', dengan pola situasi-tindakan-hasil.", minWords:60,
+      model:"I have spent five years in logistics, mostly on process improvement. In my current role, our delivery delays were caused by unclear handovers between shifts. I introduced a one-page checklist that both shifts sign, and then tracked the delays for three months. Delays dropped by about twenty percent, and the checklist is now used in two other warehouses. I am looking for a role where I can apply the same approach to a larger operation.",
+      explain:"Struktur: situasi → tindakan konkret → hasil terukur → tujuan." },
+    "b2-18": { q:"Tulis dialog negosiasi 5 baris: tawaran, syarat, keberatan, jalan tengah, kesepakatan.", minWords:60,
+      model:"A: We're asking 5.2 million a month, including the service charge. B: That's above our budget. Would you consider 4.5 million if we sign for two years? A: I would need 4.7 million, and the deposit stays at one month. B: That works if the repairs are finished before we move in. A: Agreed—repairs first, then we sign on Friday.",
+      explain:"Setiap tawaran diberi syarat, dan tutup dengan kesepakatan eksplisit." },
+    "b2-19": { q:"Tulis satu paragraf 70 kata dan periksa tanda bacanya: sertakan daftar tiga hal, satu kalimat majemuk, dan satu titik koma.", minWords:70,
+      model:"Before the launch we need three things: a tested payment system, a client contact list, and a rollback plan. The deadline was moved to June, but the budget was not increased; this means we must reduce the scope. Our manager, who joined last year, has asked for a weekly report. However, the team prefers a short message every Friday, and I think that is enough for now, provided the message lists the decisions, the owner, and the date.",
+      explain:"Titik dua untuk daftar; titik koma menyambung dua kalimat erat; koma mengapit keterangan." },
+
+    "c1-01": { q:"Tulis 4 kalimat dengan kolokasi yang tepat, lalu sebut satu kolokasi yang sering salah.", minWords:30,
+      model:"We had heavy rain for three days, and the drains could not cope. Please pay attention to the safety instructions before you start. She made significant progress this term. The high price is the main drawback. One collocation that is often wrong is strong rain; English prefers heavy rain.",
+      explain:"Sebut pasangan alami, bukan terjemahan kata per kata." },
+    "c1-03": { q:"Tulis 4 kalimat memakai idiom kerja yang wajar, satu per kalimat.", minWords:35,
+      model:"Let's get the ball rolling on the proposal this week. I want to make sure we are on the same page before the call. Please keep me in the loop about the vendor's reply. We should not cut corners on testing just to meet the deadline.",
+      explain:"Satu idiom per kalimat; jangan menumpuk." },
+    "c1-04": { q:"Tulis 4 kalimat belah (cleft) untuk menekankan bagian tertentu.", minWords:35,
+      model:"What we need is a clearer deadline, not more meetings. It was the vendor, not our team, who missed the date. The reason we stopped the pilot was the cost of maintenance. It's not the price that worries me—it's the timeline.",
+      explain:"Pola what...is, it was...that, dan the reason...was." },
+    "c1-06": { q:"Tulis 4 kalimat dengan inversi setelah kata keterangan dan satu conditional inversion.", minWords:35,
+      model:"Only after I had read the contract did I sign it. No sooner had she entered than it started to rain. Under no circumstances should you leave the building during the test. Little did he know that the offer had expired. Should you need anything, please contact the office.",
+      explain:"Inversi formal; satu per kalimat dan tidak berulang." },
+    "c1-07": { q:"Ubah empat kalimat informal ini menjadi parafrase formal tanpa mengubah tingkat keyakinan: 'we looked into it', 'it got worse', 'they said no', 'the numbers prove it'.", minWords:60,
+      model:"We examined the issue in detail. The situation deteriorated over the following quarter. The proposal was rejected by the committee. The numbers demonstrate a consistent pattern across all three sites. Note that the last sentence was changed from prove to demonstrate, because the original claim was stronger than the evidence supported; a more accurate verb preserves the meaning without overstating it.",
+      explain:"Ganti phrasal verb dengan kata Latin, dan jangan menaikkan tingkat klaim." },
+    "c1-08": { q:"Tulis tiga kalimat dengan tingkat hedging berbeda (tinggi, sedang, rendah) untuk satu klaim yang sama.", minWords:60,
+      model:"High confidence: the data clearly show that the policy reduced traffic in the city centre. Moderate confidence: the data suggest that the policy contributed to the reduction, though other factors were also at work. Low confidence: there is some indication that the policy may have played a role, but the evidence is limited and the sample small. Choosing the right level matters: a report that overstates its findings loses credibility as quickly as one that says nothing at all.",
+      explain:"Satu penanda per klaim; jangan menumpuk hedging." },
+    "c1-09": { q:"Tulis 4 kalimat understatement untuk menyampaikan kekecewaan tanpa mengatakannya langsung.", minWords:35,
+      model:"The results were not exactly what we hoped for. I was rather disappointed with the first draft, to be honest. He is not the most patient person I have worked with. Well, that presentation could have gone better.",
+      explain:"Gunakan not exactly, rather, not the most, could have gone better." },
+    "c1-14": { q:"Tulis satu kalimat panjang yang dinominalisasi berlebihan, lalu perbaiki menjadi versi yang lebih jelas.", minWords:60,
+      model:"Over-nominalised: the utilisation of available resources requires the consideration of organisational priorities and the implementation of clear procedures. Revised: before we use our resources, we need to agree on priorities and write down clear procedures. The second version is shorter, names an actor, and keeps the reader moving. Nominalisation is useful when the action itself is the topic, but when one sentence carries three of them, the actor disappears and the sentence becomes a puzzle.",
+      explain:"Sebut masalahnya, lalu beri versi perbaikan dan alasannya." }
+  };
+
+  (window.LESSONS || []).forEach(l => {
+    const t = T[l.id];
     if (!t) return;
     l.exercises = l.exercises || [];
     if (l.exercises.some(e => e.type === 'write')) return;
@@ -2961,7 +4509,6 @@ window.VOCAB = (window.VOCAB || []).concat([
     ["database", "basis data", "n", "The database stores every order."],
     ["interface", "antarmuka", "n", "The interface is easy to use."],
     ["network", "jaringan", "n", "The network was down all morning."],
-    ["allocate", "mengalokasikan", "v", "We must allocate more time."],
     ["compensate", "mengganti rugi", "v", "The airline will compensate passengers."],
     ["consolidate", "menggabungkan; memperkuat", "v", "They plan to consolidate the teams."],
     ["facilitate", "memfasilitasi", "v", "The tool facilitates discussion."],
