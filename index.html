@@ -161,10 +161,24 @@ button{font-family:inherit;font-size:1rem;cursor:pointer}
 .speak{border:1px solid var(--line);background:var(--card2);color:var(--acc);border-radius:10px;
   width:38px;height:38px;flex:0 0 38px;font-size:1rem;display:inline-flex;align-items:center;justify-content:center}
 .speak:active{background:var(--card3)}
-table{width:100%;border-collapse:collapse;margin:12px 0;font-size:.9rem}
-th,td{text-align:left;padding:8px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:.9rem;table-layout:fixed}
+th,td{text-align:left;padding:8px 9px;border-bottom:1px solid var(--line);vertical-align:top;
+  overflow-wrap:break-word;word-break:normal}
 th{color:var(--mut);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.04em}
 tr:last-child td{border-bottom:0}
+
+/* ---- tabel referensi (4 kolom, harus muat di HP 320px) ---- */
+table.ref{font-size:.86rem;margin:8px 0 0}
+table.ref th,table.ref td{padding:8px 6px}
+table.ref th:first-child,table.ref td:first-child{padding-left:0;width:19%}
+table.ref th:nth-child(2),table.ref td:nth-child(2){width:25%}
+table.ref th:nth-child(3),table.ref td:nth-child(3){width:25%}
+table.ref th:last-child,table.ref td:last-child{padding-right:0;width:31%}
+table.ref tbody tr:nth-child(even){background:rgba(255,255,255,.022)}
+html[data-theme="light"] table.ref tbody tr:nth-child(even){background:rgba(16,32,64,.028)}
+table.ref th{position:sticky;top:0;z-index:2;background:var(--card);
+  box-shadow:0 1px 0 var(--line)}
+table.ref td:last-child{font-size:.84rem}
 .tip{background:var(--good-bg);border-left:3px solid var(--good);border-radius:0 10px 10px 0;
   padding:11px 13px;margin:12px 0;font-size:.92rem;color:var(--good-txt)}
 .warn-box{background:var(--warn-bg);border-left:3px solid var(--warn);border-radius:0 10px 10px 0;
@@ -4257,14 +4271,15 @@ function scrRef() {
   <div class="small mut" style="margin-bottom:12px">Tabel rujukan, bukan hafalan. Buka saat menulis atau ragu.</div>
   <input type="text" id="refq" value="${esc(REFQ)}" placeholder="Cari kata atau frasa..." autocomplete="off"
     style="margin-bottom:14px">
+  ${q ? `<div class="tiny mut" style="margin:-6px 0 12px">${irr.length + pv.length + snd.length + ph.length} hasil untuk “${esc(REFQ)}”</div>` : ''}
 
   <div class="card tight">
     <div class="row between" style="margin-bottom:8px">
       <div style="font-weight:700">Kata kerja tak beraturan</div>
       <div class="pill grey">${irr.length}</div>
     </div>
-    <div class="tiny mut" style="margin-bottom:8px">V1 → V2 → V3. Yang ini paling sering dipakai, bukan daftar lengkap semua kata.</div>
-    ${irr.length ? `<table><thead><tr><th>V1</th><th>V2</th><th>V3</th><th>Arti</th></tr></thead><tbody>
+    <div class="tiny mut" style="margin-bottom:4px">V1 → V2 → V3. Yang ini paling sering dipakai, bukan daftar lengkap semua kata.</div>
+    ${irr.length ? `<table class="ref"><thead><tr><th>V1</th><th>V2</th><th>V3</th><th>Arti</th></tr></thead><tbody>
       ${irr.map(r => `<tr><td><b>${esc(r.base)}</b></td><td>${esc(r.past)}</td><td>${esc(r.pp)}</td><td class="tr">${esc(r.id)}</td></tr>`).join('')}
     </tbody></table>` : `<div class="small mut">Tidak ada yang cocok.</div>`}
   </div>
