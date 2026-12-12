@@ -146,6 +146,10 @@ html,body{margin:0;padding:0;background:var(--bg);color:var(--txt);
 body{padding-bottom:calc(104px + env(safe-area-inset-bottom));overflow-x:hidden;
   transition:background .22s ease,color .22s ease}
 #app{max-width:760px;margin:0 auto;padding:18px 16px 32px}
+/* Layar soal hanya berisi satu pertanyaan dan empat pilihan; kolom 760px di
+   monitor 1920px membuat isi menempati ~38% lebar dan terbaca "mengapung".
+   Halaman baca tetap 760px (paragraf panjang), tetapi kuis boleh lebih lebar. */
+body:has(.qslide.qfill) #app{max-width:min(1040px,92vw)}
 /* Ritme vertikal satu skala: 8 / 16 / 26. Sebelumnya jarak antar blok di layar
    Belajar berderet 26, 16, 22, 10, 26 px — semuanya angka yang berbeda, jadi
    jarak terbaca sebagai kebetulan tata letak, bukan sistem. */
@@ -284,6 +288,19 @@ button{font-family:inherit;font-size:1rem;cursor:pointer}
 .btnrow{display:flex;gap:9px;margin-top:12px}
 .bar{height:8px;background:var(--track);border-radius:99px;overflow:hidden;
   box-shadow:inset 0 1px 2px rgba(0,0,0,.18)}
+/* Track progres kuis terukur 1.31:1 terhadap latar (terang 1.10:1) — praktis
+   tidak terlihat, jadi bar kosong di soal 1 terbaca sebagai elemen rusak, bukan
+   sebagai "0%". Track kuis dinaikkan ke ≥3:1 (ambang komponen UI WCAG 1.4.11)
+   tanpa menyentuh track lain di aplikasi. */
+/* "✓ 0" tanpa kata benda tidak menjelaskan dirinya sendiri — di layar sempit
+   labelnya disembunyikan dan aria-label tetap membacakannya untuk pembaca layar. */
+.scoreline .sc{display:inline-flex;align-items:baseline;gap:3px;font-variant-numeric:tabular-nums}
+.scoreline .sc>span[aria-hidden]{color:var(--good);font-weight:800}
+@media (max-width:359px){.scoreline .sc-lbl{display:none}}
+
+.head + .bar{background:var(--bar-track,var(--track))}
+:root{--bar-track:#5a6480}
+html[data-theme="light"]{--bar-track:#7d8caa}
 /* Bar progres di daftar level hanya 8px dan isinya nol di awal — dua garis abu
    tipis yang tidak memberi tahu apa pun. Bar yang kosong diberi penanda skala
    samar supaya tetap terbaca sebagai "belum diisi", bukan sebagai garis mati. */
@@ -586,18 +603,145 @@ html[data-theme="light"] .hero .step .sh{color:#24564a;opacity:.92}
 .hero-metric .hm-v{font-size:2rem;font-weight:800;letter-spacing:-.03em;line-height:1;color:var(--acc)}
 .hero-metric .hm-s{font-size:1rem;font-weight:700;color:var(--mut);letter-spacing:0}
 .hero-metric .hm-note{font-size:.76rem;color:var(--mut);margin-top:8px}
-/* Layar soal: pertanyaan adalah blok besar yang mengambil ruang atas, pilihan
-   mengisi ruang bawah. Sebelumnya pertanyaan hanya satu baris kecil di
-   langit-langit, jadi sisa ruang terbaca sebagai dua lubang kosong. Dengan
-   pertanyaan yang punya massa, jarak di bawahnya jadi bagian dari blok itu. */
-.qslide.qfill{display:flex;flex-direction:column;min-height:calc(100vh - 196px)}
-.qslide.qfill .qtop{flex:1 1 auto;display:flex;flex-direction:column;
-  justify-content:center;padding-top:4px}
-.qslide.qfill .qtxt{font-size:clamp(1.3rem,5.4vw,1.62rem);font-weight:700;
-  line-height:1.32;letter-spacing:-.015em;text-wrap:balance}
-.qslide.qfill .qbottom{flex:0 0 auto;padding-top:16px}
-.qslide.qfill .opts{display:flex;flex-direction:column;gap:10px}
-.qslide.qfill .choice{min-height:60px;display:flex;align-items:center}
+/* Layar soal: pertanyaan dan pilihan adalah satu blok yang mengalir dari atas.
+   Sebelumnya .qtop memakai justify-content:center di dalam slide setinggi
+   604px, jadi pertanyaan 3 baris mengambang di tengah dengan ~100px lubang di
+   atas DAN di bawahnya — itu yang membuat layar terbaca sebagai wireframe.
+   Konten sekarang menempel ke atas; sisa ruang jadi satu napas di bawah
+   pilihan, bukan dua lubang yang mengapit pertanyaan. */
+.qslide.qfill{display:flex;flex-direction:column;
+  min-height:calc(100vh - 196px)}
+/* Sebelumnya blok soal dipusatkan ke tengah slide, jadi di layar 1080p ada
+   lubang 231px di atas pertanyaan DAN 258px di bawah pilihan — dua lubang yang
+   mengapit isi. Sekarang soal+audio+pilihan bergerak sebagai SATU kelompok:
+   jarak atas dibatasi, jarak bawah mengisi sisa, dan celah audio→pilihan tetap
+   kecil supaya tidak muncul lubang baru di tengah. */
+.qslide.qfill > .qtop{margin-top:clamp(6px,6vh,64px)}
+/* Auto-margin menaruh SEMUA sisa tinggi di antara pertanyaan dan pilihan — di HP
+   itu jadi lubang 180px di tengah sementara pilihan menggantung jauh di bawah.
+   Jarak antar-kelompok yang kecil harus menang, jadi tulis auto-margin LEBIH
+   DULU dan celahnya setelahnya (spesifisitas `.qtop + .qbottom` lebih tinggi
+   dari `> .qbottom`). */
+.qslide.qfill > .qbottom{margin-bottom:auto;padding-top:0}
+.qslide.qfill .qtop + .qbottom{margin-top:clamp(16px,3.2vh,40px)}
+/* body sudah menyediakan 104px untuk tab bar mengambang; #app menambah 32px lagi
+   sehingga dokumen 30px lebih tinggi dari viewport dan scroll bar muncul di layar
+   yang sebenarnya muat. Di layar soal, jarak bawah milik body saja. */
+body:has(.qslide.qfill) #app{padding-bottom:0}
+/* Di layar pendek (≤660px) konten soal lebih tinggi dari slide, jadi dokumen
+   menggulir. Tanpa padding bawah, pilihan terakhir berhenti TEPAT di bawah tab
+   bar mengambang (terukur -36px, benar-benar tertutup). */
+@media (max-height:660px){
+  body:has(.qslide.qfill) #app{padding-bottom:118px}
+}
+.qslide.qfill .qtop{flex:0 0 auto;display:flex;flex-direction:column;padding-top:2px}
+.qslide.qfill .qtxt{font-size:clamp(1.24rem,4.6vw,1.5rem);font-weight:700;
+  line-height:1.3;letter-spacing:-.015em;text-wrap:balance}
+.qslide.qfill .qbottom{flex:0 0 auto;padding-top:18px}
+.qslide.qfill .opts{display:flex;flex-direction:column;gap:9px}
+.qslide.qfill .choice{min-height:56px;display:flex;align-items:center;gap:12px}
+
+/* Di layar tinggi massa konten ikut membesar: pilihan lebih tinggi, huruf lebih
+   besar, audio lebih besar. Ruang kosong diisi oleh isi yang tumbuh, bukan oleh
+   satu lubang yang dipindah antara atas, tengah, dan bawah. WAJIB diletakkan
+   SETELAH aturan dasar di atas — kalau tidak, min-height:56px menimpanya
+   (media query tidak menambah spesifisitas). */
+@media (min-height:900px){
+  .qslide.qfill .opts{gap:14px}
+  .qslide.qfill .choice{min-height:clamp(64px,7.5vh,84px);font-size:1.06rem}
+  .qslide.qfill .qtxt{font-size:clamp(1.5rem,2.6vh + .8rem,2rem)}
+  .qslide.qfill .qtop{padding-top:clamp(0px,2vh,28px)}
+  .qslide.qfill .qtop + .qbottom{margin-top:clamp(20px,4.5vh,56px)}
+  .qlisten .listen-stage{margin-top:clamp(18px,3vh,34px)}
+  .qlisten .big-speak{width:clamp(72px,9vh,96px);height:clamp(72px,9vh,96px);flex-basis:clamp(72px,9vh,96px)}
+  /* Memusatkan blok kecil di kanvas 1080px hanya memindahkan kekosongan jadi
+     dua lubang kembar (266px atas, 273px bawah). Yang benar: biarkan kartu
+     jawaban TUMBUH mengisi tinggi yang tersedia, dengan batas atas supaya tidak
+     jadi bar raksasa. Ruang habis dipakai isi, bukan dibiarkan kosong. */
+  .qslide.qfill > .qbottom{flex:1 1 auto;display:flex;flex-direction:column;padding-bottom:clamp(4px,1.5vh,18px)}
+  .qslide.qfill .opts{flex:1 1 auto;align-content:center;justify-content:center}
+  .qslide.qfill .choice{flex:1 1 0;max-height:118px}
+  .qslide.qfill .qtxt{max-width:34ch}
+}
+/* Pada layar lebar, empat pilihan pendek ("Cat", "Cut") dalam satu kolom
+   1008px menyisakan ~900px kosong di dalam tiap kartu — kartu terbaca sebagai
+   bar kosong, bukan pilihan. Dua kolom memakai lebar itu untuk isi. */
+@media (min-width:1000px){
+  .qslide.qfill .opts{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px;
+    align-content:center}
+  .qslide.qfill .choice{max-height:118px}
+}
+/* Di monitor tinggi, satu pertanyaan + empat pilihan tidak akan pernah mengisi
+   1080px. Panel dibentuk dari #app (yang sudah memuat header + progres + soal),
+   bukan dari .qslide saja: header jadi sejajar dengan isi, dan tinggi panel
+   mengikuti isi (fit-content) sehingga tidak ada ruang mati di dalam kartu.
+   Sisa ruang di luar panel terbaca sebagai latar halaman. */
+@media (min-height:560px) and (min-width:1000px){
+  /* Body ikut memusatkan panel secara vertikal; tanpa ini margin:auto pada #app
+     tidak berbuat apa-apa (induknya block biasa), jadi kartu menempel di atas. */
+  body:has(.qslide.qfill){display:flex;flex-direction:column;justify-content:center;
+    min-height:100vh;box-sizing:border-box}
+  body:has(.qslide.qfill) #app{
+    display:flex;flex-direction:column;
+    width:min(960px,94vw);max-width:min(960px,94vw);
+    margin:0 auto;padding:26px 34px 28px;
+    background:var(--card);border:1px solid var(--line);border-radius:26px;
+    box-shadow:var(--card-elev);gap:0}
+  body:has(.qslide.qfill) .head{padding:0 0 2px}
+  body:has(.qslide.qfill) .bar{margin:10px 0 0}
+  .qslide.qfill{min-height:0;padding-top:clamp(18px,3.4vh,30px)}
+  .qslide.qfill > .qtop{margin-top:0}
+  /* 18px pertanyaan→audio, 26px audio→pilihan: satu skala kecil menaik. Nilai
+     vh besar di sini membuat celah audio→pilihan dua kali celah di atasnya. */
+  .qslide.qfill .qtop + .qbottom{margin-top:26px}
+  .qslide.qfill > .qbottom{flex:0 0 auto;padding-top:0;padding-bottom:0}
+  .qslide.qfill .opts{flex:0 0 auto}
+  .qslide.qfill .choice{flex:0 0 auto;max-height:none}
+}
+/* Laptop 1366×657 / 1280×600: panel versi penuh setinggi ~669px + 104px tab bar
+   melebihi viewport, jadi isi terpotong. Di ketinggian ini rapatkan padding dan
+   jarak, dan jangan paksa panel setinggi apa pun. */
+@media (min-width:1000px) and (max-height:760px){
+  body:has(.qslide.qfill) #app{padding:18px 26px 26px;border-radius:20px}
+  .qslide.qfill{padding-top:clamp(10px,2vh,18px)}
+  .qslide.qfill .qtop + .qbottom{margin-top:20px}
+  .qslide.qfill .choice{min-height:52px}
+  .qslide.qfill > .qbottom{padding-top:0}
+  .qlisten .listen-stage{margin-top:clamp(8px,1.6vh,14px)}
+  .qlisten .big-speak{width:64px;height:64px;flex-basis:64px}
+  .qslide.qfill .qtxt{font-size:clamp(1.2rem,3.4vh,1.6rem)}
+  .qslide.qfill .opts{gap:9px 12px}
+}
+
+/* Penghitung kata: 12px di --mut hanya 4.1:1 pada kartu terang — terlalu kecil
+   dan terlalu pucat untuk teks yang dibaca sambil menulis. */
+.wc-line{margin-top:8px;font-size:.82rem;color:var(--mut-2);line-height:1.4}
+
+/* Label huruf A/B/C/D: memberi urutan yang bisa dirujuk ("yang B") dan titik
+   pendaratan mata kiri yang sama untuk setiap baris. Tanpa ini keempat pilihan
+   adalah empat paragraf abu-abu yang harus dibaca satu per satu untuk
+   membandingkan. */
+.choice .k{flex:0 0 auto;width:26px;height:26px;border-radius:8px;
+  display:grid;place-items:center;font-size:.76rem;font-weight:800;
+  background:var(--chip-bg,var(--card2));color:var(--mut);
+  border:1px solid var(--line);font-variant-numeric:tabular-nums}
+.choice .cv{flex:1 1 auto;min-width:0}
+/* Badge saat terjawab: putih di atas aksen mint hanya 1.92:1. Warna teks
+   mengikuti tema (gelap pakai tinta latar, terang pakai putih) sehingga
+   kontrasnya 4.6-9.8:1. */
+.choice.right .k{background:var(--good);color:#0f1117;border-color:transparent}
+.choice.wrong .k{background:var(--bad);color:#2a0b0b;border-color:transparent}
+html[data-theme="light"] .choice.right .k{color:#fff}
+html[data-theme="light"] .choice.wrong .k{color:#fff}
+
+/* Audio adalah ALAT untuk menjawab, bukan pertanyaannya. Sebelumnya tombolnya
+   88px dan jadi elemen terbesar di layar sementara pertanyaan dirender 0.85rem.
+   Sekarang ia duduk di bawah pertanyaan pada ukuran yang cukup untuk disentak
+   jempol (68px, tetap di atas ambang 44px) tanpa merebut hierarki. */
+.qlisten .listen-stage{display:flex;align-items:center;gap:14px;margin-top:18px}
+.qlisten .big-speak{width:68px;height:68px;flex:0 0 68px;border-radius:50%;
+  border-color:var(--acc);background:var(--acc-d);color:var(--acc)}
+.qlisten .listen-hint{font-size:.84rem;color:var(--mut);line-height:1.35;max-width:18ch}
 /* Tiga pintu masuk fitur. Ikon SVG satu keluarga supaya tidak bercampur emoji
    dan glyph seperti sebelumnya; angka kecil di bawah label memberi tahu isi
    pintunya sebelum dibuka — tanpa itu, ketiganya terasa sama saja. */
@@ -1328,7 +1472,7 @@ window.LESSONS = (window.LESSONS || []).concat([
     { type:"mcq", q:"Urutan kata yang benar: 'He asked me where ___.'", options:["did I live","I lived","I live","lived I"], answer:1, explain:"Pertanyaan dilaporkan: subjek + kata kerja." },
     { type:"blank", q:"Lengkapi: 'The teacher told us ___ (be) quiet.'", answer:"to be", answers:["to be"], explain:"Perintah dilaporkan: told + objek + to + kata kerja." },
     { type:"listen", audio:"She said she would come later.", options:["She said she would come later.","She said she will come later.","She says she come later.","She said she came later."], answer:0, explain:"Will → would." },
-    { type:"listen", audio:"'Where do you live?' → He asked where I lived.", options:["This time next week, I'll be sitting on a beach.","'Where do you live?' → He asked where I lived.","I stopped to buy coffee. (berhenti untuk membeli)","Our team made a simple rule."], answer:1, explain:"Kalimat yang kamu dengar: 'Where do you live?' → He asked where I lived." },
+    { type:"listen", audio:"'Where do you live?' → He asked where I lived.", options:["This time next week, I'll be sitting on a beach.","'Where do you live?' → He asked where I lived.","Our team made a simple rule.","Although it was late, we kept working."], answer:1, explain:"Kalimat yang kamu dengar: 'Where do you live?' → He asked where I lived." },
     { type:"blank", q:"Lengkapi: 'They said they ___ (move) to Bandung the next month.'", answer:"would move", explain:"Will → would." },
     { type:"blank", q:"Lengkapi: 'She told me she ___ (not/can) come.'", answer:"couldn't", answers:["couldn't","could not"], explain:"Can → could." }
   ] },
@@ -1798,7 +1942,7 @@ window.LESSONS = (window.LESSONS || []).concat([
     { type:"mcq", q:"Negatif yang benar: 'He ___ coffee.'", options:["doesn't drinks","doesn't drink","don't drink","not drinks"], answer:1, explain:"He → doesn't + dasar." },
     { type:"blank", q:"Lengkapi: '___ you live here?' (tanya)", answer:"Do", explain:"You → Do you...?" },
     { type:"listen", audio:"She works at a bank.", options:["She works at a bank.","She work at a bank.","She is work at a bank.","She works at a band."], answer:0, explain:"He/she/it + -s." },
-    { type:"listen", audio:"I drink coffee every morning.", options:["My feet are cold.","I want two bottles of water.","door","I drink coffee every morning."], answer:3, explain:"Kalimat yang kamu dengar: I drink coffee every morning." },
+    { type:"listen", audio:"I drink coffee every morning.", options:["My feet are cold.","I want two bottles of water.","She works at a bank.","I drink coffee every morning."], answer:3, explain:"Kalimat yang kamu dengar: I drink coffee every morning." },
     { type:"write", q:"Tulis 5 kalimat tentang rutinitas harianmu: bangun jam berapa, kerja/kuliah, dan tidur jam berapa.", minWords:25, model:"I wake up at five in the morning. I drink tea and read for twenty minutes. I start work at eight. I finish at five and cook dinner. I go to bed at ten.", explain:"Present simple untuk kebiasaan: wake up, drink, start, finish, go." }
   ] },
 { id:"a1-12", level:"A1", n:12, title:"Present continuous: sedang terjadi sekarang", minutes:16,
@@ -1887,7 +2031,7 @@ window.LESSONS = (window.LESSONS || []).concat([
     { type:"mcq", q:"Bentuk -ed untuk 'Dibangun pada 1990, gedung itu...':", options:["Built in 1990, the building...","Building in 1990, the building...","Built in 1990, the building was...","Be built in 1990, the building..."], answer:0, explain:"Participle pasif: Built." },
     { type:"blank", q:"Lengkapi: '___ (tired) after the trip, she went to bed early.'", answer:"Tired", answers:["Tired"], explain:"Tired = participle pasif, subjek 'she' yang lelah." },
     { type:"listen", audio:"Written in haste, the letter had many mistakes.", options:["Written in haste, the letter had many mistakes.","Writing in haste, the letter had many mistakes.","Written in haste, the letter have many mistake.","Written in haste, the letter had many mistake."], answer:0, explain:"Written = dibuat dengan terburu-buru." },
-    { type:"listen", audio:"Walking home, I met an old friend.", options:["The ball is in your court now.","Their failure to respond was noted.","Walking home, I met an old friend.","Thanks for applying, but we went with someone else. (informal)"], answer:2, explain:"Kalimat yang kamu dengar: Walking home, I met an old friend." },
+    { type:"listen", audio:"Walking home, I met an old friend.", options:["The ball is in your court now.","Their failure to respond was noted.","Walking home, I met an old friend.","Thanks for applying, but we went with someone else."], answer:2, explain:"Kalimat yang kamu dengar: Walking home, I met an old friend." },
     { type:"write", q:"Tulis 3 kalimat memakai participle clause (-ing atau -ed) untuk meringkas anak kalimat.", minWords:40, model:"Having finished the report two days early, she sent it to the client without asking anyone to check the numbers. Written in a hurry, the proposal still covered every point the board had asked for. Walking through the market last Sunday, I noticed how much the prices had changed since the year before.", explain:"Participle clause menggantikan \"After she had finished...\"; subjeknya harus sama dengan klausa utama." }
   ] }
 ]);
@@ -2517,7 +2661,7 @@ window.LESSONS = (window.LESSONS || []).concat([
     { type:"blank", q:"Lengkapi: 'The letter ___ (send) last week.'", answer:"was sent", explain:"Pasif lampau: was + sent." },
     { type:"mcq", q:"Mana yang benar?", options:["The cake was make by my sister.","The cake was made by my sister.","The cake made by my sister.","The cake is make by my sister."], answer:1, explain:"Was + past participle made." },
     { type:"listen", audio:"The report was written yesterday.", options:["The report was written yesterday.","She is old enough to drive.","She must be busy. Her phone is off.","If I had more time, I would travel."], answer:0, explain:"Kalimat yang kamu dengar: The report was written yesterday." },
-    { type:"listen", audio:"English is spoken in many countries.", options:["English is spoken in many countries.","I stopped buying coffee. (berhenti membeli)","Did you use to play football?","We should leave now, shouldn't we?"], answer:0, explain:"Kalimat yang kamu dengar: English is spoken in many countries." },
+    { type:"listen", audio:"English is spoken in many countries.", options:["English is spoken in many countries.","Did you use to play football?","We should leave now, shouldn't we?","The report was written yesterday."], answer:0, explain:"Kalimat yang kamu dengar: English is spoken in many countries." },
     { type:"mcq", q:"'Laporan itu sudah diselesaikan.'", options:["The report has finished.","The report has been finished.","The report was finishing.","The report is finish."], answer:1, explain:"Has been + V3 untuk pasif perfect." },
     { type:"listen", audio:"The bridge will be finished next year.", options:["The bridge will be finished next year.","The bridge will finish next year.","The bridge was finished last year.","The bridge will be finish next year."], answer:0, explain:"Future passive: will be + V3." }
   ] },
@@ -4673,11 +4817,28 @@ window.LESSONS = (window.LESSONS || []).concat([
    Harus dimuat SETELAH semua data-lessons-*.js */
 (function () {
   function rnd(seed) { let x = seed >>> 0; return () => ((x = (Math.imul(x, 1664525) + 1013904223) >>> 0) / 4294967296); }
+
+  /* Daftar contoh pelajaran mencampur kalimat utuh dengan butir kosakata
+     ("Cat", "red", "Wednesday") dan bahkan baris alfabet ("A, B, C, D, E").
+     Menyulap semuanya jadi soal dengar menghasilkan soal yang tidak masuk akal:
+     audio satu kata dengan pengecoh kalimat panjang dari pelajaran lain, dan
+     pengecoh berupa "A, B, C, D, E" yang bukan jawaban yang mungkin.
+     Aturan: hanya kalimat utuh (≥3 kata DAN diakhiri tanda baca) yang boleh
+     jadi audio; pengecoh diambil dari kalimat utuh juga. */
+  const isSentence = t => {
+    const s = String(t || '').trim();
+    if (!s || s.indexOf('<') >= 0) return false;
+    const words = s.split(/\s+/).filter(Boolean);
+    return words.length >= 3 && /[.!?]$/.test(s);
+  };
+
   const LS = window.LESSONS;
   LS.forEach((l, idx) => {
     const r = rnd(idx * 7919 + 17);
     const sents = [];
-    (l.sections || []).forEach(s => (s.ex || []).forEach(e => { if (sents.indexOf(e[0]) < 0) sents.push(e[0]); }));
+    (l.sections || []).forEach(s => (s.ex || []).forEach(e => {
+      if (isSentence(e[0]) && sents.indexOf(e[0]) < 0) sents.push(e[0]);
+    }));
     if (!sents.length) return;
     const have = (l.exercises || []).filter(e => e.type === 'listen').length;
     const need = Math.max(0, 2 - have);
@@ -4685,8 +4846,10 @@ window.LESSONS = (window.LESSONS || []).concat([
     for (let k = 0; k < need; k++) {
       const audio = sents[k % sents.length];
       const levelSents = [];
-      LS.filter(x => x.level === l.level).forEach(x => (x.sections || []).forEach(s => (s.ex || []).forEach(e => levelSents.push(e[0]))));
-      const uniq = [...new Set(levelSents)].filter(t => t !== audio && t.indexOf('<') < 0);
+      LS.filter(x => x.level === l.level).forEach(x => (x.sections || []).forEach(s => (s.ex || []).forEach(e => {
+        if (isSentence(e[0])) levelSents.push(e[0]);
+      })));
+      const uniq = [...new Set(levelSents)].filter(t => t !== audio);
       if (uniq.length < 3) continue;
       const picks = [];
       while (picks.length < 3) { const c = uniq[Math.floor(r() * uniq.length)]; if (picks.indexOf(c) < 0) picks.push(c); }
@@ -11974,6 +12137,13 @@ if ('speechSynthesis' in window) {
   speechSynthesis.onvoiceschanged = loadVoices;
 }
 function speak(text) {
+  /* Contoh kalimat kadang membawa anotasi Indonesia di ujungnya
+     ("I have seen that movie. (pengalaman)"). TTS akan membacakan
+     "(pengalaman)" dengan aksen Inggris — jadi anotasi kurung dibuang sebelum
+     diucapkan, di satu tempat, bukan dengan menyunting ratusan baris data. */
+  const clean = String(text == null ? '' : text).replace(/\s*\([^)]*\)\s*$/, '').trim();
+  if (!clean) return;
+  text = clean;
   // Di dalam aplikasi Android (WebView), speechSynthesis tidak ada.
   // MainActivity memasang jembatan AndroidTTS sebagai penggantinya.
   if (window.AndroidTTS && typeof window.AndroidTTS.speak === 'function') {
@@ -12260,49 +12430,59 @@ function startQuiz(lessonId) {
 }
 function renderQuestion() {
   const q = Q.list[Q.i];
-  const pct = Math.round((Q.i / Q.list.length) * 100);
+  /* Progres = soal yang SEDANG dikerjakan, bukan yang sudah lewat. Dengan
+     (Q.i / len) soal pertama selalu 0% sehingga bar terbaca kosong/rusak. */
+  const pct = Math.round(((Q.i + 1) / Q.list.length) * 100);
   const head = `<div class="head">
       <button class="back" data-act="quit" aria-label="Keluar dari latihan">✕</button>
       <div class="grow"><div class="scoreline" style="margin:0">
-        <span>Soal ${Q.i + 1} dari ${Q.list.length}</span><span>✓ ${Q.correct}</span></div></div></div>
+        <span>Soal ${Q.i + 1} dari ${Q.list.length}</span>
+        <span class="sc" aria-label="Skor ${Q.correct} benar"><span aria-hidden="true">✓</span> ${Q.correct}<span class="sc-lbl"> benar</span></span></div></div></div>
     <div class="bar${pct >= 90 ? ' done' : pct >= 60 ? ' hot' : ''}" style="margin:10px 0 16px"><i style="--p:${pct}%"></i></div>`;
 
   if (q.type === 'mcq') {
     return head + `<div class="qslide qfill">` +
       `<div class="qtop"><div class="qtxt">${q.q}</div>
       ${q.sub ? `<div class="small mut" style="margin-top:8px">${q.sub}</div>` : ''}</div>
-      <div class="qbottom"><div class="opts">${q.options.map((o, i) => `<button class="choice" data-act="pick" data-i="${i}">${esc(o)}</button>`).join('')}</div>
+      <div class="qbottom"><div class="opts">${q.options.map((o, i) => `<button class="choice" data-act="pick" data-i="${i}"><span class="k" aria-hidden="true">${'ABCD'[i] || ''}</span><span class="cv">${esc(o)}</span></button>`).join('')}</div>
       <div id="fb" style="margin-top:6px"></div></div></div>`;
   }
   if (q.type === 'listen') {
-    return head + `<div class="qslide qfill"><div class="qtop"><div class="center" style="margin:0 0 14px">
-        <button class="speak big-speak" data-act="say" data-t="${esc(q.audio)}"
-          style="width:88px;height:88px;border-radius:50%;border-color:var(--acc)" aria-label="Dengarkan">${icon('speaker')}</button>
-        <div class="small mut" style="margin-top:10px">Ketuk untuk mendengar lagi</div></div>
-      <div class="${q.long ? 'qtxt' : 'small'}" style="font-weight:${q.long ? 700 : 400}">${q.q ? esc(q.q) : 'Apa yang kamu dengar?'}</div>
-      ${q.long ? `<div class="tiny mut" style="margin-top:8px">Dengarkan seluruhnya (boleh diulang), lalu pilih jawaban yang benar.</div>` : ''}</div>
-      <div class="qbottom"><div class="opts">${q.options.map((o, i) => `<button class="choice" data-act="pick" data-i="${i}">${esc(o)}</button>`).join('')}</div>
+    /* Pertanyaan mendengar sebelumnya dirender sebagai .small (0.85rem) sementara
+       tombol speaker 88px, jadi elemen yang paling kecil justru pertanyaannya.
+       Urutannya sekarang: pertanyaan sebagai heading, speaker sebagai alat, lalu
+       pilihan berlabel huruf. */
+    return head + `<div class="qslide qfill qlisten"><div class="qtop">
+      <div class="qtxt">${q.q ? esc(q.q) : 'Apa yang kamu dengar?'}</div>
+      <div class="listen-stage">
+        <button class="speak big-speak" data-act="say" data-t="${esc(q.audio)}" aria-label="Putar audio">${icon('speaker')}</button>
+        <div class="listen-hint">Ketuk untuk memutar audio</div>
+      </div>
+      ${q.long ? `<div class="small mut" style="margin-top:10px">Boleh diulang sesering yang kamu perlu.</div>` : ''}</div>
+      <div class="qbottom"><div class="opts">${q.options.map((o, i) => `<button class="choice" data-act="pick" data-i="${i}"><span class="k" aria-hidden="true">${'ABCD'[i] || ''}</span><span class="cv">${esc(o)}</span></button>`).join('')}</div>
       <div id="fb" style="margin-top:6px"></div></div></div>`;
   }
   if (q.type === 'write') {
     const need = q.minWords || 25;
-    return head + `<div class="qslide">` +
-      `<div style="font-size:1.12rem;font-weight:600;margin-bottom:6px">${q.q}</div>
-      ${q.sub ? `<div class="small mut" style="margin-bottom:10px">${q.sub}</div>` : `<div class="small mut" style="margin-bottom:10px">Minimal ${need} kata. Tidak dinilai tata bahasanya—fokus ke berani menulis.</div>`}
+    return head + `<div class="qslide qfill">` +
+      `<div class="qtop"><div class="qtxt">${esc(q.q)}</div>
+      <div class="small mut" style="margin-top:8px">${q.sub ? esc(q.sub) : `Minimal ${need} kata. Tidak dinilai tata bahasanya—fokus ke berani menulis.`}</div></div>
+      <div class="qbottom">
       <textarea id="wr" rows="5" spellcheck="false" placeholder="Tulis dalam bahasa Inggris..." aria-label="Jawaban tertulis" aria-describedby="wc"
-        style="width:100%;margin-top:10px;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--txt);font:inherit"></textarea>
-      <div class="tiny mut" id="wc" style="margin-top:6px">0 kata · minimal ${need}</div>
+        style="width:100%;margin-top:10px;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--txt);font:inherit;resize:vertical;min-height:120px;max-height:40vh"></textarea>
+      <div class="wc-line" id="wc">0 kata · minimal ${need}</div>
       <button class="btn" style="margin-top:10px" data-act="checkwrite">Periksa</button>
-      <div id="fb" style="margin-top:10px"></div></div>`;
+      <div id="fb" style="margin-top:10px"></div></div></div>`;
   }
   // blank
-  return head + `<div class="qslide">` +
-    `<div style="font-size:1.12rem;font-weight:600;margin-bottom:6px">${q.q}</div>
-    ${q.sub ? `<div class="small mut" style="margin-bottom:10px">${q.sub}</div>` : ''}
+  return head + `<div class="qslide qfill">` +
+    `<div class="qtop"><div class="qtxt">${esc(q.q)}</div>
+    ${q.sub ? `<div class="small mut" style="margin-top:8px">${esc(q.sub)}</div>` : ''}</div>
+    <div class="qbottom">
     <input type="text" id="ans" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
       placeholder="Tulis jawaban..." style="margin-top:12px" aria-label="Jawaban">
     <button class="btn" style="margin-top:10px" data-act="check">Periksa</button>
-    <div id="fb" style="margin-top:10px"></div></div>`;
+    <div id="fb" style="margin-top:10px"></div></div></div>`;
 }
 
 function norm(s) {
