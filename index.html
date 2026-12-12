@@ -29,7 +29,9 @@
 </script>
 <title>Belajar Bahasa Inggris — A1 sampai C1</title>
 <link rel="manifest" href="manifest.json">
-<link rel="icon" href="icon-192.png">
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="icon-192.png">
 <style>
 /* ============================================================
@@ -757,8 +759,11 @@ html[data-theme="light"] .choice.wrong .k{color:#fff}
   stroke-linecap:round;stroke-linejoin:round}
 .act .al{font-size:.82rem;font-weight:700;line-height:1.2}
 .act .as{font-size:.68rem;color:var(--mut);line-height:1.2}
-.brandline{display:flex;align-items:center;gap:11px}
-.brandmark{width:34px;height:34px;flex:none}
+.brandline{display:flex;align-items:center;gap:9px;margin-bottom:14px;color:var(--acc);
+  position:relative;z-index:1}
+.brandmark{width:22px;height:22px;flex:none;display:block}
+.brandname{font-size:.7rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--txt-strong);opacity:.8}
 .hero .sub{color:var(--hero-sub);font-size:.88rem}
 .chips{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;position:relative;z-index:1}
 .chip{background:var(--chip-solid);border:1px solid var(--chip-line);border-radius:99px;padding:5px 11px;font-size:.8rem;color:var(--chip-txt)}
@@ -12277,6 +12282,10 @@ function scrHome() {
 
   return `
   <div class="hero fade">
+    <div class="brandline" aria-hidden="true">
+      <svg class="brandmark" viewBox="0 0 200 200"><path fill="currentColor" d="M0.0 156.0 H96.0 V200.0 H0.0 Z M52.0 78.0 H96.0 V200.0 H52.0 Z M52.0 78.0 H148.0 V122.0 H52.0 Z M104.0 0.0 H148.0 V122.0 H104.0 Z M104.0 0.0 H200.0 V44.0 H104.0 Z"/></svg>
+      <span class="brandname">Belajar Inggris</span>
+    </div>
     <div class="row between" style="position:relative;z-index:1;align-items:flex-start">
       <div class="grow">
         <div class="sub">${greet}${S.streak.count > 1 ? ` · <span class="flame">🔥</span> ${S.streak.count} hari beruntun` : ''}</div>

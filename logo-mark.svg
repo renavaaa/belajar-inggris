@@ -1,9 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96" role="img" aria-label="Belajar Inggris">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img">
   <title>Belajar Inggris</title>
-  <g fill="#6ee7b7">
-    <rect x="21" y="24" width="12" height="48" rx="4"/>
-    <rect x="21" y="24" width="42" height="12" rx="4"/>
-    <rect x="21" y="42" width="49" height="12" rx="4"/>
-    <rect x="21" y="60" width="56" height="12" rx="4"/>
-  </g>
+  <path fill="#6ee7b7" d="M0.0 170.0 H64.0 V200.0 H0.0 Z M34.0 127.5 H64.0 V200.0 H34.0 Z M34.0 127.5 H98.0 V157.5 H34.0 Z M68.0 85.0 H98.0 V157.5 H68.0 Z M68.0 85.0 H132.0 V115.0 H68.0 Z M102.0 42.5 H132.0 V115.0 H102.0 Z M102.0 42.5 H166.0 V72.5 H102.0 Z M136.0 0.0 H166.0 V72.5 H136.0 Z M136.0 0.0 H200.0 V30.0 H136.0 Z"/>
 </svg>
