@@ -2999,7 +2999,7 @@ window.LESSONS = (window.LESSONS || []).concat([
     { type:"blank", q:"Lengkapi: 'The report ___ that gradual change works better.' (menyimpulkan)", answer:"concludes", explain:"Concludes = menyimpulkan." },
     { type:"blank", q:"Lengkapi: 'My ___ is that the evidence is limited.' (penilaian)", answer:"assessment", explain:"My assessment is ..." },
     { type:"write", q:"Ringkas teks berikut dalam 90 kata, pertahankan syaratnya: 'The city removed cars from its centre in stages. Shop owners feared a collapse in revenue; revenue stayed roughly flat while foot traffic doubled and air pollution fell by thirty percent. The council argues the staged approach allowed adaptation and produced data for later zones. Critics note that the centre was small and already served by frequent buses.'", minWords:90,
-      model:"The article reports on a staged removal of cars from a city centre. Although shop owners expected revenue to collapse, sales stayed roughly flat, while foot traffic doubled and air pollution fell by about thirty percent. The council argues that the gradual approach allowed businesses to adapt and generated data for later zones. Critics point out that the centre was small and already well served by public transport, which limits how far the findings can be generalised.",
+      model:"The article reports on a staged removal of cars from a city centre. Although shop owners expected revenue to collapse, sales stayed roughly flat, while foot traffic doubled and air pollution fell by about thirty percent. The council argues that the gradual approach allowed businesses to adapt and generated data for later zones, which critics do not dispute. What critics do dispute is how far the findings travel: the centre was small and already well served by public transport. The article therefore supports extension of the pilot rather than national adoption, and it keeps that limit attached to the claim instead of dropping it.",
       explain:"Klaim utama dulu, angka pendukung, argumen dewan, lalu batas dari kritik. Perhatikan bahwa 'in stages' dan keterbatasan ukuran kota tetap ada." }
   ] }
 
@@ -4213,6 +4213,383 @@ window.LESSONS = (window.LESSONS || []).concat([
       options: ["Lebih sulit dibiayai, meski hasilnya lebih baik", "Tidak efektif", "Terlalu mahal dan gagal", "Tidak melibatkan penutur asli"],
       answer: 0, explain: "Pendekatan kedua lebih sulit dibiayai tetapi lebih berhasil." }
   ]);
+})();
+
+</script>
+<script>
+/* Soal dengar paragraf — batch 2.
+   Batch pertama (data-listen-long.js) hanya menutup 6 pelajaran. File ini
+   menambahkan dua soal paragraf untuk setiap pelajaran percakapan dan bacaan
+   yang belum punya, supaya pemahaman paragraf teruji di semua level dan semua
+   pelajaran bertema situasi.
+   Dimuat SETELAH data-listen-long.js dan SETELAH data-extra.js. */
+(function () {
+  const L = window.LESSONS || [];
+  const find = id => L.find(x => x.id === id);
+  const push = (id, items) => {
+    const l = find(id);
+    if (!l) return;
+    l.exercises = l.exercises || [];
+    items.forEach(it => {
+      if (l.exercises.some(e => e.type === 'listen' && e.audio === it.audio)) return;
+      l.exercises.push({ type: 'listen', long: true, audio: it.audio, q: it.q, options: it.options, answer: it.answer, explain: it.explain });
+    });
+  };
+
+  /* ---------- A1 — dua sampai tiga kalimat, satu informasi per kalimat ---------- */
+  push("a1-16", [
+    { audio: "Good morning. Do you have this shirt in a larger size? I need it for Saturday, so I would like to buy it today. If you do not have it, can you order it for me?",
+      q: "Apa yang pembeli inginkan?",
+      options: ["Kemeja ukuran lebih besar, dibeli hari ini", "Kemeja warna lain", "Mengembalikan kemeja", "Kemeja yang lebih murah"],
+      answer: 0, explain: "Pembeli minta ukuran lebih besar dan ingin membelinya hari ini." },
+    { audio: "The total is ninety-five thousand rupiah. You can pay by card at the counter near the door. We do not take cash after six in the evening.",
+      q: "Bagaimana pembeli harus membayar?",
+      options: ["Dengan kartu di kasir dekat pintu", "Dengan uang tunai", "Transfer lewat telepon", "Tidak bisa membayar"],
+      answer: 0, explain: "Pembayaran dengan kartu di kasir dekat pintu." }
+  ]);
+
+  push("a1-17", [
+    { audio: "Go straight for about two hundred metres. Then turn left at the traffic light. The station is on your right, next to a small mosque. You cannot miss it.",
+      q: "Di mana stasiunnya?",
+      options: ["Di kanan, sebelah masjid kecil", "Di kiri, depan pasar", "Lurus jauh di ujung jalan", "Di belakang lampu merah"],
+      answer: 0, explain: "Stasiun di sebelah kanan, bersebelahan dengan masjid kecil." },
+    { audio: "It is not far, but it is easier by motorbike than on foot. If you walk, it takes about twenty minutes. A taxi costs around thirty thousand.",
+      q: "Berapa lama kalau berjalan kaki?",
+      options: ["Sekitar dua puluh menit", "Sekitar lima menit", "Sekitar satu jam", "Tidak bisa jalan kaki"],
+      answer: 0, explain: "Jalan kaki sekitar dua puluh menit." }
+  ]);
+
+  push("a1-18", [
+    { audio: "Dita is in Bali now. The weather is hot and sunny, and her hotel is small but clean. This morning she ate fried rice and swam for two hours. Tomorrow she flies home in the morning.",
+      q: "Apa yang Dita lakukan pagi ini?",
+      options: ["Makan nasi goreng lalu berenang", "Pergi ke pasar", "Membeli kaos", "Pulang ke Jakarta"],
+      answer: 0, explain: "Pagi ini Dita makan nasi goreng lalu berenang dua jam." },
+    { audio: "She bought a T-shirt for Sari at the market. Her flight leaves early tomorrow, so she will arrive in Jakarta before lunch. She will see Sari next week.",
+      q: "Kapan Dita sampai di Jakarta?",
+      options: ["Sebelum makan siang besok", "Malam ini", "Minggu depan", "Sore ini"],
+      answer: 0, explain: "Pesawatnya pagi, jadi dia sampai sebelum makan siang." }
+  ]);
+
+  push("a1-21", [
+    { audio: "Sari is in Yogyakarta with her family. They arrived yesterday by train and the hotel staff are friendly. Tomorrow they want to go to the beach, but the weather report says it may rain.",
+      q: "Bagaimana cuaca besok menurut ramalan?",
+      options: ["Mungkin hujan", "Panas dan cerah", "Sangat dingin", "Berangin kencang"],
+      answer: 0, explain: "Ramalan cuaca bilang mungkin hujan." },
+    { audio: "If it rains, they will stay in the hotel and watch a film. Sari will send Rina a photo tonight. She says she will see Rina next week.",
+      q: "Apa yang mereka lakukan kalau hujan?",
+      options: ["Tinggal di hotel dan menonton film", "Tetap ke pantai", "Pulang lebih awal", "Pergi ke kraton"],
+      answer: 0, explain: "Kalau hujan, mereka tinggal di hotel menonton film." }
+  ]);
+
+  /* ---------- A2 — tiga sampai empat kalimat, dua informasi yang harus disatukan ---------- */
+  push("a2-11", [
+    { audio: "Your flight to Bali has been delayed by two hours. Boarding will now start at half past eight instead of half past six. The gate has not changed, so please stay near gate twelve. We are sorry for the inconvenience.",
+      q: "Apa yang berubah dan apa yang tetap?",
+      options: ["Waktu boarding berubah, gerbang tetap sama", "Gerbang berubah, waktunya tetap", "Keduanya berubah", "Penerbangan dibatalkan"],
+      answer: 0, explain: "Boarding mundur dua jam, tetapi gerbangnya tetap." },
+    { audio: "I have one bag to check in and one small bag with me. My connecting flight leaves in ninety minutes, so I would like a seat near the front. Could you also tell me where the transfer desk is?",
+      q: "Mengapa penumpang minta kursi dekat depan?",
+      options: ["Agar cepat turun untuk penerbangan lanjutan", "Karena tidak suka jendela", "Karena bagasinya berat", "Karena kursinya sudah dipesan"],
+      answer: 0, explain: "Dia punya penerbangan lanjutan sembilan puluh menit lagi." }
+  ]);
+
+  push("a2-13", [
+    { audio: "For the starter I will have the soup, and for the main course the grilled fish. Does the fish contain nuts? My friend is allergic, so we need to be careful. And could we have two glasses of water without ice?",
+      q: "Mengapa mereka bertanya soal kacang?",
+      options: ["Temannya alergi kacang", "Mereka tidak suka kacang", "Menunya tidak jelas", "Kacangnya terlalu mahal"],
+      answer: 0, explain: "Temannya alergi, jadi mereka perlu berhati-hati." },
+    { audio: "I think there is a mistake with my order. I asked for the salad without onions, but this one has onions. Could you change it? I am not in a hurry, so there is no problem if it takes a few minutes.",
+      q: "Apa masalahnya, dan bagaimana sikap pemesan?",
+      options: ["Pesanan salah, tapi dia tidak terburu-buru", "Pesanan terlambat, dan dia marah", "Makanannya terlalu pedas", "Dia ingin membatalkan semua pesanan"],
+      answer: 0, explain: "Pesanan salah, tetapi dia bilang tidak terburu-buru." }
+  ]);
+
+  push("a2-14", [
+    { audio: "We arrived at five in the morning and looked for a hotel immediately. We had not booked a room, so every hotel was full. We waited three hours in a lobby before we finally got one small room.",
+      q: "Mengapa mereka menunggu tiga jam?",
+      options: ["Karena mereka belum memesan kamar dan semua hotel penuh", "Karena keretanya terlambat", "Karena mereka kehilangan koper", "Karena hotelnya jauh"],
+      answer: 0, explain: "Mereka tidak memesan lebih dulu, jadi semua hotel penuh." },
+    { audio: "In the afternoon it rained heavily, so we could not visit the temple. We sat in a cafe near the hotel and played cards until night. It sounds boring, but it was the most enjoyable day of the whole trip.",
+      q: "Bagaimana perasaan penulis tentang hari itu?",
+      options: ["Ternyata hari paling menyenangkan", "Hari paling membosankan", "Hari yang membuatnya menyesal", "Hari biasa saja"],
+      answer: 0, explain: "Kedengarannya membosankan, tetapi justru hari paling menyenangkan." }
+  ]);
+
+  push("a2-17", [
+    { audio: "Dita works in a shop during the day, so she studies from seven to nine in the evening. At first she was nervous because most students were younger than her. Her teacher told her that age was not a problem, and what mattered was practice.",
+      q: "Apa yang dikatakan gurunya?",
+      options: ["Usia bukan masalah, yang penting latihan", "Dia harus pindah kelas", "Dia terlalu tua untuk belajar", "Dia harus belajar pagi"],
+      answer: 0, explain: "Guru bilang usia bukan masalah, yang penting latihan." },
+    { audio: "She listened to podcasts on her way to work and wrote three sentences every night. After six months she could understand simple conversations without subtitles. She is not fluent yet, but she is no longer afraid to speak, and next month she takes her first speaking test.",
+      q: "Apa yang belum tercapai dan apa yang akan dia lakukan?",
+      options: ["Belum lancar, dan bulan depan ikut tes berbicara", "Sudah lancar, dan berhenti belajar", "Belum bisa mendengar, dan pindah kerja", "Sudah lulus tes, dan mengajar"],
+      answer: 0, explain: "Dia belum lancar; bulan depan ikut tes berbicara pertama." }
+  ]);
+
+  /* ---------- B1 — empat kalimat dengan satu detail yang membalik kesimpulan ---------- */
+  push("b1-13", [
+    { audio: "Hello, this is Rina speaking. I am calling about the invoice you sent on Monday. I think there is a mistake in the total, because it includes two items we returned. Could you check it and call me back before Friday?",
+      q: "Apa yang Rina minta?",
+      options: ["Memeriksa total tagihan lalu menelepon balik", "Mengirim invoice baru lewat pos", "Membatalkan semua pesanan", "Mengirim barang kembali"],
+      answer: 0, explain: "Dia minta tagihannya dicek dan ditelepon balik sebelum Jumat." },
+    { audio: "I am sorry, Mr. Hartono is in a meeting until four. Would you like to leave a message, or shall I ask him to call you? The line is quite bad, so please speak a little more slowly.",
+      q: "Apa dua masalah yang disebut penerima telepon?",
+      options: ["Orangnya di rapat, dan salurannya buruk", "Orangnya sedang cuti, dan nomornya salah", "Orangnya tidak ada, dan pesannya penuh", "Orangnya keluar kota, dan teleponnya mati"],
+      answer: 0, explain: "Hartono di rapat sampai jam empat, dan salurannya buruk." }
+  ]);
+
+  push("b1-14", [
+    { audio: "I have had this cough for a week, and it is worse at night. I also feel dizzy in the morning, but I have no fever. I am allergic to penicillin, so please do not give me anything with penicillin in it.",
+      q: "Gejala apa yang TIDAK dialami pasien?",
+      options: ["Demam", "Batuk seminggu", "Pusing pagi", "Batuk memburuk malam"],
+      answer: 0, explain: "Pasien bilang tidak demam." },
+    { audio: "Take this medicine twice a day after meals, and avoid cold drinks for three days. If the cough is still there after a week, come back and we will take an X-ray. Do not stop the medicine early, even if you feel better.",
+      q: "Apa yang harus dilakukan kalau batuk belum hilang setelah seminggu?",
+      options: ["Kembali untuk rontgen", "Mengganti obat sendiri", "Menghentikan obat", "Minum obat lebih sering"],
+      answer: 0, explain: "Datang lagi untuk rontgen." }
+  ]);
+
+  push("b1-15", [
+    { audio: "Three years ago my office moved everyone to remote work. Many people expected life to become easier, but in reality it became more complicated. The advantage was obvious: no two-hour commute. Yet the line between work and home disappeared.",
+      q: "Apa yang mengejutkan menurut penulis?",
+      options: ["Hidup jadi lebih rumit, bukan lebih mudah", "Perjalanan jadi lebih lama", "Kantornya ditutup permanen", "Tidak ada keuntungan sama sekali"],
+      answer: 0, explain: "Banyak yang mengira lebih mudah, kenyataannya lebih rumit." },
+    { audio: "I started replying to messages at ten at night and never really stopped. After six months our team made one simple rule: no messages after seven in the evening. Productivity did not fall. Instead, people stopped being exhausted, which is the opposite of what the managers predicted.",
+      q: "Apa hasil dari aturan tersebut?",
+      options: ["Produktivitas tetap, orang berhenti kelelahan", "Produktivitas turun drastis", "Orang mulai bekerja lebih malam", "Aturan itu dibatalkan"],
+      answer: 0, explain: "Produktivitas tidak turun, orang berhenti kelelahan — kebalikan dari perkiraan manajer." }
+  ]);
+
+  /* ---------- B2 — argumen dengan kritik dan pembelaan ---------- */
+  push("b2-12", [
+    { audio: "I have three years of experience in customer support, mostly handling complaints that other teams could not resolve. What I enjoy is the analysis, finding out why a problem keeps coming back rather than putting out the same fire every week. That is why I applied for this role.",
+      q: "Mengapa kandidat melamar posisi ini?",
+      options: ["Karena ingin menganalisis akar masalah, bukan hanya memadamkan keluhan", "Karena gajinya lebih tinggi", "Karena bosnya tidak menyenangkan", "Karena ingin pindah ke kota lain"],
+      answer: 0, explain: "Dia menikmati analisis akar masalah." },
+    { audio: "My biggest weakness is that I take on too much and then struggle to delegate. In my last job I ended up doing three people's work and missed a deadline. Since then I plan my week every Monday and I tell my manager early when the load is unrealistic.",
+      q: "Apa langkah perbaikan yang dia sebut?",
+      options: ["Merencanakan minggu tiap Senin dan melapor lebih awal", "Bekerja lebih banyak jam", "Berhenti mengambil tanggung jawab", "Meminta tambahan staf"],
+      answer: 0, explain: "Rencana mingguan tiap Senin dan laporan dini ke manajer." }
+  ]);
+
+  push("b2-17", [
+    { audio: "Pontevedra did not ban cars everywhere at once. It pedestrianised the historic centre step by step, lowered speed limits around it, and built parking on the edge. It also improved buses and made safe walking routes to schools. Shops in the centre reported more customers, not fewer.",
+      q: "Apa yang mengejutkan dari hasil kebijakan itu?",
+      options: ["Toko di pusat justru mendapat lebih banyak pembeli", "Toko di pusat bangkrut", "Jumlah anak sekolah turun", "Udara menjadi lebih buruk"],
+      answer: 0, explain: "Toko melaporkan lebih banyak pelanggan, bukan lebih sedikit." },
+    { audio: "Critics say the city is small and compact, so the model may not transfer to sprawling cities. Supporters answer that the lesson is not the design but the order: make alternatives work first, then restrict cars. In Jakarta, doing it the other way round would simply push congestion into the next neighbourhood.",
+      q: "Apa inti jawaban para pendukung?",
+      options: ["Yang penting urutannya: sediakan alternatif dulu, baru batasi mobil", "Model ini bisa disalin persis ke kota besar", "Kritik itu sepenuhnya benar", "Mobil harus dilarang di seluruh kota sekaligus"],
+      answer: 0, explain: "Pelajaran utamanya urutan: alternatif dulu, baru pembatasan." }
+  ]);
+
+  /* ---------- C1 — teks panjang, jawaban menuntut posisi pembicara ---------- */
+  push("c1-11", [
+    { audio: "Sorry to jump in, but I think we are solving the wrong problem. The delay is not caused by the vendor's API; it is caused by our own decision to keep two systems running in parallel. If we shut one down, the integration work disappears entirely. I would rather spend the next two weeks on migration than on patching something we plan to delete.",
+      q: "Apa posisi pembicara?",
+      options: ["Menutup satu sistem lebih baik daripada menambal masalah", "Vendor API adalah penyebab utama", "Menunda proyek dua minggu", "Menambah anggaran integrasi"],
+      answer: 0, explain: "Dia berargumen menutup satu sistem menghapus pekerjaan integrasi." },
+    { audio: "Let me make sure I understand the objection. You are saying the risk is that we lose a fallback if the new system fails in the first month. That is a fair concern, and I would answer it with a read-only copy rather than with a parallel system nobody maintains. So: not 'keep both running', but 'keep both readable'.",
+      q: "Bagaimana pembicara menjawab keberatan itu?",
+      options: ["Dengan salinan baca-saja, bukan sistem paralel yang berjalan", "Dengan menolak keberatan itu sepenuhnya", "Dengan menunda keputusan sebulan", "Dengan meminta vendor memperbaiki API"],
+      answer: 0, explain: "Solusinya salinan read-only, bukan dua sistem berjalan." },
+    { audio: "To conclude: the recommendation is to migrate in November, hold the read-only copy for sixty days, and review at the end of January. If the numbers look wrong in December, we still have the copy. What I will not recommend is another month of discussion, because the cost of deciding late is now higher than the cost of being wrong.",
+      q: "Apa yang pembicara tolak rekomendasikan?",
+      options: ["Menunda keputusan satu bulan lagi untuk berdiskusi", "Migrasi pada November", "Menyimpan salinan enam puluh hari", "Tinjauan akhir Januari"],
+      answer: 0, explain: "Dia menolak satu bulan diskusi tambahan." }
+  ]);
+
+  /* ---------- pelajaran bacaan yang belum punya soal paragraf ---------- */
+  push("a2-12", [
+    { audio: "I have a reservation under the name Sari for two nights. Is breakfast included, and what time does it start? Also, the air conditioner in my room is not working. Could you send someone up before eight?",
+      q: "Ada berapa masalah yang disampaikan tamu?",
+      options: ["Satu keluhan (AC) dan dua pertanyaan (sarapan, jam)", "Hanya keluhan AC", "Dua keluhan dan satu permintaan", "Tidak ada keluhan"],
+      answer: 0, explain: "Dia bertanya soal sarapan dan jamnya, lalu mengeluh AC-nya." }
+  ]);
+
+  push("b1-12", [
+    { audio: "The room is big enough, but it is too noisy in the morning. The price is reasonable, though, and the location is perfect. I think I will take it, provided the landlord fixes the window before I move in.",
+      q: "Apa syarat yang dia ajukan sebelum menerima?",
+      options: ["Jendelanya diperbaiki lebih dulu", "Harganya diturunkan", "Kamar diganti yang lebih besar", "Ada parkir gratis"],
+      answer: 0, explain: "Syaratnya jendela diperbaiki sebelum dia pindah." }
+  ]);
+})();
+
+</script>
+<script>
+/* Percakapan (dlg) untuk pelajaran bertema situasi.
+   Sebelumnya hanya 5 pelajaran punya percakapan utuh; sisanya cuma daftar
+   contoh kalimat lepas. File ini menambah satu dialog lengkap per pelajaran
+   situasi, ditambahkan sebagai section baru yang ditandai _dlg:true supaya
+   idempoten (dimuat ulang tidak menggandakan).
+   Catatan: isi dlg dirender dengan esc(), jadi JANGAN pakai tag HTML di sini.
+   Dimuat setelah semua data-lessons-*.js, sebelum data-extra.js. */
+(function () {
+  const L = window.LESSONS || [];
+  const find = id => L.find(x => x.id === id);
+  const add = (id, lines) => {
+    const l = find(id);
+    if (!l) return;
+    l.sections = l.sections || [];
+    if (l.sections.some(s => s._dlg2)) return;
+    l.sections.push({ h: "Percakapan", _dlg2: true, dlg: lines,
+      tip: "Dengarkan tiap baris dengan tombol 🔊, lalu ulangi kalimatmu sendiri dengan keras. Baris bertanda 'You' adalah bagian yang harus kamu ucapkan." });
+  };
+
+  /* ---------- A1 ---------- */
+  add("a1-08", [
+    ["Seller", "Hi, can I help you?", "Hai, bisa saya bantu?"],
+    ["You", "Yes, do you have this bag in black?", "Ya, apakah tas ini ada yang hitam?"],
+    ["Seller", "We have it in black and brown.", "Kami punya hitam dan coklat."],
+    ["You", "How much is the black one?", "Berapa harga yang hitam?"],
+    ["Seller", "It is two hundred thousand.", "Harganya dua ratus ribu."],
+    ["You", "That is a little expensive. Do you have a cheaper one?", "Agak mahal. Ada yang lebih murah?"],
+    ["Seller", "This one is one hundred and twenty thousand.", "Yang ini seratus dua puluh ribu."],
+    ["You", "I will take it. Can I pay by card?", "Saya ambil ini. Bisa bayar pakai kartu?"],
+    ["Seller", "Yes, of course. Please come to the counter.", "Ya, tentu. Silakan ke kasir."]
+  ]);
+
+  add("a1-17", [
+    ["You", "Excuse me, sorry to bother you. Where is the train station?", "Permisi, maaf mengganggu. Di mana stasiun kereta?"],
+    ["Man", "The station? Go straight down this road for about five minutes.", "Stasiun? Lurus saja di jalan ini sekitar lima menit."],
+    ["You", "Straight, then what?", "Lurus, lalu apa?"],
+    ["Man", "Then turn left at the traffic light. It is next to a big mosque.", "Lalu belok kiri di lampu merah. Letaknya di sebelah masjid besar."],
+    ["You", "Left at the light, next to the mosque. Is it far on foot?", "Belok kiri di lampu merah, sebelah masjid. Jauh kalau jalan kaki?"],
+    ["Man", "No, not far. About ten minutes.", "Tidak, tidak jauh. Sekitar sepuluh menit."],
+    ["You", "Thank you very much. Have a good day.", "Terima kasih banyak. Semoga harimu baik."],
+    ["Man", "You too. Take care.", "Kamu juga. Hati-hati."]
+  ]);
+
+  add("a1-25", [
+    ["You", "What is the weather like in Bandung in December?", "Bagaimana cuaca di Bandung bulan Desember?"],
+    ["Friend", "It rains almost every afternoon, so bring an umbrella.", "Hampir setiap sore hujan, jadi bawa payung."],
+    ["You", "Is it cold at night?", "Apakah malamnya dingin?"],
+    ["Friend", "Yes, quite cold. Around fifteen degrees. Bring a jacket.", "Ya, cukup dingin. Sekitar lima belas derajat. Bawa jaket."],
+    ["You", "And in the morning?", "Kalau pagi?"],
+    ["Friend", "The mornings are clear and cool. That is the best time to walk.", "Paginya cerah dan sejuk. Itu waktu terbaik untuk jalan-jalan."],
+    ["You", "Good to know. I will pack a jacket and an umbrella.", "Bagus tahu begitu. Saya akan bawa jaket dan payung."]
+  ]);
+
+  /* ---------- A2 ---------- */
+  add("a2-11", [
+    ["Agent", "Good morning. Passport and ticket, please.", "Selamat pagi. Paspor dan tiket, silakan."],
+    ["You", "Here you are. I have one bag to check in and one small bag with me.", "Ini. Saya punya satu tas untuk bagasi dan satu tas kecil dibawa."],
+    ["Agent", "Please put the big bag on the scale. It is twenty-three kilos, so it is fine.", "Silakan taruh tas besar di timbangan. Dua puluh tiga kilo, jadi aman."],
+    ["You", "Good. Could I have a seat near the front? I have a connecting flight.", "Bagus. Bisa minta kursi dekat depan? Saya ada penerbangan lanjutan."],
+    ["Agent", "Certainly. Seat twelve A. Your connecting flight leaves in ninety minutes.", "Tentu. Kursi dua belas A. Penerbangan lanjutan Anda berangkat sembilan puluh menit lagi."],
+    ["You", "Which gate does this flight leave from?", "Dari gerbang mana penerbangan ini berangkat?"],
+    ["Agent", "Gate eight, boarding at half past six. Please go through security now.", "Gerbang delapan, boarding jam setengah tujuh. Silakan lewat pemeriksaan sekarang."],
+    ["You", "Thank you. Where is the transfer desk?", "Terima kasih. Di mana meja transfernya?"],
+    ["Agent", "Just after security, on your left.", "Tepat setelah pemeriksaan, di sebelah kiri Anda."]
+  ]);
+
+  add("a2-13", [
+    ["Waiter", "Good evening. Are you ready to order?", "Selamat malam. Sudah siap memesan?"],
+    ["You", "Yes. For the starter I will have the soup, please.", "Ya. Untuk pembuka saya pesan sup."],
+    ["Waiter", "And for the main course?", "Dan untuk hidangan utama?"],
+    ["You", "The grilled fish. Does it contain nuts? My friend is allergic.", "Ikan bakar. Apakah mengandung kacang? Teman saya alergi."],
+    ["Waiter", "It does not, but the sauce does. I can serve the sauce separately.", "Ikannya tidak, tapi sausnya mengandung. Sausnya bisa saya pisahkan."],
+    ["You", "That would be perfect. And two glasses of water without ice.", "Itu bagus sekali. Dan dua gelas air tanpa es."],
+    ["Waiter", "Of course. Anything else?", "Tentu. Ada lagi?"],
+    ["You", "Not for now. Could we have the bill after the main course?", "Belum. Boleh minta tagihannya setelah hidangan utama?"],
+    ["Waiter", "Certainly. I will bring it with the dessert menu.", "Tentu. Saya bawakan bersama menu penutup."]
+  ]);
+
+  add("a2-17", [
+    ["You", "Excuse me, is this the night class for English?", "Permisi, ini kelas malam bahasa Inggris?"],
+    ["Teacher", "Yes, come in. Are you Dita?", "Ya, silakan masuk. Anda Dita?"],
+    ["You", "Yes. I am a little nervous. Most of the students look younger than me.", "Ya. Saya agak gugup. Sebagian besar muridnya terlihat lebih muda."],
+    ["Teacher", "That does not matter at all. What matters is practice, not age.", "Itu sama sekali tidak masalah. Yang penting latihan, bukan usia."],
+    ["You", "I work during the day, so I can only study in the evening.", "Saya bekerja siang, jadi hanya bisa belajar malam."],
+    ["Teacher", "That is fine. Two hours a week is enough if you practice every day.", "Tidak apa-apa. Dua jam seminggu cukup kalau berlatih tiap hari."],
+    ["You", "What should I do outside the class?", "Apa yang harus saya lakukan di luar kelas?"],
+    ["Teacher", "Listen to one podcast on your way to work, and write three sentences every night.", "Dengarkan satu podcast saat ke kantor, dan tulis tiga kalimat tiap malam."],
+    ["You", "Three sentences. I can do that. Thank you.", "Tiga kalimat. Saya bisa. Terima kasih."]
+  ]);
+
+  /* ---------- B1 ---------- */
+  add("b1-13", [
+    ["Receptionist", "Good morning, Hartono Consulting. How can I help you?", "Selamat pagi, Hartono Consulting. Ada yang bisa dibantu?"],
+    ["You", "Hello, this is Rina speaking. Could I speak to Mr. Hartono, please?", "Halo, ini Rina. Bisa bicara dengan Pak Hartono?"],
+    ["Receptionist", "I am sorry, he is in a meeting until four. Would you like to leave a message?", "Maaf, beliau rapat sampai jam empat. Mau tinggalkan pesan?"],
+    ["You", "Yes, please. I am calling about the invoice he sent on Monday.", "Ya, tolong. Saya menelepon soal tagihan yang beliau kirim Senin."],
+    ["Receptionist", "Let me write that down. What is the problem with the invoice?", "Saya catat. Apa masalahnya dengan tagihannya?"],
+    ["You", "The total includes two items we returned, so it is higher than agreed.", "Totalnya memasukkan dua barang yang kami kembalikan, jadi lebih tinggi dari kesepakatan."],
+    ["Receptionist", "I see. Could you ask him to call you back before Friday?", "Begini. Bisa minta beliau menelepon balik sebelum Jumat?"],
+    ["You", "That would be helpful. My number is on the invoice. The line is quite bad, so could you read that back to me?", "Itu membantu. Nomor saya ada di tagihan. Salurannya agak buruk, bisa dibacakan ulang?"],
+    ["Receptionist", "Of course. Call about the invoice, two returned items, before Friday. Is that right?", "Tentu. Telepon soal tagihan, dua barang dikembalikan, sebelum Jumat. Benar?"],
+    ["You", "Exactly right. Thank you for your help. Goodbye.", "Tepat sekali. Terima kasih bantuannya. Selamat tinggal."]
+  ]);
+
+  add("b1-14", [
+    ["Doctor", "Good afternoon. What brings you here today?", "Selamat siang. Ada keluhan apa hari ini?"],
+    ["You", "I have had a cough for a week, and it is worse at night.", "Saya batuk sudah seminggu, dan malamnya lebih parah."],
+    ["Doctor", "Do you have a fever?", "Apakah demam?"],
+    ["You", "No fever, but I feel dizzy in the morning.", "Tidak demam, tapi pagi saya pusing."],
+    ["Doctor", "Any allergies to medicine?", "Ada alergi obat?"],
+    ["You", "Yes, I am allergic to penicillin.", "Ya, saya alergi penisilin."],
+    ["Doctor", "Noted. I will prescribe something without penicillin. Take it twice a day after meals.", "Dicatat. Saya resepkan yang tanpa penisilin. Minum dua kali sehari setelah makan."],
+    ["You", "For how many days?", "Berapa hari?"],
+    ["Doctor", "Five days. Avoid cold drinks for three days, and come back if the cough is still there after a week.", "Lima hari. Hindari minuman dingin tiga hari, dan kembali kalau batuknya masih ada setelah seminggu."],
+    ["You", "Sorry, could you repeat the last part?", "Maaf, bisa diulang bagian terakhir?"],
+    ["Doctor", "Come back in a week if it has not improved. We will take an X-ray then.", "Kembali dalam seminggu kalau belum membaik. Nanti kita rontgen."]
+  ]);
+
+  /* ---------- B2 ---------- */
+  add("b2-12", [
+    ["Interviewer", "Thanks for coming in. Tell me a little about yourself.", "Terima kasih sudah datang. Ceritakan sedikit tentang diri Anda."],
+    ["You", "I have three years of experience in customer support, mostly handling complaints other teams could not resolve.", "Saya punya tiga tahun pengalaman di layanan pelanggan, terutama menangani keluhan yang tidak bisa diselesaikan tim lain."],
+    ["Interviewer", "And why do you want this role?", "Dan mengapa Anda ingin posisi ini?"],
+    ["You", "Because it is about finding out why a problem keeps coming back, not putting out the same fire every week.", "Karena posisi ini soal mencari tahu kenapa masalah terus berulang, bukan memadamkan kebakaran yang sama tiap minggu."],
+    ["Interviewer", "What is your biggest weakness?", "Apa kelemahan terbesar Anda?"],
+    ["You", "I take on too much and then struggle to delegate. In my last job I missed a deadline because of it.", "Saya mengambil terlalu banyak lalu sulit mendelegasikan. Di pekerjaan terakhir saya melewatkan tenggat karena itu."],
+    ["Interviewer", "What changed after that?", "Apa yang berubah setelah itu?"],
+    ["You", "I plan my week every Monday, and I tell my manager early when the load is unrealistic.", "Saya merencanakan minggu tiap Senin, dan memberi tahu manajer lebih awal kalau bebannya tidak realistis."],
+    ["Interviewer", "Good. Do you have any questions for us?", "Bagus. Ada pertanyaan untuk kami?"],
+    ["You", "Yes. Could you tell me what the first three months look like, and who I would work with most closely?", "Ya. Bisa diceritakan bagaimana tiga bulan pertama, dan dengan siapa saya paling sering bekerja?"],
+    ["Interviewer", "Of course. Let me walk you through the team.", "Tentu. Saya jelaskan susunan timnya."]
+  ]);
+
+  /* ---------- C1 ---------- */
+  add("c1-17", [
+    ["Lead", "Thanks for joining at short notice. Where are we with the migration?", "Terima kasih sudah bergabung mendadak. Bagaimana migrasinya?"],
+    ["You", "To be blunt, we are two weeks behind, and I do not think the vendor is the reason.", "Terus terang, kita tertinggal dua minggu, dan menurut saya vendornya bukan penyebabnya."],
+    ["Lead", "Sorry to jump in—if not the vendor, then what?", "Maaf menyela—kalau bukan vendor, lalu apa?"],
+    ["You", "Our own decision to keep two systems running in parallel. The integration work exists only because of that choice.", "Keputusan kita sendiri menjalankan dua sistem paralel. Pekerjaan integrasi itu ada hanya karena pilihan tersebut."],
+    ["Lead", "But if we shut one down, we lose the fallback.", "Tapi kalau satu dimatikan, kita kehilangan cadangannya."],
+    ["You", "That is a fair concern, and I would answer it with a read-only copy, not with a parallel system nobody maintains. Not 'keep both running', but 'keep both readable'.", "Itu kekhawatiran yang wajar, dan jawaban saya salinan baca-saja, bukan sistem paralel yang tidak ada yang merawat. Bukan 'dua-duanya berjalan', tapi 'dua-duanya bisa dibaca'."],
+    ["Lead", "And the timeline?", "Dan jadwalnya?"],
+    ["You", "Migrate in November, hold the copy for sixty days, review at the end of January. What I would not recommend is another month of discussion; deciding late now costs more than being wrong.", "Migrasi November, simpan salinan enam puluh hari, tinjau akhir Januari. Yang tidak saya sarankan adalah satu bulan diskusi lagi; memutuskan terlambat sekarang lebih mahal daripada salah."],
+    ["Lead", "Agreed. Draft the client note by Thursday, and we decide Friday.", "Sepakat. Susun catatan klien sebelum Kamis, kita putuskan Jumat."],
+    ["You", "One thing before we close: I want the decision written down, including what we are deliberately not doing. Otherwise we will have this conversation again in December.", "Satu hal sebelum kita tutup: saya mau keputusannya tertulis, termasuk apa yang sengaja tidak kita lakukan. Kalau tidak, kita akan mengulang percakapan ini di Desember."]
+  ]);
+})();
+
+</script>
+<script>
+/* Acak posisi pilihan jawaban soal dengar paragraf.
+   Semua soal paragraf semula ditulis dengan jawaban benar di pilihan pertama
+   (index 0), jadi pembelajar bisa menebak tanpa mendengar. Di sini pilihan
+   diputar menurut nomor urut soal (deterministik: urutan sama setiap muat,
+   jadi kunci jawaban di progres lama tidak berubah tiap refresh), lalu index
+   answer dihitung ulang. Rotasi memakai penghitung, bukan hash, supaya
+   keempat posisi benar-benar terpakai merata.
+   Dimuat SETELAH semua file listen agar semua soal panjang ikut. */
+(function () {
+  let n = 0;
+  let moved = 0;
+  (window.LESSONS || []).forEach(l => (l.exercises || []).forEach(e => {
+    if (!e.long || !e.options || e.options.length < 2) return;
+    n++;
+    const k = n % e.options.length;
+    if (!k) return;
+    const correct = e.options[e.answer];
+    const opts = e.options.slice(k).concat(e.options.slice(0, k));
+    e.options = opts;
+    e.answer = opts.indexOf(correct);
+    moved++;
+  }));
+  if (window.console && console.debug) console.debug("[shuffle] soal paragraf diputar:", moved);
 })();
 
 </script>
@@ -10175,6 +10552,26 @@ window.VOCAB = (window.VOCAB || []).concat([
       en: r[0], id: r[1], level: r[4], pos: r[2], ex: r[3]
     });
   });
+  window.VOCAB = (window.VOCAB || []).concat(out);
+})();
+
+</script>
+<script>
+/* Kata pengisi domain yang masih 9/10 di audit: uang, pekerjaan, cuaca, perasaan.
+   Kata aslinya (interest, resign, thunder, jealous) belum ada di 4.868 kartu,
+   padahal domain lain sudah 10/10. Dimuat sebelum data-vocab-dedupe.js. */
+(function () {
+  const W = [
+    ["interest", "minat; bunga (uang); menarik minat", "n", "The bank pays four percent interest.", "A2"],
+    ["resign", "mengundurkan diri", "v", "She resigned after six years.", "B1"],
+    ["thunder", "guntur", "n", "The thunder woke the whole street.", "A2"],
+    ["jealous", "cemburu; iri", "adj", "He gets jealous very easily.", "A2"]
+  ];
+
+  const out = W.map((r, i) => ({
+    k: "zlub-" + i + "-" + r[0].toLowerCase(),
+    en: r[0], id: r[1], level: r[4], pos: r[2], ex: r[3]
+  }));
   window.VOCAB = (window.VOCAB || []).concat(out);
 })();
 
