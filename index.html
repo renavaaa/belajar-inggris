@@ -5520,6 +5520,193 @@ window.VOCAB = (window.VOCAB || []).concat([
 
 </script>
 <script>
+/* Kosakata inti A1 — 150 kata paling sering dipakai yang belum ada.
+   Sumber pemilihan: LexiCore-5000 (CC BY 4.0, github.com/X-Trivle/LexiCore),
+   kata level A1 diurutkan menurut frekuensi korpus, lalu disaring lewat
+   tools/audit_kosakata2.py. Definisi dan contoh kalimat ditulis sendiri.
+   Kunci berakhiran "v7" supaya tidak bentrok dengan berkas sebelumnya. */
+(function () {
+  const A1 = [
+    ["day", "hari", "n", "What day is it today?"],
+    ["life", "kehidupan; hidup", "n", "She has a simple life."],
+    ["play", "bermain; memainkan", "v", "The children play in the yard."],
+    ["number", "nomor; jumlah", "n", "Write your phone number here."],
+    ["end", "akhir; berakhir", "n", "The film has a sad end."],
+    ["long", "panjang; lama", "adj", "It is a long road."],
+    ["point", "titik; pokok; inti", "n", "That is a good point."],
+    ["case", "kasus; perkara", "n", "This is a difficult case."],
+    ["place", "tempat", "n", "This is a quiet place."],
+    ["people", "orang-orang", "n", "Many people live here."],
+    ["world", "dunia", "n", "The world is changing fast."],
+    ["start", "mulai; awal", "v", "The class starts at eight."],
+    ["great", "hebat; besar", "adj", "That was a great idea."],
+    ["side", "sisi; samping", "n", "Sit on this side, please."],
+    ["story", "cerita", "n", "My father told me a story."],
+    ["become", "menjadi", "v", "She wants to become a nurse."],
+    ["week", "minggu (7 hari)", "n", "I work five days a week."],
+    ["high", "tinggi", "adj", "The wall is very high."],
+    ["light", "cahaya; ringan", "n", "Turn on the light, please."],
+    ["together", "bersama-sama", "adv", "We study together every night."],
+    ["special", "istimewa; khusus", "adj", "Today is a special day."],
+    ["front", "bagian depan", "n", "Park your car in front."],
+    ["line", "garis; baris", "n", "Draw a straight line."],
+    ["person", "orang (satu)", "n", "Only one person came."],
+    ["once", "sekali", "adv", "I go there once a month."],
+    ["heavy", "berat (benda)", "adj", "This box is too heavy."],
+    ["business", "usaha; bisnis", "n", "He runs a small business."],
+    ["cover", "menutupi; sampul", "v", "Cover the food with a plate."],
+    ["begin", "memulai", "v", "Let us begin the lesson."],
+    ["face", "wajah; menghadapi", "n", "Wash your face first."],
+    ["question", "pertanyaan", "n", "May I ask a question?"],
+    ["real", "nyata; sungguhan", "adj", "Is this real gold?"],
+    ["short", "pendek", "adj", "It is a short walk."],
+    ["fire", "api; kebakaran", "n", "Do not play with fire."],
+    ["wall", "dinding", "n", "The wall needs paint."],
+    ["spot", "tempat tertentu; bercak", "n", "This is a good spot for a photo."],
+    ["middle", "tengah", "n", "Put the vase in the middle."],
+    ["pay", "membayar", "v", "I will pay by card."],
+    ["plan", "rencana; merencanakan", "n", "What is your plan for today?"],
+    ["full", "penuh", "adj", "The bus is full."],
+    ["dark", "gelap", "adj", "It gets dark at six."],
+    ["paper", "kertas", "n", "I need a piece of paper."],
+    ["peace", "damai; ketenangan", "n", "Everyone wants peace."],
+    ["farm", "ladang; peternakan", "n", "My uncle works on a farm."],
+    ["piece", "potong; bagian", "n", "Have a piece of cake."],
+    ["word", "kata", "n", "I do not know this word."],
+    ["strong", "kuat", "adj", "She is strong and healthy."],
+    ["fair", "adil; wajar", "adj", "That is not fair."],
+    ["spring", "musim semi", "n", "Flowers grow in spring."],
+    ["hour", "jam (waktu)", "n", "The trip takes one hour."],
+    ["letter", "surat; huruf", "n", "I wrote a letter to her."],
+    ["almost", "hampir", "adv", "It is almost ready."],
+    ["action", "tindakan", "n", "Words are easy; action is hard."],
+    ["corner", "sudut", "n", "Turn left at the corner."],
+    ["sky", "langit", "n", "The sky is clear today."],
+    ["finish", "menyelesaikan; selesai", "v", "I finish work at five."],
+    ["find", "menemukan", "v", "I cannot find my keys."],
+    ["gold", "emas", "n", "The ring is made of gold."],
+    ["tree", "pohon", "n", "There is a tree behind the house."],
+    ["rule", "aturan", "n", "Please follow the rules."],
+    ["ball", "bola", "n", "Throw the ball to me."],
+    ["job", "pekerjaan", "n", "She found a new job."],
+    ["memory", "ingatan", "n", "That song brings back a memory."],
+    ["stone", "batu", "n", "The path is made of stone."],
+    ["subject", "pelajaran; subjek", "n", "Maths is my favourite subject."],
+    ["body", "tubuh; badan", "n", "Your body needs water."],
+    ["owner", "pemilik", "n", "Who is the owner of this shop?"],
+    ["pair", "pasangan; sepasang", "n", "I bought a pair of shoes."],
+    ["famous", "terkenal", "adj", "She is a famous singer."],
+    ["carry", "membawa; mengangkat", "v", "Can you carry this bag?"],
+    ["bright", "terang; cerah", "adj", "The room is bright in the morning."],
+    ["care", "peduli; merawat", "v", "She cares about her students."],
+    ["broken", "rusak; patah", "adj", "My watch is broken."],
+    ["turn", "berbelok; memutar", "v", "Turn right after the bridge."],
+    ["heart", "jantung; hati", "n", "His heart is healthy."],
+    ["problem", "masalah", "n", "We have a small problem."],
+    ["picture", "gambar; foto", "n", "Look at this picture."],
+    ["party", "pesta", "n", "Her birthday party is on Friday."],
+    ["bottom", "bagian bawah; dasar", "n", "The key is at the bottom of my bag."],
+    ["form", "formulir; bentuk", "n", "Please fill in this form."],
+    ["sea", "laut", "n", "The sea is calm today."],
+    ["animal", "hewan", "n", "The cat is a small animal."],
+    ["ice", "es", "n", "Do you want ice in your drink?"],
+    ["quickly", "dengan cepat", "adv", "He walks very quickly."],
+    ["machine", "mesin", "n", "This machine makes coffee."],
+    ["trip", "perjalanan", "n", "How was your trip?"],
+    ["speech", "pidato; kemampuan bicara", "n", "He gave a short speech."],
+    ["garden", "kebun; taman", "n", "We grow tomatoes in the garden."],
+    ["driver", "pengemudi", "n", "The driver stopped at the light."],
+    ["field", "ladang; bidang", "n", "The cows are in the field."],
+    ["hard", "keras; sulit", "adj", "This exam is hard."],
+    ["winter", "musim dingin", "n", "It snows here in winter."],
+    ["wear", "memakai (pakaian)", "v", "She wears glasses."],
+    ["different", "berbeda", "adj", "My answer is different."],
+    ["room", "kamar; ruangan", "n", "The room has one window."],
+    ["celebration", "perayaan", "n", "The celebration lasted all night."],
+    ["circle", "lingkaran", "n", "Draw a circle around the answer."],
+    ["game", "permainan", "n", "We watched a football game."],
+    ["large", "besar; luas", "adj", "They live in a large house."],
+    ["true", "benar; benar-benar terjadi", "adj", "Is that story true?"],
+    ["star", "bintang", "n", "I can see one star tonight."],
+    ["building", "bangunan; gedung", "n", "That building is very old."],
+    ["fill", "mengisi", "v", "Fill the glass with water."],
+    ["partner", "pasangan kerja; rekan", "n", "She is my business partner."],
+    ["shoulder", "bahu", "n", "My shoulder hurts."],
+    ["bar", "palang; bar; kedai", "n", "There is a bar of chocolate in my bag."],
+    ["dry", "kering", "adj", "The towel is dry now."],
+    ["factory", "pabrik", "n", "He works at a shoe factory."],
+    ["personal", "pribadi", "adj", "This is a personal matter."],
+    ["box", "kotak", "n", "Put the shoes back in the box."],
+    ["food", "makanan", "n", "The food here is cheap."],
+    ["music", "musik", "n", "Music helps me relax."],
+    ["celebrate", "merayakan", "v", "We celebrate New Year at home."],
+    ["way", "jalan; cara", "n", "Is this the way to the station?"],
+    ["flower", "bunga", "n", "She gave me a flower."],
+    ["sell", "menjual", "v", "They sell fresh fish here."],
+    ["clock", "jam dinding", "n", "The clock on the wall is wrong."],
+    ["feed", "memberi makan", "v", "I feed my cat every morning."],
+    ["difference", "perbedaan", "n", "What is the difference between these two?"],
+    ["warm", "hangat", "adj", "The water is warm."],
+    ["build", "membangun", "v", "They will build a new school."],
+    ["foreign", "asing", "adj", "He speaks two foreign languages."],
+    ["hole", "lubang", "n", "There is a hole in my sock."],
+    ["thin", "tipis; kurus", "adj", "The ice is very thin."],
+    ["block", "blok; menghalangi", "n", "My office is two blocks away."],
+    ["neck", "leher", "n", "My neck hurts after the long drive."],
+    ["note", "catatan", "n", "I left a note on the table."],
+    ["group", "kelompok", "n", "We work in small groups."],
+    ["guest", "tamu", "n", "We have three guests tonight."],
+    ["art", "seni", "n", "She studies art at school."],
+    ["test", "ujian; menguji", "n", "We have a test tomorrow."],
+    ["noise", "kebisingan; suara", "n", "What is that noise?"],
+    ["need", "membutuhkan; kebutuhan", "v", "I need more time."],
+    ["join", "bergabung; menyambung", "v", "Do you want to join us?"],
+    ["dollar", "dolar", "n", "The ticket costs ten dollars."],
+    ["tall", "tinggi (orang/bangunan)", "adj", "My brother is very tall."],
+    ["mountain", "gunung", "n", "We climbed the mountain last year."],
+    ["dream", "mimpi; bermimpi", "n", "I had a strange dream."],
+    ["leader", "pemimpin", "n", "She is a good leader."],
+    ["paint", "cat; mengecat", "v", "We will paint the door white."],
+    ["worker", "pekerja", "n", "The workers start at seven."],
+    ["stage", "panggung; tahap", "n", "The singer walked onto the stage."],
+    ["soon", "segera", "adv", "See you soon."],
+    ["section", "bagian; seksi", "n", "Read the first section only."],
+    ["pool", "kolam", "n", "The children swim in the pool."],
+    ["city", "kota", "n", "Bandung is a busy city."],
+    ["moon", "bulan (satelit)", "n", "The moon is bright tonight."],
+    ["beach", "pantai", "n", "We went to the beach on Sunday."],
+    ["movie", "film", "n", "That movie was very funny."],
+    ["thick", "tebal", "adj", "This book is thick."],
+    ["shop", "toko; berbelanja", "n", "The shop closes at nine."],
+    ["hope", "harapan; berharap", "v", "I hope you feel better."],
+    ["river", "sungai", "n", "The river runs behind our house."],
+    ["bridge", "jembatan", "n", "Cross the bridge, then turn left."],
+    ["window", "jendela", "n", "Please open the window."],
+    ["floor", "lantai", "n", "The floor is still wet."],
+    ["road", "jalan (untuk kendaraan)", "n", "The road is closed today."],
+    ["map", "peta", "n", "Look at the map before you go."],
+    ["ticket", "tiket", "n", "I bought two tickets."],
+    ["travel", "bepergian", "v", "They travel by train."],
+    ["hotel", "hotel", "n", "We stayed at a small hotel."],
+    ["visit", "mengunjungi", "v", "I visit my grandmother every week."],
+    ["summer", "musim panas", "n", "Summer here is very dry."],
+    ["cloud", "awan", "n", "There is not a single cloud today."]
+  ];
+
+  const out = [];
+  A1.forEach(r => {
+    if (!r[1]) return;
+    out.push({
+      k: "v7a-" + r[0].toLowerCase().replace(/[^a-z0-9]+/g, "-"),
+      en: r[0], id: r[1], level: "A1", pos: r[2], ex: r[3]
+    });
+  });
+
+  window.VOCAB = (window.VOCAB || []).concat(out);
+})();
+
+</script>
+<script>
 /* Buang kosakata yang kata Inggrisnya sudah muncul di berkas sebelumnya.
    Kunci `k` tiap batch sengaja berbeda, jadi bentrok kata tidak pernah error—
    hanya muncul dua kartu untuk kata yang sama. Dimuat setelah semua data-vocab-*. */
@@ -5982,6 +6169,12 @@ if ('speechSynthesis' in window) {
   speechSynthesis.onvoiceschanged = loadVoices;
 }
 function speak(text) {
+  // Di dalam aplikasi Android (WebView), speechSynthesis tidak ada.
+  // MainActivity memasang jembatan AndroidTTS sebagai penggantinya.
+  if (window.AndroidTTS && typeof window.AndroidTTS.speak === 'function') {
+    try { window.AndroidTTS.speak(String(text), Number(S.settings.rate) || 0.9, 'en-US'); } catch (e) {}
+    return;
+  }
   if (!('speechSynthesis' in window)) return toast('Perangkat ini tidak mendukung suara');
   const u = new SpeechSynthesisUtterance(String(text));
   const v = VOICES.find(x => x.name === S.settings.voice)
@@ -6776,10 +6969,13 @@ function scrSettings() {
   </div>
   <div class="card">
     <div style="font-weight:600;margin-bottom:4px">Suara</div>
+    ${window.AndroidTTS ? `
+    <div class="tiny mut" style="margin-bottom:9px">Suara memakai mesin Text-to-Speech bawaan Android. Kalau tidak ada suara, pasang "Speech Services by Google" dari Play Store lalu buka lagi.</div>
+    ` : `
     <div class="tiny mut" style="margin-bottom:9px">Pilih suara yang paling jelas di HP kamu. Suara bertanda (natural) atau (Google) biasanya lebih enak didengar.</div>
     <select id="voicesel" style="margin-bottom:12px">
       ${(VOICES.length ? VOICES : []).map(v => `<option value="${esc(v.name)}" ${v.name === S.settings.voice ? 'selected' : ''}>${esc(voiceLabel(v))}</option>`).join('') || '<option>Suara tidak tersedia</option>'}
-    </select>
+    </select>`}
     <div style="font-weight:600;margin-bottom:4px">Kecepatan suara</div>
     <div class="tiny mut" style="margin-bottom:9px">Coba pelan dulu: 0,7–0,9 paling enak untuk pemula.</div>
     <div class="row">
