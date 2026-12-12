@@ -4,34 +4,115 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0f1117">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<script>
+/* tema diterapkan sebelum paint supaya tidak ada kedip tema salah */
+(function(){
+  try{
+    var raw = localStorage.getItem('el_state_v2');
+    var s = raw ? JSON.parse(raw) : {};
+    var m = (s.settings && s.settings.theme) || 'system';
+    if (m !== 'light' && m !== 'dark') m = 'system';
+    var dark = (m === 'dark') || (m === 'system' && !(window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches));
+    var actual = dark ? 'dark' : 'light';
+    var el = document.documentElement;
+    if (actual === 'light') el.setAttribute('data-theme', 'light');
+    el.setAttribute('data-theme-mode', m);
+    el.style.colorScheme = actual;
+    var tc = document.querySelector('meta[name="theme-color"]');
+    if (tc) tc.setAttribute('content', actual === 'light' ? '#f4f6fb' : '#0f1117');
+    var sb = document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');
+    if (sb) sb.setAttribute('content', actual === 'light' ? 'default' : 'black-translucent');
+  }catch(e){}
+})();
+</script>
 <title>Belajar Bahasa Inggris — A1 sampai C1</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <style>
+/* ============================================================
+   Belajar Bahasa Inggris — tema
+   Semua warna lewat token. Ganti tema = ganti token.
+   Default : gelap.  html[data-theme="light"] : cerah.
+   ============================================================ */
 :root{
-  --bg:#0f1117; --card:#171a23; --card2:#1e222d; --line:#2a2f3d;
-  --txt:#e7e9ef; --mut:#9aa2b5; --acc:#6ee7b7; --acc-d:#134e3a;
-  --warn:#fbbf24; --bad:#f87171; --good:#34d399; --radius:16px;
+  /* --- permukaan --- */
+  --bg:#0f1117; --card:#171a23; --card2:#1e222d; --card3:#2a3140;
+  --line:#2a2f3d; --line2:#3a4152; --track:#252a36; --track2:#2c3242;
+  /* --- teks --- */
+  --txt:#e7e9ef; --txt-2:#dfe2ea; --txt-strong:#ffffff; --mut:#9aa2b5; --mut-2:#6b7285;
+  /* --- aksen --- */
+  --acc:#6ee7b7; --acc-d:#134e3a; --on-acc:#06251c; --acc-glow:rgba(110,231,183,.22);
+  --warn:#fbbf24; --warn-bg:#3a2d0c;
+  --bad:#f87171; --bad-bg:#3a1d1d; --bad-bg-soft:#20161a; --bad-line:#6d3030; --bad-txt:#f6a6a6;
+  --good:#34d399; --good-bg:#12261f; --good-bg-soft:#131b18; --good-line:#1f6b4f; --good-txt:#cfe9dd;
+  /* --- khusus --- */
+  --tabbar-bg:rgba(20,23,31,.96);
+  --chip-bg:#242a36; --chip-txt:#e6f3ee; --chip-line:rgba(255,255,255,.1); --chip-solid:rgba(255,255,255,.08);
+  --glow-a:radial-gradient(1100px 560px at 8% -12%,#1a2d3d 0%,transparent 60%);
+  --glow-b:radial-gradient(900px 520px at 112% 2%,#2b1f40 0%,transparent 55%);
+  --hero-bg:linear-gradient(135deg,#124135 0%,#17202e 58%,#2b1f40 100%);
+  --hero-line:#245a4e; --hero-sub:#b9d9cc;
+  --flash-bg:linear-gradient(160deg,#1b2029,#161a22);
+  --next-bg:linear-gradient(135deg,#131b1a,#14202b);
+  --toast-bg:#e7e9ef; --toast-txt:#111;
+  --shadow-1:0 4px 18px rgba(0,0,0,.18);
+  --shadow-2:0 4px 16px rgba(0,0,0,.16);
+  --shadow-3:0 14px 40px rgba(0,0,0,.38);
+  --shadow-4:0 -8px 30px rgba(0,0,0,.35);
+  --knob:#8d95a8;
+  --heat-0:#232835; --heat-1:#1f5c47; --heat-2:#2f9a74; --heat-f:#242a36;
+  --radius:16px;
+  color-scheme:dark;
 }
+
+html[data-theme="light"]{
+  --bg:#f4f6fb; --card:#ffffff; --card2:#f1f4fa; --card3:#e8edf6;
+  --line:#e2e7f1; --line2:#ccd4e3; --track:#e8ecf4; --track2:#dbe2ee;
+  --txt:#111726; --txt-2:#2b3245; --txt-strong:#000000; --mut:#4e5a70; --mut-2:#78839a;
+  --acc:#0a7d58; --acc-d:#d8f4ea; --on-acc:#ffffff; --acc-glow:rgba(10,125,88,.16);
+  --warn:#8a5306; --warn-bg:#fbeec6;
+  --bad:#c9352f; --bad-bg:#fdeceb; --bad-bg-soft:#fdf3f2; --bad-line:#f0b6b2; --bad-txt:#c9352f;
+  --good:#047857; --good-bg:#e6faf1; --good-bg-soft:#effbf5; --good-line:#9fdcc4; --good-txt:#0b5c42;
+  --tabbar-bg:rgba(255,255,255,.96);
+  --chip-bg:#eaeef7; --chip-txt:#1b3d33; --chip-line:rgba(14,158,112,.22); --chip-solid:rgba(14,158,112,.10);
+  --glow-a:radial-gradient(1100px 560px at 8% -12%,#d9f2e7 0%,transparent 62%);
+  --glow-b:radial-gradient(900px 520px at 112% 2%,#e6e2fb 0%,transparent 58%);
+  --hero-bg:linear-gradient(135deg,#d4f3e5 0%,#f5f9ff 55%,#eae5fc 100%);
+  --hero-line:#bfe6d7; --hero-sub:#2f6b5b;
+  --flash-bg:linear-gradient(160deg,#ffffff,#f3f7fd);
+  --next-bg:linear-gradient(135deg,#effbf5,#f2f7ff);
+  --toast-bg:#111726; --toast-txt:#ffffff;
+  --shadow-1:0 4px 18px rgba(22,38,70,.07);
+  --shadow-2:0 4px 16px rgba(22,38,70,.07);
+  --shadow-3:0 14px 40px rgba(22,38,70,.10);
+  --shadow-4:0 -8px 30px rgba(22,38,70,.08);
+  --knob:#ffffff;
+  --heat-0:#e8ecf4; --heat-1:#a7e6cf; --heat-2:#4cc79a; --heat-f:#dbe2ee;
+  color-scheme:light;
+}
+
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0;background:var(--bg);color:var(--txt);
   font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   font-size:16px;line-height:1.55;-webkit-text-size-adjust:100%}
-body{padding-bottom:calc(72px + env(safe-area-inset-bottom));overflow-x:hidden}
+body{padding-bottom:calc(72px + env(safe-area-inset-bottom));overflow-x:hidden;
+  transition:background .22s ease,color .22s ease}
 #app{max-width:760px;margin:0 auto;padding:18px 16px 32px}
 h1{font-size:1.55rem;margin:.2em 0 .35em;letter-spacing:-.02em}
 h2{font-size:1.2rem;margin:1.4em 0 .5em;letter-spacing:-.01em}
 h3{font-size:1rem;margin:1.1em 0 .35em}
-p{margin:.55em 0;color:#dfe2ea}
+p{margin:.55em 0;color:var(--txt-2)}
 ol,ul{padding-left:1.25em;margin:.5em 0}
 li{margin:.28em 0}
 small{color:var(--mut)}
 a{color:var(--acc)}
 button{font-family:inherit;font-size:1rem;cursor:pointer}
 .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;
-  background:rgba(20,23,31,.96);backdrop-filter:blur(12px);border-top:1px solid var(--line);
-  padding-bottom:env(safe-area-inset-bottom)}
+  background:var(--tabbar-bg);backdrop-filter:blur(12px);border-top:1px solid var(--line);
+  padding-bottom:env(safe-area-inset-bottom);transition:background .22s ease}
 .tab{flex:1;background:none;border:0;color:var(--mut);padding:9px 2px 11px;
   display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.7rem;font-weight:600}
 .tab .ico{font-size:1.15rem;line-height:1.1}
@@ -46,7 +127,7 @@ button{font-family:inherit;font-size:1rem;cursor:pointer}
 .small{font-size:.85rem}
 .tiny{font-size:.75rem}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;
-  background:var(--acc);color:#06251c;border:0;border-radius:12px;padding:13px 18px;
+  background:var(--acc);color:var(--on-acc);border:0;border-radius:12px;padding:13px 18px;
   font-weight:700;width:100%;transition:transform .06s ease,opacity .15s}
 .btn:active{transform:scale(.985)}
 .btn.ghost{background:var(--card2);color:var(--txt);border:1px solid var(--line)}
@@ -54,13 +135,13 @@ button{font-family:inherit;font-size:1rem;cursor:pointer}
 .btn.sm{padding:9px 13px;font-size:.9rem;width:auto;border-radius:10px}
 .btn:disabled{opacity:.45}
 .btnrow{display:flex;gap:9px;margin-top:12px}
-.bar{height:7px;background:#252a36;border-radius:99px;overflow:hidden}
-.bar>i{display:block;height:100%;background:linear-gradient(90deg,#34d399,#6ee7b7);border-radius:99px;
+.bar{height:7px;background:var(--track);border-radius:99px;overflow:hidden}
+.bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--good),var(--acc));border-radius:99px;
   transition:width .3s ease}
 .pill{display:inline-block;padding:3px 9px;border-radius:99px;font-size:.72rem;font-weight:700;
   background:var(--acc-d);color:var(--acc);letter-spacing:.02em}
-.pill.grey{background:#242a36;color:var(--mut)}
-.pill.warn{background:#3a2d0c;color:var(--warn)}
+.pill.grey{background:var(--chip-bg);color:var(--mut)}
+.pill.warn{background:var(--warn-bg);color:var(--warn)}
 .lvlcard{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
   padding:15px 16px;margin:10px 0;display:block;width:100%;text-align:left;color:inherit}
 .lvlcard:active{background:var(--card2)}
@@ -69,33 +150,33 @@ button{font-family:inherit;font-size:1rem;cursor:pointer}
 .lessonitem{display:flex;align-items:center;gap:12px;padding:13px 14px;background:var(--card);
   border:1px solid var(--line);border-radius:14px;margin:8px 0;color:inherit;text-align:left;width:100%}
 .lessonitem:active{background:var(--card2)}
-.lessonitem.done{border-color:#1f6b4f;background:#131b18}
-.dot{width:22px;height:22px;border-radius:50%;border:2px solid #3a4152;flex:0 0 22px;
-  display:flex;align-items:center;justify-content:center;font-size:.78rem;color:#06251c;font-weight:800}
+.lessonitem.done{border-color:var(--good-line);background:var(--good-bg-soft)}
+.dot{width:22px;height:22px;border-radius:50%;border:2px solid var(--line2);flex:0 0 22px;
+  display:flex;align-items:center;justify-content:center;font-size:.78rem;color:var(--on-acc);font-weight:800}
 .dot.done{background:var(--good);border-color:var(--good)}
 .dot .num{color:var(--mut);font-weight:700;font-size:.72rem}
-.dot.done .num{color:#06251c}
-.en{color:#fff;font-weight:600}
+.dot.done .num{color:#ffffff}
+.en{color:var(--txt-strong);font-weight:600}
 .tr{color:var(--mut);font-size:.9rem}
 .speak{border:1px solid var(--line);background:var(--card2);color:var(--acc);border-radius:10px;
   width:38px;height:38px;flex:0 0 38px;font-size:1rem;display:inline-flex;align-items:center;justify-content:center}
-.speak:active{background:#2a3140}
+.speak:active{background:var(--card3)}
 table{width:100%;border-collapse:collapse;margin:12px 0;font-size:.9rem}
 th,td{text-align:left;padding:8px 9px;border-bottom:1px solid var(--line);vertical-align:top}
 th{color:var(--mut);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.04em}
 tr:last-child td{border-bottom:0}
-.tip{background:#12261f;border-left:3px solid var(--good);border-radius:0 10px 10px 0;
-  padding:11px 13px;margin:12px 0;font-size:.92rem;color:#cfe9dd}
-.warn-box{background:#2a2210;border-left:3px solid var(--warn);border-radius:0 10px 10px 0;
-  padding:11px 13px;margin:12px 0;font-size:.92rem;color:#ecdcb4}
+.tip{background:var(--good-bg);border-left:3px solid var(--good);border-radius:0 10px 10px 0;
+  padding:11px 13px;margin:12px 0;font-size:.92rem;color:var(--good-txt)}
+.warn-box{background:var(--warn-bg);border-left:3px solid var(--warn);border-radius:0 10px 10px 0;
+  padding:11px 13px;margin:12px 0;font-size:.92rem;color:var(--warn)}
 .ex{background:var(--card2);border-radius:10px;padding:10px 12px;margin:8px 0;font-size:.94rem}
-.ex b{color:#fff}
+.ex b{color:var(--txt-strong)}
 .choice{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);
   color:var(--txt);border-radius:12px;padding:13px 15px;margin:8px 0;font-size:1rem;line-height:1.4}
 .choice:active{background:var(--card2)}
-.choice.sel{border-color:var(--acc);background:#14231e}
-.choice.right{border-color:var(--good);background:#12261f}
-.choice.wrong{border-color:var(--bad);background:#2a1618}
+.choice.sel{border-color:var(--acc);background:var(--acc-d)}
+.choice.right{border-color:var(--good);background:var(--good-bg)}
+.choice.wrong{border-color:var(--bad);background:var(--bad-bg)}
 .choice.dim{opacity:.55}
 input[type=text],input[type=number],select{width:100%;background:var(--card2);color:var(--txt);
   border:1px solid var(--line);border-radius:12px;padding:13px 14px;font-size:1rem;font-family:inherit}
@@ -108,7 +189,7 @@ input[type=text]{-webkit-appearance:none}
 .stat .l{font-size:.72rem;color:var(--mut);text-transform:uppercase;letter-spacing:.05em;margin-top:2px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.flash{background:linear-gradient(160deg,#1b2029,#161a22);border:1px solid var(--line);
+.flash{background:var(--flash-bg);border:1px solid var(--line);
   border-radius:20px;padding:26px 20px;min-height:210px;display:flex;flex-direction:column;
   align-items:center;justify-content:center;text-align:center;gap:6px}
 .flash .word{font-size:2rem;font-weight:800;letter-spacing:-.02em;line-height:1.2}
@@ -119,55 +200,60 @@ input[type=text]{-webkit-appearance:none}
   width:38px;height:38px;flex:0 0 38px;font-size:1.05rem}
 .divider{height:1px;background:var(--line);margin:16px 0}
 .scoreline{display:flex;justify-content:space-between;font-size:.85rem;color:var(--mut);margin-bottom:9px}
-.footer-note{color:#6b7285;font-size:.72rem;text-align:center;margin-top:26px;line-height:1.6}
-.switch{width:50px;height:29px;border-radius:99px;background:#2c3242;border:1px solid var(--line);
+.footer-note{color:var(--mut-2);font-size:.72rem;text-align:center;margin-top:26px;line-height:1.6}
+.switch{width:50px;height:29px;border-radius:99px;background:var(--track2);border:1px solid var(--line);
   position:relative;flex:0 0 50px;transition:background .18s}
 .switch.on{background:var(--acc)}
-.switch i{position:absolute;top:2px;left:2px;width:23px;height:23px;border-radius:50%;background:#8d95a8;
-  transition:left .18s,background .18s}
-.switch.on i{left:23px;background:#06251c}
+.switch i{position:absolute;top:2px;left:2px;width:23px;height:23px;border-radius:50%;background:var(--knob);
+  box-shadow:0 1px 3px rgba(0,0,0,.22);transition:left .18s,background .18s}
+.switch.on i{left:23px;background:var(--on-acc)}
 .toast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));transform:translateX(-50%);
-  background:#e7e9ef;color:#111;padding:10px 18px;border-radius:99px;font-size:.88rem;font-weight:600;
-  z-index:80;box-shadow:0 8px 28px rgba(0,0,0,.45);animation:fade .18s ease}
+  background:var(--toast-bg);color:var(--toast-txt);padding:10px 18px;border-radius:99px;font-size:.88rem;font-weight:600;
+  z-index:80;box-shadow:0 8px 28px rgba(0,0,0,.3);animation:fade .18s ease}
 .ring{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;flex:0 0 64px;
-  background:conic-gradient(var(--acc) calc(var(--p)*1%), #262b38 0);font-weight:800;font-size:.8rem}
+  background:conic-gradient(var(--acc) calc(var(--p)*1%), var(--track) 0);font-weight:800;font-size:.8rem}
 .ring>span{width:50px;height:50px;border-radius:50%;background:var(--card);display:grid;place-items:center}
 
 /* ---- v2: visual polish ---- */
-body{background:radial-gradient(1100px 560px at 8% -12%,#1a2d3d 0%,transparent 60%),radial-gradient(900px 520px at 112% 2%,#2b1f40 0%,transparent 55%),var(--bg);background-attachment:fixed}
+body{background:var(--glow-a),var(--glow-b),var(--bg);background-attachment:fixed}
 .hero{position:relative;overflow:hidden;border-radius:22px;padding:20px 18px;margin:6px 0 14px;
-  background:linear-gradient(135deg,#124135 0%,#17202e 58%,#2b1f40 100%);border:1px solid #245a4e;
-  box-shadow:0 14px 40px rgba(0,0,0,.38)}
+  background:var(--hero-bg);border:1px solid var(--hero-line);
+  box-shadow:var(--shadow-3)}
 .hero:after{content:"";position:absolute;right:-50px;top:-50px;width:180px;height:180px;border-radius:50%;
-  background:radial-gradient(circle,rgba(110,231,183,.28),transparent 70%);pointer-events:none}
+  background:radial-gradient(circle,var(--acc-glow),transparent 70%);pointer-events:none}
 .hero h1{font-size:1.5rem;margin:2px 0}
 .brandline{display:flex;align-items:center;gap:11px}
 .brandmark{width:34px;height:34px;flex:none}
-.hero .sub{color:#b9d9cc;font-size:.88rem}
+.hero .sub{color:var(--hero-sub);font-size:.88rem}
 .chips{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;position:relative;z-index:1}
-.chip{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);border-radius:99px;padding:5px 11px;font-size:.8rem;color:#e6f3ee}
-.ring{box-shadow:0 0 26px rgba(110,231,183,.2)}
+.chip{background:var(--chip-solid);border:1px solid var(--chip-line);border-radius:99px;padding:5px 11px;font-size:.8rem;color:var(--chip-txt)}
+.ring{box-shadow:0 0 26px var(--acc-glow)}
 .section-title{display:flex;align-items:center;justify-content:space-between;margin:22px 0 2px}
 .section-title h2{margin:0}
-.card{box-shadow:0 4px 18px rgba(0,0,0,.18)}
-.lvlcard{position:relative;overflow:hidden;transition:transform .12s ease,border-color .2s;box-shadow:0 4px 16px rgba(0,0,0,.16)}
+.card{box-shadow:var(--shadow-1)}
+.lvlcard{position:relative;overflow:hidden;transition:transform .12s ease,border-color .2s;box-shadow:var(--shadow-2)}
 .lvlcard:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--lc,#6ee7b7)}
 .lvlcard:active{transform:scale(.985)}
 .lvlcard[data-lv=A1]{--lc:#6ee7b7}.lvlcard[data-lv=A2]{--lc:#60a5fa}.lvlcard[data-lv=B1]{--lc:#fbbf24}
 .lvlcard[data-lv=B2]{--lc:#fb923c}.lvlcard[data-lv=C1]{--lc:#c084fc}
-.lvlcard .bar>i{background:linear-gradient(90deg,var(--lc,#6ee7b7),#ffffff55)}
-.lessonitem.done .dot{box-shadow:0 0 14px rgba(52,211,153,.35)}
-.btn{box-shadow:0 6px 20px rgba(110,231,183,.22)}
+html[data-theme="light"] .lvlcard[data-lv=A1]{--lc:#10b981}
+html[data-theme="light"] .lvlcard[data-lv=A2]{--lc:#3b82f6}
+html[data-theme="light"] .lvlcard[data-lv=B1]{--lc:#d97706}
+html[data-theme="light"] .lvlcard[data-lv=B2]{--lc:#ea580c}
+html[data-theme="light"] .lvlcard[data-lv=C1]{--lc:#8b5cf6}
+.lvlcard .bar>i{background:linear-gradient(90deg,var(--lc,#6ee7b7),var(--acc-glow))}
+.lessonitem.done .dot{box-shadow:0 0 14px var(--acc-glow)}
+.btn{box-shadow:0 6px 20px var(--acc-glow)}
 .btn.ghost{box-shadow:none}
 .flash{position:relative;overflow:hidden}
-.flash:before{content:"";position:absolute;inset:0;background:radial-gradient(420px 180px at 50% 0%,rgba(110,231,183,.14),transparent 70%);pointer-events:none}
+.flash:before{content:"";position:absolute;inset:0;background:radial-gradient(420px 180px at 50% 0%,var(--acc-glow),transparent 70%);pointer-events:none}
 .choice{transition:transform .08s,background .15s,border-color .15s}
 .choice:active{transform:scale(.99)}
 .choice.right{box-shadow:0 0 0 1px var(--good) inset}
 .choice.wrong{animation:shake .32s}
 @keyframes shake{0%,100%{transform:none}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 .tip,.warn-box{animation:fade .25s ease}
-.tabbar{box-shadow:0 -8px 30px rgba(0,0,0,.35)}
+.tabbar{box-shadow:var(--shadow-4)}
 .tab{position:relative}
 .tab.active:before{content:"";position:absolute;top:0;left:30%;right:30%;height:3px;border-radius:0 0 4px 4px;background:var(--acc)}
 .tab .ico{width:38px;height:26px;display:grid;place-items:center;border-radius:99px;transition:background .2s}
@@ -180,8 +266,8 @@ body{background:radial-gradient(1100px 560px at 8% -12%,#1a2d3d 0%,transparent 6
 .dlg .who{font-size:.68rem;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.05em;width:62px;flex:0 0 62px;padding-top:9px}
 .dlg .bubble{flex:1;min-width:0;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:.93rem;line-height:1.5}
 .dlg .bubble .tr{font-size:.82rem;margin-top:2px}
-.dlg.me .bubble{background:var(--acc-d);border-color:#1f6b4f}
-.dlg.me .bubble .tr{color:#a9d9c6}
+.dlg.me .bubble{background:var(--acc-d);border-color:var(--good-line)}
+.dlg.me .bubble .tr{color:var(--good-txt)}
 .dlg .speak{width:30px;height:30px;flex:0 0 30px;font-size:.8rem;margin-top:6px}
 
 /* ---- heatmap 5 minggu ---- */
@@ -189,11 +275,32 @@ body{background:radial-gradient(1100px 560px at 8% -12%,#1a2d3d 0%,transparent 6
 .heat .dows{display:flex;flex-direction:column;gap:5px;flex:0 0 26px}
 .heat .wk{display:flex;flex-direction:column;gap:5px;flex:1;min-width:0}
 .heat .dow{height:24px;font-size:.58rem;color:var(--mut);font-weight:700;display:flex;align-items:center;justify-content:center}
-.heat .cell{height:24px;width:100%;border-radius:5px;background:#232835}
-.heat .cell.l1{background:#1f5c47}
-.heat .cell.l2{background:#2f9a74}
+.heat .cell{height:24px;width:100%;border-radius:5px;background:var(--heat-0)}
+.heat .cell.l1{background:var(--heat-1)}
+.heat .cell.l2{background:var(--heat-2)}
 .heat .cell.l3{background:var(--acc)}
-.heat .cell.f{background:transparent;border:1px dashed #242a36}
+.heat .cell.f{background:transparent;border:1px dashed var(--heat-f)}
+
+/* ---- pemilih tema ---- */
+.seg{display:flex;gap:6px;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:4px}
+.seg button{flex:1;background:none;border:0;border-radius:9px;padding:9px 6px;color:var(--mut);
+  font-size:.82rem;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:3px;
+  transition:background .16s,color .16s}
+.seg button .si{font-size:1.05rem;line-height:1.15}
+.seg button.on{background:var(--card);color:var(--acc);box-shadow:var(--shadow-2)}
+
+/* ---- penyesuaian kontras tema cerah ---- */
+html[data-theme="light"] .tab:not(.active){color:#5a657a}
+html[data-theme="light"] .tab.active{color:#075c41}
+html[data-theme="light"] .pill{color:#065c41}
+html[data-theme="light"] .tip{color:#0b5c42}
+html[data-theme="light"] .btn.ghost{background:#eef2fa}
+html[data-theme="light"] .speak{background:#f1f4fa;border-color:#dfe5f0}
+html[data-theme="light"] .stat .v{color:#076a4c}
+html[data-theme="light"] .stat .l{color:#4e5a70}
+html[data-theme="light"] .hero .sub{color:#2c6355}
+html[data-theme="light"] .chip{color:#0a3a2c;background:#e8f7f1;border-color:#bfe6d7}
+html[data-theme="light"] .footer-note{color:#6f7a90}
 
 </style>
 </head>
@@ -3389,7 +3496,7 @@ const KEY = 'el_state_v2';
 const DEFAULT = {
   completed: {}, srs: {}, daily: {}, scores: {},
   streak: { count: 0, last: '' }, mistakes: {},
-  settings: { rate: 0.8, voice: '', dailyNew: 10, dailyReview: 20, autoSpeak: true }
+  settings: { rate: 0.8, voice: '', dailyNew: 10, dailyReview: 20, autoSpeak: true, theme: 'system' }
 };
 let S = (function load() {
   try {
@@ -3399,6 +3506,37 @@ let S = (function load() {
   } catch (e) { return JSON.parse(JSON.stringify(DEFAULT)); }
 })();
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+
+/* ---------- tema (cerah / gelap / ikut sistem) ---------- */
+const THEME_COLOR = { dark: '#0f1117', light: '#f4f6fb' };
+const mqDark = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+
+function themeMode() {
+  const m = S.settings.theme;
+  return (m === 'light' || m === 'dark') ? m : 'system';
+}
+function resolvedTheme() {
+  const m = themeMode();
+  if (m !== 'system') return m;
+  return mqDark ? (mqDark.matches ? 'dark' : 'light') : 'dark';
+}
+function applyTheme() {
+  const mode = themeMode(), actual = resolvedTheme();
+  const el = document.documentElement;
+  if (actual === 'light') el.setAttribute('data-theme', 'light');
+  else el.removeAttribute('data-theme');
+  el.setAttribute('data-theme-mode', mode);
+  el.style.colorScheme = actual;
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute('content', THEME_COLOR[actual]);
+  const bar = document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');
+  if (bar) bar.setAttribute('content', actual === 'light' ? 'default' : 'black-translucent');
+}
+if (mqDark) {
+  const onScheme = () => { if (themeMode() === 'system') { applyTheme(); render(); } };
+  if (mqDark.addEventListener) mqDark.addEventListener('change', onScheme);
+  else if (mqDark.addListener) mqDark.addListener(onScheme);
+}
 
 /* ---------- toast ---------- */
 let toastT = null;
@@ -3491,7 +3629,23 @@ function parseHash() {
   const parts = h.split('/');
   route = { name: parts[0] || 'home', arg: decodeURIComponent(parts[1] || '') };
 }
-window.addEventListener('hashchange', () => { parseHash(); render(); window.scrollTo(0, 0); });
+/* Buang state kuis yang tidak cocok dengan layar tujuan, supaya sesi
+   ujian/latihan/ulangan tidak bocor ke layar lain (mis. 15 soal ujian
+   muncul di Latihan campuran). */
+function syncQuizToRoute() {
+  // RESULT sengaja tidak dibuang di sini: layar hasil tetap ada saat
+  // pengguna menekan tombol back, bukan memulai kuis baru dari soal 1.
+  if (!Q) return;
+  const ok =
+    (route.name === 'quiz' && Q.mode === 'lesson' && Q.lid === route.arg) ||
+    (route.name === 'practice' && Q.mode === 'practice') ||
+    (route.name === 'test' && Q.mode === 'exam' && Q.lv === route.arg) ||
+    (route.name === 'mistakes' && Q.mode === 'mistakes');
+  if (!ok) Q = null;
+}
+window.addEventListener('hashchange', () => {
+  parseHash(); syncQuizToRoute(); render(); window.scrollTo(0, 0);
+});
 
 const LEVELS = [
   { id: 'A1', name: 'A1 — Pemula mutlak', desc: 'Bunyi, sapaan, kalimat paling dasar' },
@@ -3535,13 +3689,13 @@ function scrHome() {
     </div>
   </div>
 
-  ${nx ? `<button class="card" data-act="go" data-href="#/lesson/${nx.id}" style="width:100%;text-align:left;color:inherit;border-color:#1f6b4f;background:linear-gradient(135deg,#131b1a,#14202b)">
+  ${nx ? `<button class="card" data-act="go" data-href="#/lesson/${nx.id}" style="width:100%;text-align:left;color:inherit;border-color:var(--good-line);background:var(--next-bg)">
       <div class="tiny" style="color:var(--acc);letter-spacing:.08em;text-transform:uppercase;font-weight:700">▶ Lanjutkan</div>
       <div style="font-weight:800;font-size:1.08rem;margin:4px 0 2px">${esc(nx.title)}</div>
       <div class="small mut">${nx.level} · ${nx.minutes} menit</div>
       <div class="btn" style="margin-top:12px">Mulai pelajaran</div>
     </button>`
-  : `<div class="card center" style="border-color:#1f6b4f">
+  : `<div class="card center" style="border-color:var(--good-line)">
       <div style="font-weight:700">🎉 Semua pelajaran selesai</div>
       <div class="small mut" style="margin-top:4px">Terus ulangi kosakata supaya tidak lupa.</div>
     </div>`}
@@ -3549,9 +3703,9 @@ function scrHome() {
   ${(function () {
     const n = mistakePool().length;
     if (!n) return '';
-    return `<button class="card tight" data-act="go" data-href="#/mistakes" style="width:100%;text-align:left;color:inherit;border-color:#6d3030;background:#20161a">
+    return `<button class="card tight" data-act="go" data-href="#/mistakes" style="width:100%;text-align:left;color:inherit;border-color:var(--bad-line);background:var(--bad-bg-soft)">
       <div class="row between"><div>
-        <div class="tiny" style="color:#f6a6a6;letter-spacing:.08em;text-transform:uppercase;font-weight:700">Ulangi kesalahan</div>
+        <div class="tiny" style="color:var(--bad-txt);letter-spacing:.08em;text-transform:uppercase;font-weight:700">Ulangi kesalahan</div>
         <div class="small mut" style="margin-top:2px">${n} soal yang pernah salah</div>
       </div><div class="mut">›</div></div></button>`;
   })()}
@@ -3638,7 +3792,7 @@ function scrLesson(id) {
     <div><div class="tiny mut">${l.level} · pelajaran ${l.n} · ${diffOf(l)}</div>
     <div style="font-weight:700;font-size:1.02rem">${esc(l.title)}</div></div>
   </div>
-  ${l.goal ? `<div class="card tight" style="background:#141b1a;border-color:#1f4b3c">
+  ${l.goal ? `<div class="card tight" style="background:var(--good-bg-soft);border-color:var(--good-line)">
       <div class="tiny" style="color:var(--acc);text-transform:uppercase;letter-spacing:.06em;margin-bottom:3px">Tujuan</div>
       <div class="small">${l.goal}</div></div>` : ''}
   ${body}
@@ -3714,8 +3868,14 @@ function feedback(ok, explain) {
     <b>${ok ? '✓ Benar!' : '✕ Belum tepat'}</b>${explain ? '<br>' + explain : ''}</div>`;
 }
 
+/* Hasil sesi disimpan terpisah dari Q. Tanpa ini, setiap render ulang
+   (ganti tema, mode HP berubah, klik ulang) memulai kuis dari soal 1
+   padahal baru saja selesai. */
+let RESULT = null;
+
 function scrQuiz() {
   if (!Q || Q.mode !== 'lesson' || Q.lid !== route.arg) {
+    if (RESULT && RESULT.kind === 'quiz' && RESULT.lid === route.arg) return quizResultView(RESULT);
     if (!startQuiz(route.arg)) return `<div class="card">Latihan tidak ditemukan. <button class="btn ghost sm" data-act="back">Kembali</button></div>`;
   }
   if (Q.i >= Q.list.length) return quizResult();
@@ -3734,12 +3894,18 @@ function quizResult() {
   const l = lessonById(lid);
   const nxt = LESSONS[LESSONS.indexOf(l) + 1];
   const msg = pct >= 90 ? 'Luar biasa!' : pct >= 70 ? 'Bagus, terus begini.' : pct >= 50 ? 'Lumayan — ulangi pelajarannya sekali lagi.' : 'Jangan menyerah, baca ulang lalu coba lagi.';
-  const r = { pct, msg, lid, nxt, correct: Q.correct, total: Q.list.length };
+  const r = { kind: 'quiz', pct, msg, lid, nxt, correct: Q.correct, total: Q.list.length };
   Q = null;
+  RESULT = r;
+  return quizResultView(r);
+}
+
+function quizResultView(r) {
+  const l = lessonById(r.lid);
   return `<div class="fade center" style="padding-top:20px">
-    <div class="ring" style="--p:${pct};margin:0 auto 16px"><span>${pct}%</span></div>
+    <div class="ring" style="--p:${r.pct};margin:0 auto 16px"><span>${r.pct}%</span></div>
     <div class="big">${r.msg}</div>
-    <div class="small mut" style="margin-top:6px">${r.correct} benar dari ${r.total} soal · ${l ? l.title : ''}</div>
+    <div class="small mut" style="margin-top:6px">${r.correct} benar dari ${r.total} soal · ${l ? esc(l.title) : ''}</div>
     <div class="btnrow" style="margin-top:26px">
       <button class="btn ghost" data-act="again" data-lid="${r.lid}">Ulangi</button>
       <button class="btn" data-act="go" data-href="#/lesson/${r.lid}">Baca ulang</button>
@@ -3778,7 +3944,7 @@ function scrVocab() {
     ${['semua', ...LEVELS.map(L => L.id)].map(x => `<button class="btn ghost sm ${lv === x ? 'on' : ''}" data-act="vfilter" data-lv="${x}" style="width:auto;padding:6px 12px;font-size:.8rem">${x}</button>`).join('')}
     <span class="pill grey">${shown.length} kata</span>
   </div>
-  ${(q || lv !== 'semua') ? (shown.length ? `<div class="card tight">${shown.map(w => `<div class="row between" style="padding:7px 0;border-bottom:1px solid #232835">
+  ${(q || lv !== 'semua') ? (shown.length ? `<div class="card tight">${shown.map(w => `<div class="row between" style="padding:7px 0;border-bottom:1px solid var(--line)">
       <div class="grow"><span class="en" style="font-size:.94rem">${esc(w.en)}</span>
         <span class="tr"> — ${esc(w.id)}</span><div class="tiny mut">${esc(w.ex || '')}</div></div>
       <button class="speak" data-act="say" data-t="${esc(w.en)}" style="width:32px;height:32px;flex:0 0 32px;font-size:.85rem">🔊</button>
@@ -3790,7 +3956,7 @@ function scrVocab() {
       <div class="row between" style="margin-bottom:6px">
         <div style="font-weight:700">${L.id}</div><div class="tiny mut">${words.filter(w => S.srs[w.k]).length}/${words.length}</div>
       </div>
-      ${words.map(w => `<div class="row between" style="padding:7px 0;border-bottom:1px solid #232835">
+      ${words.map(w => `<div class="row between" style="padding:7px 0;border-bottom:1px solid var(--line)">
         <div class="grow"><span class="en" style="font-size:.94rem">${esc(w.en)}</span>
           <span class="tr"> — ${esc(w.id)}</span></div>
         <button class="speak" data-act="say" data-t="${esc(w.en)}" style="width:32px;height:32px;flex:0 0 32px;font-size:.85rem">🔊</button>
@@ -3821,7 +3987,7 @@ function runVocab() {
     </div>`;
   const btns = V.revealed
     ? `<div class="btnrow">
-        <button class="btn ghost" data-act="grade" data-g="again" style="border-color:#7f3b3b;color:#f6a6a6">Ulangi</button>
+        <button class="btn ghost" data-act="grade" data-g="again" style="border-color:var(--bad-line);color:var(--bad-txt)">Ulangi</button>
         <button class="btn ghost on" data-act="grade" data-g="good">Ingat</button>
         <button class="btn" data-act="grade" data-g="easy">Mudah</button>
       </div>`
@@ -3923,34 +4089,41 @@ function scrMistakes() {
 /* ---------- practice (mixed) ---------- */
 let P = null;
 function startPractice() {
-  const done = LESSONS.filter(l => S.completed[l.id] || (l.exercises && l.exercises.length));
+  // Hanya pelajaran yang sudah diselesaikan, supaya latihan campuran
+  // tidak menanyakan materi yang belum pernah dibuka.
+  const done = LESSONS.filter(l => S.completed[l.id] && l.exercises && l.exercises.length);
   const pool = [];
   done.forEach(l => (l.exercises || []).forEach((e, idx) => pool.push({ ...e, _lid: l.id, _idx: idx, _key: l.id + ':' + idx })));
   P = { list: shuffle(pool.slice()).slice(0, 10), i: 0, correct: 0 };
 }
 function scrPractice() {
-  if (!P) {
+  if (RESULT && RESULT.kind === 'practice') return practiceResultView(RESULT);
+  if (!P || !P.list.length) {
     startPractice();
-    if (!P.list.length) return `<div class="card">Belum ada latihan. Buka satu pelajaran dulu.</div>`;
+    if (!P.list.length) return `<div class="card center" style="padding:26px 18px">
+      <div class="big">Belum ada latihan</div>
+      <div class="small mut" style="margin-top:6px">Selesaikan satu pelajaran dulu, lalu latihan campuran akan terisi dari materi yang sudah kamu buka.</div>
+      <button class="btn" style="margin-top:18px;width:auto" data-act="go" data-href="#/home">Kembali</button></div>`;
   }
   // reuse quiz renderer by temporarily swapping Q
-  const savedQ = Q;
+  if (P.i >= P.list.length) return practiceResultView();
   if (!Q) {
-    if (P.i >= P.list.length) {
-      const pct = Math.round((P.correct / P.list.length) * 100);
-      P = null;
-      return `<div class="center fade" style="padding-top:30px">
-        <div class="ring" style="--p:${pct};margin:0 auto 16px"><span>${pct}%</span></div>
-        <div class="big">Latihan selesai</div>
-        <div class="btnrow" style="margin-top:22px">
-          <button class="btn ghost" data-act="go" data-href="#/home">Beranda</button>
-          <button class="btn" data-act="pracagain">Latihan lagi</button>
-        </div></div>`;
-    }
     Q = { list: P.list, i: P.i, correct: P.correct, answered: false, lid: null, mode: 'practice' };
   }
   const html = `<div class="fade">${renderQuestion()}</div>`;
   return html;
+}
+function practiceResultView(r) {
+  const res = r || { correct: P.correct, total: P.list.length };
+  const pct = Math.round((res.correct / res.total) * 100);
+  return `<div class="center fade" style="padding-top:30px">
+    <div class="ring" style="--p:${pct};margin:0 auto 16px"><span>${pct}%</span></div>
+    <div class="big">Latihan selesai</div>
+    <div class="small mut" style="margin-top:6px">${res.correct} benar dari ${res.total} soal</div>
+    <div class="btnrow" style="margin-top:22px">
+      <button class="btn ghost" data-act="go" data-href="#/home">Beranda</button>
+      <button class="btn" data-act="pracagain">Latihan lagi</button>
+    </div></div>`;
 }
 
 /* ---------- ujian akhir per level ---------- */
@@ -3958,6 +4131,7 @@ function scrExam(levelId) {
   const L = LEVELS.find(x => x.id === levelId);
   if (!L) return `<div class="card">Level tidak ditemukan.</div>`;
   if (!Q || Q.mode !== 'exam' || Q.lv !== levelId) {
+    if (RESULT && RESULT.kind === 'exam' && RESULT.levelId === levelId) return examResultView(RESULT);
     const pool = [];
     lessonsOf(levelId).forEach(l => (l.exercises || []).forEach((e, idx) => pool.push({ ...e, _lid: l.id, _idx: idx, _key: l.id + ':' + idx })));
     if (!pool.length) return `<div class="card">Belum ada soal untuk ${levelId}.</div>`;
@@ -3972,17 +4146,25 @@ function examResult() {
   S.exams = S.exams || {};
   S.exams[levelId] = Math.max(S.exams[levelId] || 0, pct);
   save(); touchStreak();
-  const pass = pct >= 70;
-  const msg = pass ? `Lulus ujian ${levelId}!` : `Belum lulus. Ulangi pelajaran ${levelId} lalu coba lagi.`;
-  const n = Q.list.length, c = Q.correct;
+  const r = {
+    kind: 'exam', levelId, pct,
+    pass: pct >= 70, correct: Q.correct, total: Q.list.length,
+  };
   Q = null;
+  RESULT = r;
+  return examResultView(r);
+}
+function examResultView(r) {
+  const { levelId, pct } = r;
+  const msg = r.pass ? `Lulus ujian ${levelId}!` : `Belum lulus. Ulangi pelajaran ${levelId} lalu coba lagi.`;
+  const n = r.total, c = r.correct;
   return `<div class="fade center" style="padding-top:20px">
     <div class="ring" style="--p:${pct};margin:0 auto 16px"><span>${pct}%</span></div>
     <div class="big">${msg}</div>
     <div class="small mut" style="margin-top:6px">${c} benar dari ${n} soal · batas lulus 70%</div>
     <div class="btnrow" style="margin-top:26px">
       <button class="btn ghost" data-act="go" data-href="#/level/${levelId}">Kembali ke level</button>
-      <button class="btn" data-act="go" data-href="#/test/${levelId}">Ulangi ujian</button>
+      <button class="btn" data-act="examagain" data-lv="${levelId}">Ulangi ujian</button>
     </div></div>`;
 }
 
@@ -4092,7 +4274,7 @@ function scrRef() {
       <div style="font-weight:700">Phrasal verb</div>
       <div class="pill grey">${pv.length}</div>
     </div>
-    ${pv.length ? pv.map(r => `<div style="padding:8px 0;border-bottom:1px solid #232835">
+    ${pv.length ? pv.map(r => `<div style="padding:8px 0;border-bottom:1px solid var(--line)">
       <div class="row between"><span class="en">${esc(r.pv)}</span>
         <button class="speak" data-act="say" data-t="${esc(r.pv)}" style="width:30px;height:30px;flex:0 0 30px;font-size:.8rem">🔊</button></div>
       <div class="tr">${esc(r.id)}</div>
@@ -4105,7 +4287,7 @@ function scrRef() {
       <div style="font-weight:700">Bunyi yang sering keliru</div>
       <div class="pill grey">${snd.length}</div>
     </div>
-    ${snd.length ? snd.map(r => `<div style="padding:8px 0;border-bottom:1px solid #232835">
+    ${snd.length ? snd.map(r => `<div style="padding:8px 0;border-bottom:1px solid var(--line)">
       <div class="row between"><span class="en">${esc(r.sound)}</span><span class="pill grey">${esc(r.ipa)}</span></div>
       <div class="tiny" style="color:var(--acc);margin-top:2px">${esc(r.words)}</div>
       <div class="small mut">${esc(r.tip)}</div>
@@ -4122,7 +4304,7 @@ function scrRef() {
       if (!list.length) return '';
       return `<div style="margin-bottom:10px">
         <div class="tiny" style="color:var(--acc);text-transform:uppercase;letter-spacing:.06em;font-weight:700;margin:8px 0 4px">${esc(c)}</div>
-        ${list.map(p => `<div style="padding:6px 0;border-bottom:1px solid #232835">
+        ${list.map(p => `<div style="padding:6px 0;border-bottom:1px solid var(--line)">
           <div class="row between"><span class="en" style="font-size:.93rem">${esc(p.en)}</span>
             <button class="speak" data-act="say" data-t="${esc(p.en)}" style="width:30px;height:30px;flex:0 0 30px;font-size:.8rem">🔊</button></div>
           <div class="tr">${esc(p.id)}</div>
@@ -4134,6 +4316,16 @@ function scrRef() {
 
 function scrSettings() {
   return `<h1 style="margin-bottom:14px">Setelan</h1>
+  <div class="card">
+    <div style="font-weight:600;margin-bottom:4px">Tema tampilan</div>
+    <div class="tiny mut" style="margin-bottom:10px">Pilih <b>Ikut sistem</b> supaya tema otomatis menyesuaikan mode terang/gelap HP.</div>
+    <div class="seg">
+      <button data-act="theme" data-mode="light" class="${themeMode() === 'light' ? 'on' : ''}"><span class="si">☀</span>Cerah</button>
+      <button data-act="theme" data-mode="dark" class="${themeMode() === 'dark' ? 'on' : ''}"><span class="si">☾</span>Gelap</button>
+      <button data-act="theme" data-mode="system" class="${themeMode() === 'system' ? 'on' : ''}"><span class="si">◑</span>Ikut sistem</button>
+    </div>
+    <div class="tiny mut" style="margin-top:8px">Sekarang: <b>${resolvedTheme() === 'light' ? 'cerah' : 'gelap'}</b>${themeMode() === 'system' ? ' (mengikuti HP)' : ''}</div>
+  </div>
   <div class="card">
     <div class="row between"><div><div style="font-weight:600">Suara otomatis</div>
       <div class="tiny mut">Ucapkan kata saat kartu muncul</div></div>
@@ -4164,7 +4356,7 @@ function scrSettings() {
     <div style="font-weight:600;margin-bottom:6px">Data</div>
     <div class="tiny mut" style="margin-bottom:10px">Semua progres tersimpan di HP ini saja. Ekspor dulu sebelum hapus aplikasi.</div>
     <button class="btn ghost" data-act="export">Salin data progres (JSON)</button>
-    <button class="btn ghost" data-act="reset" style="margin-top:9px;border-color:#6d3030;color:#f6a6a6">Hapus semua progres</button>
+    <button class="btn ghost" data-act="reset" style="margin-top:9px;border-color:var(--bad-line);color:var(--bad-txt)">Hapus semua progres</button>
   </div>
   <div class="footer-note">Belajar Bahasa Inggris · v1.0<br>${LESSONS.length} pelajaran · ${VOCAB.length} kata</div>`;
 }
@@ -4178,7 +4370,7 @@ function diffOf(l) {
 }
 function diffTag(l) {
   const d = diffOf(l);
-  const style = d === 'mudah' ? '' : d === 'sedang' ? 'background:#3a2d0c;color:#fbbf24' : 'background:#3a1d1d;color:#f87171';
+  const style = d === 'mudah' ? '' : d === 'sedang' ? 'background:var(--warn-bg);color:var(--warn)' : 'background:var(--bad-bg);color:var(--bad)';
   return `<span class="pill" style="${style}">${d}</span>`;
 }
 
@@ -4340,7 +4532,14 @@ function afterAnswer(ok, explain) {
   setTimeout(() => {
     if (!Q) return;
     Q.i++;
-    if (Q.mode === 'practice' && P) { P.i = Q.i; if (Q.i >= Q.list.length) { P.correct = Q.correct; Q = null; render(); return; } }
+    if (Q.mode === 'practice' && P) {
+      P.i = Q.i;
+      if (Q.i >= Q.list.length) {
+        P.correct = Q.correct;
+        RESULT = { kind: 'practice', correct: P.correct, total: P.list.length };
+        Q = null; render(); return;
+      }
+    }
     if (Q.mode === 'practice') { Q = null; render(); return; }
     render();
   }, ok ? 850 : 1900);
@@ -4387,7 +4586,13 @@ document.body.addEventListener('click', e => {
   if (!t) return;
   const act = t.dataset.act;
 
-  if (act === 'go') { location.hash = t.dataset.href; return; }
+  if (act === 'go') {
+    const href = t.dataset.href;
+    RESULT = null;
+    if (location.hash === href) { parseHash(); syncQuizToRoute(); render(); window.scrollTo(0, 0); }
+    else location.hash = href;
+    return;
+  }
   if (act === 'mic') { micFor(t.dataset.id); return; }
   if (act === 'back') { history.length > 1 ? history.back() : (location.hash = '#/home'); return; }
   if (act === 'say') { speak(t.dataset.t); return; }
@@ -4397,8 +4602,14 @@ document.body.addEventListener('click', e => {
   if (act === 'checkwrite') { checkWrite(); return; }
   if (act === 'vfilter') { VQ_LV = t.dataset.lv; render(); return; }
   if (act === 'misagain') { Q = null; render(); return; }
-  if (act === 'quit') { Q = null; location.hash = '#/home'; return; }
-  if (act === 'again') { const lid = t.dataset.lid; startQuiz(lid); render(); return; }
+  if (act === 'quit') { Q = null; RESULT = null; location.hash = '#/home'; return; }
+  if (act === 'again') { const lid = t.dataset.lid; RESULT = null; startQuiz(lid); render(); return; }
+  if (act === 'examagain') {
+    RESULT = null; Q = null;
+    const h = '#/test/' + t.dataset.lv;
+    if (location.hash === h) { parseHash(); render(); } else location.hash = h;
+    return;
+  }
 
   if (act === 'startvocab') {
     const cards = buildSession();
@@ -4436,9 +4647,14 @@ document.body.addEventListener('click', e => {
   if (act === 'quitvq') { VQ = null; location.hash = '#/vocab'; return; }
   if (act === 'vqagain') { VQ = null; startVocabQuiz(); render(); return; }
 
-  if (act === 'pracagain') { P = null; startPractice(); render(); return; }
+  if (act === 'pracagain') { P = null; Q = null; RESULT = null; startPractice(); render(); return; }
 
   if (act === 'toggleauto') { S.settings.autoSpeak = !S.settings.autoSpeak; save(); render(); return; }
+  if (act === 'theme') {
+    const m = t.dataset.mode;
+    S.settings.theme = (m === 'light' || m === 'dark') ? m : 'system';
+    save(); applyTheme(); render(); return;
+  }
   if (act === 'testsay') { speak('Practice makes perfect. Listen and repeat.'); return; }
   if (act === 'export') {
     const txt = JSON.stringify(S);
@@ -4457,15 +4673,17 @@ document.body.addEventListener('click', e => {
 });
 
 document.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () => {
-  V = null; Q = null; VQ = null; P = null;
-  location.hash = '#/' + b.dataset.tab;
+  V = null; Q = null; VQ = null; P = null; RESULT = null;
+  const href = '#/' + b.dataset.tab;
+  if (location.hash === href) { parseHash(); render(); window.scrollTo(0, 0); }
+  else location.hash = href;
 }));
 
 /* boot */
+applyTheme();
 LESSONS.sort((a, b) => (LEVELS.findIndex(l => l.id === a.level) - LEVELS.findIndex(l => l.id === b.level)) || a.n - b.n);
 if (!location.hash) location.hash = '#/home';
 parseHash(); render();
-
 </script>
 <script>
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
