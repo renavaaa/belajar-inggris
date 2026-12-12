@@ -2382,6 +2382,631 @@ window.LESSONS = (window.LESSONS || []).concat([
 
 </script>
 <script>
+/* Enam topik gramatikal yang belum ada sama sekali: countable/uncountable,
+   kata ganti refleksif, persetujuan (so do I / neither do I), kata keterangan
+   cara, had better / would rather, dan subjunctive + elipsis.
+   Dimuat setelah data-lessons-17.js, sebelum data-dedupe.js. */
+window.LESSONS = (window.LESSONS || []).concat([
+
+{ id:"a2-21", level:"A2", n:19, title:"Bisa dihitung dan tidak: countable & uncountable", minutes:15,
+  goal:"Memilih a/an, some, much, many, dan satuan yang tepat untuk benda terhitung dan tak terhitung.",
+  sections:[
+    { h:"Dua jenis kata benda", p:[
+        "Kata benda yang bisa dihitung (<b>countable</b>) punya bentuk tunggal dan jamak: <i>a book, two books, three chairs</i>. Kata benda yang tidak bisa dihitung (<b>uncountable</b>) tidak punya bentuk jamak dan tidak boleh diberi <i>a/an</i>: <i>water, rice, money, information, advice, furniture, luggage, news, bread</i>.",
+        "Kesalahan paling sering dibuat orang Indonesia justru pada kata yang tampak jamak tapi tak terhitung. <i>Information</i> tidak pernah menjadi <i>informations</i>; yang benar <i>a piece of information</i> atau <i>some information</i>. Begitu juga <i>advice</i> (bukan advices), <i>furniture</i> (bukan furnitures), <i>luggage</i> (bukan luggages), <i>news</i> (selalu tunggal: <i>the news is good</i>).",
+        "Untuk menghitung benda tak terhitung, pakai satuan: <i>a glass of water, a bowl of rice, a piece of advice, a slice of bread, a bar of soap, a sheet of paper, a bottle of milk</i>. Satuan inilah yang dijamakkan, bukan bendanya: <i>two glasses of water</i>, bukan <i>two waters</i>."
+      ],
+      ex:[
+        ["I need some information about the course.", "Saya perlu beberapa informasi tentang kursusnya."],
+        ["She gave me two pieces of advice.", "Dia memberi saya dua nasihat."],
+        ["We bought a lot of furniture for the new office.", "Kami membeli banyak furnitur untuk kantor baru."],
+        ["The news is not good today.", "Beritanya tidak bagus hari ini."]
+      ],
+      tip:"Kalau kamu ragu, coba tambahkan angka di depannya. Kalau <i>two ___</i> terasa aneh, kata itu tak terhitung dan butuh satuan." },
+
+    { h:"Some, any, much, many, a little, a few", p:[
+        "Untuk pernyataan positif pakai <b>some</b>: <i>some water, some books</i>. Untuk negatif dan pertanyaan pakai <b>any</b>: <i>We don't have any milk. Do you have any questions?</i> Pengecualian: <i>some</i> dipakai dalam pertanyaan yang menawarkan atau meminta, karena jawabannya diharapkan 'ya' — <i>Would you like some coffee?</i>",
+        "Untuk jumlah, pilih berdasarkan jenis bendanya. <b>many</b> + terhitung: <i>many students</i>. <b>much</b> + tak terhitung: <i>much time</i>, dan <i>much</i> hampir selalu muncul dalam kalimat negatif atau tanya — dalam positif orang lebih memilih <i>a lot of</i>. <b>a few</b> + terhitung (sedikit, cukup): <i>a few friends</i>. <b>a little</b> + tak terhitung: <i>a little sugar</i>.",
+        "Perhatikan bedanya <i>a few</i> dan <i>few</i>. <i>A few people came</i> berarti ada beberapa orang datang (positif). <i>Few people came</i> berarti hampir tidak ada yang datang (negatif). Sama dengan <i>a little</i> vs <i>little</i>: <i>a little time</i> masih ada waktu; <i>little time</i> hampir tidak ada."
+      ],
+      ex:[
+        ["We don't have much time left.", "Kita tidak punya banyak waktu tersisa."],
+        ["There are a few seats near the window.", "Ada beberapa kursi dekat jendela."],
+        ["Would you like some tea?", "Mau teh?"],
+        ["Few people understood the instructions.", "Hampir tidak ada orang yang memahami petunjuknya."]
+      ],
+      warn:"<i>Much</i> di kalimat positif terdengar kaku. Gunakan <i>a lot of</i>: <i>We have a lot of work</i>, bukan <i>We have much work</i>." },
+
+    { h:"Kata yang berubah jenis", p:[
+        "Beberapa kata bisa terhitung atau tak terhitung tergantung artinya. <i>Chicken</i> sebagai hewan terhitung (<i>two chickens</i>), sebagai daging tak terhitung (<i>some chicken</i>). <i>Paper</i> sebagai bahan tak terhitung, sebagai koran atau makalah terhitung (<i>a paper</i>). <i>Hair</i> tak terhitung untuk rambut di kepala, terhitung untuk helai (<i>two hairs</i>).",
+        "Kata yang sering dipakai salah dalam tulisan kerja: <b>staff</b> (tak terhitung: <i>our staff is trained</i>, bukan <i>staffs</i>—kecuali <i>staff members</i>), <b>equipment</b> (<i>a piece of equipment</i>), <b>research</b> (<i>some research</i>, bukan <i>researches</i>), <b>progress</b> (tak terhitung: <i>good progress</i>, bukan <i>progresses</i>), <b>feedback</b> (<i>some feedback</i>).",
+        "Contoh yang sering muncul di ujian: <i>The equipment was expensive</i> (bukan <i>were</i>), <i>The staff are happy</i> atau <i>is happy</i> — keduanya diterima di Inggris British dan American, tapi pilih satu dan konsisten."
+      ],
+      ex:[
+        ["The equipment in the lab was replaced last year.", "Peralatan di lab itu diganti tahun lalu."],
+        ["We made good progress on the report.", "Kami membuat kemajuan bagus pada laporan itu."],
+        ["I need some feedback on my draft.", "Saya butuh masukan atas draf saya."],
+        ["Our staff are trained every six months.", "Staf kami dilatih setiap enam bulan."]
+      ],
+      tip:"Kata kerja mengikuti jenis bendanya: <i>The news is</i>, <i>The equipment is</i>, <i>The staff are</i>. Kalau ragu, anggap tunggal—kecuali untuk <i>staff</i> dan <i>police</i>." }
+  ],
+  exercises:[
+    { type:"mcq", q:"Manakah yang benar?", options:["I need some informations.","I need some information.","I need an information.","I need informations."], answer:1, explain:"Information tak terhitung." },
+    { type:"mcq", q:"Lengkapi: 'There are ___ chairs in the hall.'", options:["much","a little","a few","any"], answer:2, explain:"Chairs terhitung → a few." },
+    { type:"mcq", q:"'Few people came' berarti:", options:["banyak orang datang","hampir tidak ada yang datang","beberapa orang datang","semua orang datang"], answer:1, explain:"Tanpa a, few bernada negatif." },
+    { type:"blank", q:"Lengkapi dengan satuan: 'She gave me two ___ of advice.'", answer:"pieces", explain:"Advice tak terhitung → a piece of advice." },
+    { type:"blank", q:"Lengkapi: 'The equipment ___ very expensive.' (be)", answer:"was", explain:"Equipment tak terhitung → tunggal." },
+    { type:"mcq", q:"Mana yang paling wajar dalam kalimat positif?", options:["We have much work.","We have a lot of work.","We have many work.","We have a few work."], answer:1, explain:"Much jarang di positif; pakai a lot of." },
+    { type:"write", q:"Tulis 5 kalimat tentang belanja bulanan: gunakan dua kata tak terhitung dengan satuan, satu a few, satu a little, dan satu much/many.", minWords:40,
+      model:"Every month I buy a bag of rice and two bottles of cooking oil. I also need a piece of advice from my mother about the budget. I buy a few vegetables at the market and a little sugar for coffee. I don't spend much money on snacks, but I buy many eggs because we eat them every morning.",
+      explain:"Satuan untuk tak terhitung, a few untuk terhitung, a little untuk tak terhitung, many untuk terhitung." }
+  ] },
+
+{ id:"a2-22", level:"A2", n:20, title:"Kata ganti refleksif: myself, yourself, sendiri", minutes:13,
+  goal:"Memakai myself, yourself, himself, dan seterusnya untuk subjek yang sama dengan objeknya.",
+  sections:[
+    { h:"Bentuk dan pasangannya", p:[
+        "Kata ganti refleksif dipakai saat pelaku dan penerima tindakan adalah orang yang sama. Bentuknya berpasangan dengan subjeknya: <b>I → myself</b>, <b>you → yourself</b>, <b>he → himself</b>, <b>she → herself</b>, <b>it → itself</b>, <b>we → ourselves</b>, <b>you (jamak) → yourselves</b>, <b>they → themselves</b>.",
+        "Perhatikan tiga yang sering keliru. <i>Themselves</i> bukan <i>theirselves</i>. <i>Himself</i> bukan <i>hisself</i>. Dan untuk orang kedua jamak dipakai <i>yourselves</i>, bukan <i>yourself</i> — <i>Please introduce yourselves</i> untuk beberapa orang.",
+        "Bandingkan dengan bahasa Indonesia: 'Saya melihat diri saya di cermin' → <b>I saw myself in the mirror.</b> Bahasa Indonesia memakai 'diri saya' (dua kata), bahasa Inggris memakai satu kata yang berubah sesuai subjek."
+      ],
+      ex:[
+        ["I taught myself to cook.", "Saya belajar memasak sendiri."],
+        ["She hurt herself while running.", "Dia melukai dirinya saat berlari."],
+        ["Please introduce yourselves to the team.", "Perkenalkan diri kalian ke tim."],
+        ["They built the house themselves.", "Mereka membangun rumah itu sendiri."]
+      ],
+      tip:"Kalau subjek dan objeknya orang berbeda, jangan pakai refleksif: <i>I saw him</i>, bukan <i>I saw himself</i>." },
+
+    { h:"Untuk penekanan: -self sebagai 'sendiri'", p:[
+        "Bentuk yang sama bisa dipakai untuk menekankan bahwa seseorang melakukannya tanpa bantuan, dan posisinya di akhir kalimat atau tepat setelah subjek. <i>I fixed the bike myself.</i> sama dengan <i>I fixed the bike on my own.</i> <i>The manager herself called me.</i> menekankan bahwa yang menelepon justru manajernya.",
+        "Bedanya dengan <i>by myself</i>: <i>I did it myself</i> menekankan pelakunya saya, bukan orang lain. <i>I did it by myself</i> menekankan saya mengerjakannya tanpa bantuan. Dalam praktiknya keduanya sering bertukar, tetapi <i>by</i> lebih jelas soal 'tanpa bantuan'.",
+        "Hati-hati dengan <b>each other</b>. Kalau dua orang saling melakukan, pakai <i>each other</i>: <i>They helped each other</i> (saling membantu), bukan <i>they helped themselves</i> (mereka menolong diri sendiri)."
+      ],
+      ex:[
+        ["The director herself approved the plan.", "Direkturnya sendiri yang menyetujui rencana itu."],
+        ["I painted the room by myself.", "Saya mengecat kamar itu sendiri."],
+        ["They helped each other during the exam.", "Mereka saling membantu saat ujian."],
+        ["We organised the event ourselves.", "Kami mengatur acara itu sendiri."]
+      ],
+      warn:"<b>Themselves</b>, bukan <i>theirselves</i>. <b>Himself</b>, bukan <i>hisself</i>. Dua kesalahan ini yang paling sering muncul." }
+  ],
+  exercises:[
+    { type:"mcq", q:"Lengkapi: 'She made the cake ___.'", options:["himself","herself","itself","themselves"], answer:1, explain:"Subjek she → herself." },
+    { type:"mcq", q:"Mana yang benar?", options:["They saw theirselves.","They saw themselves.","They saw themself.","They saw theirself."], answer:1, explain:"Bentuk baku: themselves." },
+    { type:"mcq", q:"'They helped ___' berarti saling membantu:", options:["themselves","each other","himself","itself"], answer:1, explain:"Each other = saling." },
+    { type:"blank", q:"Lengkapi: 'Please introduce ___ to the group.' (untuk beberapa orang)", answer:"yourselves", explain:"Orang kedua jamak → yourselves." },
+    { type:"blank", q:"Lengkapi: 'I taught ___ to swim.'", answer:"myself", explain:"Subjek I → myself." },
+    { type:"write", q:"Tulis 4 kalimat: dua memakai kata ganti refleksif sebagai objek, dua memakai -self untuk menekankan 'sendiri'.", minWords:30,
+      model:"I cut myself while cooking last night. My brother taught himself to play the guitar. The manager herself replied to my email. We painted the whole office by ourselves last weekend.",
+      explain:"Dua kalimat refleksif murni, dua kalimat penekanan." }
+  ] },
+
+{ id:"b1-21", level:"B1", n:20, title:"Menyatakan persetujuan: so do I, neither do I", minutes:14,
+  goal:"Menyetujui atau menolak pernyataan orang lain dengan so/neither dan kata bantu yang tepat.",
+  sections:[
+    { h:"Setuju dengan pernyataan positif: so", p:[
+        "Kalau orang lain menyatakan hal positif dan kamu setuju, jawab dengan <b>So + kata bantu + subjek</b>: <i>I like coffee. — So do I.</i> Kata bantunya mengikuti kalimat pertama, bukan dipilih sendiri. Kalimat pertama memakai <i>be</i>, maka jawabannya juga <i>be</i>: <i>She is tired. — So am I.</i> Kalimat pertama memakai modal, maka modalnya diulang: <i>I can swim. — So can he.</i>",
+        "Untuk kalimat dengan kata kerja biasa, kata bantunya <i>do/does/did</i> sesuai waktu: <i>He works late. — So does she.</i> <i>We went home early. — So did they.</i> Perhatikan bahwa <i>so</i> menempati posisi awal, lalu kata bantu, baru subjek—urutan terbalik seperti pertanyaan.",
+        "Bentuk <b>too</b> dan <b>also</b> menyampaikan hal yang sama dengan urutan normal: <i>I like coffee too.</i> <i>I also like coffee.</i> Bedanya, <i>so do I</i> lebih pendek dan lebih wajar dalam percakapan; <i>too</i> di akhir kalimat terasa lebih netral."
+      ],
+      ex:[
+        ["I like coffee. — So do I.", "Saya suka kopi. — Saya juga."],
+        ["She is tired. — So am I.", "Dia lelah. — Saya juga."],
+        ["I can swim. — So can he.", "Saya bisa berenang. — Dia juga."],
+        ["We went home early. — So did they.", "Kami pulang awal. — Mereka juga."]
+      ],
+      tip:"Kata bantunya selalu menyalin kalimat pertama. Salah memilih kata bantu adalah kesalahan paling sering: <i>I like coffee. — So am I</i> tidak mungkin." },
+
+    { h:"Tidak setuju dengan pernyataan negatif: neither", p:[
+        "Kalau kalimat pertama negatif dan kamu juga demikian, pakai <b>Neither + kata bantu + subjek</b>: <i>I don't eat meat. — Neither do I.</i> <i>She can't drive. — Neither can he.</i> <i>We didn't go. — Neither did they.</i>",
+        "Bentuk lain yang sama artinya: <b>nor</b> dengan urutan yang sama (<i>Nor do I</i>), atau <b>either</b> di akhir kalimat dengan urutan normal (<i>I don't either</i>). Yang tidak boleh: <i>So don't I</i> atau <i>Neither I do</i>—dua-duanya salah urutan.",
+        "Ada jebakan logika yang sering muncul di ujian. Kalau pernyataan pertama negatif dan kamu justru setuju secara positif, jangan pakai <i>neither</i>. <i>I don't like horror films. — Oh, I do.</i> Artinya kamu suka. Untuk menandai perbedaan pendapat dengan tegas, pakai <b>but</b>: <i>I don't like it. — But I do.</i>"
+      ],
+      ex:[
+        ["I don't eat meat. — Neither do I.", "Saya tidak makan daging. — Saya juga tidak."],
+        ["She can't drive. — Neither can he.", "Dia tidak bisa menyetir. — Dia juga tidak."],
+        ["We didn't go. — Neither did they.", "Kami tidak pergi. — Mereka juga tidak."],
+        ["I don't like horror films. — Oh, I do.", "Saya tidak suka film horor. — Oh, saya suka."]
+      ],
+      warn:"<i>Neither do I</i> berarti 'saya juga tidak'. Kalau maksudmu 'saya juga', pakai <i>So do I</i>. Salah satu kata ini membalik seluruh makna." },
+
+    { h:"Pola lanjutan: so do I vs so I do", p:[
+        "Urutan <b>so + bantu + subjek</b> berarti 'saya juga'. Urutan <b>so + subjek + bantu</b> (<i>so I do</i>) berarti 'benar, memang begitu'—menguatkan pernyataan orang lain, bukan menambahkan diri. <i>You work too hard. — So I do.</i> artinya kamu mengakui itu benar tentang dirimu.",
+        "Pola ini juga dipakai untuk mengoreksi: <i>You don't listen. — Yes, I do.</i> Atau untuk menegaskan: <i>He said he would call. — And so he did.</i>",
+        "Dalam tulisan formal, persetujuan biasanya diungkapkan dengan <i>likewise</i>, <i>similarly</i>, atau <i>the same applies to</i>—bukan dengan <i>so do I</i>, yang terasa percakapan."
+      ],
+      ex:[
+        ["You work too hard. — So I do.", "Kamu terlalu keras bekerja. — Betul, memang."],
+        ["You don't listen. — Yes, I do.", "Kamu tidak mendengarkan. — Tidak, saya mendengarkan."],
+        ["Likewise, the second team reported the same problem.", "Demikian pula, tim kedua melaporkan masalah yang sama."],
+        ["And so he did, exactly as promised.", "Dan memang begitu, persis seperti yang dijanjikan."]
+      ],
+      tip:"<i>So do I</i> = saya juga. <i>So I do</i> = betul, memang begitu. Urutan kata menentukan artinya." }
+  ],
+  exercises:[
+    { type:"mcq", q:"'I don't like spicy food.' Jawaban yang tepat untuk menyetujui:", options:["So do I.","Neither do I.","So don't I.","Neither I do."], answer:1, explain:"Kalimat negatif → neither + bantu + subjek." },
+    { type:"mcq", q:"'She is a doctor.' Jawaban yang tepat:", options:["So does he.","So is he.","So he is.","Neither is he."], answer:1, explain:"Kalimat memakai be → so is he." },
+    { type:"mcq", q:"'So I do' berarti:", options:["saya juga","betul, memang begitu","saya tidak","saya ragu"], answer:1, explain:"Urutan so + subjek + bantu = menguatkan." },
+    { type:"blank", q:"Lengkapi: 'I can't swim.' — '___ can I.'", answer:"Neither", explain:"Negatif → neither." },
+    { type:"blank", q:"Lengkapi: 'We went home early.' — 'So ___ they.'", answer:"did", explain:"Past simple → did." },
+    { type:"write", q:"Tulis dialog 6 baris: empat pernyataan dan empat tanggapan memakai so/neither dengan kata bantu berbeda.", minWords:45,
+      model:"A: I've been to Bali twice. B: So have I, but only once as an adult. A: I don't usually travel in December. B: Neither do I—the prices are terrible. A: My sister can speak Japanese. B: So can my cousin; she lived in Osaka for a year. A: We didn't get any sleep on the flight. B: Neither did we, and the coffee was awful.",
+      explain:"Setiap tanggapan menyalin kata bantu kalimat sebelumnya." }
+  ] },
+
+{ id:"b1-22", level:"B1", n:21, title:"Kata keterangan cara: -ly dan bentuk tak beraturan", minutes:14,
+  goal:"Membentuk dan menempatkan kata keterangan cara dengan benar, termasuk bentuk tak beraturan.",
+  sections:[
+    { h:"Membentuk -ly", p:[
+        "Kata keterangan cara menjawab pertanyaan 'bagaimana?' dan biasanya dibentuk dari kata sifat dengan menambahkan <b>-ly</b>: <i>quick → quickly</i>, <i>careful → carefully</i>, <i>quiet → quietly</i>, <i>serious → seriously</i>. Ejaannya perlu perhatian: kata berakhiran <i>-y</i> berubah menjadi <i>-ily</i> (<i>easy → easily</i>, <i>happy → happily</i>), dan kata berakhiran <i>-le</i> menjadi <i>-ly</i> (<i>simple → simply</i>, <i>terrible → terribly</i>).",
+        "Beberapa bentuk tidak beraturan atau berubah arti. <b>good → well</b> (bukan <i>goodly</i>). <b>fast → fast</b> (tanpa -ly). <b>hard → hard</b> (bukan <i>hardly</i>—<i>hardly</i> berarti 'hampir tidak'). <b>late → late</b>; <i>lately</i> berarti 'akhir-akhir ini'. <b>early → early</b>. <b>high → high</b> untuk ketinggian, <i>highly</i> untuk 'sangat'.",
+        "Pasangan yang paling merugikan kalau tertukar: <i>He works hard</i> (bekerja keras) vs <i>He hardly works</i> (hampir tidak bekerja). <i>She arrived late</i> (terlambat) vs <i>She has been tired lately</i> (akhir-akhir ini). Satu huruf membalik makna."
+      ],
+      ex:[
+        ["She speaks English very well.", "Dia berbicara bahasa Inggris dengan sangat baik."],
+        ["He works hard but he is hardly ever at his desk.", "Dia bekerja keras tapi hampir tidak pernah di mejanya."],
+        ["The train arrived late last night.", "Kereta datang terlambat tadi malam."],
+        ["I have been sleeping badly lately.", "Akhir-akhir ini saya tidur tidak nyenyak."]
+      ],
+      tip:"<i>Hardly</i> bukan bentuk keterangan dari <i>hard</i>. <i>Hardly</i> = hampir tidak. Dua kata ini berlawanan makna." },
+
+    { h:"Posisi dalam kalimat", p:[
+        "Kata keterangan cara yang menerangkan kata kerja biasanya diletakkan setelah objek, bukan di antara kata kerja dan objek: <i>She read the letter carefully</i>, bukan <i>She read carefully the letter</i>. Kalau tidak ada objek, ia langsung setelah kata kerja: <i>He drives carefully.</i>",
+        "Untuk penekanan, ia boleh di awal kalimat: <i>Carefully, she opened the box.</i> Ini jarang dalam percakapan tapi lazim dalam narasi. Yang perlu dihindari adalah meletakkannya antara kata bantu dan kata kerja utama, kecuali pada kalimat pasif: <i>The report was carefully written</i> bisa diterima.",
+        "Kata keterangan cara tidak menerangkan kata kerja <i>be</i>, tetapi kata sifatnya: <i>She is careful</i>, bukan <i>She is carefully</i>. Ini kesalahan klasik—kata kerja <i>be</i> selalu diikuti kata sifat, bukan keterangan. Bandingkan: <i>She works carefully</i> (kata kerja biasa) vs <i>She is careful</i> (be + sifat)."
+      ],
+      ex:[
+        ["She read the letter carefully before answering.", "Dia membaca surat itu dengan teliti sebelum menjawab."],
+        ["The report was carefully written by the intern.", "Laporan itu ditulis dengan teliti oleh anak magang."],
+        ["He is careful with money, and he plans carefully.", "Dia hati-hati soal uang, dan merencanakan dengan teliti."],
+        ["Slowly, the team began to understand the problem.", "Perlahan, tim mulai memahami masalahnya."]
+      ],
+      warn:"Setelah <b>be</b> pakai kata sifat: <i>She is careful</i>, bukan <i>She is carefully</i>. Setelah kata kerja biasa pakai keterangan: <i>She works carefully</i>." }
+  ],
+  exercises:[
+    { type:"mcq", q:"Bentuk keterangan dari 'good' adalah:", options:["goodly","well","good","goodly well"], answer:1, explain:"Good → well, tak beraturan." },
+    { type:"mcq", q:"'He hardly works' berarti:", options:["dia bekerja keras","dia hampir tidak bekerja","dia bekerja cepat","dia bekerja dengan hati-hati"], answer:1, explain:"Hardly = hampir tidak." },
+    { type:"mcq", q:"Mana yang benar?", options:["She is carefully.","She is careful.","She carefully is.","She is carefuly."], answer:1, explain:"Setelah be → kata sifat." },
+    { type:"blank", q:"Lengkapi: 'He drives very ___ in the rain.' (careful)", answer:"carefully", explain:"Menerangkan kata kerja drive → keterangan." },
+    { type:"blank", q:"Lengkapi: 'I have been busy ___ .' (akhir-akhir ini)", answer:"lately", explain:"Lately = akhir-akhir ini; late = terlambat." },
+    { type:"write", q:"Tulis 5 kalimat: tiga memakai keterangan -ly, satu memakai hard, satu memakai hardly.", minWords:35,
+      model:"She answered the client's question politely. The team worked hard to finish the report before Friday. I hardly slept last week because of the deadline. He explained the process clearly and slowly. They quietly closed the door so nobody would hear.",
+      explain:"Periksa posisi setelah objek, dan bedakan hard vs hardly." }
+  ] },
+
+{ id:"b2-20", level:"B2", n:18, title:"Saran kuat: had better, would rather, it's time", minutes:16,
+  goal:"Menyampaikan saran mendesak, pilihan pribadi, dan keharusan yang sudah terlambat.",
+  sections:[
+    { h:"Had better: saran dengan akibat", p:[
+        "<b>Had better</b> (sering disingkat <i>'d better</i>) berarti 'sebaiknya', tetapi dengan tekanan lebih kuat daripada <i>should</i>: ia menyiratkan akibat buruk kalau diabaikan. <i>You'd better take an umbrella</i> berarti hujan akan turun dan kamu akan basah kalau tidak. <i>You should take an umbrella</i> hanya saran baik.",
+        "Bentuknya selalu <b>had better + kata kerja dasar</b>, tanpa <i>to</i>. Negatifnya <b>had better not</b>. Dan meski memakai <i>had</i>, kalimat ini menunjuk masa kini atau masa depan—bukan lampau: <i>We'd better leave now or we'll be late.</i>",
+        "Yang harus dihindari: <i>had better to go</i> (salah), <i>have better go</i> (salah), dan memakainya untuk hal sepele yang tidak punya akibat. Untuk saran lunak, <i>should</i> atau <i>why don't you</i> lebih tepat."
+      ],
+      ex:[
+        ["You'd better book the ticket today; they sell out fast.", "Sebaiknya kamu pesan tiketnya hari ini; cepat habis."],
+        ["We'd better not tell him yet.", "Sebaiknya kita belum memberitahunya."],
+        ["She'd better see a doctor about that cough.", "Sebaiknya dia periksa ke dokter soal batuknya itu."],
+        ["You'd better take a jacket—it's cold outside.", "Sebaiknya kamu bawa jaket—di luar dingin."]
+      ],
+      tip:"<b>Had better</b> menyiratkan akibat buruk. Kalau tidak ada akibatnya, pakai <b>should</b>." },
+
+    { h:"Would rather: pilihan pribadi", p:[
+        "<b>Would rather</b> berarti 'lebih suka' dan menyatakan pilihan, bukan kewajiban. Polanya <b>would rather + kata kerja dasar</b>: <i>I'd rather stay home tonight.</i> Untuk membandingkan dua hal, pakai <b>than</b> + kata kerja dasar: <i>I'd rather walk than take the bus.</i>",
+        "Kalau yang dibandingkan adalah tindakan orang lain, pakai past simple setelah <i>would rather</i>: <i>I'd rather you didn't smoke here.</i> Perhatikan bahwa bentuk lampaunya bukan soal waktu, melainkan penanda bahwa tindakannya dilakukan orang lain. Untuk masa lalu, pakai <b>would rather have + V3</b>: <i>I'd rather have taken the earlier train.</i>",
+        "Bedanya dengan <b>prefer</b>: <i>prefer</i> diikuti <i>-ing</i> atau <i>to</i> dan lebih netral soal perasaan. <i>I prefer tea to coffee</i> = keterangan umum. <i>I'd rather have tea</i> = pilihan saat ini, dengan nuansa 'kalau boleh memilih'."
+      ],
+      ex:[
+        ["I'd rather walk than take the bus in this traffic.", "Saya lebih suka jalan daripada naik bus dalam kemacetan ini."],
+        ["I'd rather you didn't use my laptop without asking.", "Sebaiknya kamu tidak memakai laptop saya tanpa bertanya."],
+        ["She'd rather have stayed at the smaller hotel.", "Dia lebih suka menginap di hotel yang lebih kecil."],
+        ["I prefer tea to coffee, but today I'd rather have coffee.", "Saya lebih suka teh daripada kopi, tapi hari ini saya lebih suka kopi."]
+      ], warn:"<i>Would rather</i> + kata kerja dasar, tanpa <i>to</i>. <i>I'd rather to go</i> salah; <i>I'd rather go</i> benar." },
+
+    { h:"It's time dan it's high time", p:[
+        "<b>It's time</b> + <i>to</i> + kata kerja dasar berarti 'sudah waktunya': <i>It's time to go.</i> Bentuk yang lebih menekankan bahwa sesuatu sudah terlambat memakai past simple: <b>It's time (that) we left.</b> atau <b>It's high time you started.</b>",
+        "Bentuk lampau di sini bukan menunjuk masa lalu, melainkan menyatakan bahwa tindakan itu seharusnya sudah terjadi. <i>It's time we left</i> tidak berarti kita sudah pergi; ia berarti kita seharusnya sudah pergi sekarang.",
+        "Untuk menyebut pelakunya, pakai <i>for</i> + orang: <i>It's time for you to decide.</i> Ini lebih netral daripada <i>It's high time you decided</i>, yang terdengar seperti teguran."
+      ],
+      ex:[
+        ["It's time to send the invoices.", "Sudah waktunya mengirim fakturnya."],
+        ["It's time we talked about the budget.", "Sudah waktunya kita bicara soal anggaran."],
+        ["It's high time the company updated its policy.", "Sudah sangat waktunya perusahaan memperbarui kebijakannya."],
+        ["It's time for you to decide.", "Sudah waktunya kamu memutuskan."]
+      ], tip:"<i>It's high time</i> + past simple terdengar seperti teguran. Untuk permintaan netral, pakai <i>it's time for you to ...</i>." }
+  ],
+  exercises:[
+    { type:"mcq", q:"Mana yang benar?", options:["You'd better to go now.","You'd better go now.","You have better go now.","You'd better going now."], answer:1, explain:"Had better + kata kerja dasar, tanpa to." },
+    { type:"mcq", q:"'I'd rather you ___ here.'", options:["don't smoke","didn't smoke","not smoke","won't smoke"], answer:1, explain:"Tindakan orang lain → past simple." },
+    { type:"mcq", q:"'It's high time we ___ .'", options:["leave","left","will leave","leaving"], answer:1, explain:"It's high time + past simple." },
+    { type:"blank", q:"Lengkapi: 'I'd rather walk ___ take the bus.'", answer:"than", explain:"Would rather ... than ..." },
+    { type:"blank", q:"Lengkapi: 'You'd ___ not mention the price yet.'", answer:"better", explain:"Had better not + kata kerja dasar." },
+    { type:"write", q:"Tulis 4 kalimat: satu had better dengan akibatnya, satu would rather membandingkan dua hal, satu would rather untuk orang lain, satu it's time dengan past simple.", minWords:40,
+      model:"You'd better back up the file now, or we will lose a week of work. I'd rather send a short message than schedule another meeting. I'd rather you didn't forward that email to the client yet. It's time we reviewed the whole process instead of patching it again.",
+      explain:"Perhatikan bentuk setelah tiap pola: kata kerja dasar, than + kata kerja dasar, past simple, past simple." }
+  ] },
+
+{ id:"c1-19", level:"C1", n:18, title:"Subjunctive dan elipsis dalam tulisan formal", minutes:18,
+  goal:"Memakai bentuk subjunctive setelah kata kerja usulan, dan menyingkat kalimat tanpa kehilangan makna.",
+  sections:[
+    { h:"Subjunctive: usulan yang belum terjadi", p:[
+        "Setelah kata kerja usulan—<b>suggest, recommend, insist, demand, propose, request, ask, require</b>—bahasa Inggris formal memakai kata kerja dasar tanpa <i>-s</i>, tanpa <i>to</i>, dan tanpa perubahan waktu. <i>I suggest that he <b>wait</b></i>, bukan <i>he waits</i>. <i>The board insisted that the report <b>be</b> rewritten.</i>",
+        "Bentuk negatifnya <b>not + kata kerja dasar</b>: <i>They demanded that the contract not be signed.</i> Perhatikan bahwa <i>be</i> tetap muncul dalam bentuk dasar meski subjeknya jamak atau lampau—itu yang membuat subjunctive mudah dikenali.",
+        "Ragam ini lebih lazim di Amerika dan dalam dokumen resmi. Dalam bahasa Inggris British sehari-hari orang lebih memilih <i>should</i>: <i>I suggest that he should wait.</i> Keduanya benar; yang harus dihindari adalah campuran yang tidak gramatikal seperti <i>I suggest that he should waits</i>.",
+        "Kata sifat tertentu juga memicu subjunctive: <b>it is essential/important/necessary/vital that</b>. <i>It is essential that every form be checked twice.</i>"
+      ],
+      ex:[
+        ["The committee recommends that the policy be reviewed annually.", "Komite merekomendasikan kebijakan itu ditinjau setiap tahun."],
+        ["They insisted that he not leave before the audit.", "Mereka bersikeras dia tidak pergi sebelum audit."],
+        ["It is essential that every applicant submit two references.", "Penting sekali setiap pelamar menyerahkan dua referensi."],
+        ["We propose that the deadline be extended by two weeks.", "Kami mengusulkan tenggatnya diperpanjang dua minggu."]
+      ],
+      tip:"Subjunctive selalu memakai kata kerja dasar: <i>that he be</i>, <i>that she submit</i>. Kalau muncul <i>-s</i> atau <i>to</i>, itu bukan subjunctive lagi." },
+
+    { h:"Elipsis: membuang yang sudah jelas", p:[
+        "Elipsis berarti menghilangkan kata yang sudah bisa dipahami dari konteks, supaya kalimat tidak berulang. Bentuk paling sederhana ada di jawaban pendek: <i>Are you coming? — I hope so.</i> (<i>so</i> menggantikan seluruh klausa). Atau <i>I'm not sure I can, but I'll try to.</i> (<i>to</i> menggantikan <i>to come</i>).",
+        "Elipsis dalam kalimat majemuk menghilangkan bagian yang sama: <i>She ordered tea and he [ordered] coffee.</i> <i>The first draft was weak, the second [draft was] much stronger.</i> Dalam tulisan formal, elipsis membuat kalimat lebih padat; dalam tulisan akademik ia dipakai hati-hati karena bisa menimbulkan ambiguitas.",
+        "Ada elipsis yang wajib dipakai agar kalimat tidak canggung: setelah <i>but</i> pada <i>can't help but</i>, dan pada perbandingan <i>as ... as</i> — <i>She is as qualified as he [is].</i> Membuang kata bantu di sini justru terdengar lebih wajar."
+      ],
+      ex:[
+        ["Are you coming to the review? — I hope so.", "Kamu ikut review? — Saya harap begitu."],
+        ["I don't want to present, but I may have to.", "Saya tidak mau presentasi, tapi mungkin harus."],
+        ["She ordered tea, and he, coffee.", "Dia memesan teh, dan dia, kopi."],
+        ["She is as qualified as he is, if not more.", "Dia sama mampunya dengan dia, kalau tidak lebih."]
+      ], warn:"Elipsis yang berlebihan membuat kalimat ambigu. Kalau pembaca harus membaca dua kali, kata yang dibuang sebaiknya dikembalikan." },
+
+    { h:"Menyingkat klausa tanpa merusak makna", p:[
+        "Tiga teknik penyingkatan yang aman. (1) Ganti klausa <i>that</i> dengan frasa: <i>The fact that the data were incomplete</i> → <i>The incomplete data</i>. (2) Ganti klausa relatif dengan participle: <i>the team that worked overnight</i> → <i>the team working overnight</i>. (3) Ganti klausa sebab dengan frasa preposisi: <i>because the budget was limited</i> → <i>given the limited budget</i>.",
+        "Yang tidak boleh dibuang: penanda hubungan logis. <i>The data were incomplete, the conclusion was weak</i> kehilangan penanda sebab-akibat; pembaca tidak tahu apakah kalimat kedua akibat dari yang pertama atau kontras. Tambahkan <i>so</i>, <i>therefore</i>, atau pecah jadi dua kalimat.",
+        "Uji terakhirnya sederhana: baca versi pendek tanpa melihat versi panjang. Kalau ada hubungan yang hilang—sebab, waktu, syarat, atau kontras—kamu memotong terlalu banyak."
+      ],
+      ex:[
+        ["Given the limited budget, we reduced the scope.", "Mengingat anggaran terbatas, kami mengurangi lingkupnya."],
+        ["The team working overnight finished the migration.", "Tim yang bekerja semalam menyelesaikan migrasinya."],
+        ["The incomplete data made the conclusion weak.", "Data yang tidak lengkap membuat kesimpulannya lemah."],
+        ["Having reviewed the draft, she requested two changes.", "Setelah meninjau draf, dia meminta dua perubahan."]
+      ], tip:"Penyingkatan yang menghilangkan penanda sebab-akibat bukan efisiensi, tapi kehilangan informasi. Hubungan logis adalah hal terakhir yang boleh dibuang." }
+  ],
+  exercises:[
+    { type:"mcq", q:"Mana yang subjunctive benar?", options:["I suggest that he waits.","I suggest that he wait.","I suggest that he to wait.","I suggest that he is waiting."], answer:1, explain:"Subjunctive: kata kerja dasar tanpa -s." },
+    { type:"mcq", q:"'They demanded that the contract ___ signed.'", options:["is","not be","isn't","won't be"], answer:1, explain:"Negatif subjunctive: not + kata kerja dasar." },
+    { type:"mcq", q:"'It is essential that every form ___ twice.'", options:["is checked","be checked","checks","checking"], answer:1, explain:"It is essential that + subjunctive." },
+    { type:"blank", q:"Lengkapi: 'Are you coming?' — 'I hope ___.'", answer:"so", explain:"Elipsis dengan so menggantikan seluruh klausa." },
+    { type:"blank", q:"Lengkapi: 'We propose that the deadline ___ extended.' (be)", answer:"be", explain:"Subjunctive tetap be, apa pun subjeknya." },
+    { type:"write", q:"Tulis 5 kalimat formal: dua memakai subjunctive, dua memakai elipsis, satu memakai penyingkatan dengan participle.", minWords:50,
+      model:"The audit committee recommends that every invoice be approved by two managers. It is essential that no payment be released before the contract is signed. We may not finish the migration this quarter, but we will try to. The new policy applies to all staff, and the old one to contractors only. Having reviewed both drafts, the editor requested a shorter introduction and a clearer conclusion.",
+      explain:"Subjunctive dengan kata kerja dasar, elipsis dengan so/to, penyingkatan dengan participle." }
+  ] }
+
+]);
+
+</script>
+<script>
+/* Empat pelajaran bertema yang belum ada sama sekali: cuaca, keluarga,
+   makanan/memasak, dan teknologi sehari-hari. Tiap pelajaran menopang
+   kosakata domain yang sebelumnya kosong.
+   Dimuat setelah data-lessons-18.js. */
+window.LESSONS = (window.LESSONS || []).concat([
+
+{ id:"a1-25", level:"A1", n:25, title:"Cuaca dan musim", minutes:13,
+  goal:"Menyebut cuaca hari ini, membandingkan musim, dan memakai bentuk -ing yang benar.",
+  sections:[
+    { h:"Menanyakan cuaca", p:[
+        "Pertanyaan paling wajar: <b>How's the weather?</b> atau <b>What's the weather like today?</b> Jawabannya selalu memakai <i>it</i> sebagai subjek: <i>It's hot. It's raining. It's cloudy.</i> Bahasa Indonesia bilang 'panas' saja, bahasa Inggris butuh <i>it's</i>.",
+        "Kosakata cuaca yang paling sering dipakai: <b>sunny</b> (cerah), <b>cloudy</b> (berawan), <b>rainy</b> (hujan), <b>windy</b> (berangin), <b>foggy</b> (berkabut), <b>stormy</b> (badai), <b>humid</b> (lembap), <b>freezing</b> (sangat dingin), <b>warm</b> (hangat), <b>cool</b> (sejuk).",
+        "Untuk keadaan yang sedang berlangsung, pakai bentuk <i>-ing</i>: <i>It's raining now.</i> <i>It's snowing in Seoul.</i> Kalau tidak sedang berlangsung, pakai kata sifat: <i>It's rainy today</i> lebih umum daripada <i>it rains today</i>."
+      ],
+      ex:[
+        ["How's the weather in Bandung today?", "Bagaimana cuaca di Bandung hari ini?"],
+        ["It's cloudy and a little windy.", "Berawan dan agak berangin."],
+        ["It's raining heavily outside.", "Di luar hujan lebat."],
+        ["It's freezing in the morning but warm in the afternoon.", "Pagi sangat dingin tapi sore hangat."]
+      ],
+      tip:"Selalu pakai <b>it's</b> untuk cuaca: <i>It's hot</i>, bukan <i>Is hot</i>. Bahasa Inggris tidak bisa membuang subjek seperti bahasa Indonesia." },
+
+    { h:"Musim dan suhu", p:[
+        "Empat musim dalam bahasa Inggris: <b>spring</b> (musim semi), <b>summer</b> (musim panas), <b>autumn</b> atau <b>fall</b> (musim gugur), <b>winter</b> (musim dingin). Indonesia hanya punya <b>dry season</b> (musim kemarau) dan <b>rainy season</b> (musim hujan).",
+        "Preposisi untuk musim adalah <b>in</b>: <i>in summer</i>, <i>in the rainy season</i>. Untuk suhu, pakai <b>degrees</b>: <i>It's thirty degrees today.</i> Untuk perkiraan: <i>The forecast says rain tomorrow.</i>",
+        "Kata yang berguna untuk perubahan cuaca: <b>clear up</b> (menjadi cerah), <b>cloud over</b> (mulai berawan), <b>get colder</b> (makin dingin), <b>warm up</b> (menghangat), <b>pour</b> (hujan sangat lebat)."
+      ],
+      ex:[
+        ["In the rainy season, it pours almost every afternoon.", "Di musim hujan, hampir setiap sore hujan lebat."],
+        ["The dry season here lasts from June to September.", "Musim kemarau di sini berlangsung Juni sampai September."],
+        ["The forecast says it will clear up by noon.", "Prakiraan cuaca bilang akan cerah menjelang siang."],
+        ["It gets colder at night in winter.", "Malam jadi lebih dingin di musim dingin."]
+      ], warn:"<b>In</b> the rainy season, bukan <i>on</i>. Musim selalu memakai <i>in</i>." },
+
+    { h:"Cuaca dalam percakapan", p:[
+        "Cuaca adalah topik pembuka paling aman dalam bahasa Inggris, karena semua orang bisa menjawabnya tanpa perlu akrab. Pola yang wajar: komentar singkat lalu pertanyaan balik. <i>Lovely day, isn't it? — It really is. Have you been out much?</i>",
+        "Untuk mengeluh dengan sopan, pakai bentuk yang tidak terlalu keras: <i>It's a bit chilly today.</i> <i>It's rather hot, isn't it?</i> <i>I'm not used to this humidity.</i> Kata <i>a bit</i> dan <i>rather</i> melunakkan keluhan—tanpa itu, kamu terdengar mengomel.",
+        "Ungkapan yang sering muncul dan tidak bisa diterjemahkan kata per kata: <i>It's pouring</i> (hujan sangat lebat), <i>It's drizzling</i> (gerimis), <i>It's boiling</i> (sangat panas), <i>I'm soaked</i> (saya basah kuyup), <i>The sun's come out</i> (matahari muncul)."
+      ],
+      ex:[
+        ["Lovely day, isn't it? — It really is.", "Hari yang bagus, ya? — Betul sekali."],
+        ["It's a bit chilly today, so take a jacket.", "Hari ini agak dingin, jadi bawa jaket."],
+        ["It's pouring outside; wait until it stops.", "Di luar hujan lebat; tunggu sampai berhenti."],
+        ["I'm soaked—I forgot my umbrella.", "Saya basah kuyup—saya lupa payung."]
+      ], tip:"Basa-basi cuaca paling aman kalau diakhiri pertanyaan balik. Komentar saja terasa seperti menutup percakapan." }
+  ],
+  exercises:[
+    { type:"mcq", q:"Lengkapi: '___ very hot today.'", options:["Is","It's","There is","It"], answer:1, explain:"Cuaca selalu memakai it's." },
+    { type:"mcq", q:"'It's drizzling' berarti:", options:["hujan lebat","gerimis","badai","berkabut"], answer:1, explain:"Drizzle = gerimis." },
+    { type:"mcq", q:"Preposisi yang benar: '___ the rainy season'", options:["on","at","in","by"], answer:2, explain:"Musim memakai in." },
+    { type:"blank", q:"Lengkapi: 'It's ___ heavily outside.' (hujan)", answer:"raining", explain:"Sedang berlangsung → -ing." },
+    { type:"blank", q:"Lengkapi: 'I'm ___—I forgot my umbrella.' (basah kuyup)", answer:"soaked", explain:"Soaked = basah kuyup." },
+    { type:"write", q:"Tulis 5 kalimat tentang cuaca di kotamu: dua tentang hari ini, satu tentang musim, satu membandingkan pagi dan sore, satu keluhan yang dilunakkan.", minWords:35,
+      model:"It's cloudy in Bandung today, and it's a bit cooler than yesterday. It was raining heavily this morning, so I took a jacket. In the rainy season, it pours almost every afternoon. The mornings are cool, but the afternoons get quite warm. I'm not really used to this humidity, to be honest.",
+      explain:"Pakai it's untuk semua kalimat cuaca, dan a bit/rather untuk melunakkan keluhan." }
+  ] },
+
+{ id:"a1-26", level:"A1", n:26, title:"Keluarga dan orang terdekat", minutes:13,
+  goal:"Memperkenalkan anggota keluarga, menyebut hubungan, dan memakai kata ganti milik dengan benar.",
+  sections:[
+    { h:"Siapa saja dalam keluarga", p:[
+        "Kosakata inti: <b>father</b> (ayah), <b>mother</b> (ibu), <b>parents</b> (orang tua), <b>brother</b> (saudara laki-laki), <b>sister</b> (saudara perempuan), <b>son</b> (anak laki-laki), <b>daughter</b> (anak perempuan), <b>grandfather</b> (kakek), <b>grandmother</b> (nenek), <b>uncle</b> (om), <b>aunt</b> (tante), <b>cousin</b> (sepupu), <b>nephew</b> (keponakan laki-laki), <b>niece</b> (keponakan perempuan).",
+        "Perhatikan bahwa bahasa Inggris tidak membedakan 'saudara' dari 'adik' atau 'kakak'. Untuk menjelaskan urutan, tambahkan <b>older</b> atau <b>younger</b>: <i>my older sister</i> (kakak perempuan), <i>my younger brother</i> (adik laki-laki). Tanpa keterangan itu, <i>my brother</i> bisa berarti keduanya.",
+        "Untuk menyebut status, kata yang berguna: <b>married</b> (menikah), <b>single</b> (belum menikah), <b>engaged</b> (bertunangan), <b>divorced</b> (bercerai), <b>widow</b> (janda), <b>widower</b> (duda)."
+      ],
+      ex:[
+        ["I live with my parents and my younger sister.", "Saya tinggal bersama orang tua dan adik perempuan saya."],
+        ["My older brother works in Surabaya.", "Kakak laki-laki saya bekerja di Surabaya."],
+        ["My aunt has three children—two nephews and a niece.", "Tante saya punya tiga anak—dua keponakan laki-laki dan satu keponakan perempuan."],
+        ["My grandparents are still married after fifty years.", "Kakek dan nenek saya masih menikah setelah lima puluh tahun."]
+      ],
+      tip:"<b>Parents</b> = orang tua (dua orang). <b>Relatives</b> = kerabat. Jangan pakai <i>my parent</i> untuk keduanya." },
+
+    { h:"Milik: my, 's, dan of", p:[
+        "Tiga cara menyatakan kepemilikan. (1) Kata ganti milik: <b>my, your, his, her, its, our, their</b> + kata benda tanpa <i>the</i>: <i>my father</i> bukan <i>my the father</i>. (2) Apostrof <b>'s</b> untuk orang: <i>my sister's husband</i>, <i>my parents' house</i> (perhatikan apostrof setelah s untuk jamak). (3) <b>of</b> untuk benda dan bilangan: <i>the name of the street</i>, <i>a friend of mine</i>.",
+        "Kesalahan yang sering muncul: menambahkan <i>'s</i> pada kata benda yang sudah punya kata ganti milik. <i>my sister's her husband</i> salah; pilih salah satu—<i>my sister's husband</i> atau <i>her husband</i>.",
+        "Untuk keluarga sebagai keseluruhan, bahasa Inggris memakai bentuk jamak tanpa artikel: <i>I'm visiting family this weekend.</i> Untuk keluarga inti sendiri, sering dipakai <i>my family</i> dengan kata kerja tunggal di Amerika (<i>my family is big</i>) dan bisa jamak di Inggris (<i>my family are big</i>)."
+      ],
+      ex:[
+        ["My sister's husband is a teacher.", "Suami kakak saya seorang guru."],
+        ["We stayed at my parents' house last week.", "Kami menginap di rumah orang tua saya minggu lalu."],
+        ["She is a cousin of mine.", "Dia sepupu saya."],
+        ["Their children go to the same school.", "Anak-anak mereka sekolah di tempat yang sama."]
+      ], warn:"Jangan gabungkan dua penanda milik: <i>my sister's her car</i>. Pilih <i>my sister's car</i> atau <i>her car</i>." },
+
+    { h:"Menanyakan tentang keluarga", p:[
+        "Pertanyaan yang wajar dalam percakapan: <b>Do you have any brothers or sisters?</b> <b>How many people are there in your family?</b> <b>What does your father do?</b> <b>Are you married?</b>",
+        "Perhatikan bahwa <i>What does your father do?</i> menanyakan pekerjaan, bukan aktivitas saat ini. Untuk aktivitas sekarang: <i>What is your father doing?</i> Perbedaan <i>do</i> dan <i>doing</i> di sini mengubah arti sepenuhnya.",
+        "Untuk menjawab, sebut jumlah lalu rinciannya: <i>There are five of us: my parents, two sisters, and me.</i> Bentuk <i>there are five of us</i> lebih wajar daripada <i>we are five people</i>, meski keduanya benar."
+      ],
+      ex:[
+        ["Do you have any brothers or sisters?", "Apakah kamu punya saudara?"],
+        ["There are four of us in my family.", "Kami berempat dalam keluarga saya."],
+        ["What does your mother do? — She's a nurse.", "Apa pekerjaan ibumu? — Dia perawat."],
+        ["Are your grandparents still alive?", "Apakah kakek-nenekmu masih hidup?"]
+      ], tip:"<i>What does he do?</i> = apa pekerjaannya. <i>What is he doing?</i> = sedang apa dia. Satu kata mengubah artinya." }
+  ],
+  exercises:[
+    { type:"mcq", q:"'Kakak perempuan' dalam bahasa Inggris:", options:["my sister","my older sister","my big sister only","my sister older"], answer:1, explain:"Bahasa Inggris perlu older/younger untuk urutan." },
+    { type:"mcq", q:"Mana yang benar?", options:["my parents's house","my parents' house","my parent's houses","my parents house"], answer:1, explain:"Jamak berakhiran s → apostrof saja." },
+    { type:"mcq", q:"'What does your father do?' menanyakan:", options:["sedang apa ayahmu","apa pekerjaan ayahmu","di mana ayahmu","kapan ayahmu pulang"], answer:1, explain:"Do = pekerjaan; doing = aktivitas sekarang." },
+    { type:"blank", q:"Lengkapi: 'There are five ___ us.'", answer:"of", explain:"There are five of us." },
+    { type:"blank", q:"Lengkapi: 'My ___ has three children.' (tante)", answer:"aunt", explain:"Aunt = tante." },
+    { type:"write", q:"Tulis 5 kalimat tentang keluargamu: jumlah anggota, satu pekerjaan, satu hubungan dengan 's, satu perbandingan umur, satu status.", minWords:35,
+      model:"There are five of us in my family: my parents, my older brother, my younger sister, and me. My father works in a bank, and my mother is a teacher. My brother's wife is a doctor at the city hospital. My sister is still at university and she is five years younger than me. My grandparents live nearby and they have been married for fifty-two years.",
+      explain:"Sertakan bentuk my, 's, dan older/younger." }
+  ] },
+
+{ id:"a2-23", level:"A2", n:21, title:"Makanan dan memasak", minutes:15,
+  goal:"Memesan, menjelaskan resep, dan menyebut jumlah bahan dengan satuan yang benar.",
+  sections:[
+    { h:"Bahan dan satuan", p:[
+        "Kata untuk bahan: <b>ingredient</b> (bahan), <b>flour</b> (tepung), <b>sugar</b> (gula), <b>salt</b> (garam), <b>pepper</b> (merica), <b>oil</b> (minyak), <b>garlic</b> (bawang putih), <b>onion</b> (bawang bombay), <b>chilli</b> (cabai), <b>ginger</b> (jahe), <b>coconut milk</b> (santan), <b>soy sauce</b> (kecap).",
+        "Hampir semua bahan bersifat tak terhitung, jadi jumlahnya dihitung dengan satuan: <i>a spoonful of sugar</i>, <i>a pinch of salt</i>, <i>a clove of garlic</i>, <i>a slice of bread</i>, <i>a handful of nuts</i>, <i>a cup of rice</i>, <i>a litre of water</i>, <i>a can of coconut milk</i>. Yang dijamakkan adalah satuannya: <i>two cloves of garlic</i>.",
+        "Kata kerja memasak yang perlu dikenal: <b>boil</b> (merebus), <b>fry</b> (menggoreng), <b>stir-fry</b> (menumis), <b>grill</b> (memanggang), <b>bake</b> (memanggang di oven), <b>steam</b> (mengukus), <b>chop</b> (memotong), <b>slice</b> (mengiris), <b>peel</b> (mengupas), <b>mix</b> (mencampur), <b>season</b> (membumbui)."
+      ],
+      ex:[
+        ["Add two cloves of garlic and a pinch of salt.", "Tambahkan dua siung bawang putih dan sedikit garam."],
+        ["Boil the noodles for three minutes, then drain them.", "Rebus mi selama tiga menit, lalu tiriskan."],
+        ["Fry the onion until it turns soft and golden.", "Goreng bawang sampai lunak dan keemasan."],
+        ["We need a can of coconut milk and a spoonful of sugar.", "Kami butuh satu kaleng santan dan satu sendok gula."]
+      ],
+      tip:"Jumlah bahan selalu dihitung dari satuannya: <i>two cloves of garlic</i>, bukan <i>two garlics</i>." },
+
+    { h:"Rasa dan tekstur", p:[
+        "Kata sifat rasa: <b>sweet</b>, <b>sour</b> (asam), <b>salty</b>, <b>bitter</b> (pahit), <b>spicy</b> atau <b>hot</b> (pedas), <b>bland</b> (hambar), <b>savoury</b> (gurih), <b>rich</b> (berlemak/kaya rasa), <b>fresh</b> (segar).",
+        "Tekstur: <b>crispy</b> (renyah), <b>soft</b> (lembut), <b>chewy</b> (kenyal), <b>tender</b> (empuk), <b>tough</b> (alot), <b>creamy</b> (bertekstur krim), <b>crunchy</b> (berbunyi saat dikunyah), <b>dry</b> (kering).",
+        "Untuk menyampaikan tingkat, pakai <b>too</b> (terlalu), <b>a bit</b> (agak), <b>very</b> (sangat), <b>slightly</b> (sedikit). <i>It's too spicy for me.</i> <i>It's a bit bland; maybe add more salt.</i> Perhatikan bahwa <i>too</i> selalu berarti berlebihan—bukan 'sangat'."
+      ],
+      ex:[
+        ["This soup is a bit bland; it needs more salt.", "Sup ini agak hambar; perlu lebih banyak garam."],
+        ["The chicken is very tender and slightly spicy.", "Ayamnya sangat empuk dan sedikit pedas."],
+        ["It's too sweet for me, but my sister loves it.", "Terlalu manis untuk saya, tapi adik saya suka."],
+        ["The bread is crispy outside and soft inside.", "Rotinya renyah di luar dan lembut di dalam."]
+      ], warn:"<b>Too</b> = berlebihan (negatif). Untuk 'sangat' pakai <b>very</b>. <i>It's too delicious</i> salah; <i>it's very delicious</i> benar." },
+
+    { h:"Memesan dan menilai makanan", p:[
+        "Di restoran, pola yang wajar: <i>Could I have the grilled chicken, please?</i> <i>What do you recommend?</i> <i>Does this contain nuts?</i> Untuk menanyakan isi: <i>What's in this dish?</i>",
+        "Untuk menyatakan preferensi: <i>I'll have ...</i> (saya pesan...), <i>I'd rather have ...</i> (saya lebih suka...), <i>Could I have it without the sauce?</i> Untuk menilai: <i>It's delicious.</i> <i>It's not really to my taste.</i> <i>It's a bit overcooked.</i>",
+        "Keluhan yang sopan di restoran memakai bentuk pasif dan permintaan, bukan tuduhan: <i>Excuse me, I think there's been a mistake with my order.</i> <i>Could you check whether this is the vegetarian option?</i> Menyalahkan pelayan langsung dianggap kasar."
+      ],
+      ex:[
+        ["Could I have the grilled fish without the sauce?", "Bisa saya pesan ikan bakar tanpa sausnya?"],
+        ["What do you recommend for someone who doesn't eat meat?", "Apa yang Anda rekomendasikan untuk yang tidak makan daging?"],
+        ["I think there's been a mistake with my order.", "Sepertinya ada kekeliruan dengan pesanan saya."],
+        ["It's delicious, but it's a bit too salty for me.", "Enak, tapi agak terlalu asin untuk saya."]
+      ], tip:"Di restoran, gunakan <i>Could I have ...</i> bukan <i>I want ...</i>. Bentuk pertama sopan, kedua terdengar memerintah." }
+  ],
+  exercises:[
+    { type:"mcq", q:"Satuan yang benar untuk bawang putih:", options:["two garlics","two cloves of garlic","two pieces garlic","two garlic"], answer:1, explain:"Clove of garlic = siung bawang putih." },
+    { type:"mcq", q:"'It's too salty' berarti:", options:["sangat asin","terlalu asin","agak asin","tidak asin"], answer:1, explain:"Too = berlebihan." },
+    { type:"mcq", q:"Kata untuk tekstur yang berbunyi saat dikunyah:", options:["tender","creamy","crunchy","bland"], answer:2, explain:"Crunchy = renyah berbunyi." },
+    { type:"blank", q:"Lengkapi: '___ the noodles for three minutes.' (rebus)", answer:"Boil", explain:"Boil = merebus." },
+    { type:"blank", q:"Lengkapi: 'This soup is a bit ___; it needs salt.' (hambar)", answer:"bland", explain:"Bland = hambar." },
+    { type:"write", q:"Tulis resep singkat 5 langkah untuk masakan yang kamu bisa, dengan minimal tiga satuan bahan.", minWords:45,
+      model:"First, chop two cloves of garlic and one small onion. Heat a spoonful of oil in a pan, then fry the garlic and onion until soft. Add a cup of rice and stir for one minute. Pour in two cups of water, add a pinch of salt, and cover the pan. Cook for fifteen minutes on low heat, then leave it covered for five minutes before serving.",
+      explain:"Setiap bahan tak terhitung diberi satuan, dan kata kerja memasak dipakai dengan tepat." }
+  ] },
+
+{ id:"a2-24", level:"A2", n:22, title:"Teknologi sehari-hari", minutes:15,
+  goal:"Membicarakan masalah perangkat, akun, dan internet dengan kata yang dipakai orang sungguhan.",
+  sections:[
+    { h:"Perangkat dan akun", p:[
+        "Kata inti: <b>device</b> (perangkat), <b>screen</b> (layar), <b>keyboard</b> (papan tombol), <b>charger</b> (pengisi daya), <b>battery</b> (baterai), <b>password</b> (kata sandi), <b>account</b> (akun), <b>username</b> (nama pengguna), <b>email address</b> (alamat surel), <b>wifi</b> (jaringan nirkabel), <b>data</b> (kuota data), <b>app</b> (aplikasi), <b>software</b> (perangkat lunak), <b>browser</b> (peramban).",
+        "Perhatikan bahwa sebagian besar kata ini tak terhitung atau hanya dipakai dalam bentuk tertentu. <i>Software</i> tak terhitung—<i>a piece of software</i>, bukan <i>a software</i>. <i>Data</i> bisa tunggal atau jamak, tetapi dalam percakapan sehari-hari hampir selalu tunggal: <i>the data is on my phone</i>.",
+        "Kata kerja yang sering dipakai: <b>log in</b> / <b>log out</b>, <b>sign up</b>, <b>download</b>, <b>upload</b>, <b>install</b>, <b>uninstall</b>, <b>update</b>, <b>restart</b>, <b>charge</b>, <b>connect</b>, <b>disconnect</b>, <b>back up</b>. Hampir semuanya phrasal verb atau bentuk dengan awalan yang tidak bisa ditebak—hafalkan sebagai satu paket."
+      ],
+      ex:[
+        ["I can't log in because I forgot my password.", "Saya tidak bisa masuk karena lupa kata sandi."],
+        ["The battery is almost dead; I need my charger.", "Baterainya hampir habis; saya butuh pengisi daya."],
+        ["Please back up your files before you update the app.", "Cadangkan dulu berkasmu sebelum memperbarui aplikasinya."],
+        ["The wifi keeps disconnecting in this room.", "Wifi terus terputus di ruangan ini."]
+      ],
+      tip:"<b>Software</b> tak terhitung: <i>a piece of software</i>, bukan <i>a software</i>. Begitu juga <i>hardware</i>." },
+
+    { h:"Melaporkan masalah", p:[
+        "Pola yang paling berguna untuk melaporkan gangguan: <b>I can't + kata kerja</b>, <b>It keeps + -ing</b>, <b>It won't + kata kerja</b>, <b>It doesn't work</b>. <i>I can't open the file.</i> <i>It keeps crashing.</i> <i>The screen won't turn on.</i> <i>The app doesn't work on my phone.</i>",
+        "Perbedaan yang penting: <b>It doesn't work</b> (tidak berfungsi sama sekali) vs <b>It isn't working</b> (sedang bermasalah sekarang, mungkin sementara). Untuk masalah berulang, <i>keeps + -ing</i> paling tepat: <i>It keeps freezing every ten minutes.</i>",
+        "Untuk meminta bantuan: <i>Could you help me with ...?</i> <i>Do you know how to ...?</i> <i>Can you show me where to ...?</i> Untuk melaporkan ke dukungan: <i>I've tried restarting it, but nothing has changed.</i> Menyebut apa yang sudah dicoba membuat pesanmu jauh lebih efektif."
+      ],
+      ex:[
+        ["The app keeps crashing when I upload a photo.", "Aplikasinya terus macet saat saya mengunggah foto."],
+        ["The screen won't turn on, even after charging.", "Layarnya tidak mau menyala, bahkan setelah diisi."],
+        ["I've tried restarting it, but nothing has changed.", "Saya sudah coba mematikannya, tapi tidak ada yang berubah."],
+        ["Do you know how to connect this to the printer?", "Apakah kamu tahu cara menyambungkan ini ke printer?"]
+      ], warn:"<b>It doesn't work</b> (tidak berfungsi) beda dengan <b>it isn't working</b> (sedang bermasalah). Pilih yang sesuai." },
+
+    { h:"Keamanan dan kebiasaan digital", p:[
+        "Kata yang sekarang dipakai di mana-mana: <b>two-factor authentication</b> (verifikasi dua langkah), <b>phishing</b> (penipuan lewat tautan), <b>scam</b> (penipuan), <b>spam</b> (pesan sampah), <b>update</b>, <b>backup</b>, <b>privacy settings</b> (pengaturan privasi), <b>public wifi</b> (wifi umum).",
+        "Kalimat peringatan yang wajar: <i>Don't click links from unknown senders.</i> <i>Never use the same password twice.</i> <i>Turn on two-factor authentication if you can.</i> Perhatikan penggunaan <i>never</i> dan <i>always</i> di awal kalimat perintah untuk aturan yang tegas.",
+        "Untuk menyatakan kebiasaan digital, present simple dengan kata keterangan frekuensi: <i>I always back up my photos.</i> <i>I hardly ever check email at night.</i> <i>She never shares her location.</i>"
+      ],
+      ex:[
+        ["Turn on two-factor authentication for your email.", "Aktifkan verifikasi dua langkah untuk surelmu."],
+        ["Never use the same password for two accounts.", "Jangan pernah pakai kata sandi yang sama untuk dua akun."],
+        ["I always back up my photos to the cloud.", "Saya selalu mencadangkan foto saya ke cloud."],
+        ["Don't click links from senders you don't know.", "Jangan klik tautan dari pengirim yang tidak kamu kenal."]
+      ], tip:"<i>Hardly ever</i> = hampir tidak pernah. Lebih wajar daripada <i>almost never</i> dalam percakapan." }
+  ],
+  exercises:[
+    { type:"mcq", q:"Mana yang benar?", options:["a software","a piece of software","two softwares","softwares"], answer:1, explain:"Software tak terhitung." },
+    { type:"mcq", q:"'It keeps crashing' berarti:", options:["sudah tidak macet","terus-menerus macet","akan macet","pernah macet"], answer:1, explain:"Keeps + -ing = berulang." },
+    { type:"mcq", q:"Kata untuk penipuan lewat tautan surel:", options:["spam","phishing","backup","browser"], answer:1, explain:"Phishing = penipuan lewat tautan." },
+    { type:"blank", q:"Lengkapi: 'I can't ___ in; I forgot my password.'", answer:"log", explain:"Log in = masuk." },
+    { type:"blank", q:"Lengkapi: 'Please ___ up your files first.' (cadangkan)", answer:"back", explain:"Back up = mencadangkan." },
+    { type:"write", q:"Tulis pesan 5 kalimat ke dukungan teknis: satu masalah, kapan terjadi, apa yang sudah dicoba, satu pertanyaan, satu permintaan.", minWords:40,
+      model:"Hello, I can't log in to my account on the mobile app. It started yesterday after I updated the app to the latest version. I have tried restarting my phone and resetting my password, but the same error appears. Is there a problem with the login server at the moment? Could you check my account and let me know what I should do next?",
+      explain:"Masalah → waktu → yang sudah dicoba → pertanyaan → permintaan." }
+  ] }
+
+]);
+
+</script>
+<script>
+/* Dua pelajaran menulis panjang: email resmi/resmi-setengah dan ringkasan bacaan.
+   Menutup celah "menulis baru sampai tingkat paragraf".
+   Dimuat setelah data-lessons-19.js. */
+window.LESSONS = (window.LESSONS || []).concat([
+
+{ id:"b2-21", level:"B2", n:19, title:"Menulis email resmi dan email kerja", minutes:20,
+  goal:"Menulis email kerja yang jelas: subjek, pembuka, isi, permintaan, dan penutup.",
+  sections:[
+    { h:"Kerangka email kerja", p:[
+        "Email kerja yang baik punya lima bagian dan urutannya tetap: <b>subjek</b> yang menyebut isinya, <b>sapaan</b>, <b>tujuan</b> di kalimat pertama, <b>rincian</b> atau permintaan, lalu <b>penutup</b> singkat. Subjek yang buruk—<i>Question</i>, <i>Urgent</i>, <i>Hello</i>—membuat penerima membuka email tanpa tahu apa yang diharapkan darinya.",
+        "Kalimat pertama harus menyebut tujuan, bukan basa-basi. <i>I am writing to confirm the delivery date for order 4471.</i> jauh lebih berguna daripada <i>I hope you are doing well. I am writing to you today because...</i> Basa-basi boleh ada, tapi satu kalimat saja dan setelah tujuan.",
+        "Untuk email pertama kepada orang yang belum dikenal, pakai <b>Dear Mr/Ms + nama keluarga</b>. Kalau nama tidak diketahui, <b>Dear Sir or Madam</b> (British) atau <b>To whom it may concern</b> (sangat formal, hindari kalau bisa). Untuk kolega yang sudah akrab, <b>Dear + nama depan</b> atau langsung <b>Hi + nama</b>."
+      ],
+      ex:[
+        ["I am writing to confirm the delivery date for order 4471.", "Saya menulis untuk mengonfirmasi tanggal pengiriman pesanan 4471."],
+        ["Thank you for your email of 3 March regarding the contract.", "Terima kasih atas surel Anda tanggal 3 Maret tentang kontrak tersebut."],
+        ["I would be grateful if you could send the updated figures by Friday.", "Saya akan berterima kasih jika Anda bisa mengirim angka terbarunya sebelum Jumat."],
+        ["Please do not hesitate to contact me if you need further details.", "Jangan ragu menghubungi saya jika butuh keterangan lebih lanjut."]
+      ],
+      tip:"Subjek email harus menyebut isi dan tindakan: <i>Delivery date for order 4471 — confirmation needed</i>, bukan <i>Question</i>." },
+
+    { h:"Nada: sopan tanpa bertele-tele", p:[
+        "Kesopanan dalam email kerja Inggris datang dari bentuk kalimat, bukan dari panjangnya. <b>Could you</b> dan <b>I would appreciate it if</b> lebih sopan daripada <b>Please</b> yang berdiri sendiri, tetapi ketiganya masih pendek. Yang membuat email terdengar kasar bukan kurang kata sopan, melainkan perintah langsung: <i>Send me the file.</i>",
+        "Bandingkan tiga tingkat. Netral: <i>Could you send the file by Friday?</i> Sopan-formal: <i>I would be grateful if you could send the file by Friday.</i> Mendesak tapi sopan: <i>As the deadline is Friday, I would need the file by Thursday at the latest.</i> Yang terakhir menyebut alasan, dan itulah yang membuat permintaan mendesak terasa wajar, bukan memaksa.",
+        "Hindari kata yang terdengar menuduh: <i>You didn't send the file</i> → <i>I don't think I have received the file yet</i>. <i>You are wrong</i> → <i>I may have misunderstood, but I understood that...</i> Bentuk kedua memindahkan kesalahan ke kemungkinan salah paham, dan penerima tetap tahu masalahnya."
+      ],
+      ex:[
+        ["I would be grateful if you could confirm by Thursday.", "Saya akan berterima kasih jika Anda bisa mengonfirmasi sebelum Kamis."],
+        ["I don't think I have received the file yet.", "Sepertinya berkasnya belum saya terima."],
+        ["I may have misunderstood, but I understood that the deadline was June.", "Mungkin saya salah paham, tapi pemahaman saya tenggatnya Juni."],
+        ["As the deadline is Friday, I would need this by Thursday.", "Karena tenggatnya Jumat, saya butuh ini sebelum Kamis."]
+      ], warn:"<i>Please send me the file</i> tanpa penjelasan terasa seperti perintah. Tambahkan alasan atau bentuk <i>could you</i>." },
+
+    { h:"Penutup dan lampiran", p:[
+        "Penutup menyesuaikan tingkat formalitas. <b>Yours sincerely</b> dipakai kalau kamu tahu nama penerima; <b>Yours faithfully</b> kalau tidak tahu (British). Dalam email modern, <b>Kind regards</b> dan <b>Best regards</b> lebih umum dan aman untuk hampir semua situasi. <b>Thanks</b> boleh untuk kolega dekat.",
+        "Menyebut lampiran: <i>Please find attached the report.</i> <i>I have attached the signed contract.</i> <i>Attached is the updated schedule.</i> Jangan menulis <i>please see the attachment below</i> kalau lampirannya di atas—kesalahan kecil yang membuat email terasa tidak dibaca ulang.",
+        "Untuk menutup dengan tindakan, sebut apa yang akan terjadi berikutnya: <i>I will follow up on Monday if I have not heard back.</i> Ini lebih baik daripada <i>I look forward to hearing from you</i> saja, karena keduanya sopan tapi yang pertama jelas."
+      ],
+      ex:[
+        ["Please find attached the signed contract.", "Terlampir kontrak yang sudah ditandatangani."],
+        ["I will follow up on Monday if I have not heard back.", "Saya akan menindaklanjuti hari Senin jika belum ada kabar."],
+        ["Kind regards, and thank you again for your help.", "Salam, dan terima kasih lagi atas bantuannya."],
+        ["Attached is the updated schedule for the next quarter.", "Terlampir jadwal terbaru untuk kuartal berikutnya."]
+      ], tip:"<b>Yours sincerely</b> kalau tahu nama penerima; <b>Yours faithfully</b> kalau tidak. Untuk email modern, <b>Kind regards</b> aman di hampir semua situasi." }
+  ],
+  exercises:[
+    { type:"mcq", q:"Subjek email yang paling berguna:", options:["Question","Urgent!!!","Delivery date for order 4471 — confirmation needed","Hello"], answer:2, explain:"Subjek harus menyebut isi dan tindakan yang diharapkan." },
+    { type:"mcq", q:"Penutup untuk penerima yang namanya tidak diketahui:", options:["Yours sincerely","Yours faithfully","Best wishes","Cheers"], answer:1, explain:"Tanpa nama → Yours faithfully (British)." },
+    { type:"mcq", q:"Mana yang paling sopan untuk permintaan mendesak?", options:["Send me the file now.","You must send the file.","As the deadline is Friday, I would need the file by Thursday.","File. Now."], answer:2, explain:"Menyebut alasan membuat desakan terasa wajar." },
+    { type:"blank", q:"Lengkapi: 'Please ___ attached the report.'", answer:"find", explain:"Please find attached ... = frasa tetap." },
+    { type:"blank", q:"Lengkapi: 'I am writing to ___ the delivery date.' (mengonfirmasi)", answer:"confirm", explain:"I am writing to + kata kerja." },
+    { type:"write", q:"Tulis email kerja 110 kata: konfirmasi tanggal pengiriman yang berubah karena masalah produksi, minta konfirmasi sebelum Kamis, sebut lampiran jadwal baru.", minWords:110,
+      model:"Dear Ms Hartono,\n\nI am writing to update you on the delivery date for order 4471, which was originally scheduled for 12 July.\n\nA shortage of one component has delayed production by roughly two weeks. We now expect to ship on 26 July, and the goods should reach your warehouse within four working days of dispatch. I am sorry for the inconvenience this causes, and I understand that your own schedule depends on this date.\n\nPlease find attached the revised schedule for the remaining orders in this quarter. I would be grateful if you could confirm by Thursday whether 26 July still works for you. If not, I will look for an earlier partial shipment.\n\nKind regards,\nRina Saputra",
+      explain:"Subjek jelas, tujuan di kalimat pertama, alasan, permintaan dengan tenggat, lampiran, penutup sesuai." }
+  ] },
+
+{ id:"c1-20", level:"C1", n:19, title:"Menulis ringkasan: memadatkan tanpa memutar", minutes:20,
+  goal:"Merangkum teks panjang secara akurat: memisahkan klaim utama dari detail, tanpa menambah tafsir.",
+  sections:[
+    { h:"Apa yang harus masuk ringkasan", p:[
+        "Ringkasan bukan pemendekan kalimat per kalimat. Ia memilih: <b>klaim utama</b>, <b>alasan pendukung terkuat</b>, dan <b>batas atau syarat</b> yang disebut penulis. Detail—angka contoh, nama tempat, anekdot—hanya masuk kalau mengubah kesimpulan. Aturan praktisnya: bagian yang bisa dihapus tanpa mengubah klaim tidak perlu ada di ringkasan.",
+        "Kesalahan paling serius adalah menaikkan tingkat keyakinan. Kalau teks asli menulis <i>the evidence suggests</i>, ringkasan tidak boleh menulis <i>the study proves</i>. Kesalahan kedua adalah membuang syarat: <i>the policy worked in compact cities</i> tidak boleh menjadi <i>the policy worked</i>. Syarat dan batas adalah bagian dari klaim, bukan hiasan.",
+        "Panjang yang wajar 15–25 persen dari teks asli. Untuk artikel 800 kata, ringkasan 120–200 kata. Lebih pendek dari itu biasanya berarti ada klaim yang hilang; lebih panjang berarti kamu menyalin, bukan merangkum."
+      ],
+      ex:[
+        ["The article argues that the pilot should be extended, not adopted nationally.", "Artikel itu berargumen uji coba sebaiknya diperpanjang, bukan diterapkan secara nasional."],
+        ["The author concedes that the sample was small.", "Penulis mengakui sampelnya kecil."],
+        ["The evidence is described as suggestive rather than conclusive.", "Buktinya disebut sebagai petunjuk, bukan kesimpulan pasti."],
+        ["The argument rests on two years of data from a single city.", "Argumennya bertumpu pada data dua tahun dari satu kota."]
+      ],
+      tip:"Kalau ringkasanmu lebih yakin daripada teks aslinya, itu bukan ringkasan—itu penafsiran. Pertahankan kata kerja aslinya: <i>suggests</i> tetap <i>suggests</i>." },
+
+    { h:"Kalimat topik dan pola pemadatan", p:[
+        "Ringkasan yang baik dibuka dengan satu kalimat yang menyebut penulis, topik, dan posisinya: <i>In this article, the author argues that ...</i> atau <i>The report examines X and concludes that Y.</i> Setelah itu, tiap kalimat memuat satu gagasan—biasanya satu alasan atau satu batas.",
+        "Pola pemadatan yang aman: ganti daftar dengan satu kata cakupan (<i>three cities—Pontevedra, Barcelona, and Milan</i> → <i>three European cities</i>); ganti contoh dengan kategori (<i>shop revenue, foot traffic, and air quality</i> → <i>economic and environmental indicators</i>); ganti kutipan panjang dengan parafrase satu kalimat.",
+        "Untuk menyatakan sikap penulis, pakai kata kerja yang tepat: <b>argues, contends, maintains</b> untuk klaim kuat; <b>suggests, indicates, proposes</b> untuk klaim hati-hati; <b>concedes, acknowledges, admits</b> untuk pengakuan; <b>criticises, challenges, questions</b> untuk bantahan."
+      ],
+      ex:[
+        ["The report examines three European cities and concludes that gradual change works better.", "Laporan itu meneliti tiga kota Eropa dan menyimpulkan perubahan bertahap lebih berhasil."],
+        ["The author concedes that the sample was small, but maintains that the pattern is consistent.", "Penulis mengakui sampelnya kecil, tetapi bersikeras polanya konsisten."],
+        ["She criticises the assumption that documentation equals preservation.", "Dia mengkritik anggapan bahwa dokumentasi sama dengan pelestarian."],
+        ["The argument rests on economic and environmental indicators.", "Argumennya bertumpu pada indikator ekonomi dan lingkungan."]
+      ], warn:"Jangan mencampur kata kerja klaim. <i>Concedes</i> berarti penulis mengakui sesuatu yang melemahkan posisinya—bukan menyetujui." },
+
+    { h:"Memeriksa ringkasan sendiri", p:[
+        "Empat pertanyaan yang menyelesaikan sebagian besar masalah. (1) Apakah klaim utama ada di kalimat pertama? (2) Apakah setiap alasan yang disebut punya dasar di teks asli? (3) Apakah ada kata yang lebih kuat daripada teks aslinya? (4) Apakah syarat atau batasnya masih ada?",
+        "Uji terakhir: berikan ringkasanmu ke orang yang belum membaca teks aslinya, lalu tanyakan apa posisi penulisnya. Kalau jawabannya meleset, ringkasanmu gagal—bukan karena kurang panjang, tapi karena posisinya kabur.",
+        "Untuk keperluan kerja, tambahkan satu kalimat penilaian setelah ringkasan, dan tandai jelas: <i>My assessment is that ...</i> atau <i>The weakness of this argument is ...</i> Mencampur penilaian ke dalam ringkasan tanpa menandainya adalah cara paling umum membuat ringkasan dianggap tidak jujur."
+      ],
+      ex:[
+        ["In this article, the author argues that gradual change is more durable.", "Dalam artikel ini, penulis berargumen perubahan bertahap lebih bertahan lama."],
+        ["My assessment is that the evidence, though limited, points in one direction.", "Penilaian saya, buktinya meski terbatas mengarah ke satu arah."],
+        ["The weakness of this argument is that it never addresses the cost.", "Kelemahan argumen ini adalah tidak pernah membahas biayanya."],
+        ["Overall, the report is cautious and its caution is justified.", "Secara keseluruhan, laporan itu berhati-hati dan kehati-hatiannya beralasan."]
+      ], tip:"Tandai penilaianmu dengan <i>My assessment is ...</i>. Ringkasan dan penilaian yang tercampur tanpa penanda terbaca sebagai distorsi." }
+  ],
+  exercises:[
+    { type:"mcq", q:"Kesalahan paling serius dalam ringkasan:", options:["terlalu pendek","menaikkan tingkat keyakinan klaim","memakai kata sendiri","menyebut nama penulis"], answer:1, explain:"Suggests tidak boleh menjadi proves." },
+    { type:"mcq", q:"Panjang ringkasan yang wajar untuk artikel 800 kata:", options:["40–60 kata","120–200 kata","400–500 kata","600 kata"], answer:1, explain:"15–25 persen dari teks asli." },
+    { type:"mcq", q:"Kata kerja untuk pengakuan penulis:", options:["argues","concedes","demands","insists"], answer:1, explain:"Concedes = mengakui sesuatu yang melemahkan posisinya." },
+    { type:"blank", q:"Lengkapi: 'The report ___ that gradual change works better.' (menyimpulkan)", answer:"concludes", explain:"Concludes = menyimpulkan." },
+    { type:"blank", q:"Lengkapi: 'My ___ is that the evidence is limited.' (penilaian)", answer:"assessment", explain:"My assessment is ..." },
+    { type:"write", q:"Ringkas teks berikut dalam 90 kata, pertahankan syaratnya: 'The city removed cars from its centre in stages. Shop owners feared a collapse in revenue; revenue stayed roughly flat while foot traffic doubled and air pollution fell by thirty percent. The council argues the staged approach allowed adaptation and produced data for later zones. Critics note that the centre was small and already served by frequent buses.'", minWords:90,
+      model:"The article reports on a staged removal of cars from a city centre. Although shop owners expected revenue to collapse, sales stayed roughly flat, while foot traffic doubled and air pollution fell by about thirty percent. The council argues that the gradual approach allowed businesses to adapt and generated data for later zones. Critics point out that the centre was small and already well served by public transport, which limits how far the findings can be generalised.",
+      explain:"Klaim utama dulu, angka pendukung, argumen dewan, lalu batas dari kritik. Perhatikan bahwa 'in stages' dan keterbatasan ukuran kota tetap ada." }
+  ] }
+
+]);
+
+</script>
+<script>
 /* Penjelasan tambahan A1: menggemukkan pelajaran yang sebelumnya hanya
    daftar + tabel. Dimuat SEBELUM data-extra.js supaya contoh kalimatnya
    ikut jadi bahan latihan dengar. */
@@ -3502,6 +4127,96 @@ window.LESSONS = (window.LESSONS || []).concat([
 
 </script>
 <script>
+/* Soal dengar paragraf: 3–4 kalimat per audio, dengan pertanyaan isi.
+   Generator data-extra.js hanya membuat soal satu kalimat, jadi ini ditulis
+   manual dan dimuat SETELAH data-extra.js supaya tidak tertimpa. */
+(function () {
+  const L = window.LESSONS || [];
+  const find = id => L.find(x => x.id === id);
+  const push = (id, items) => {
+    const l = find(id);
+    if (!l) return;
+    l.exercises = l.exercises || [];
+    items.forEach(it => {
+      if (l.exercises.some(e => e.type === 'listen' && e.audio === it.audio)) return;
+      l.exercises.push({ type: 'listen', long: true, audio: it.audio, q: it.q, options: it.options, answer: it.answer, explain: it.explain });
+    });
+  };
+
+  /* A1/A2 — kalimat pendek, satu informasi per kalimat */
+  push("a1-22", [
+    { audio: "Good morning. I would like a coffee, please. No sugar, and a glass of water.",
+      q: "Apa yang dipesan orang itu?",
+      options: ["Kopi tanpa gula dan air", "Teh manis dan kue", "Kopi dengan susu", "Jus dan air"],
+      answer: 0, explain: "Dia minta kopi tanpa gula dan segelas air." },
+    { audio: "The bill is forty-five thousand rupiah. You can pay by card at the counter.",
+      q: "Berapa totalnya dan bagaimana cara membayar?",
+      options: ["45 ribu, bayar di kasir dengan kartu", "54 ribu, bayar tunai", "45 ribu, bayar di meja", "40 ribu, bayar dengan kartu"],
+      answer: 0, explain: "Empat puluh lima ribu, bayar dengan kartu di kasir." }
+  ]);
+
+  push("a2-12", [
+    { audio: "Your room is on the fourth floor, room 412. Breakfast is from six to ten, and the lift is next to the stairs.",
+      q: "Di lantai berapa kamarnya dan kapan sarapan?",
+      options: ["Lantai empat, sarapan 06.00–10.00", "Lantai 412, sarapan 07.00–09.00", "Lantai empat, sarapan 06.00–09.00", "Lantai dua, sarapan 06.00–10.00"],
+      answer: 0, explain: "Kamar 412 di lantai empat; sarapan enam sampai sepuluh." },
+    { audio: "I am sorry, but the room is not ready yet. Housekeeping needs about thirty minutes. You can wait in the lounge and I will call you.",
+      q: "Mengapa tamu harus menunggu?",
+      options: ["Kamarnya belum siap, perlu sekitar tiga puluh menit", "Kuncinya hilang", "Kamar penuh", "Lift sedang rusak"],
+      answer: 0, explain: "Housekeeping butuh sekitar tiga puluh menit." }
+  ]);
+
+  /* B1 — dua informasi dalam satu paragraf */
+  push("b1-18", [
+    { audio: "Arif has worked on a cargo ship for five years. He checks the containers twice a day and writes a short report each evening. The work is hard, but the pay is better than his old job on land.",
+      q: "Apa pekerjaan Arif dan mengapa dia bertahan?",
+      options: ["Memeriksa kontainer di kapal; gajinya lebih baik", "Menjadi kapten; dia suka laut", "Bekerja di dermaga; dekat rumah", "Memperbaiki mesin; jam kerjanya pendek"],
+      answer: 0, explain: "Dia memeriksa kontainer dua kali sehari dan gajinya lebih baik." },
+    { audio: "The office will close early on Friday because of the storm warning. Staff who live far from the office may work from home. The decision will be reviewed again on Thursday afternoon.",
+      q: "Apa yang diumumkan tentang hari Jumat?",
+      options: ["Kantor tutup lebih awal; staf yang jauh boleh kerja dari rumah", "Kantor tutup seharian", "Semua staf wajib ke kantor", "Kantor pindah lokasi"],
+      answer: 0, explain: "Tutup lebih awal karena peringatan badai; yang jauh boleh WFH." }
+  ]);
+
+  /* B2 — paragraf dengan angka dan perbandingan */
+  push("b2-14", [
+    { audio: "When the city removed cars from the centre, shop owners expected a sharp fall in sales. Instead, revenue stayed roughly the same. The number of people walking through the area doubled, and air pollution dropped by about thirty percent within a year.",
+      q: "Apa yang sebenarnya terjadi pada penjualan?",
+      options: ["Tetap hampir sama, bukan turun", "Turun tajam seperti diperkirakan", "Naik dua kali lipat", "Tidak tercatat"],
+      answer: 0, explain: "Pendapatan bertahan, sementara pejalan kaki dua kali lipat dan polusi turun 30%." },
+    { audio: "The council did not ban cars everywhere at once. It divided the centre into zones and changed one zone each year. That slow pace gave shop owners time to adapt, and it also gave the council data to defend the next step.",
+      q: "Mengapa perubahan dilakukan bertahap?",
+      options: ["Agar pemilik toko punya waktu menyesuaikan dan dewan punya data", "Karena anggaran terbatas", "Karena warga menolak", "Karena hukum melarang"],
+      answer: 0, explain: "Bertahap memberi waktu adaptasi dan data untuk langkah berikutnya." }
+  ]);
+
+  /* C1 — paragraf dengan argumen dan nuansa */
+  push("c1-15", [
+    { audio: "When a language disappears, the obvious loss is a set of words. The deeper loss is a way of organising experience: which distinctions a speaker must make, and which can be left unsaid. A dictionary can record the vocabulary, but it cannot record what it felt natural to notice.",
+      q: "Menurut pembicara, apa kerugian yang lebih dalam?",
+      options: ["Cara mengorganisasi pengalaman, bukan hanya kosakata", "Hilangnya penutur asli", "Kamus yang tidak lengkap", "Berkurangnya jumlah bahasa di dunia"],
+      answer: 0, explain: "Kerugian terdalam adalah cara mengorganisasi pengalaman." },
+    { audio: "The report's recommendation is cautious, and deliberately so. It argues that the pilot should be extended, not that the policy should be adopted nationally. The evidence, the authors note, comes from one city and two years, which is not enough to justify a national rollout.",
+      q: "Apa yang direkomendasikan laporan itu?",
+      options: ["Memperpanjang uji coba, bukan menerapkan secara nasional", "Menerapkan kebijakan secara nasional", "Menghentikan program sepenuhnya", "Memindahkan program ke kota lain"],
+      answer: 0, explain: "Laporan menganjurkan memperpanjang pilot, bukan penerapan nasional." }
+  ]);
+
+  /* C1 tambahan pada bacaan kedua, supaya ada dua soal paragraf di level itu */
+  push("c1-12", [
+    { audio: "Documentation projects often succeed in the archive and fail in the community. The recordings are catalogued, the grammar is described, but nobody under twenty speaks the language. Linguists now argue that the measure of success should be daily use, not the size of the archive.",
+      q: "Apa ukuran keberhasilan yang diusulkan para ahli bahasa?",
+      options: ["Pemakaian sehari-hari, bukan besar kecilnya arsip", "Jumlah rekaman yang terkumpul", "Kelengkapan tata bahasa", "Jumlah bahasa yang didokumentasikan"],
+      answer: 0, explain: "Ukurannya pemakaian sehari-hari, bukan ukuran arsip." },
+    { audio: "Two approaches are common, and they are not equally effective. The first writes the language down and teaches it in schools. The second brings older speakers and children into the same room and lets them talk. The second is harder to fund, and it works better.",
+      q: "Apa kelemahan pendekatan kedua menurut pembicara?",
+      options: ["Lebih sulit dibiayai, meski hasilnya lebih baik", "Tidak efektif", "Terlalu mahal dan gagal", "Tidak melibatkan penutur asli"],
+      answer: 0, explain: "Pendekatan kedua lebih sulit dibiayai tetapi lebih berhasil." }
+  ]);
+})();
+
+</script>
+<script>
 /* Tugas menulis: satu per level, ditempel ke pelajaran bacaan dan situasional.
    Dinilai dari jumlah kata, lalu contoh jawaban ditampilkan untuk dibandingkan. */
 (function () {
@@ -4608,6 +5323,223 @@ window.VOCAB = (window.VOCAB || []).concat([
 
 </script>
 <script>
+/* Kosakata domain yang belum tersentuh: teknologi, rumah tangga, cuaca/alam,
+   makanan, perasaan, dan pendidikan kerja. 150 kata, 30 per level.
+   Kunci berakhiran "v6" supaya tidak bentrok dengan berkas sebelumnya. */
+(function () {
+  const A1 = [
+    ["phone", "telepon", "n", "My phone is in my bag."],
+    ["wifi", "jaringan nirkabel", "n", "The wifi is very slow today."],
+    ["password", "kata sandi", "n", "I forgot my password again."],
+    ["screen", "layar", "n", "The screen is too bright."],
+    ["charger", "pengisi daya", "n", "Where is my charger?"],
+    ["battery", "baterai", "n", "My battery is almost empty."],
+    ["app", "aplikasi", "n", "This app helps me learn English."],
+    ["email", "surel", "n", "I sent you an email this morning."],
+    ["photo", "foto", "n", "She took a photo of the garden."],
+    ["kitchen", "dapur", "n", "The kitchen is small but clean."],
+    ["towel", "handuk", "n", "The towel is still wet."],
+    ["shelf", "rak", "n", "Put the books on the shelf."],
+    ["curtain", "tirai", "n", "Please close the curtain."],
+    ["soap", "sabun", "n", "We need soap and shampoo."],
+    ["bin", "tempat sampah", "n", "The bin is full again."],
+    ["rain", "hujan", "n", "The rain stopped an hour ago."],
+    ["cloud", "awan", "n", "There is not a single cloud today."],
+    ["wind", "angin", "n", "The wind is very strong."],
+    ["sun", "matahari", "n", "The sun is too hot at noon."],
+    ["season", "musim", "n", "The rainy season starts in November."],
+    ["rice", "nasi; beras", "n", "We eat rice every day."],
+    ["egg", "telur", "n", "I want two eggs, please."],
+    ["sugar", "gula", "n", "No sugar in my tea, thanks."],
+    ["salt", "garam", "n", "This soup needs more salt."],
+    ["soup", "sup", "n", "The soup is still hot."],
+    ["snack", "camilan", "n", "I bought a snack at the station."],
+    ["happy", "senang", "adj", "I am happy to see you."],
+    ["tired", "lelah", "adj", "She looks tired today."],
+    ["angry", "marah", "adj", "He was angry about the delay."],
+    ["afraid", "takut", "adj", "I am afraid of deep water."]
+  ];
+
+  const A2 = [
+    ["device", "perangkat", "n", "This device needs a software update."],
+    ["account", "akun", "n", "I made a new account last week."],
+    ["download", "mengunduh", "v", "Download the file before the meeting."],
+    ["upload", "mengunggah", "v", "It took ten minutes to upload the video."],
+    ["install", "memasang", "v", "Please install the app on your phone."],
+    ["update", "memperbarui", "v", "I update my phone every month."],
+    ["restart", "menyalakan ulang", "v", "Try to restart the router."],
+    ["connect", "menyambungkan", "v", "I can't connect to the printer."],
+    ["crash", "macet; berhenti sendiri", "v", "The program crashes when I open it."],
+    ["backup", "cadangan", "n", "Do you have a backup of the photos?"],
+    ["rent", "sewa", "n", "The rent goes up every year."],
+    ["landlord", "pemilik kontrakan", "n", "The landlord fixed the sink yesterday."],
+    ["neighbour", "tetangga", "n", "Our neighbour has two dogs."],
+    ["furniture", "furnitur", "n", "We bought new furniture for the room."],
+    ["dish", "piring; hidangan", "n", "She washed the dishes after dinner."],
+    ["flood", "banjir", "n", "The flood reached the front door."],
+    ["storm", "badai", "n", "The storm damaged two roofs."],
+    ["forecast", "prakiraan", "n", "The forecast says rain all week."],
+    ["temperature", "suhu", "n", "The temperature dropped last night."],
+    ["humidity", "kelembapan", "n", "The humidity makes it feel hotter."],
+    ["ingredient", "bahan", "n", "The main ingredient is coconut milk."],
+    ["recipe", "resep", "n", "My mother gave me her recipe."],
+    ["fry", "menggoreng", "v", "Fry the onion until golden."],
+    ["boil", "merebus", "v", "Boil the water first."],
+    ["portion", "porsi", "n", "The portion here is quite small."],
+    ["dessert", "hidangan penutup", "n", "We had fruit for dessert."],
+    ["flavour", "rasa (pada makanan)", "n", "This tea has a strange flavour."],
+    ["dose", "dosis", "n", "Take one dose after breakfast."],
+    ["worried", "khawatir", "adj", "She is worried about the exam."],
+    ["confused", "bingung", "adj", "I am confused by these instructions."],
+    ["excited", "bersemangat", "adj", "The children are excited about the trip."],
+    ["disappointed", "kecewa", "adj", "He was disappointed with the result."]
+  ];
+
+  const B1 = [
+    ["software", "perangkat lunak", "n", "The software crashed twice this morning."],
+    ["browser", "peramban", "n", "Try opening the page in another browser."],
+    ["server", "peladen", "n", "The server is down for maintenance."],
+    ["privacy", "privasi", "n", "Check your privacy settings first."],
+    ["scam", "penipuan", "n", "That message looks like a scam."],
+    ["notify", "memberitahukan", "v", "Please notify me when the file is ready."],
+    ["restore", "memulihkan", "v", "I restored the backup in ten minutes."],
+    ["deadline", "tenggat", "n", "The deadline moved to the end of June."],
+    ["overtime", "lembur", "n", "We worked overtime for two weeks."],
+    ["supervisor", "atasan langsung", "n", "My supervisor approved the request."],
+    ["shift", "giliran kerja", "n", "She works the night shift this month."],
+    ["salary", "gaji", "n", "The salary is paid on the twenty-fifth."],
+    ["invoice", "faktur", "n", "Please send the invoice by Friday."],
+    ["refund", "pengembalian uang", "n", "I asked for a refund last week."],
+    ["installment", "cicilan", "n", "We pay in twelve installments."],
+    ["loan", "pinjaman", "n", "The loan is repaid over five years."],
+    ["tax", "pajak", "n", "The tax is included in the price."],
+    ["thesis", "tesis", "n", "She is writing her thesis on urban transport."],
+    ["symptom", "gejala", "n", "The first symptom was a sore throat."],
+    ["prescription", "resep dokter", "n", "You need a prescription for this medicine."],
+    ["appointment", "janji temu", "n", "I have an appointment at three."],
+    ["insurance", "asuransi", "n", "The insurance covers the whole trip."],
+    ["clinic", "klinik", "n", "The clinic opens at seven in the morning."],
+    ["therapy", "terapi", "n", "He has therapy twice a week."],
+    ["tuition", "biaya kuliah", "n", "Tuition fees rose again this year."],
+    ["grade", "nilai", "n", "She got the highest grade in the class."],
+    ["allergy", "alergi", "n", "He has a serious allergy to nuts."],
+    ["assignment", "tugas", "n", "The assignment is due on Monday."],
+    ["semester", "semester", "n", "She is in her fourth semester."],
+    ["scholarship", "beasiswa", "n", "He applied for a scholarship abroad."],
+    ["relieved", "lega", "adj", "I was relieved to hear the news."],
+    ["frustrated", "frustrasi", "adj", "She felt frustrated with the slow progress."],
+    ["grateful", "bersyukur", "adj", "I am grateful for your help."],
+    ["anxious", "cemas", "adj", "He gets anxious before every flight."],
+    ["calm", "tenang", "adj", "Try to stay calm during the interview."],
+    ["drought", "kekeringan", "n", "The drought lasted almost five months."],
+    ["breeze", "angin sepoi", "n", "A cool breeze came from the sea."]
+  ];
+
+  const B2 = [
+    ["cybersecurity", "keamanan siber", "n", "Cybersecurity training is now mandatory."],
+    ["breach", "kebocoran data", "n", "The breach exposed thousands of accounts."],
+    ["encrypt", "mengenkripsi", "v", "All messages are encrypted end to end."],
+    ["server outage", "gangguan peladen", "n", "The outage lasted nearly two hours."],
+    ["subscription", "langganan", "n", "I cancelled the subscription last month."],
+    ["interface", "antarmuka", "n", "The new interface is much clearer."],
+    ["implement", "menerapkan", "v", "We implemented the change in two stages."],
+    ["automate", "mengotomatiskan", "v", "We automated the monthly report."],
+    ["redundant", "berlebih; mubazir", "adj", "Two systems are kept as a redundant backup."],
+    ["tenant", "penyewa", "n", "The tenant reported a broken heater."],
+    ["lease", "kontrak sewa", "n", "The lease runs for two years."],
+    ["deposit", "uang jaminan", "n", "The deposit equals one month's rent."],
+    ["renovation", "renovasi", "n", "The renovation took three months longer."],
+    ["utilities", "utilitas (listrik, air)", "n", "Utilities are not included in the rent."],
+    ["maintenance", "pemeliharaan", "n", "The lift is closed for maintenance."],
+    ["mould", "jamur (pada dinding)", "n", "There is mould in the corner of the bathroom."],
+    ["wiring", "instalasi listrik", "n", "The wiring needs to be replaced entirely."],
+    ["insulation", "isolasi (panas/suara)", "n", "Better insulation cut the bill in half."],
+    ["livestock", "ternak", "n", "The farm keeps livestock and grows rice."],
+    ["harvest", "panen", "n", "The harvest was smaller than last year's."],
+    ["erosion", "erosi", "n", "Erosion along the river has worsened."],
+    ["emissions", "emisi", "n", "The city aims to cut emissions by half."],
+    ["sustainable", "berkelanjutan", "adj", "The plan has to be financially sustainable."],
+    ["resilient", "tahan; mudah pulih", "adj", "These crops are more resilient to drought."],
+    ["undermine", "melemahkan", "v", "Constant delays undermine the team's confidence."],
+    ["mitigate", "meredam; mengurangi", "v", "Trees help mitigate the heat in dense areas."],
+    ["consecutive", "berturut-turut", "adj", "It rained for eight consecutive days."],
+    ["susceptible", "rentan", "adj", "Older devices are more susceptible to attacks."],
+    ["negligible", "bisa diabaikan", "adj", "The difference in cost was negligible."],
+    ["prevalent", "lazim; umum terjadi", "adj", "Remote work is now prevalent in this sector."]
+  ];
+
+  const C1 = [
+    ["interoperability", "kemampuan saling terhubung", "n", "Interoperability between systems remains a problem."],
+    ["scalability", "kemampuan memperbesar skala", "n", "Scalability was the deciding factor."],
+    ["latency", "jeda; tenggang waktu", "n", "Low latency matters for live calls."],
+    ["deprecate", "menghentikan dukungan (perangkat lunak)", "v", "The old interface was deprecated last year."],
+    ["proliferation", "penggandaan; penyebaran luas", "n", "The proliferation of tools created confusion."],
+    ["governance", "tata kelola", "n", "Data governance needs clear ownership."],
+    ["accountability", "akuntabilitas; tanggung jawab", "n", "Clear accountability shortens every incident."],
+    ["transparency", "keterbukaan", "n", "Transparency about pricing builds trust."],
+    ["discrepancy", "ketidaksesuaian", "n", "There is a discrepancy between the two reports."],
+    ["arbitrary", "sewenang-wenang; tanpa dasar", "adj", "The rule seems arbitrary to most staff."],
+    ["unprecedented", "belum pernah terjadi", "adj", "The drop was unprecedented in twenty years."],
+    ["subsidy", "subsidi", "n", "The subsidy was withdrawn without notice."],
+    ["incentive", "insentif; dorongan", "n", "The tax incentive changed behaviour quickly."],
+    ["commodity", "komoditas", "n", "Water is treated as a commodity, not a right."],
+    ["scarcity", "kelangkaan", "n", "Scarcity drives prices up faster than demand."],
+    ["monopoly", "monopoli", "n", "The monopoly kept fares high for a decade."],
+    ["externality", "dampak eksternal", "n", "Air pollution is a classic externality."],
+    ["biodiversity", "keanekaragaman hayati", "n", "Biodiversity loss is hard to reverse."],
+    ["deforestation", "penggundulan hutan", "n", "Deforestation slowed after the moratorium."],
+    ["contamination", "kontaminasi", "n", "Contamination was found in two wells."],
+    ["reiterate", "mengulangi (untuk menegaskan)", "v", "Let me reiterate the main point."],
+    ["substantiate", "membuktikan; mendukung dengan bukti", "v", "The claim was never substantiated."],
+    ["contradict", "membantah; bertentangan", "v", "The second report contradicts the first."],
+    ["predispose", "membuat rentan", "v", "Poor ventilation predisposes workers to illness."],
+    ["corroborate", "menguatkan (bukti)", "v", "Two witnesses corroborated the account."],
+    ["plausible", "masuk akal", "adj", "It is a plausible explanation, not a proven one."],
+    ["compelling", "kuat; meyakinkan", "adj", "The argument is compelling but incomplete."],
+    ["tenuous", "tipis; lemah (hubungan)", "adj", "The link between the two is tenuous."],
+    ["pervasive", "merata; menyeluruh", "adj", "The bias is subtle but pervasive."],
+    ["unwarranted", "tanpa dasar; tidak beralasan", "adj", "The conclusion is unwarranted by the data."]
+  ];
+
+  const out = [];
+  const add = (level, list, prefix) => list.forEach(r => {
+    if (!r[1]) return;
+    out.push({
+      k: prefix + "-" + r[0].toLowerCase().replace(/[^a-z0-9]+/g, "-"),
+      en: r[0], id: r[1], level: level, pos: r[2], ex: r[3]
+    });
+  });
+  add("A1", A1, "v6a");
+  add("A2", A2, "v6b");
+  add("B1", B1, "v6c");
+  add("B2", B2, "v6d");
+  add("C1", C1, "v6e");
+
+  window.VOCAB = (window.VOCAB || []).concat(out);
+})();
+
+</script>
+<script>
+/* Buang kosakata yang kata Inggrisnya sudah muncul di berkas sebelumnya.
+   Kunci `k` tiap batch sengaja berbeda, jadi bentrok kata tidak pernah error—
+   hanya muncul dua kartu untuk kata yang sama. Dimuat setelah semua data-vocab-*. */
+(function () {
+  const seen = new Set();
+  const kept = [];
+  let dropped = 0;
+  (window.VOCAB || []).forEach(v => {
+    const key = String(v.en || "").toLowerCase().trim();
+    if (!key) return;
+    if (seen.has(key)) { dropped++; return; }
+    seen.add(key);
+    kept.push(v);
+  });
+  window.VOCAB = kept;
+  if (window.console && console.debug) console.debug("[vocab-dedupe] dibuang:", dropped);
+})();
+
+</script>
+<script>
 /* Sesi bicara tambahan: fokus pengucapan (minimal pairs dan bunyi yang sering keliru).
    Dimuat setelah data-speaking-2.js. */
 window.SPEAKING = (window.SPEAKING || []).concat([
@@ -4874,6 +5806,91 @@ window.SPEAKING = (window.SPEAKING || []).concat([
     phrases: PHRASES.map(r => ({ cat: r[0], en: r[1], id: r[2] })),
     sounds: SOUNDS.map(r => ({ sound: r[0], ipa: r[1], words: r[2], tip: r[3] }))
   };
+})();
+
+</script>
+<script>
+/* Tabel referensi tambahan: kolokasi dan imbuhan (prefix/suffix).
+   Digabung ke window.REF oleh data-ref.js saat dimuat setelahnya. */
+(function () {
+  // [frasa, arti]
+  const COLLOCATION = [
+    ["make a decision", "mengambil keputusan"],
+    ["make progress", "membuat kemajuan"],
+    ["make a mistake", "membuat kesalahan"],
+    ["make an effort", "berusaha"],
+    ["make sense", "masuk akal"],
+    ["make a difference", "membuat perbedaan berarti"],
+    ["make arrangements", "mengurus persiapan"],
+    ["do a favour", "memberi bantuan"],
+    ["do business", "berbisnis"],
+    ["do research", "melakukan penelitian"],
+    ["do damage", "menimbulkan kerusakan"],
+    ["do the dishes", "mencuci piring"],
+    ["take a break", "istirahat sebentar"],
+    ["take responsibility", "bertanggung jawab"],
+    ["take notes", "mencatat"],
+    ["take a risk", "mengambil risiko"],
+    ["take part", "ikut serta"],
+    ["take into account", "mempertimbangkan"],
+    ["have a look", "melihat sebentar"],
+    ["have a meeting", "mengadakan rapat"],
+    ["have an effect", "berpengaruh"],
+    ["have trouble", "mengalami kesulitan"],
+    ["pay attention", "memperhatikan"],
+    ["pay a visit", "berkunjung"],
+    ["keep in touch", "menjaga hubungan"],
+    ["keep a record", "menyimpan catatan"],
+    ["run a business", "menjalankan usaha"],
+    ["run late", "terlambat"],
+    ["hold a meeting", "menyelenggarakan rapat"],
+    ["draw a conclusion", "menarik kesimpulan"],
+    ["heavy rain", "hujan lebat (bukan strong rain)"],
+    ["heavy traffic", "lalu lintas padat"],
+    ["heavy smoker", "perokok berat"],
+    ["high price", "harga tinggi"],
+    ["high temperature", "suhu tinggi"],
+    ["high risk", "risiko tinggi"],
+    ["big mistake", "kesalahan besar"],
+    ["big difference", "perbedaan besar"],
+    ["strong opinion", "pendapat yang kuat"],
+    ["strong evidence", "bukti kuat"],
+    ["strong coffee", "kopi pekat"],
+    ["close attention", "perhatian penuh"],
+    ["deep sleep", "tidur nyenyak"],
+    ["narrow escape", "nyaris celaka"],
+    ["quick shower", "mandi singkat"]
+  ];
+
+  // [imbuhan, arti, contoh, arti contoh]
+  const AFFIX = [
+    ["un-", "tidak / kebalikan", "unhappy, unclear, unable", "tidak senang, tidak jelas, tidak mampu"],
+    ["in- / im- / ir- / il-", "tidak (tergantung huruf awal)", "incorrect, impossible, irregular, illegal", "salah, mustahil, tidak teratur, ilegal"],
+    ["dis-", "kebalikan", "disagree, disappear, disconnect", "tidak setuju, hilang, memutus"],
+    ["mis-", "salah", "misunderstand, misplace, mislead", "salah paham, salah taruh, menyesatkan"],
+    ["over-", "berlebihan", "overwork, overcook, overestimate", "bekerja berlebihan, terlalu masak, menaksir terlalu tinggi"],
+    ["under-", "kurang", "underestimate, underpaid, understaffed", "menaksir terlalu rendah, dibayar kurang, kurang tenaga"],
+    ["re-", "ulang / kembali", "rewrite, return, rebuild", "menulis ulang, kembali, membangun ulang"],
+    ["pre-", "sebelum", "preview, precede, precondition", "pratinjau, mendahului, prasyarat"],
+    ["post-", "sesudah", "postpone, postwar, postgraduate", "menunda, pascaperang, pascasarjana"],
+    ["co-", "bersama", "cooperate, co-author, coexist", "bekerja sama, penulis bersama, hidup berdampingan"],
+    ["-able / -ible", "bisa di-", "readable, possible, flexible", "bisa dibaca, mungkin, lentur"],
+    ["-ful", "penuh dengan", "careful, useful, powerful", "hati-hati, berguna, kuat"],
+    ["-less", "tanpa", "careless, useless, speechless", "ceroboh, tidak berguna, tidak bisa bicara"],
+    ["-ness", "sifat (kata benda)", "happiness, weakness, darkness", "kebahagiaan, kelemahan, kegelapan"],
+    ["-ment", "hasil/tindakan (kata benda)", "development, agreement, argument", "perkembangan, persetujuan, argumen"],
+    ["-tion / -sion", "tindakan (kata benda)", "decision, education, discussion", "keputusan, pendidikan, diskusi"],
+    ["-ity", "sifat (kata benda)", "ability, security, complexity", "kemampuan, keamanan, kerumitan"],
+    ["-ise / -ize", "menjadikan (kata kerja)", "organise, modernise, realise", "mengatur, memodernkan, menyadari"],
+    ["-ify", "membuat menjadi (kata kerja)", "simplify, clarify, notify", "menyederhanakan, memperjelas, memberitahu"],
+    ["-en", "membuat menjadi (kata kerja)", "widen, strengthen, shorten", "melebarkan, memperkuat, memperpendek"],
+    ["-ish", "agak / seperti", "childish, reddish, thirtyish", "kekanak-kanakan, kemerahan, sekitar tiga puluh"],
+    ["-ward", "ke arah", "forward, backward, homeward", "ke depan, ke belakang, menuju rumah"]
+  ];
+
+  const R = window.REF || (window.REF = {});
+  R.collocation = COLLOCATION.map(r => ({ pv: r[0], id: r[1] }));
+  R.affix = AFFIX.map(r => ({ sound: r[0], ipa: '', words: r[2], tip: r[1] + ' — ' + r[3] }));
 })();
 
 </script>
@@ -5229,7 +6246,8 @@ function renderQuestion() {
         <button class="speak" data-act="say" data-t="${esc(q.audio)}"
           style="width:88px;height:88px;border-radius:50%;font-size:2rem;border-color:var(--acc)">🔊</button>
         <div class="small mut" style="margin-top:10px">Ketuk untuk mendengar lagi</div></div>
-      <div class="small" style="margin-bottom:8px">Apa yang kamu dengar?</div>
+      <div class="${q.long ? '' : 'small'}" style="margin-bottom:8px;font-weight:${q.long ? 600 : 400}">${q.q ? esc(q.q) : 'Apa yang kamu dengar?'}</div>
+      ${q.long ? `<div class="tiny mut" style="margin-bottom:8px">Dengarkan seluruhnya (boleh diulang), lalu pilih jawaban yang benar.</div>` : ''}
       ${q.options.map((o, i) => `<button class="choice" data-act="pick" data-i="${i}">${esc(o)}</button>`).join('')}
       <div id="fb" style="margin-top:6px"></div>`;
   }
@@ -5648,13 +6666,15 @@ function scrRef() {
   const pv = R.phrasal.filter(r => hit(r.pv) || hit(r.id));
   const ph = R.phrases.filter(r => hit(r.cat) || hit(r.en) || hit(r.id));
   const snd = (R.sounds || []).filter(r => hit(r.sound) || hit(r.words) || hit(r.tip));
+  const col = (R.collocation || []).filter(r => hit(r.pv) || hit(r.id));
+  const afx = (R.affix || []).filter(r => hit(r.sound) || hit(r.words) || hit(r.tip));
   const cats = [...new Set(R.phrases.map(p => p.cat))];
 
   return `<h1 style="margin-bottom:2px">Referensi</h1>
   <div class="small mut" style="margin-bottom:12px">Tabel rujukan, bukan hafalan. Buka saat menulis atau ragu.</div>
   <input type="text" id="refq" value="${esc(REFQ)}" placeholder="Cari kata atau frasa..." autocomplete="off"
     style="margin-bottom:14px">
-  ${q ? `<div class="tiny mut" style="margin:-6px 0 12px">${irr.length + pv.length + snd.length + ph.length} hasil untuk “${esc(REFQ)}”</div>` : ''}
+  ${q ? `<div class="tiny mut" style="margin:-6px 0 12px">${irr.length + pv.length + snd.length + ph.length + col.length + afx.length} hasil untuk “${esc(REFQ)}”</div>` : ''}
 
   <div class="card tight">
     <div class="row between" style="margin-bottom:8px">
@@ -5689,6 +6709,31 @@ function scrRef() {
       <div class="row between"><span class="en">${esc(r.sound)}</span><span class="pill grey">${esc(r.ipa)}</span></div>
       <div class="tiny" style="color:var(--acc);margin-top:2px">${esc(r.words)}</div>
       <div class="small mut">${esc(r.tip)}</div>
+    </div>`).join('') : `<div class="small mut">Tidak ada yang cocok.</div>`}
+  </div>
+
+  <div class="card tight">
+    <div class="row between" style="margin-bottom:8px">
+      <div style="font-weight:700">Kolokasi: kata yang berpasangan</div>
+      <div class="pill grey">${col.length}</div>
+    </div>
+    <div class="tiny mut" style="margin-bottom:4px">Pasangan yang dipakai penutur asli. Bukan aturan, tapi kebiasaan—dan yang salah terdengar janggal.</div>
+    ${col.length ? col.map(r => `<div style="padding:6px 0;border-bottom:1px solid var(--line)">
+      <div class="row between"><span class="en">${esc(r.pv)}</span>
+        <button class="speak" data-act="say" data-t="${esc(r.pv)}" style="width:30px;height:30px;flex:0 0 30px;font-size:.8rem">🔊</button></div>
+      <div class="tr">${esc(r.id)}</div>
+    </div>`).join('') : `<div class="small mut">Tidak ada yang cocok.</div>`}
+  </div>
+
+  <div class="card tight">
+    <div class="row between" style="margin-bottom:8px">
+      <div style="font-weight:700">Imbuhan: awalan dan akhiran</div>
+      <div class="pill grey">${afx.length}</div>
+    </div>
+    <div class="tiny mut" style="margin-bottom:4px">Menebak arti kata baru dari imbuhannya jauh lebih cepat daripada membuka kamus.</div>
+    ${afx.length ? afx.map(r => `<div style="padding:6px 0;border-bottom:1px solid var(--line)">
+      <div class="row between"><span class="en">${esc(r.sound)}</span><span class="pill grey">${esc(r.tip)}</span></div>
+      <div class="small mut" style="font-style:italic">${esc(r.words)}</div>
     </div>`).join('') : `<div class="small mut">Tidak ada yang cocok.</div>`}
   </div>
 
