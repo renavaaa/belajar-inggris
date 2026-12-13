@@ -5926,6 +5926,2165 @@ window.LESSONS = (window.LESSONS || []).concat([
 
 </script>
 <script>
+/* Helper untuk bank listening panjang.
+   Audio didefinisikan SEKALI per kasus, lalu dipakai untuk beberapa soal.
+   Ini dipakai supaya teks audio panjang tidak ditulis berulang tiga kali —
+   mengulang teks panjang manual adalah sumber utama berkurangnya kualitas
+   (dan teksnya bisa terpotong kalau ditulis berulang).
+
+   Fungsi push aman dipanggil ulang: kalau audio sudah ada di pelajaran itu,
+   soal tidak ditambah lagi, jadi memuat file dua kali tidak menggandakan. */
+(function () {
+  window.__pushListen = function (id, spec) {
+    const find = () => (window.LESSONS || []).find(x => x.id === id);
+    const l = find();
+    if (!l) return;
+    l.exercises = l.exercises || [];
+    if (l.exercises.some(e => e.type === 'listen' && e.audio === spec.audio)) return;
+    spec.items.forEach(it => {
+      l.exercises.push({
+        type: 'listen', long: true, audio: spec.audio,
+        q: it.q, options: it.options, answer: it.answer, explain: it.explain
+      });
+    });
+  };
+
+  /* Bentuk ringkas: P(id, audio, [[q, [opsi], idx, explain], ...])
+     Audio ditulis sekali lalu dipakai untuk semua soalnya, jadi teks panjang
+     tidak diulang manual. Mengulang manual = sumber utama teks terpotong. */
+  window.__P = function (id, audio, rows) {
+    const l = (window.LESSONS || []).find(x => x.id === id);
+    if (!l) return;
+    l.exercises = l.exercises || [];
+    if (l.exercises.some(e => e.type === 'listen' && e.audio === audio)) return;
+    rows.forEach(r => {
+      l.exercises.push({
+        type: 'listen', long: true, audio: audio,
+        q: r[0], options: r[1], answer: r[2], explain: r[3]
+      });
+    });
+  };
+})();
+
+</script>
+<script>
+/* Bank listening panjang B1 (1): b1-01, b1-02, b1-03. */
+(function () {
+  const P = window.__P;
+
+  P("b1-01",
+    "I have been working on the same client account since the beginning of the year, and it has been growing steadily ever since. My manager asked me last month whether I could handle two more accounts, and I said I would try. I have been learning the new system slowly, so things take me longer than they should, but I have not made a serious mistake yet. I am still not sure whether this is the right approach for me.",
+    [
+      ["Apa yang sedang penulis kerjakan sejak awal tahun?",
+       ["Satu akun klien yang terus berkembang", "Dua akun klien baru", "Sistem baru di kantor", "Laporan bulanan"],
+       0, "Dia menangani satu akun klien sejak awal tahun dan pertumbuhannya berjalan terus."],
+      ["Kenapa pekerjaannya lebih lama dari seharusnya?",
+       ["Karena dia sedang mempelajari sistem baru secara bertahap", "Karena manajernya sering memarahi dia", "Karena dua akun lain lebih mendesak", "Karena belum ada yang mengajari dia"],
+       0, "I have been learning the new system slowly."],
+      ["Bagaimana sikap penulis terhadap pekerjaannya saat ini?",
+       ["Dia belum yakin apakah pendekatan ini tepat untuknya", "Dia sudah yakin sepenuhnya", "Dia sudah ingin berhenti", "Dia menunggu manajer memutuskan"],
+       0, "I am still not sure whether this is the right approach for me."]
+    ]);
+
+  P("b1-02",
+    "By the time the ambulance arrived, the driver had already lost consciousness and the passengers had left the bus. The police said that the road had been closed for two hours because of heavy rain, and that nobody had noticed the barrier until the vehicle was halfway down the slope. The driver told the investigators that he had been driving for fourteen hours that day, and that he had not seen any warning signs.",
+    [
+      ["Apa yang sudah terjadi sebelum ambulans tiba?",
+       ["Sopir kehilangan consciousness dan penumpang sudah turun", "Jalan sudah ditutup dua jam", "Polisi sudah selesai menyelidiki", "Tidak ada yang melihat penghalang"],
+       0, "By the time the ambulance arrived, the driver had already lost consciousness."],
+      ["Kenapa jalan itu ditutup?",
+       ["Karena hujan yang sangat deras", "Karena kecelakaan sebelumnya", "Karena perbaikan jalan", "Karena sopir salah arah"],
+       0, "The road had been closed for two hours because of heavy rain."],
+      ["Apa yang dikatakan sopir kepada pemeriksa?",
+       ["Dia sudah mengendarai empat belas jam dan tidak melihat tanda peringatan", "Dia sudah berhenti istirahat sebelumnya", "Dia tidak tahu jalan itu ditutup", "Dia mengikuti pelatihan beforehand"],
+       0, "He had been driving for fourteen hours and had not seen any warning signs."]
+    ]);
+
+  P("b1-03",
+    "We are flying to Singapore on Friday morning, so I will drop the bags at the house tonight. The flight leaves at seven in the morning, which means we have to be at the airport by five. I am meeting Ardi at six at the car park, and he is driving us there. Once we get there, we will find out whether our seats have been changed, because the airline keeps moving people around when a flight is full.",
+    [
+      ["Apa rencana penulis sebelum berangkat?",
+       ["Menitipkan tas di rumah malam ini", "Tidur sampai pagi", "Makan malam bersama Ardi", "Mengambil tiket di airport"],
+       0, "I will drop the bags at the house tonight."],
+      ["Bagaimana penulis dan Ardi akan ke airport?",
+       ["Ardi akan mengantar dengan mobil", "Mereka akan naik taksi", "Mereka akan naik kereta", "Mereka akan berjalan kaki"],
+       0, "I am meeting Ardi at six and he is driving us there."],
+      ["Kenapa kursi bisa berubah?",
+       ["Karena maskapai sering memindahkan penumpang saat pesawat penuh", "Karena bagasi penulis terlalu besar", "Karena Ardi salah memesan", "Karena penerbangan terlambat"],
+       0, "The airline keeps moving people around when a flight is full."]
+    ]);
+})();
+
+</script>
+<script>
+/* Bank listening panjang B1 (3): b1-04, b1-06, b1-07. */
+(function () {
+  const P = window.__P;
+
+  P("b1-04",
+    "If we had booked the tickets three months ago, we would be flying on a Tuesday instead of sitting here on a Saturday night. If I had known that the hotel would be full, I would have found somewhere else, but nobody told me. And if the company had not changed the deadline, we would not be working at this hour. The only thing I am sure about is that, next time, I will book early.",
+    [
+      ["Apa yang akan terjadi kalau tiket dipesan tiga bulan lalu?",
+       ["Mereka akan terbang hari Selasa", "Mereka akan tinggal di hotel", "Mereka akan punya kursi lebih baik", "Deadline tidak akan berubah"],
+       0, "If we had booked... we would be flying on a Tuesday."],
+      ["Apa yang membuat penulis tidak mencari tempat lain?",
+       ["Tidak ada yang memberi tahu dia", "Semua hotel penuh", "Dia tidak punya uang", "Teman-temannya menolak"],
+       0, "If I had known that the hotel would be full, I would have found somewhere else, but nobody told me."],
+      ["Apa satu-satunya hal yang pasti bagi penulis?",
+       ["Kalau lain kali dia akan pesan lebih awal", "Perusahaan tidak akan pernah mengubah deadline", "Hotel akan selalu penuh", "Teman-temannya akan selalu ikut"],
+       0, "The only thing I am sure about is that, next time, I will book early."]
+    ]);
+
+  P("b1-06",
+    "My manager told me this morning that the deadline for the report had been moved to the following Monday. She said that the client was travelling and that we should send the draft by email instead. Then she asked whether I was comfortable taking over the presentation, and I said that I would need a day to prepare. She replied that the meeting was at ten, so I said I would manage.",
+    [
+      ["Apa yang dikatakan manajer tentang tenggat laporan?",
+       ["Tenggatnya dipindah ke Senin berikutnya", "Tenggatnya tetap hari ini", "Tenggatnya dipindah dua minggu", "Tenggatnya dibatalkan"],
+       0, "She said that the deadline had been moved to the following Monday."],
+      ["Mengapa draf harus dikirim lewat email?",
+       ["Karena klien sedang bepergian", "Karena email lebih cepat", "Karena ruang rapat penuh", "Karena manajer sedang cuti"],
+       0, "She said that the client was travelling and that we should send the draft by email."],
+      ["Apa balasan penulis soal mengambil presentasi?",
+       ["Dia butuh sehari untuk menyiapkan, tapi akhirnya dia siap", "Dia langsung menolak", "Dia bilang tidak tahu", "Dia meminta presentasi lain"],
+       0, "I said that I would need a day to prepare, lalu I said I would manage."]
+    ]);
+
+  P("b1-07",
+    "I have decided to stop working on Saturdays, because I have started noticing that I am tired during Monday meetings. For a while I thought about going back to the office three days a week, but I have realised that I do much better work from home. The only thing I am used to doing in the office is having lunch with my team, so that is the part I am going to miss.",
+    [
+      ["Apa keputusan penulis?",
+       ["Berhenti bekerja pada hari Sabtu", "Kembali bekerja tiga hari di kantor", "Bekerja lebih lama di kantor", "Pindah kerja"],
+       0, "I have decided to stop working on Saturdays."],
+      ["Apa yang sempat dipertimbangkan penulis?",
+       ["Kembali ke kantor tiga hari dalam seminggu", "Pindah ke tim lain", "Mengikuti pelatihan baru", "Meminta jadwal fleksibel"],
+       0, "I thought about going back to the office three days a week."],
+      ["Apa satu-satunya hal yang akan dirindukan penulis?",
+       ["Makan siang bersama timnya", "Ruang kerja yang lebih kecil", "Jam kerja yang lebih pendek", "Gaji yang lebih besar"],
+       0, "The only thing I am used to doing in the office is having lunch with my team."]
+    ]);
+})();
+
+</script>
+<script>
+/* Bank listening panjang B1 (4): b1-08, b1-09, b1-10. */
+(function () {
+  const P = window.__P;
+
+  P("b1-08",
+    "When I was a child, we used to go to my grandmother's house every Sunday, and she would spend the whole afternoon cooking. We would sit on the porch while she told stories about the war, and none of us would ever get bored. My mother used to complain that the house was too small, but I remember thinking it was the biggest place in the world. Now my daughter is three, and I already catch myself saying the same kind of thing.",
+    [
+      ["Apa yang biasa dilakukan keluarga penulis saat kecil?",
+       ["Mengunjungi rumah nenek setiap Minggu", "Pergi berenang setiap hari", "Menonton tv di rumah nenek", "Mengunjungi kakek setiap bulan"],
+       0, "We used to go to my grandmother's house every Sunday."],
+      ["Apa yang biasa dikeluhkan ibu penulis?",
+       ["Bahwa rumah nenek terlalu kecil", "Bahwa nenek terlalu banyak memasak", "Bahwa perjalanannya terlalu lambat", "Bahwa rumah itu terlalu berisik"],
+       0, "My mother used to complain that the house was too small."],
+      ["Apa bukti bahwa masa lalu penulis masih hidup dalam karakternya sekarang?",
+       ["Dia sudah mulai mengatakan hal yang sama seperti neneknya", "Dia masih menyimpan rumah nenek", "Dia sering menonton televisi", "Dia sedang menulis buku tentang masa kecil"],
+       0, "I already catch myself saying the same kind of thing."]
+    ]);
+
+  P("b1-09",
+    "Look at the state of the kitchen. Somebody must have been cooking here all evening, because there are four plates in the sink and the rice cooker is still warm. The lights in the meeting room must have been on, since the security guard mentioned it when I came in. They cannot have finished the report yet, though, because the document is still open on my screen with half a page missing.",
+    [
+      ["Apa yang disimpulkan penulis tentang dapur?",
+       ["Seseorang pasti sedang memasak di sana semalam", "Ada orang yangengiab tinggal di rumah itu", "Kokinya sudah dibersihkan", "Tidak pernah ada yang memasak di sana"],
+       0, "Somebody must have been cooking here all evening."],
+      ["Mengapa penulis yakin lampu ruang rapat menyala?",
+       ["Petugas keamanan yang menyinggungnya", "Dia melihat sendiri", "Lampu tidak pernah dimatikan", "Ada foto di grup kerja"],
+       0, "The security guard mentioned it when I came in."],
+      ["Apa bukti laporan itu belum selesai?",
+       ["Dokumennya masih terbuka di layar penulis dan satu bagian masih hilang", "Tidak ada yang dikirim", "Filenya tidak bisa dibuka", "Tidak ada yang menyempatkan"],
+       0, "The document is still open on my screen with half a page missing."]
+    ]);
+
+  P("b1-10",
+    "You have booked the workshop for next Friday, haven't you? The one about writing reports, right? We still need to send them the list of participants, don't we? My colleague said the room only takes twelve people, so we'd better check the number. And if we do get more than twelve, couldn't we ask them to bring a second projector? I'm fairly sure the last one we hired is still in the storeroom, isn't it?",
+    [
+      ["Apa yang sudah penulis lakukan?",
+       ["Memesan lokakarya untuk Jumat depan", "Mengirim daftar peserta", "Meminta proyektor kedua", "Menyewa ruang rapat"],
+       0, "You have booked the workshop for next Friday, haven't you?"],
+      ["Apa yang masih perlu dikirim?",
+       ["Daftar peserta", "Bukti pembayaran", "Rencana acara", "Foto lokakarya"],
+       0, "We still need to send them the list of participants, don't we?"],
+      ["Apa yang bisa dilakukan kalau pesertanya lebih dari dua belas?",
+       ["Meminta mereka membawa proyektor kedua", "Menunda lokakarya", "Memindahkan ke ruangan lain", "Membagi menjadi dua sesi"],
+       0, "Couldn't we ask them to bring a second projector?"]
+    ]);
+})();
+
+</script>
+<script>
+/* Bank listening panjang A1 (1): a1-01, a1-02, a1-03. */
+(function () {
+  const P = window.__P;
+
+  P("a1-01",
+    "My name is Dan. I like the letters A, B, and C. The letter B makes the sound you hear in bed, and the letter C makes the sound you hear in cat. I am learning English now, so I practice my sounds every morning before breakfast.",
+    [
+      ["Suara huruf B sama dengan bunyi kata apa?",
+       ["Bed", "Cat", "Sun", "Fish"],
+       0, "Audio menyebut bahwa bunyi huruf B sama dengan bunyi kata bed."],
+      ["Apa yang dilakukan Dan setiap pagi sebelum makan?",
+       ["Ia berlatih mengucap bunyi huruf", "Ia membaca koran", "Ia bersepeda keliling", "Ia berjalan di taman"],
+       0, "I practice my sounds every morning before breakfast."],
+      ["Berapa huruf yang disebut Dan di awal audio?",
+       ["Satu", "Dua", "Tiga", "Empat"],
+       2, "Dia menyebut tiga huruf, yaitu A, B, dan C."]
+    ]);
+
+  P("a1-02",
+    "Hello, my name is Sara. I am from Mexico City, and I work as a nurse. This is my friend Tom. He is a teacher. We work in the same hospital. Every morning we say hello to each other at the front door before we start our work.",
+    [
+      ["Siapa nama perempuan yang berbicara dalam audio?",
+       ["Sara", "Tom", "Nina", "Dina"],
+       0, "Dia berkata: Hello, my name is Sara."],
+      ["Apa pekerjaan Tom?",
+       ["Guru", "Perawat", "Pedagang", "Sopir"],
+       1, "This is my friend Tom. He is a teacher."],
+      ["Di mana Sara dan Tom bekerja?",
+       ["Di sekolah", "Di rumah sakit", "Di toko", "Di kantor pemerintah"],
+       1, "We work in the same hospital."]
+    ]);
+
+  P("a1-03",
+    "My sister Nina is a student. She lives near the school and she walks there every day. Her brother Ken is a cook. He works at night in a small restaurant. They often eat dinner together at six o'clock, and then they walk home together.",
+    [
+      ["Siapa yang bekerja sebagai koki?",
+       ["Nina", "Ken", "Sara", "Tom"],
+       1, "Her brother Ken is a cook."],
+      ["Bagaimana Nina pergi ke sekolah?",
+       ["Dengan berjalan kaki", "Dengan bus", "Dengan mobil", "Dengan sepeda"],
+       0, "She lives near the school and she walks there every day."],
+      ["Jam berapa mereka makan malam bersama?",
+       ["Pada pukul enam", "Pada pukul lima", "Pada pukul tujuh", "Pada pukul delapan"],
+       0, "They often eat dinner together at six o'clock."]
+    ]);
+})();
+
+</script>
+<script>
+/* Bank listening panjang A1 (2): a1-05, a1-06, a1-07. */
+(function () {
+  const P = window.__P;
+
+  P("a1-05",
+    "My phone number is 4821. My room number is fifteen. The shop opens at eight in the morning and closes at six in the evening. There are twenty-five students in my class, and I have three books in my bag today.",
+    [
+      ["Berapa nomor telepon penulis?",
+       ["4821", "4822", "1842", "4218"],
+       0, "Audio langsung menyebut: My phone number is 4821."],
+      ["Jam berapa toko itu buka?",
+       ["Pada pukul enam pagi", "Pada pukul delapan pagi", "Pada pukul tiga sore", "Pada pukul sembilan malam"],
+       1, "The shop opens at eight in the morning."],
+      ["Berapa jumlah buku di tas penulis hari ini?",
+       ["Tiga buku", "Lima belas buku", "Dua puluh lima buku", "Empat buku"],
+       0, "I have three books in my bag today."]
+    ]);
+
+  P("a1-06",
+    "There is a table in the kitchen and four chairs around it. On the table I put a cup, a spoon, and a plate. My room has a bed, a window, and a small lamp. Outside the window there is a tree and a red car on the street.",
+    [
+      ["Berapa kursi yang mengelilingi meja di dapur?",
+       ["Tiga", "Empat", "Lima", "Enam"],
+       1, "There are four chairs around the table."],
+      ["Benda apa yang ada di atas meja?",
+       ["Gelas, sendok, dan piring", "Sendok dan garpu", "Piring dan panci", "Tas dan buku"],
+       0, "On the table I put a cup, a spoon, and a plate."],
+      ["Apa yang terlihat di luar jendela?",
+       ["Pohon dan mobil merah", "Sepeda dan bus", "Anjing dan kucing", "Bus dan sopir"],
+       0, "Outside the window there is a tree and a red car on the street."]
+    ]);
+
+  P("a1-07",
+    "My bag is blue and it is very big. The walls of my room are white, and my desk is brown. The sky today is gray, so I wear a black jacket when I go out. My favorite color is green because it looks calm.",
+    [
+      ["Warna tas penulis?",
+       ["Biru", "Hijau", "Putih", "Hitam"],
+       0, "Audio menyebut: My bag is blue."],
+      ["Warna dinding kamar penulis?",
+       ["Putih", "Cokelat", "Abu-abu", "Hijau"],
+       0, "The walls of my room are white."],
+      ["Kenapa hijau adalah warna favorit penulis?",
+       ["Karena warnanya terlihat tenang", "Karena sangat cerah", "Karena harga bahannya murah", "Karena semua temannya suka"],
+       0, "My favorite color is green because it looks calm."]
+    ]);
+})();
+
+</script>
+<script>
+/* Bank listening A1 (5): a1-04, a1-16, a1-17. */
+(function () {
+  const P = window.__P;
+
+  P("a1-04",
+    "My name is Sari. I am a student and I am twenty years old. My father is a farmer and my mother is a teacher. We are not from here. We are from a small village near the mountain. I am at home now because it is Sunday. I am not busy today.",
+    [
+      ["Siapa nama orang yang berbicara?",
+       ["Sari", "Sinta", "Sarah", "Sariyah"],
+       0, "Dia memperkenalkan dirinya: My name is Sari."],
+      ["Apa pekerjaan ibunya?",
+       ["Guru", "Petani", "Perawat", "Pedagang"],
+       0, "My mother is a teacher."],
+      ["Kenapa dia sedang di rumah?",
+       ["Karena hari ini Minggu", "Karena sakit", "Karena sedang cuti", "Karena Diablo"],
+       0, "I am at home now because it is Sunday."]
+    ]);
+
+  P("a1-16",
+    "Good afternoon. Can I help you? Yes, I would like a blue shirt, please. How much is it? It is ninety thousand rupiah. That is a little expensive for me. Do you have a cheaper one? Yes, this one is sixty-five thousand. I will take it. Can I pay with card? Yes, of course. Here is your card and your shirt.",
+    [
+      ["Warna apa yang dipesan pertama kali?",
+       ["Biru", "Hitam", "Putih", "Merah"],
+       0, "I would like a blue shirt, please."],
+      ["Harga baju yang akhirnya dibeli?",
+       ["Enam puluh lima ribu", "Sembilan puluh ribu", "Sembilan puluh ribu lima ratus", "Seratus ribu"],
+       0, "This one is sixty-five thousand."],
+      ["Bagaimana cara membayarnya?",
+       ["Dengan kartu", "Dengan uang tunai", "Dengan transfer", "Dengan debit"],
+       0, "Can I pay with card? Yes, of course."]
+    ]);
+
+  P("a1-17",
+    "Excuse me, how do I get to the train station? Go straight and turn left at the traffic light. Is it far? No, it is about ten minutes on foot. Should I take a bus? No, the bus is slow at this hour. Thank you very much. You are welcome. Have a nice day.",
+    [
+      ["Apa yang harus dilakukan di lampu lalu lintas?",
+       ["Belok kiri", "Belok kanan", "Lurus terus", "Berhenti"],
+       0, "Turn left at the traffic light."],
+      ["Berapa lama jaraknya dengan berjalan kaki?",
+       ["Sekitar sepuluh menit", "Sekitar satu jam", "Sekitar lima menit", "Sekitar dua jam"],
+       0, "It is about ten minutes on foot."],
+      ["Kenapa orang itu tidak menyarankan bus?",
+       ["Karena bus lambat pada jam itu", "Karena bus sudah penuh", "Karena tidak ada bus", "Karena terlalu mahal"],
+       0, "The bus is slow at this hour."]
+    ]);
+})();
+
+</script>
+<script>
+/* Bank listening A1 (6): a1-18, a1-20, a1-21. */
+(function () {
+  const P = window.__P;
+
+  P("a1-18",
+    "Hi Rina, this is Bayu. I am in Bali now. I arrived two days ago with my sister. The weather is sunny and very warm. We are staying at a small hotel near the beach. Yesterday we ate grilled fish and drank fresh coconut water. Tomorrow we are going to watch the sunset at Uluwatu. I will send you photos tonight.",
+    [
+      ["Berapa lama penulis sudah di Bali?",
+       ["Dua hari", "Satu minggu", "Tiga bulan", "Baru sampai kemarin malam"],
+       0, "I arrived two days ago."],
+      ["Apa yang mereka makan kemarin?",
+       ["Ikan bakar dan air kelapa segar", "Nasi goreng dan teh", "Sup dan roti", "Sayur dan nas"],
+       0, "We ate grilled fish and drank fresh coconut water."],
+      ["Apa yang akan mereka lakukan besok?",
+       ["Menonton matahari terbenam di Uluwatu", "Menyurfing", "Berbelanja", "Berkunjung ke museum"],
+       0, "Tomorrow we are going to watch the sunset at Uluwatu."]
+    ]);
+
+  P("a1-20",
+    "Right now I am reading a long letter from my friend. She usually writes every month, but this time she is writing about her new job. Every evening she works at a small cafe near her house. She says the coffee is very good, but the customers arrive before nine in the morning. Sometimes I read her letters slowly because I like her handwriting.",
+    [
+      ["Apa yang sedang dilakukan penulis sekarang?",
+       ["Membaca surat panjang", "Menulis surat", "Tidur", "Makan"],
+       0, "I am reading a long letter from my friend."],
+      ["Kapan teman penulis bekerja?",
+       ["Setiap malam", "Setiap pagi", "Setiap hari Minggu", "Tiap akhir pekan"],
+       0, "Every evening she works at a small cafe."],
+      ["Kenapa penulis membaca surat itu perlahan?",
+       ["Karena dia menyukai tulisan tangannya", "Karena suratnya panjang", "Karena dia bosan", "Karena dia tidak paham"],
+       0, "Sometimes I read her letters slowly because I like her handwriting."]
+    ]);
+
+  P("a1-21",
+    "Hey, are you free this weekend? Yes, sort of. Why? My cousin is coming to visit from Solo and he wants to see the city. We could go to the market in the morning and eat bakso for lunch. That sounds nice. But I have a football game in the afternoon. Okay, then let us do the market first and meet for lunch at twelve.",
+    [
+      ["Siapa yang sedang datang?",
+       ["Sepupu penulis", "Adik penulis", "Temannya", "Tetangga"],
+       0, "My cousin is coming to visit from Solo."],
+      ["Apa rencana mereka pagi hari?",
+       ["Pergi ke pasar", "Pergi ke bioskop", "Pergi ke lapangan", "Pergi ke bank"],
+       0, "We could go to the market in the morning."],
+      ["Kenapa penulis tidak bisa ikut sepanjang hari?",
+       ["Karena ada pertandingan sepak bola di sore hari", "Karena harus bekerja", "Karena sakit", "Karena harus belajar"],
+       0, "I have a football game in the afternoon."]
+    ]);
+})();
+
+</script>
+<script>
+/* Bank listening panjang B2 (1): b2-01, b2-02, b2-03. */
+(function () {
+  const P = window.__P;
+
+  P("b2-01",
+    "The woman who organized the charity dinner, and whose idea it was to invite local farmers, has been working with the same nonprofit for eleven years. The restaurant where we held the event, which stands in an old warehouse near the river, provided the main course for free. People who came last year, most of them neighbors who had never met before, still talk about the evening they shared.",
+    [
+      ["Apa yang ditambahkan oleh klausa non-defining 'and whose idea it was to invite local farmers'?",
+       ["Ide acara itu adalah hasil musyawarah dengan para petani lokal",
+        "Wanita itu meminta para petani lokal untuk ikut mengorganisasi acara",
+        "Ide mengundang petani lokal itu milik wanita yang mengorganisasi acara",
+        "Para petani lokal sudah lama bekerja sama dengan wanita itu"],
+       2, "Klausa non-defining di dalam kurung menambah informasi tambahan: ide mengundang petani lokal itu berasal dari wanita yang mengorganisasi acara."],
+      ["Apa yang dapat disimpulkan dari kalimat terakhir tentang peserta acara tahun lalu?",
+       ["Sebagian besar peserta tahun lalu adalah tetangga yang belum pernah bertemu",
+        "Peserta tahun lalu semuanya sudah saling mengenal sebelumnya",
+        "Peserta tahun lalu menolak tinggal di rumah masing-masing",
+        "Sebagian besar peserta tahun lalu ternyata pekerja satu perusahaan"],
+       0, "Frasa 'most of them neighbors who had never met before' memberi dua informasi sekaligus: sebagian besar peserta adalah tetangga dan mereka belum pernah bertemu satu sama lain."],
+      ["Pada kalimat terakhir, frasa 'the evening they shared' merujuk pada apa?",
+       ["Gudang tua tempat acara itu berlangsung",
+        "Restoran yang menyediakan hidangan utama",
+        "Wanita yang mengorganisasi acara charity itu",
+        "Malam yang mereka habiskan bersama"],
+       3, "Frasa 'the evening they shared' adalah relative clause dengan pronoun 'they'; klausa itu menjelaskan kata 'evening', yaitu malam yang mereka habiskan bersama."]
+    ]);
+
+  P("b2-02",
+    "My manager told me last March that if I took the job in Surabaya, I would be working in the field I had trained for. I did take it, and for the first year I regretted it, but I wish I had stayed in Bandung. If I had not moved, I would probably still be teaching in the same school. These days I tell new graduates that they should accept the offer, although I know how strange it feels to be away from home.",
+    [
+      ["Apa yang dimaksud kalimat 'if I took the job in Surabaya, I would be working in the field I had trained for'?",
+       ["Karena sudah terlambat, dia sekarang tidak bisa lagi pindah pekerjaan",
+        "Kalau dia menerima pekerjaan itu, dia akan bekerja di bidang yang dia pelajari sejak dulu",
+        "Kalau dia menerima tawaran itu, bidang yang dipelajari akan berubah total",
+        "Manajernyalah yang membuat dia punya pilihan"],
+       1, "Ini mixed conditional: if + past simple dan would + kata kerja dasar, jadi maksudnya kalau dia dulu menerima tawaran itu, sampai sekarang dia bekerja di bidang itu."],
+      ["Apa yang dinyatakan oleh 'I wish I had stayed in Bandung'?",
+       ["Dia berharap pernah tinggal di Bandung lebih lama daripada sekarang",
+        "Dia yakin sejak awal bahwa Bandung adalah pilihan yang keliru",
+        "Dia menyesal keputusan pindah dan berharap dulu dia tidak pindah",
+        "Dia pernah berpikir untuk pindah kembali tetapi sudah memutuskan untuk tetap di sana"],
+       2, "Wish + past perfect dipakai untuk penyesalan masa lalu: dia berharap dulu dia tidak pindah ke Surabaya."],
+      ["Apa yang ingin disampaikan penulis kepada lulusan baru yang menerima tawaran kerja?",
+       ["Bahwa menerima tawaran itu adalah keputusan yang benar, meskipun awal-awalnya terasa berat",
+        "Bahwa semua tawaran kerja di luar kota pasti berhasil",
+        "Bahwa dia akan mendampingi mereka secara pribadi sampai mereka tiba di sana",
+        "Bahwa perasaan jauh dari rumah akan hilang dalam beberapa minggu"],
+       0, "Penulis menasihati agar tawaran diterima, sambil mengakui bahwa tinggal jauh dari rumah terasa aneh. Kegagalan hanya ada pada jawaban lain."]
+    ]);
+
+  P("b2-03",
+    "Never had the team seen such a busy season, and rarely did the manager have time to review the reports. Not only did we lose two major clients, but we also had to postpone the launch. Only after the fourth attempt did we find the real problem, which was a broken import link in the spreadsheet. Had we checked the data earlier, we would have saved a week of work. Such was the pressure that nobody wanted to be the last one out.",
+    [
+      ["Apa yang ditegaskan oleh kalimat 'Never had the team seen such a busy season'?",
+       ["Tim sudah merencanakan musim sibuk ini sejak awal tahun",
+        "Tim selalu tahu bahwa musim sibuk akan datang setiap tahun",
+        "Musim sibuk itu membuat tim bekerja lebih lambat dari biasanya",
+        "Tim itu belum pernah mengalami musim yang sesibuk itu"],
+       3, "Bentuk inversi 'Never had the team seen' setara dengan 'The team had never seen', jadi pesannya: musim ini yang paling sibuk yang pernah alami tim."],
+      ["Mengapa penulis menyebut bahwa masalah utamanya adalah tautan impor yang rusak di lembar kerja?",
+       ["Untuk menunjukkan bahwa peluncuran sudah dijadwalkan ulang dua kali",
+        "Untuk menunjukkan bahwa sebagian besar pekerjaan mereka sebenarnya sia-sia",
+        "Untuk menjelaskan kenapa tim harus bekerja sampai larut",
+        "Untuk menjawab bahwa laporan tidak pernah diperiksa sebelumnya"],
+       1, "Klausa 'which was a broken import link in the spreadsheet' menjelaskan apa masalah sebenarnya yang baru ditemukan pada percobaan keempat."],
+      ["Apa akibat yang bisa diambil dari kalimat 'Had we checked the data earlier, we would have saved a week of work'?",
+       ["Data harus diperiksa oleh empat orang yang berbeda",
+        "Pekerjaan mereka baru bisa selesai setelah peluncuran dijadwalkan ulang",
+        "Kalau data diperiksa lebih awal, mereka bisa menghemat satu minggu kerja",
+        "Pemeriksaan data baru bisa dilakukan setelah peluncuran selesai"],
+       2, "Inversi 'Had we checked' mengubah kalimat kondisional 'If we had checked' dan menunjukkan bahwa satu minggu kerja terbuang karena pemeriksaan terlambat."]
+    ]);
+})();
+
+</script>
+<script>
+/* Bank listening panjang B2 (2): b2-04, b2-05, b2-06. */
+(function () {
+  const P = window.__P;
+
+  P("b2-04",
+    "The office lights were still on when we reached the building, so the cleaners must have left only a few minutes earlier. Nobody had seen our colleague that afternoon, and her phone stayed silent, which meant she might have gone home early or simply missed the message. We should have called her office directly, but we assumed she was in a meeting. By nine o'clock the manager had called the police, and he certainly did not expect the whole team to be there until midnight.",
+    [
+      ["Mengapa penulis menyimpulkan bahwa petugas kebersihan baru pergi beberapa menit sebelum mereka datang?",
+       ["Karena petugas kebersihan biasa bekerja pada jam itu",
+        "Karena rekan kerja mereka belum pulang saat itu",
+        "Karena lampu kantor masih menyala saat mereka tiba",
+        "Karena manajer sudah menunggu mereka di dalam gedung"],
+       2, "Lampu yang masih menyala menunjukkan gedung baru saja ditinggalkan, jadi 'must have left only a few minutes earlier'."],
+      ["Apa dua kemungkinan yang penulis punya tentang rekan kerja yang tidak terlihat?",
+       ["Dia sudah pulang lebih awal atau kelewatan membaca pesan",
+        "Dia sedang perjalanan atau sedang sakit",
+        "Dia sedang rapat atau sedang bepergian",
+        "Dia sedang bekerja lembur atau sedang di rapat"],
+       0, "Kalimat 'she might have gone home early or simply missed the message' menyebut dua kemungkinan itu secara langsung."],
+      ["Apa yang membuat penulis menyesal?",
+       ["Mereka seharusnya datang lebih awal pada hari itu",
+        "Mereka seharusnya menunggu pesan dari rekan kerja itu sampai larut",
+        "Mereka seharusnya memberitahu manajer lebih cepat",
+        "Mereka seharusnya menelepon kantor rekan kerja itu secara langsung"],
+       3, "Kalimat 'We should have called her office directly' adalah penyesalan dengan should have + past participle."]
+    ]);
+
+  P("b2-05",
+    "Before the wedding, we had the old piano moved upstairs, because the ground floor is too noisy for a rehearsal. My cousin had it repaired last month, and he also had the hinges replaced, since the door was sticking badly. The decorators painted the hall a soft green, and they hung the photographs that my grandmother had collected over fifty years. Our guests never knew how much work had been done, and that is exactly what we wanted, although the bill was much larger than we had planned.",
+    [
+      ["Mengapa piano itu dipindahkan ke lantai atas?",
+       ["Karena lantai atas sudah digunakan untuk dekorasi",
+        "Karena lantai bawah terlalu bising untuk latihan",
+        "Karena piano itu terlalu berat untuk digerakkan oleh tamu",
+        "Karena sepupu penulis tidak suka memainkannya di bawah"],
+       1, "Kalimat 'the ground floor is too noisy for a rehearsal' menjelaskan alasan piano dipindahkan."],
+      ["Apa dua pekerjaan yang dilakukan sepupu penulis pada piano?",
+       ["Mengcat ulang dan mengganti tali keyboard",
+        "Memindahkan dan mengecat piano",
+        "Memperbaiki dan mengganti engsel pintu",
+        "Mengukur ruang dan memesan karpet"],
+       2, "'had it repaired' dan 'had the hinges replaced' menyebut dua pekerjaan itu; engsel pintu disebut karena pintu itu macet."],
+      ["Apa yang dimaksud kalimat terakhir tentang harga?",
+       ["Tagihan akhir jauh lebih besar daripada yang direncanakan, meskipun hasilnya disembunyikan dari tamu",
+        "Tagihan akhir justru lebih murah karena pekerjaan dilakukan sendiri",
+        "Tamu diberi tahu semua pekerjaan yang telah dilakukan",
+        "Para dekorator membagi biaya pekerjaan itu sehingga lebih murah"],
+       0, "Kalimat 'the bill was much larger than we had planned' menyebut selisih biaya, sementara bagian sebelumnya menyatakan tamu tidak tahu pekerjaannya."]
+    ]);
+
+  P("b2-06",
+    "Although the new route to the airport was supposed to save twenty minutes, heavy traffic made the journey longer than usual. Despite the delays, our driver kept a calm pace and arrived exactly on time. Nevertheless, the passengers were frustrated, since most of them had flights within the hour. The airline, however, was more relaxed about the whole affair, because the check-in desks stayed open longer than normal. In the end, nobody boarded the delayed flight, although we all got home eventually.",
+    [
+      ["Mengapa perjalanan ke airport justru lebih lama dari biasa?",
+       ["Karena sopir mengendarai terlalu santai dan pelan",
+        "Karena jalur baru masih ditutup untuk pengerjaan jalan",
+        "Karena penumpang menolak naik bus yang dijadwalkan",
+        "Karena lalu lintas yang berat, meski jalur baru itu seharusnya menghemat waktu"],
+       3, "Kalimat pertama memberi dua hal sekaligus: jalur baru itu seharusnya menghemat waktu, tetapi lalu lintas yang berat membuat perjalanan lebih lama."],
+      ["Apa sikap maskapai terhadap keterlambatan itu?",
+       ["Marah, karena penumpang protes keras",
+        "Santai, karena meja check-in tetap buka lebih lama dari biasanya",
+        "Kewalahan, karena beberapa maskapai membatalkan penerbangan",
+        "Tidak peduli, karena mereka sudah tahu akan terlambat"],
+       1, "Kalimat 'the airline, however, was more relaxed' menunjukkan sikap maskapai yang tenang, dengan alasan check-in tetap buka lebih lama."],
+      ["Apa yang terjadi pada akhirnya dengan penumpang yang penerbangannya terlambat?",
+       ["Mereka berteriak di meja check-in dan menolak menunggu lebih lama",
+        "Sebagian besar penumpang berhasil menaiki penerbangan berikutnya",
+        "Tidak ada yang menaiki penerbangan yang terlambat itu, meskipun semua orang akhirnya pulang",
+        "Penerbangan itu akhirnya berangkat tepat waktu pada tengah malam"],
+       2, "Kalimat terakhir menyatakan 'nobody boarded the delayed flight' meski pada akhirnya semua penumpang pulang."]
+    ]);
+})();
+
+</script>
+<script>
+/* Bank listening panjang C1 (1): c1-01, c1-02, c1-03. */
+(function () {
+  const P = window.__P;
+
+  P("c1-01",
+    "I told Priya the truth after the meeting, and she did not take it well. The proposal was full of weak spots, and several deadlines simply fell through the cracks. But the news was not all bad: our strongest argument landed well with the client. On top of that, the pilot results raised hopes, though they did not guarantee anything. I tried to make light of the whole thing, but nobody laughed. Later that evening she called and said she needed time to think things over. That silence told me plenty.",
+    [
+      ["Apa yang dimaksud dengan 'the proposal was full of weak spots'?",
+       ["Usulan itu mengandung banyak titik lemah", "Usulan itu terlalu panjang dan membosankan", "Usulan itu tidak mendapat cukup dukungan", "Usulan itu disusun terlalu cepat"],
+       0, "Weak spots berarti titik lemah, dan teks juga menyebut beberapa tenggat justru terlewat."],
+      ["Apa arti ungkapan 'several deadlines simply fell through the cracks'?",
+       ["Beberapa tenggat gagal dipenuhi dan terlewat tanpa disadari", "Beberapa tenggat sengaja ditunda agar lebih longgar", "Beberapa tenggat berubah menjadi lebih mudah", "Beberapa tenggat sudah diselesaikan lebih awal"],
+       0, "Frasa fall through the cracks berarti sesuatu terlewat tanpa disadari."],
+      ["Apa yang dapat disimpulkan dari kalimat terakhir 'That silence told me plenty'?",
+       ["Priya masih kecewa dan sedang menunggu", "Priya sebenarnya sudah menerima penjelasan itu", "Priya menganggap penjelasan itu sangat lucu", "Priya tidak pernah menjawab pesan penulis"],
+       0, "Dari diamnya Priya, penulis menyimpulkan bahwa perasaannya belum baik."]
+    ]);
+
+  P("c1-02",
+    "Let me put it three ways. The formal version goes like this: 'We regret to inform you that the request cannot be processed at this time.' The neutral version, which is what I would actually say on the phone, is: 'I am sorry, but we cannot handle that request right now.' And the informal version is: 'Hey, no can do on that one right now.' The customer will hear the difference instantly, and picking the wrong one can cost you the account. My advice is simple: match the register to the reader, not to your mood.",
+    [
+      ["Kalimat mana yang paling sesuai untuk korespondensi resmi?",
+       ["Could you please confirm the revised schedule at your earliest convenience", "Listen, this whole thing is a mess, and I need you to sort it out today", "I am sorry, but we cannot handle that request right now", "Come on, just get it done before Friday"],
+       0, "Struktur could you please dan frasa at your earliest convenience lazim dalam surat resmi."],
+      ["Kalimat mana yang mencirikan register informal dan lisan?",
+       ["Could you please confirm the revised schedule at your earliest convenience", "Listen, this whole thing is a mess, and I need you to sort it out today", "I am sorry, but we cannot handle that request right now", "The revised schedule is hereby confirmed for your records"],
+       1, "Sebutan Listen dan ungkapan this whole thing is a mess menandai bahasa berbicara sehari-hari."],
+      ["Apa saran utama penulis bagi pembaca yang menulis pesan?",
+       ["Menyesuaikan pilihan kata dengan pembaca, bukan dengan suasana hati", "Selalu memakai kata paling sopan apa pun situasinya", "Menghindari kata formal karena membingungkan", "Meninggalkan pesan singkat tanpa penjelasan"],
+       0, "Pesan penutup: match the register to the reader, not to your mood."]
+    ]);
+
+  P("c1-03",
+    "Living with my sister for a year was quite an eye opener. She has a habit of dropping by without warning, and she always arrives with a slice of cake. She says it helps her unwind after work, and I suppose it does. I used to grumble about the mess, but then I realized she was the one keeping our friendship alive. Now I buy extra cake, and we catch up on the weekend. It is funny how a small habit can turn into something you actually look forward to.",
+    [
+      ["Apa arti ungkapan 'quite an eye opener' dalam konteks ini?",
+       ["Pengalaman yang membuka mata dan mengubah pandangan", "Peristiwa yang membuat takut", "Kejutan yang datang secara tiba-tiba", "Pelajaran yang diberikan oleh orang lain"],
+       0, "Eye opener berarti pengalaman yang mengubah cara pandang seseorang."],
+      ["Apa arti kata 'unwind' dalam cerita ini?",
+       ["Menyantai dan beristirahat setelah bekerja", "Menyelesaikan pekerjaan yang menumpuk", "Mencari pekerjaan baru di kantor lain", "Memperpanjang hari kerja sampai larut"],
+       0, "She says it helps her unwind after work, yaitu melepas rasa lelah."],
+      ["Apa yang berubah pada sikap penulis mengenai kebiasaan saudaranya?",
+       ["Penulis ikut membeli cake ekstra dan menunggu kedatangan saudara", "Penulis akhirnya meminta saudara pindah", "Penulis menutup pintu dan menolak bertemu", "Penulis menganggap kebiasaan itu tidak mengganggu"],
+       0, "Sekarang dia membeli cake ekstra karena kebiasaan itu justru menjaga persahabatan mereka."]
+    ]);
+})();
+
+</script>
+<script>
+/* Bank listening panjang C1 (2): c1-04, c1-05, c1-06. */
+(function () {
+  const P = window.__P;
+
+  P("c1-04",
+    "Our team has been trying to cut the waiting time for three months now, and I am tired of hearing the same excuses. What I need is not a bigger budget. What I need is someone who can trace every step of the approval process and show me exactly where the days disappear. The thing that annoys me most is that we already know the answer, but nobody writes it down. If the reasoning is not on paper, then it is not really a process; it is a habit. So I am asking for one simple thing: a map of the steps, with the delays marked. Once we can see it, we can fix it.",
+    [
+      ["Apa yang benar-benar dibutuhkan penulis, menurut kalimat 'What I need is not a bigger budget'?",
+       ["Seseorang yang bisa menelusuri setiap langkah proses persetujuan", "Anggaran yang lebih besar untuk menambah staf", "Waktu lebih banyak untuk rapat tim", "Sistem baru yang dibeli dari vendor lain"],
+       0, "Kalimat berikutnya menegaskan bahwa yang dibutuhkan adalah orang yang bisa menelusuri setiap langkah proses persetujuan."],
+      ["Apa kritik penulis terhadap praktik yang berjalan sekarang?",
+       ["Alasan untuk keputusan itu tidak pernah ditulis sehingga proses hanya menjadi kebiasaan", "Tim menolak melakukan pekerjaan tambahan", "Persetujuan terlalu sering diberikan dalam satu hari", "Dokumen resmi belum pernah dibuat sejak awal"],
+       0, "If the reasoning is not on paper, then it is not really a process; it is a habit."],
+      ["Apa yang diminta penulis sebagai langkah pertama yang konkret?",
+       ["Peta langkah kerja dengan penandaan setiap keterlambatan", "Laporan mingguan tentang pengalaman pelanggan", "Penambahan staf untuk tim pengiriman", "Penghentian semua persetujuan sementara"],
+       0, "I am asking for one simple thing: a map of the steps, with the delays marked."]
+    ]);
+
+  P("c1-05",
+    "I do think the proposal deserves a second look, but I would rather we wait for the audit. The current figures look impressive, and that is exactly why I want to see them checked. If the numbers hold, I will be the first to say so. It would be a shame to approve something now and have to withdraw it in six months. There is no point in a rushed decision if we can afford to wait three weeks. I am not blocking the project, and I want that on the record. I simply want the same standard of evidence we have applied to every other proposal this year.",
+    [
+      ["Apa sikap penulis terhadap proposal itu sebenarnya?",
+       ["Dia melihat potensi pada proposal itu tetapi ingin menunggu hasil audit", "Dia menolak proposal itu tanpa syarat", "Dia sudah memutuskan untuk menyetujuinya", "Dia belum membaca proposal itu sama sekali"],
+       0, "Dia mengatakan proposal itu pantas diperiksa ulang, tetapi lebih suka menunggu audit."],
+      ["Mengapa penulis ingin angka itu diperiksa lebih dulu?",
+       ["Karena angka yang tampak meyakinkan justru perlu diverifikasi", "Karena angka itu terlihat buruk sejak awal", "Karena tim lain pernah salah menghitung", "Karena hasil audit sudah diketahui sebelumnya"],
+       0, "The current figures look impressive, and that is exactly why I want to see them checked."],
+      ["Apa yang ditegaskan penulis agar tidak disalahpahami?",
+       ["Bahwa dia tidak sedang memblokir proyek itu", "Bahwa dia menolak bekerja sama dengan tim lain", "Bahwa dia ingin mengundurkan proyek selamanya", "Bahwa dia lebih suka menunggu enam bulan"],
+       0, "I am not blocking the project, and I want that on the record."]
+    ]);
+
+  P("c1-06",
+    "Rarely do we see this level of preparation from a new volunteer. She had printed the route map twice, checked the weather, and packed enough water for everyone. Not once did she lose her composure when the trail got muddy. On the way back, she admitted that she had been nervous the whole time. Had anyone told me beforehand that a first-timer would organize the outing so well, I would not have believed it. Never have I seen a first hike go so smoothly, and the whole group is talking about doing it again next month.",
+    [
+      ["Apa yang membuat penulis kagum terhadap volunteer itu?",
+       ["Persiapannya sangat lengkap, mulai dari peta rute sampai cuaca", "Dia sudah pernah ikut hiking sebelumnya", "Dia mampu membawa bekal untuk semua orang", "Dia menyelesaikan rute itu sendirian"],
+       0, "Dia mencetak peta rute dua kali, mengecek cuaca, dan menyiapkan air untuk semua orang."],
+      ["Apa yang terjadi saat jalur berlumpur?",
+       ["Volunteer itu tetap tenang dan tidak kehilangan kendali", "Volunteer itu sempat menangis karena capek", "Volunteer itu meminta semua orang beristirahat", "Volunteer itu memutuskan untuk pulang"],
+       0, "Not once did she lose her composure when the trail got muddy."],
+      ["Apa yang terjadi pada akhir cerita?",
+       ["Seluruh grup sudah berbicara untuk melakukan perjalanan lagi bulan depan", "Volunteer itu memutuskan untuk tidak ikut lagi", "Rute itu tidak akan pernah diulang karena cuaca buruk", "Hanya volunteer itu yang ingin mengulang perjalanan"],
+       0, "The whole group is talking about doing it again next month."]
+    ]);
+
+})();
+
+</script>
+<script>
+/* Bank listening panjang C1 (1): c1-11, c1-17.
+   Setiap audio ditulis sekali lalu dipakai bersama oleh tiga soal. */
+(function () {
+  const P = window.__P;
+
+  P("c1-11",
+    "Item three on the agenda is the migration plan. The proposal says six weeks, and three of them depend on the old system, which nobody has tested under a heavy load. Can I add something here? If we cut testing to two weeks, we are not saving time, we are moving the risk into production. Clients were told the switch happens in March, so a slip becomes a broken promise. That said, I am not suggesting we cancel anything. My suggestion is a smaller pilot with two hundred users, reviewed at the end of March, and a full launch in May with a month of buffer. Shall we agree on that as the next step?",
+    [
+      ["Apa alasan sebenarnya di balik keberatan pembicara terhadap pemangkasan waktu pengujian?",
+       ["Tim teknis tidak punya cukup orang untuk menjalankan pengujian",
+        "Klien sudah diberi tahu bahwa peralihan terjadi pada bulan Februari",
+        "Pemangkasan itu sebenarnya memindahkan risiko ke sistem yang sedang dipakai pelanggan, bukan menghemat waktu",
+        "Sistem lama dipastikan sudah tidak sanggup menahan beban yang tinggi"],
+       2, "Pembicara menggabungkan dua kalimat: kalau pengujian dipangkas, yang hilang bukan hanya waktu, karena risiko masuk ke sistem yang sedang dipakai. Opsi lain menyebut hal yang tidak pernah disebutnya."],
+      ["Apa usulan yang diajukan pembicara sebagai jalan keluar dari masalah itu?",
+       ["Menunda seluruh proyek sampai sistem baru selesai dibangun dari awal",
+        "Uji kecil dengan dua ratus pengguna, tinjauan pada akhir Maret, lalu peluncuran penuh pada Mei dengan satu bulan cadangan waktu",
+        "Memperpanjang masa jalannya sistem lama dari enam minggu menjadi delapan minggu",
+        "Meminta klien menyetujui peralihan pada bulan Maret dengan pengujian seperlunya"],
+       1, "Usulan itu muncul di kalimat terakhir dan dirangkai dari beberapa kalimat sebelumnya: ada janji bulan Maret, maka perlu ruang untuk uji kecil, ditinjau akhir Maret, lalu peluncuran penuh pada Mei dengan cadangan satu bulan."],
+      ["Apa yang ditunjukkan oleh kalimat 'That said, I am not suggesting we cancel anything'?",
+       ["Pembicara sebenarnya mendukung pembatalan proyek karena risikonya terlalu besar",
+        "Pembicara menyetujui proposal itu supaya rapat bisa segera ditutup",
+        "Pembicara tidak memiliki alasan teknis apa pun dan hanya merasa tidak nyaman",
+        "Kritiknya menyasar jadwal dan cara pengujian, bukan keputusan untuk memindahkan sistem itu sendiri"],
+       3, "Frasa itu muncul setelah menyanggah proposal, jadi fungsinya memperbaiki kemungkinan salah paham: yang ditolak adalah jadwal dan pengujian, bukan tujuan memindahkan sistem. Usulan uji kecil di kalimat berikutnya membuktikan hal itu."]
+    ]);
+
+  P("c1-17",
+    "Here is what I mean. The opening of that essay on city transport was beautiful but empty: 'In today's fast-paced world, transport is a major problem.' The real argument arrived four paragraphs later. So put your thesis first, and make it arguable. Saying that congestion costs the city money is a fact, not a thesis. A thesis would be: 'Congestion charges reduce city-center traffic more effectively than new road capacity.' The second half matters just as much. The student never mentioned the strongest objection, which is that poorer residents are pushed into buying cars. If you do not raise it yourself, your reader will raise it, and it will feel like a trap. End with what follows from your claim.",
+    [
+      ["Menurut pembicara, pernyataan mana yang sudah layak disebut klaim, bukan sekadar fakta?",
+       ["Kemacetan menimbulkan kerugian bagi kota setiap tahun",
+        "Transportasi merupakan masalah besar bagi dunia yang bergerak cepat",
+        "Tarif kemacetan mengurangi lalu lintas di pusat kota lebih efektif daripada menambah kapasitas jalan baru",
+        "Warga yang kurang mampu terdorong membeli mobil karena tarif baru"],
+       2, "Pembicara menolak contoh kerugian akibat kemacetan sebagai klaim karena itu hanya fakta. Yang ia berikan sebagai contoh klaim adalah pernyataan yang bisa dibantah, yaitu perbandingan efektivitas tarif kemacetan dengan kapasitas jalan baru."],
+      ["Keberatan apa yang paling kuat menurut pembicara, dan mengapa penulis harus menyebutkannya sendiri?",
+       ["Bahwa tarif baru belum pernah diuji di kota mana pun sehingga klaimnya terlalu cepat",
+        "Bahwa warga yang kurang mampu terdorong membeli mobil, dan jika penulis mendiamkan diri, pembaca akan mengangkatnya sendiri sehingga argumen terasa seperti jebakan",
+        "Bahwa esai itu terlalu pendek untuk sebuah argumen akademik yang lengkap",
+        "Bahwa jumlah catatan kaki di dalam tulisan membuat halamannya penuh"],
+       1, "Pembicara menyebut isi keberatan sekaligus alasannya: jika penulis tidak mengangkatnya sendiri, pembaca yang akan mengangkatnya, dan pembaca akan merasa argumen itu dijebak."],
+      ["Apa isi penutup yang ditanyakan pembicara?",
+       ["Akibat yang mengikuti dari klaim, bukan ringkasan isi yang baru saja dibaca pembaca",
+        "Kutipan dari sumber kedua supaya sisi yang berlawanan terlihat seimbang",
+        "Daftar seluruh sub-poin agar pembaca tidak ada yang terlewat",
+        "Pengulangan kalimat tesis kata demi kata supaya mudah diingat"],
+       0, "Kalimat penutup yang diminta adalah akibat yang mengikuti dari klaim, berlawanan dengan ringkasan isi yang baru saja dibaca pembaca."]
+    ]);
+})();
+
+</script>
+<script>
+/* Bank listening panjang C1 (2): c1-19, c1-20.
+   Setiap audio ditulis sekali lalu dipakai bersama oleh tiga soal. */
+(function () {
+  const P = window.__P;
+
+  P("c1-19",
+    "I marked your policy memo, so let me explain two things. First, verbs that carry a proposal need the base form. When the committee suggests that the form be reviewed annually, that is the pattern: suggest, recommend, require, insist, and then the plain verb. You wrote that each applicant must submit two references; the formal version is that each applicant submit two references. The same rule appears with negatives: they insisted that the contract not be signed. Second, do not repeat what the reader already understands. She ordered tea, and he, coffee. The rule applies to clauses as well: the first draft was weak, the second much stronger. Keep the signposts: cut the word because, and you lose the argument.",
+    [
+      ["Apa yang berubah pada kalimat 'the policy requires each applicant submit two references' dibandingkan versi yang biasa dipakai penulis?",
+       ["Kata 'requires' diganti menjadi 'recommends' supaya terdengar lebih tegas",
+        "Kata kerja utama setelah requires memakai bentuk dasar tanpa to, sesuai pola subjunctive dalam tulisan resmi",
+        "Frasa 'each applicant' diganti menjadi 'the applicant' supaya lebih ringkas",
+        "Kata 'two references' diganti menjadi 'two documents' supaya lebih resmi"],
+       1, "Pembicara menyatakan aturan dasarnya: verba yang menyatakan usulan menuntut bentuk dasar tanpa akhiran dan tanpa to. Dia menyebut pola yang sama pada suggest, recommend, require, dan insist, lalu memakai contoh dua rujukan itu."],
+      ["Menurut pembicara, kapan elipsis boleh dipakai dan apa risikonya?",
+       ["Elipsis hanya boleh dipakai pada jawaban singkat seperti 'I hope so', bukan pada kalimat tertulis",
+        "Elipsis sebaiknya dipakai hanya untuk memperpendek kalimat yang sudah terlalu panjang",
+        "Elipsis selalu menghasilkan kalimat yang lebih ambigu sehingga sebaiknya dihindari",
+        "Elipsis boleh membuang bagian yang sudah dipahami pembaca, tetapi penanda hubungan logis harus tetap dipertahankan"],
+       3, "Pembicara memberi contoh elipsis pada klausa yang diulang dan sekaligus memperingatkan bahwa penanda hubungan harus disimpan. Kalau penanda hilang, pembaca kehilangan hubungan antarkalimat."],
+      ["Apa yang dimaksud pembicara dengan kalimat 'you have not saved space, you have lost the argument'?",
+       ["Tulisan jadi terlalu pendek sehingga guru mengira penulis tidak mampu menulis",
+        "Pemotongannya membuat dokumen terlihat kurang profesional di mata atasan",
+        "Menghapus penanda sebab membuat pembaca kehilangan hubungan antarkalimat, jadi yang hilang adalah penalaran, bukan ruang",
+        "Kalimat yang terlalu panjang membuat pembaca berhenti di tengah paragraf"],
+       2, "Kalimat itu menutup peringatan pembicara: dengan membuang kata because, pembaca kehilangan hubungan sebab-akibat. Yang hilang bukan hemat ruang, tapi penalaran yang menghubungkan bagian-bagian tulisan."]
+    ]);
+
+  P("c1-20",
+    "Here is how I summarize a long report. I begin with the position, not the background. The author argues that the pilot should be extended to two more districts, on cost and on public use. Then I keep one supporting reason, not five: because foot traffic stayed flat, the original justification no longer holds. I compress lists, so instead of naming three cities I write three districts. I also keep the hedges as they are. The report says the evidence suggests a benefit; if I write that it proves it, I have changed the author's certainty. And I keep the limits, because the sample covers one year in one city. My assessment stays separate, and I label it.",
+    [
+      ["Mengapa pembicara memulai ringkasan dengan posisi penulis, bukan dengan latar belakang?",
+       ["Supaya ringkasan menjadi lebih pendek dan muat dalam satu paragraf",
+        "Supaya pembaca langsung tahu klaim utama penulis dan alasan yang dipakai, tanpa perlu menebak maksudnya dari kronologi",
+        "Supaya latar belakang tidak menimbulkan kesan bahwa penulis tidak punya alasan kuat",
+        "Supaya tidak perlu menyebut dua district tambahan yang dicatat dalam laporan"],
+       1, "Pembicara menyatakan urutannya secara eksplisit: mulailah dari posisi, bukan latar belakang, lalu sebutkan klaim dan alasannya. Alasan yang ia pertahankan hanya satu, yaitu lalu lintas yang datar."],
+      ["Apa dua hal yang tidak boleh diubah oleh penyingkatan ringkasan menurut pembicara?",
+       ["Urutan district dan nama wali kota yang dikutip",
+        "Panjang ringkasan dan jumlah alasan yang dipertahankan",
+        "Judul bab dan tanggal laporan yang ditelusuri penulis",
+        "Tingkat keyakinan penulis dan batas-batas yang disebut dalam laporan"],
+       3,  "Pembicara kursif pada dua hal: kata kerja yang menandakan tingkat keyakinan harus dipertahankan apa adanya, dan batas-batas juga harus ikut. Kalau ringkasan memakai kata yang lebih kuat daripada aslinya, tingkat keyakinan berubah, dan itu distorsi."],
+      ["Mengapa penilaian pribadi harus ditandai terpisah dari ringkasan?",
+       ["Supaya pembaca tidak salah mengira pendapat penulis ringkasan tersembunyi di dalam kesimpulan penulis asli",
+        "Supaya bagian penilaian bisa dihapus tanpa merusak alur ringkasan",
+        "Supaya bagian penilaian memenuhi syarat jumlah kata yang diminta guru",
+        "Supaya penilaian pribadi tidak perlu didukung data tambahan apa pun"],
+       0, "Pembicara menutup dengan bahwa penilaiannya diberi label sendiri. Tujuannya agar pembaca tidak menganggap opininya tersembunyi di dalam kesimpulan penulis yang diringkas."]
+    ]);
+})();
+
+</script>
+<script>
+/* Bank listening panjang A1 (3): a1-08, a1-09, a1-10. */
+(function () {
+  const P = window.__P;
+
+  P("a1-08",
+    "I have a house near the park, but my sister has an apartment in the city. She has a small cat and I have two dogs. My house has a garden, but her apartment does not have a garden. We both have our own car.",
+    [
+      ["Siapa yang punya kucing?",
+       ["Kakak perempuan penulis", "Penulis", "Teman penulis", "Tidak ada yang punya kucing"],
+       0, "Audio menyebut: She has a small cat."],
+      ["Apa yang dimiliki penulis tetapi tidak dimiliki kakaknya?",
+       ["Rumah dan kebun", "Apartemen", "Kucing", "Mobil"],
+       0, "I have a house near the park... My house has a garden, but her apartment does not."],
+      ["Siapa yang memiliki mobil?",
+       ["Hanya penulis", "Hanya kakaknya", "Keduanya memiliki mobil sendiri", "Tidak ada yang punya mobil"],
+       2, "We both have our own car."]
+    ]);
+
+  P("a1-09",
+    "My birthday is on the third of May, and my sister's birthday is in June. Today is Friday, so we work from nine to five. I always get up at seven in the morning, and I go to bed at eleven at night.",
+    [
+      ["Kapan ulang tahun penulis?",
+       ["Pada tanggal tiga Mei", "Pada tanggal tiga Juni", "Pada tanggal lima Mei", "Pada tanggal tujuh Juni"],
+       0, "My birthday is on the third of May."],
+      ["Hari apa itu hari ini?",
+       ["Jumat", "Senin", "Rabu", "Sabtu"],
+       0, "Audio menyebut: Today is Friday."],
+      ["Jam berapa penulis tidur?",
+       ["Pada pukul tujuh pagi", "Pada pukul lima sore", "Pada pukul sembilan malam", "Pada pukul sebelas malam"],
+       3, "I go to bed at eleven at night."]
+    ]);
+
+  P("a1-10",
+    "What is your name? My name is Peter. Where do you live? I live in a small town near the sea. Who is that man over there? That is my neighbor. How old are you? I am thirty years old.",
+    [
+      ["Di mana Peter tinggal?",
+       ["Di kota besar", "Di desa kecil dekat laut", "Di kantor", "Di sekolah"],
+       1, "I live in a small town near the sea."],
+      ["Siapa orang yang berdiri di seberang sana?",
+       ["Tetangga Peter", "Kakak Peter", "Guru Peter", "Penjual surat kabar"],
+       0, "That is my neighbor."],
+      ["Berapa usia Peter?",
+       ["Tiga puluh tahun", "Tiga puluh lima tahun", "Tiga puluh tiga tahun", "Tiga puluh satu tahun"],
+       0, "I am thirty years old."]
+    ]);
+})();
+
+</script>
+<script>
+/* Bank listening panjang A1 (4): a1-11, a1-12, a1-13. */
+(function () {
+  const P = window.__P;
+
+  P("a1-11",
+    "I work at a small bakery every Saturday morning. I start at seven and I finish at one. My friend Leo works in the same shop, but he comes on Sunday. We always clean the tables together before we go home.",
+    [
+      ["Kapan penulis bekerja di toko roti?",
+       ["Setiap Sabtu pagi", "Setiap Minggu pagi", "Setiap hari kerja pagi", "Setiap Sabtu malam"],
+       0, "Audio menyebut: I work at a small bakery every Saturday morning."],
+      ["Jam berapa penulis selesai bekerja?",
+       ["Pada pukul satu", "Pada pukul tujuh", "Pada pukul sembilan", "Pada pukul lima"],
+       0, "I start at seven and I finish at one."],
+      ["Siapa yang bekerja di hari Minggu?",
+       ["Leo", "Penulis", "Keduanya pada Minggu", "Tidak ada yang bekerja"],
+       0, "My friend Leo works in the same shop, but he comes on Sunday."]
+    ]);
+
+  P("a1-12",
+    "Right now I am waiting at the bus stop. It is raining a little, so I am standing under a small roof. The bus is coming in about five minutes. After that I will go to the office and call my mother.",
+    [
+      ["Apa yang sedang dilakukan penulis?",
+       ["Menunggu bus di halte", "Mengendarai mobil di kantor", "Memanggil ibunya di kantor", "Berjalan di taman"],
+       0, "Right now I am waiting at the bus stop."],
+      ["Kenapa penulis berdiri di bawah atap kecil?",
+       ["Karena sedang hujan ringan", "Karena terlalu panas", "Karena sedang menunggu temannya", "Karena halte sedang diperbaiki"],
+       0, "It is raining a little, so I am standing under a small roof."],
+      ["Apa yang akan penulis lakukan setelah naik bus?",
+       ["Pergi ke kantor lalu menelepon ibunya", "Pergi ke pasar", "Langsung pulang", "Menemani temannya"],
+       0, "After that I will go to the office and call my mother."]
+    ]);
+
+  P("a1-13",
+    "I am never late for class. My teacher always says that I am the first student in the room. I often eat breakfast in the kitchen, but sometimes I do not have time for it. We usually have three lessons before lunch.",
+    [
+      ["Bagaimana kebiasaan penulis datang ke kelas?",
+       ["Selalu tepat waktu", "Sering terlambat", "Kadang terlambat", "Datang hanya kadang-kadang"],
+       0, "Audio menyebut: I am never late for class."],
+      ["Di mana penulis biasanya sarapan?",
+       ["Di dapur", "Di kelas", "Di kantor", "Di kantin sekolah"],
+       0, "I often eat breakfast in the kitchen."],
+      ["Berapa pelajaran yang biasanya ada sebelum makan siang?",
+       ["Dua pelajaran", "Tiga pelajaran", "Empat pelajaran", "Lima pelajaran"],
+       0, "We usually have three lessons before lunch."]
+    ]);
+})();
+
+</script>
+<script>
+/* Bank listening panjang A1 (7): a1-14, a1-15, a1-19. */
+(function () {
+  const P = window.__P;
+
+  P("a1-14",
+    "My new class is on Monday at nine in the morning. It is in room twelve, on the third floor. We have a break at noon, and the shop is next to the building. I am never late because the bus comes at eight.",
+    [
+      ["Kapan kelas baru penulis dimulai?",
+       ["Senin pagi pukul sembilan", "Senin sore pukul tiga", "Selasa pagi pukul sembilan", "Senin pagi pukul delapan"],
+       0, "Audio menyebut: My new class is on Monday at nine in the morning."],
+      ["Di mana kelas itu berlangsung?",
+       ["Di ruang dua belas, lantai ketiga", "Di ruang tiga belas, lantai kedua", "Di ruang dua belas, lantai pertama", "Di ruang tiga belas, lantai ketiga"],
+       0, "It is in room twelve, on the third floor."],
+      ["Kenapa penulis tidak pernah terlambat?",
+       ["Karena bus datang pukul delapan", "Karena jam istirahatnya panjang", "Karena kelasnya dekat rumah", "Karena gurunya datang terlambat"],
+       0, "I am never late because the bus comes at eight."]
+    ]);
+
+  P("a1-15",
+    "I would like a cup of coffee, please. My friend likes drinking tea in the afternoon. I like working out at the gym, but I do not like running in the rain. On Sunday we like cooking dinner at home together.",
+    [
+      ["Apa yang dipesan penulis?",
+       ["Secangkir kopi", "Secangkir teh", "Sebotol air mineral", "Segelas susu"],
+       0, "I would like a cup of coffee, please."],
+      ["Apa yang tidak disukai penulis?",
+       ["Berlari saat hujan", "Berlatih di gym", "Makan siang di luar", "Menonton film"],
+       0, "I do not like running in the rain."],
+      ["Apa yang biasanya penulis lakukan pada hari Minggu?",
+       ["Memasak makan malam di rumah bersama", "Bersepeda di taman", "Pergi bekerja", "Menonton acara di luar"],
+       0, "On Sunday we like cooking dinner at home together."]
+    ]);
+
+  P("a1-19",
+    "There are three apples and two oranges on the table. I want a glass of water, not a cup of coffee. The students are reading their books in the library. An old woman is waiting for the bus in front of the hospital.",
+    [
+      ["Buah apa saja yang ada di meja?",
+       ["Tiga apel dan dua jeruk", "Dua apel dan tiga jeruk", "Tiga jeruk dan dua apel", "Empat apel dan satu jeruk"],
+       0, "Audio menyebut: There are three apples and two oranges."],
+      ["Apa yang diinginkan penulis?",
+       ["Gelas air putih", "Cangkir kopi", "Cangkir teh", "Botol susu"],
+       0, "I want a glass of water, not a cup of coffee."],
+      ["Di mana seorang wanita tua menunggu bus?",
+       ["Di depan rumah sakit", "Di depan sekolah", "Di depan toko", "Di depan perpustakaan"],
+       0, "An old woman is waiting for the bus in front of the hospital."]
+    ]);
+})();
+
+</script>
+<script>
+/* Bank listening panjang A2 (1): a2-01, a2-02, a2-03. */
+(function () {
+  const P = window.__P;
+
+  P("a2-01",
+    "Last weekend my sister and I were very busy. We cleaned the kitchen in the morning and then we washed the car in the afternoon. It was hot, but we finished at five o'clock. After that we watched a movie and ate some noodles at home. It was a really tiring day, but we were happy.",
+    [
+      ["Apa yang dilakukan penulis dan saudaranya pada pagi hari?",
+       ["Mencuci mobil", "Membersihkan dapur", "Menonton film", "Memasak mi"],
+       1, "We cleaned the kitchen in the morning."],
+      ["Kapan mereka selesai membersihkan?",
+       ["Sekitar jam sepuluh pagi", "Sekitar jam enam pagi", "Sekitar jam lima sore", "Tengah malam"],
+       2, "We finished at five o'clock."],
+      ["Bagaimana perasaan mereka di akhir hari?",
+       ["Marah dan lelah", "Bosan dan kesal", "Capek tapi senang", "Takut dan canggung"],
+       2, "It was a really tiring day, but we were happy."]
+    ]);
+
+  P("a2-02",
+    "My brother went to the market this morning and bought a lot of fruit. He ate two bananas and drank some orange juice before he left the house. Then he wrote a short message to me because he forgot his wallet. Later, in the afternoon, he came back home and made a cup of tea. He did not sleep well last night because he was busy reading a book.",
+    [
+      ["Kenapa saudaranya menulis pesan singkat?",
+       ["Karena ia lupa membawa dompet", "Karena ia harus memberi tahu ibunya", "Karena ia sedang membaca buku", "Karena buah yang ia beli habis"],
+       0, "He wrote a short message to me because he forgot his wallet."],
+      ["Apa yang dimakan dan diminum sebelum ia keluar rumah?",
+       ["Roti dan teh", "Dua banana dan jus jeruk", "Nasi dan susu", "Sopa dan air mineral"],
+       1, "He ate two bananas and drank some orange juice before he left the house."],
+      ["Kenapa ia tidak bisa tidur dengan baik semalam?",
+       ["Karena terlambat kembali dari pasar", "Karena lupa membawa dompet", "Karena sibuk membaca buku", "Karena terlalu banyak buah"],
+       2, "He did not sleep well last night because he was busy reading a book."]
+    ]);
+
+  P("a2-03",
+    "I have traveled to many countries, but I have never been to Iceland. Last year I saw a beautiful documentary about the northern lights, and since then I have wanted to go there. My friend went there two months ago and she has already sent me ten photos. I have also learned a few words in Icelandic, but I still make a lot of mistakes when I speak.",
+    [
+      ["Apa yang belum pernah dilakukan penulis?",
+       ["Pergi ke Amerika Serikat", "Menonton film dokumenter", "Belajar beberapa kata asing", "Pergi ke Islandia"],
+       3, "I have never been to Iceland."],
+      ["Kenapa penulis ingin pergi ke Islandia?",
+       ["Karena melihat film dokumenter tentang cahaya utara tahun lalu", "Karena temannya terus memintanya", "Karena ia sudah hafal bahasanya", "Karena ia kehilangan fotonya"],
+       0, "Last year I saw a beautiful documentary about the northern lights, and since then I have wanted to go there."],
+      ["Apa yang sudah dikirimkan oleh temannya?",
+       ["Surat panjang", "Sepuluh foto", "Buku tentang Islandia", "Peta perjalanan"],
+       1, "She has already sent me ten photos."]
+    ]);
+})();
+
+</script>
+<script>
+/* Bank listening panjang A2 (2): a2-04, a2-05, a2-06. */
+(function () {
+  const P = window.__P;
+
+  P("a2-04",
+    "Yesterday evening I was cooking dinner in the kitchen when my brother called me. We were talking about our trip when the lights went out. I was looking for a candle while he was checking the fuse box. Ten minutes later the power came back, and we finished dinner about an hour later. We were still talking when the neighbors knocked on the door.",
+    [
+      ["Apa yang sedang dilakukan penulis ketika saudaranya menelepon?",
+       ["Sedang membaca buku", "Sedang memasak makan malam", "Sedang menonton televisi", "Sedang membersihkan dapur"],
+       1, "I was cooking dinner in the kitchen when my brother called me."],
+      ["Apa yang dilakukan masing-masing setelah lampu padam?",
+       ["Keduanya sama-sama mencari lilin", "Penulis mencari lilin dan saudaranya memeriksa kotak sekring", "Keduanya memeriksa kotak sekring", "Penulis memperbaiki listrik dan saudaranya mencari lilin"],
+       1, "I was looking for a candle while he was checking the fuse box."],
+      ["Kapan tetangga mengetuk pintu?",
+       ["Sebelum lampu padam", "Saat mereka mulai memasak", "Saat mereka masih mengobrol", "Tepat setelah nyala listrik kembali"],
+       2, "We were still talking when the neighbors knocked on the door."]
+    ]);
+
+  P("a2-05",
+    "I have just finished reading a long book about the sea, and I loved every page of it. I read the last chapter last night, so now I know how the story ends. I have never read this book before, although I have read many books about the ocean. My friend read it two years ago, and she told me it was worth the time.",
+    [
+      ["Kapan penulis membaca bagian terakhir buku itu?",
+       ["Dua tahun lalu", "Semalam", "Minggu lalu", "Baru saja"],
+       1, "I read the last chapter last night."],
+      ["Apakah penulis pernah membaca buku ini sebelumnya?",
+       ["Pernah dua tahun lalu", "Pernah beberapa tahun lalu", "Belum pernah sama sekali", "Pernah tapi tidak ingat lagi"],
+       2, "I have never read this book before."],
+      ["Apa pendapat temannya tentang buku itu?",
+       ["Dia tidak suka buku itu", "Dia merasa buku itu terlalu sulit", "Dia belum membacanya", "Menurut dia itu layak dibaca"],
+       3, "She told me it was worth the time."]
+    ]);
+
+  P("a2-06",
+    "I am going to visit my grandmother next Sunday. I have already bought the tickets, so the plan is fixed. I think it will rain in the afternoon, so I will take an umbrella with me. My sister cannot come with me because she has to work that day. If the weather is good, we are going to walk in the park near her house.",
+    [
+      ["Apa yang sudah dilakukan penulis soal tiket?",
+       ["Belum membeli tiket", "Sudah membeli tiket", "Sudah memesan kamar hotel", "Belum menyusun rencana"],
+       1, "I have already bought the tickets, so the plan is fixed."],
+      ["Kenapa penulis akan membawa payung?",
+       ["Karena ia memperkirakan hujan pada sore hari", "Karena saudaranya menyuruh", "Karena belum ada tiket", "Karena cuaca di sana selalu panas"],
+       0, "I think it will rain in the afternoon, so I will take an umbrella with me."],
+      ["Mengapa saudaranya tidak ikut?",
+       ["Karena ia sakit", "Karena ia sudah punya rencana lain", "Karena ia harus bekerja pada hari itu", "Karena tidak ada tiket lagi"],
+       2, "My sister cannot come with me because she has to work that day."]
+    ]);
+})();
+
+</script>
+<script>
+/* Bank listening panjang A2 (3): a2-07, a2-08, a2-09. */
+(function () {
+  const P = window.__P;
+
+  P("a2-07",
+    "I have to work until five every weekday, so I usually get up at six. On Saturday I do not have to go to the office, but I should finish my homework at home. My roommate can cook very well, so we often eat together in the evening. If I am too tired, I could order food instead, but I prefer cooking myself because it is cheaper.",
+    [
+      ["Kenapa penulis bangun pada pukul enam?",
+       ["Karena ada rapat di kantor", "Karena ia harus bekerja sampai pukul lima pada hari kerja", "Karena ia harus tiba lebih awal", "Karena ia ingin sarapan bersama temannya"],
+       1, "I have to work until five every weekday, so I usually get up at six."],
+      ["Apa yang biasanya dimakan penulis dan teman serumahnya?",
+       ["Makanan cepat saji", "Makanan yang dimasak teman serumahnya", "Nasi bungkus dari kantor", "Makanan yang dibeli di pasar"],
+       1, "My roommate can cook very well, so we often eat together in the evening."],
+      ["Mengapa penulis lebih suka memasak sendiri?",
+       ["Karena lebih cepat", "Karena lebih murah", "Karena teman serumahnya tidak suka", "Karena masakannya lebih enak"],
+       1, "I prefer cooking myself because it is cheaper."]
+    ]);
+
+  P("a2-08",
+    "If you leave milk on the table, it goes bad very fast, so we always put it in the fridge. If my sister gets up early, she drinks a glass of milk before running. She never drinks coffee in the morning because coffee makes her nervous. If the weather is nice this weekend, we are going to the park and we will take a lot of photos there.",
+    [
+      ["Kenapa susu harus disimpan di lemari es?",
+       ["Karena susu cepat basi jika dibiarkan di meja", "Karena susunya terlalu dingin", "Karena tidak ada tempat lain", "Karena lemari es membuat susu lebih manis"],
+       0, "If you leave milk on the table, it goes bad very fast, so we always put it in the fridge."],
+      ["Apa yang dilakukan saudara penulis pada pagi hari?",
+       ["Minum kopi secangkir", "Tidak minum apa pun", "Makan sarapan bersama", "Minum segelas susu sebelum berlari"],
+       3, "She drinks a glass of milk before running."],
+      ["Kenapa saudara penulis tidak minum kopi pada pagi hari?",
+       ["Karena kopi membuatnya gugup", "Karena ia tidak suka rasa kopi", "Karena kopi membuatnya sakit", "Karena kopi terlalu mahal"],
+       0, "She never drinks coffee in the morning because coffee makes her nervous."]
+    ]);
+
+  P("a2-09",
+    "This small bakery near my house is the cheapest place in the neighborhood, but the bread is not as fresh as the bread from the big supermarket. The cake from the bakery is more expensive than I expected, but my sister says it is the best cake in town. The staff there are also more friendly than the staff at the other shops, so I always come back.",
+    [
+      ["Apa yang membuat toko roti ini paling murah di kawasan itu?",
+       ["Hanya ada satu jenis barang", "Harga roti dan kue di sana lebih murah", "Toko ini tidak punya tenaga kerja", "Semua orang tinggal di sana"],
+       1, "This small bakery near my house is the cheapest place in the neighborhood."],
+      ["Kenapa roti dari toko itu tidak segar seperti roti dari pasar besar?",
+       ["Karena toko itu membuat roti lebih sedikit setiap hari", "Karena pasar besar lebih dekat", "Karena toko itu sudah tutup", "Karena roti di pasar besar lebih murah"],
+       0, "The bread is not as fresh as the bread from the big supermarket."],
+      ["Mengapa penulis selalu kembali ke toko roti itu?",
+       ["Karena karyanya lebih ramah daripada toko lain", "Karena jaraknya paling dekat", "Karena kue di sana paling murah", "Karena pasar besar selalu tutup"],
+       0, "The staff there are also more friendly than the staff at the other shops."]
+    ]);
+})();
+
+</script>
+<script>
+/* Bank listening panjang A2 (4): a2-10, a2-19, a2-20. */
+(function () {
+  const P = window.__P;
+
+  P("a2-10",
+    "I did not buy many things at the market today. There were not many fresh apples left, so I only got a few and some bread. We do not have much rice at home, but my mother bought a big bag of it yesterday. I did not get any sugar because there was no sugar in the shop. I need a lot of coffee for my office this week.",
+    [
+      ["Mengapa penulis hanya membeli sedikit apel segar?",
+       ["Karena penulis tidak suka apel", "Karena harganya terlalu mahal", "Karena tidak banyak apel segar yang tersisa", "Karena Ibu belum pergi ke pasar"],
+       2, "There were not many fresh apples left, so I only got a few and some bread."],
+      ["Apa yang dibeli ibu penulis kemarin?",
+       ["Gula", "Roti", "Dua pak kopi", "Sekantong besar beras"],
+       3, "My mother bought a big bag of it yesterday."],
+      ["Apa yang tidak bisa dibeli penulis di toko tadi?",
+       ["Beras", "Kopi", "Roti", "Gula"],
+       3, "I did not get any sugar because there was no sugar in the shop."]
+    ]);
+
+  P("a2-19",
+    "I get up at five, and I look up the weather and the news online before breakfast. My sister looks after our cat, and I always turn off the lights before I leave. Last night I put on my jacket and went out, because I had to pick up my sister at seven. Do not give up when a word is difficult, just write it down and look it up.",
+    [
+      ["Apa yang dilakukan penulis setiap pagi sebelum sarapan?",
+       ["Mencari kabar dan cuaca di internet", "Menyapu rumah", "Memberi makan kucing", "Membaca koran"],
+       0, "I look up the weather and the news online before breakfast."],
+      ["Kenapa penulis keluar rumah pada malam tadi?",
+       ["Karena ia ingin membeli koran", "Karena kucingnya perlu diberi makan", "Karena ia harus menjemput saudaranya jam tujuh", "Karena lampu belum dimatikan"],
+       2, "I had to pick up my sister at seven."],
+      ["Apa nasihat penulis untuk belajar bahasa Inggris?",
+       ["Jangan menyerah, catat kata yang sulit lalu cari artinya", "Hafal semua kosakata dalam satu hari", "Berhenti belajar ketika kesulitan", "Hanya baca buku grammar"],
+       0, "Do not give up when an English word is difficult, just write it down and look it up."]
+    ]);
+
+  P("a2-20",
+    "Lovely weather today, isn't it? I am on my way to the office, and the traffic is not too bad today. How long have you been working here? Nice to meet you too. Anyway, about the report you sent yesterday, I have read it already, and I think it is fine. It was nice talking to you, and I will see you in the meeting room at ten.",
+    [
+      ["Apa topik yang dibuka penulis di awal percakapan?",
+       ["Gaji bulan ini", "Cuaca hari ini", "Usia", "Politik negara"],
+       1, "Lovely weather today, is not it? I am on my way to the office."],
+      ["Apa yang sudah dilakukan penulis terhadap laporan itu?",
+       ["Dia belum membacanya sama sekali", "Dia meminta laporan itu diperbaiki", "Dia sudah membacanya dan menganggapnya baik", "Dia belum tahu laporan itu ada"],
+       2, "I have read it already, and I think it is fine."],
+      ["Bagaimana percakapan ditutup?",
+       ["Dengan diam saja lalu pergi", "Dengan pamit pulang dan memutuskan untuk tidak bertemu lagi", "Dengan membicarakan gaji", "Dengan alasan masuk ke urusan kantor dan janji bertemu jam sepuluh"],
+       3, "Anyway, about the report you sent yesterday... I will see you in the meeting room at ten."]
+    ]);
+})();
+
+</script>
+<script>
+/* Bank listening panjang A2 (5): a2-21. */
+(function () {
+  const P = window.__P;
+
+  P("a2-21",
+    "I need some information about the course before I register, so I asked the office for a piece of paper with the schedule. They gave me two pieces of advice about studying at night. There is not much water in the bottle, so please buy some more. We do not have many chairs in this room, and I also need some furniture for the new desk.",
+    [
+      ["Apa yang dibutuhkan penulis sebelum mendaftar?",
+       ["Uang transport", "Informasi tentang kursus", "Ruang kelas", "Sertifikat"],
+       1, "I need some information about the course before I register."],
+      ["Apa yang diberikan kantor kepada penulis?",
+       ["Kursus gratis", "Dua nasihat tentang belajar pada malam hari", "Hadiah kecil", "Surat izin cuti"],
+       1, "They gave me two pieces of advice about studying at night."],
+      ["Apa yang masih perlu dibeli untuk meja kerja baru?",
+       ["Tas sekolah", "Perabot kantor", "Air minum", "Kursi tambahan"],
+       1, "I also need some furniture for the new desk."]
+    ]);
+})();
+
+</script>
+<script>
+/* Bank listening panjang B1 (5): b1-17, b1-11, b1-12.
+   Audio ditulis sekali di argumen ke-2 lalu dipakai bersama oleh 3 soal. */
+(function () {
+  const P = window.__P;
+
+  P("b1-17",
+    "The new library in our town was opened last month, and it was designed by a young architect from Bandung. The building was paid for by the city government, and most of the books were donated by students from a local school. Every afternoon the reading room is cleaned by two workers, and the ground floor is used for free English classes. The library is opened at nine and is closed at six, except on Sundays, when it stays open until four in the afternoon.",
+    [
+      ["Jam berapa perpustakaan buka dan tutup, dan apa yang berbeda pada hari Minggu?",
+       ["Buka jam sembilan, tutup jam enam, dan pada Minggu buka sampai jam empat sore",
+        "Buka jam delapan, tutup jam lima, dan pada Minggu tutup dari pagi",
+        "Buka jam enam pagi, tutup jam delapan malam, dan pada Minggu tetap buka sampai malam",
+        "Buka setiap hari tanpa jam tutup, dan pada Minggu hanya buka dua jam"],
+       0, "The library is opened at nine and is closed at six, except on Sundays, when it stays open until four."],
+      ["Siapa yang merancang perpustakaan itu dan siapa yang menyumbang buku?",
+       ["Arsitek muda dari Bandung yang merancang, buku disumbangkan siswa sekolah",
+        "Pemerintah kota yang merancang, buku dibeli oleh arsitek",
+        "Dua pekerja yang merancang, buku disumbangkan pemerintah",
+        "Siswa sekolah yang merancang, buku diberikan arsitek"],
+       0, "It was designed by a young architect from Bandung, dan most of the books were donated by students from a local school."],
+      ["Apa yang dilakukan pekerja setiap sore dan apa yang terjadi di lantai dasar?",
+       ["Ruang baca dibersihkan dan lantai dasar dipakai untuk kelas bahasa Inggris gratis",
+        "Ruang baca diperbaiki dan lantai dasar dijadikan gudang baru",
+        "Buku dipindahkan dan lantai dasar ditutup untuk renovasi",
+        "Kelas bahasa Inggris dipindahkan ke lantai dasar dan ruang baca ditinggalkan"],
+       0, "The reading room is cleaned by two workers, and the ground floor is used for free English classes."]
+    ]);
+
+  P("b1-11",
+    "I usually cycle to work, but last week the road was closed because they were repairing the bridge. Since the buses were also slow that morning, I decided to walk instead. Although it took almost an hour, I felt good afterwards, because I had not exercised for weeks. As a result, I have started walking two days a week, and I have noticed that I sleep much better at night.",
+    [
+      ["Mengapa penulis memutuskan berjalan kaki pada pagi itu?",
+       ["Jalan ditutup karena jembatan diperbaiki dan bus juga lambat",
+        "Sepeda miliknya rusak dan bus tidak pernah datang",
+        "Dia terlambat bangun sehingga tidak sempat naik bus",
+        "Cuaca buruk membuat bus berhenti di jalan"],
+       0, "The road was closed because they were repairing the bridge, dan since the buses were also slow, I decided to walk."],
+      ["Bagaimana perasaan penulis setelah berjalan hampir satu jam?",
+       ["Dia merasa baik karena sebelumnya dia tidak pernah olahraga",
+        "Dia kecewa karena telat masuk kantor",
+        "Dia capek dan menyesal karena tidak naik bus",
+        "Dia merasa baik karena berjalan selalu lebih cepat"],
+       0, "Although it took almost an hour, I felt good afterwards, because I had not exercised for weeks."],
+      ["Apa akibat yang dirasakan penulis setelah berjalan kaki dua kali seminggu?",
+       ["Tidur pada malam hari jauh lebih nyenyak",
+        "Jalanan menuju kantor menjadi jauh lebih pendek",
+        "Bus yang dinaiki menjadi lebih cepat",
+        "Jam kerjanya berkurang satu jam setiap hari"],
+       0, "As a result, I have started walking two days a week, and I have noticed that I sleep much better at night."]
+    ]);
+
+  P("b1-12",
+    "I started learning English six months ago, and at first it was too difficult for me. I did not have enough time to study because my job took most of the evening. Then I changed my routine: now I practice for thirty minutes before breakfast, which is enough for me to keep my streak alive. My speaking is still not good enough, but I am old enough to know that progress comes slowly, and the lessons are not too long to bore me.",
+    [
+      ["Apa masalah utama penulis pada awal belajar?",
+       ["Materi terlalu sulit dan waktu belajar tidak cukup",
+        "Pelajarannya terlalu pendek sehingga terasa membosankan",
+        "Dia terlalu tua untuk mulai belajar bahasa baru",
+        "Dia sudah terlalu yakin sebelum memulai"],
+       0, "At first it was too difficult for me, dan I did not have enough time to study."],
+      ["Apa yang berubah dalam rutinitas penulis?",
+       ["Dia berlatih tiga puluh menit sebelum sarapan",
+        "Dia belajar tiga puluh menit setelah makan malam",
+        "Dia libur belajar dulu supaya lebih tenang",
+        "Dia mengganti pekerjaannya agar bisa belajar lebih lama"],
+       0, "Now I practice for thirty minutes before breakfast, which is enough for me to keep my streak alive."],
+      ["Menurut penulis, mengapa pelajaran tidak terasa membosankan?",
+       ["Karena pelajaran itu tidak terlalu panjang dan dia sudah cukup tua untuk tahu bahwa kemajuan itu lambat",
+        "Karena semua pelajarannya sudah dikuasainya",
+        "Karena waktu belajarnya masih terlalu sedikit",
+        "Karena dia sudah menyelesaikan semua materi"],
+       0, "I am old enough to know that progress comes slowly, and the lessons are not too long to bore me."]
+    ]);
+})();
+
+</script>
+<script>
+/* Bank listening panjang B1 (6): b1-13, b1-14, b1-15.
+   Audio ditulis sekali di argumen ke-2 lalu dipakai bersama oleh 3 soal. */
+(function () {
+  const P = window.__P;
+
+  P("b1-13",
+    "Hello, this is Bayu Pratama calling from the Sinar Print shop. I am sorry to bother you, but we cannot find the file you emailed yesterday. The attachment was empty, so nothing arrived on our side. Could you send it again, or perhaps bring the original to the shop before five? If you cannot reach the office, I can send our technician to collect it tomorrow morning. Please let me know which option is easier for you. Thank you for your help, and goodbye for now.",
+    [
+      ["Siapa yang menelepon dan dari mana?",
+       ["Bayu Pratama dari toko cetak Sinar",
+        "Sinar, teknisi yang akan mengambil berkas",
+        "Pelanggan yang salah nomor telepon",
+        "Bayu dari kantor pusat yang jauh dari toko"],
+       0, "This is Bayu Pratama calling from the Sinar Print shop."],
+      ["Apa masalah dengan berkas yang dikirim kemarin?",
+       ["Lampirannya kosong sehingga tidak ada yang masuk ke toko",
+        "Format filenya salah dan program gagal membuka",
+        "Namanya terlalu panjang untuk dikirim",
+        "Berkasnya terkirim ke alamat email yang keliru"],
+       0, "The attachment was empty, so nothing arrived on our side."],
+      ["Apa dua pilihan yang ditawarkan menelepon?",
+       ["Mengirim ulang berkas atau membawa aslinya ke toko sebelum jam lima",
+        "Mengirim ulang berkas atau menunggu sampai besok pagi",
+        "Membawa aslinya atau membiarkan teknisi mengambilnya minggu depan",
+        "Menunggu di telepon atau mengirim ulang semua data"],
+       0, "Could you send it again, or perhaps bring the original to the shop before five."]
+    ]);
+
+  P("b1-14",
+    "Good morning, please take a seat. Could you tell me what brings you in today? All right, so you have had a sore throat and a headache for about four days, and it is worse at night. Is it painful when you swallow? I see. Have you taken any medicine yet? We usually treat this kind of infection with antibiotics, so I am going to write you a prescription. Take one tablet twice a day after meals, and avoid cold drinks for a few days. Come back in a week if it has not improved.",
+    [
+      ["Gejala apa yang dirasakan pasien dan sejak kapan?",
+       ["Sakit tenggorokan dan kepala selama sekitar empat hari",
+        "Batuk dan demam sejak semalam",
+        "Nyeri sendi selama dua minggu",
+        "Sakit perut setelah makan"],
+       0, "You have had a sore throat and a headache for about four days."],
+      ["Apa yang diberikan dokter dan bagaimana cara minumnya?",
+       ["Antibiotik, satu tablet dua kali sehari setelah makan",
+        "Sirup obat, tiga kali sehari sebelum makan",
+        "Vitamin, dua tablet sekali sehari saat tidur",
+        "Pil pereda nyeri yang biasa dijual bebas"],
+       0, "Take one tablet twice a day after meals."],
+      ["Apa saran dokter selain obat yang diberikan?",
+       ["Hindari minuman dingin dan kembali lagi bila belum membaik dalam seminggu",
+        "Tidur minimal selama dua hari dan kembali besok",
+        "Kurangi kegiatan harian dan periksa darah minggu depan",
+        "Berhenti minum obat setelah dua hari"],
+       0, "Avoid cold drinks for a few days, dan come back in a week if it has not improved."]
+    ]);
+
+  P("b1-15",
+    "Three years ago my company moved all staff to work from home. Many people assumed it would make life easier, but the reality is more complicated. The obvious advantage is that I no longer lose two hours a day on the commute, and I can have lunch with my children. Still, the line between work and home disappears. I started answering messages at ten at night, and I never really stopped. After six months, our team made one simple rule: no messages after seven in the evening. Productivity did not fall. People simply stopped feeling exhausted.",
+    [
+      ["Keuntungan apa yang disebut penulis tentang kerja dari rumah?",
+       ["Tidak kehilangan dua jam perjalanan dan bisa makan siang bersama anak",
+        "Gaji menjadi lebih besar dan kantor lebih tenang",
+        "Jam kerja menjadi lebih pendek dan meeting berkurang",
+        "Tidak perlu belajar teknologi baru"],
+       0, "I no longer lose two hours a day on the commute, and I can have lunch with my children."],
+      ["Apa masalah yang dialami penulis selama bekerja dari rumah?",
+       ["Batas antara kerja dan rumah menghilang sehingga dia membalas pesan sampai jam sepuluh malam",
+        "Anak-anak selalu mengganggu pekerjaan di siang hari",
+        "Atasan sering mengirim pesan di luar jam kerja",
+        "Internet di rumah terlalu lambat untuk bekerja"],
+       0, "The line between work and home disappears, dan saya mulai membalas pesan pada pukul sepuluh malam."],
+      ["Apa hasil aturan tanpa pesan setelah jam tujuh malam?",
+       ["Produktivitas tetap dan orang berhenti kelelahan",
+        "Produktivitas turun tetapi semua orang lebih senang",
+        "Tim berhenti bekerja sama di hari libur",
+        "Kantor memutuskan untuk memanggil staf kembali"],
+       0, "Productivity did not fall. People simply stopped feeling exhausted."]
+    ]);
+})();
+
+</script>
+<script>
+/* Bank listening panjang B1 (7): b1-16, b1-17, b1-18.
+   Audio ditulis sekali di argumen ke-2 lalu dipakai bersama oleh 3 soal. */
+(function () {
+  const P = window.__P;
+
+  P("b1-16",
+    "If the weather stays this hot, we will finish the painting before lunch tomorrow. If I had a ladder, I could reach the top of the wall easily, so I will call my cousin tonight and ask her to bring one. If the shop opens at nine, we will have time to buy the right brush. I would paint the whole fence in blue if I were not afraid of the neighbors laughing at me.",
+    [
+      ["Apa yang akan penulis lakukan kalau cuacanya tetap panas?",
+       ["Menyelesaikan lukisan pagar sebelum makan siang besok",
+        "Menunda lukisan sampai minggu depan",
+        "Mengganti pagar dengan warna yang lebih gelap",
+        "Meminta tetangga membantu mengecat"],
+       0, "If the weather stays this hot, we will finish the painting before lunch tomorrow."],
+      ["Apa yang akan penulis lakukan kalau dia punya tangga?",
+       ["Dia akan mudah mencapai bagian atas dinding",
+        "Dia akan mengganti lukisan jadi abu-abu",
+        "Dia akan mengundang tetangga untuk membantu mengecat",
+        "Dia akan memperpanjang pagar sampai dua kali lipat"],
+       0, "If I had a ladder, I could reach the top of the wall easily."],
+      ["Apa yang akan terjadi kalau toko buka jam sembilan?",
+       ["Ada waktu untuk membeli kuas yang tepat",
+        "Tidak ada waktu untuk membeli kuas",
+        "Toko akan menutup lebih awal",
+        "Pengganti cat tidak tersedia"],
+       0, "If the shop opens at nine, we will have time to buy the right brush."]
+    ]);
+
+  P("b1-17",
+    "The old station in our town was closed in 2015, and a new one was built a few kilometers away. The new station was designed by a young architect, and the platforms were covered by a long glass roof. The trains are operated by the national railway company, but the tickets are sold by small shops in every town. Last year, more than two million passengers were counted at the new station. The old building was not destroyed, and now it is used as a museum about the history of the railway.",
+    [
+      ["Apa yang terjadi pada stasiun lama dan apa yang dibangun sebagai gantinya?",
+       ["Stasiun lama ditutup dan stasiun baru dibangun beberapa kilometer jauhnya",
+        "Stasiun lama diperbesar dan atap baru dipasang",
+        "Stasiun lama dipindahkan dan bangunan baru dibangun di tempat yang sama",
+        "Stasiun lama ditutup dan sebuah kantor dibangun di sana"],
+       0, "The old station was closed in 2015, and a new one was built a few kilometers away."],
+      ["Bagaimana cara penjualan tiket dilakukan sekarang?",
+       ["Tiket dijual oleh toko-toko kecil di setiap kota",
+        "Tiket hanya dijual di loket resmi stasiun",
+        "Tiket dijual lewat aplikasi tanpa loket fisik",
+        "Tiket dijual oleh perusahaan kereta nasional"],
+       0, "The trains are operated by the national railway company, but the tickets are sold by small shops in every town."],
+      ["Apa yang terjadi pada bangunan stasiun lama?",
+       ["Bangunan itu tidak dirobohkan dan kini dipakai sebagai museum kereta api",
+        "Bangunan itu dirobohkan untuk membuat parkir",
+        "Bangunan itu dipakai sebagai sekolah",
+        "Bangunan itu ditinggalkan dan ditutup untuk umum"],
+       0, "The old building was not destroyed, and now it is used as a museum about the history of the railway."]
+    ]);
+
+  P("b1-18",
+    "Arif has worked on a cargo ship for five years now. His job is to check the containers before they are loaded onto the ship. The work is repetitive, but it needs a lot of attention, because one wrong number can send a box to the wrong port. He works four weeks on the ship and two weeks off. At first, the long separation from his family was difficult. Now he makes video calls every evening and keeps a photo of his daughter in his small cabin. His pay is better than his old job in a warehouse, and he has seen more of the world than he ever expected.",
+    [
+      ["Apa tugas Arif di kapal dan mengapa pekerjaan itu butuh perhatian tinggi?",
+       ["Memeriksa kontainer sebelum dimuat, karena satu nomor salah bisa mengirim kotak ke pelabuhan yang salah",
+        "Mengemudikan kapal, karena cuacanya sering berubah",
+        "Memasak untuk kru, karena kabinnya sangat kecil",
+        "Menjual barang di pelabuhan, karena kapal sering berlabuh"],
+       0, "He checks the containers before they are loaded, dan one wrong number can send a box to the wrong port."],
+      ["Bagaimana jadwal kerja Arif dan apa yang berubah selama lima tahun terakhir?",
+       ["Empat minggu bekerja dan dua minggu libur, dan sekarang dia bikin video call tiap malam dengan keluarganya",
+        "Dua minggu bekerja dan empat minggu libur, dan sekarang dia jarang menghubungi keluarga",
+        "Enam bulan bekerja dan enam bulan libur, dan sekarang dia tinggal di kapal lebih lama",
+        "Kerja setiap hari tanpa libur, dan sekarang dia bekerja lebih keras"],
+       0, "He works four weeks on and two weeks off, dan now he makes video calls every evening."],
+      ["Apa penilaian Arif tentang pekerjaannya sampai saat ini?",
+       ["Gaji lebih baik dari pekerjaan lamanya dan dia sudah melihat banyak dunia",
+        "Gaji lebih kecil tetapi pekerjaannya lebih menarik",
+        "Dia merasa bosan dan ingin berhenti tahun depan",
+        "Dia menyesal karena tidak pernah naik kapal"],
+       0, "His pay is better than his old job in a warehouse, and he has seen more of the world than he expected."]
+    ]);
+})();
+
+</script>
+<script>
+/* Bank listening panjang B1 (8): b1-19, b1-20, b1-21.
+   Audio ditulis sekali di argumen ke-2 lalu dipakai bersama oleh 3 soal. */
+(function () {
+  const P = window.__P;
+
+  P("b1-19",
+    "Hi, sorry to bother you. Do you have a minute? I noticed your car has been blocking my gate for two days now. It is fine, but I could not get my motorbike out this morning and I nearly missed an important meeting. I understand the visitor parking is always full in the afternoon, and I am not trying to make a fuss. Would you mind moving it before seven tomorrow, so I can pull out early? If that is difficult, parking on the street would also work. Thank you very much, I really appreciate it.",
+    [
+      ["Apa keluhan utama penulis dan apa yang hampir terjadi pada dia?",
+       ["Mobilnya menutup gerbang selama dua hari dan penulis hampir terlambat masuk rapat",
+        "Mobilnya rusak dan penulis harus pergi ke montir",
+        "Anjing tetangga terus menggonggong pada malam hari",
+        "Sampah tetangga belum diambil selama dua hari"],
+       0, "Your car has been blocking my gate for two days, dan I nearly missed an important meeting."],
+      ["Mengapa penulis tidak menuntut dengan keras?",
+       ["Karena parkir tamu selalu penuh dan dia tidak ingin membuat masalah",
+        "Karena mobil itu sudah rusak",
+        "Karena dia juga pernah memarkir di depan gerbang tetangga",
+        "Karena dia akan pindah minggu depan"],
+       0, "I understand the visitor parking is always full, dan I am not trying to make a fuss."],
+      ["Apa permintaan penulis dan alternatif yang dia tawarkan?",
+       ["Memindahkan mobil sebelum jam tujuh besok, atau memarkir di jalan",
+        "Memindahkan mobil hari ini juga, atau memarkir di depan rumah penulis",
+        "Membayar tetangga untuk menyediakan tempat parkir",
+        "Memindahkan mobil sebelum jam tujuh malam ini"],
+       0, "Would you mind moving it before seven tomorrow, dan parking on the street would also work."]
+    ]);
+
+  P("b1-20",
+    "If you want to record an interview, speak clearly and slowly, because the recording will be used later in the report. Notice the difference between a record and a record: the first one is the song I bought last year, and the second one is what you make with a camera. Would you like some coffee ends with a rising tone, but where did you put the remote ends with a falling tone. If every word is stressed, the sentence sounds flat and the listener gets tired. Stress only the words that carry the meaning.",
+    [
+      ["Apa yang harus dilakukan seseorang saat merekam wawancara, dan mengapa?",
+       ["Berbicara dengan jelas dan pelan karena rekaman akan dipakai dalam laporan",
+        "Berbicara cepat supaya tidak melebihi waktu",
+        "Memakai intonasi naik supaya pendengar tertarik",
+        "Menekan semua kata supaya rekaman terdengar jelas"],
+       0, "Speak clearly and slowly, because the recording will be used later in the report."],
+      ["Apa perbedaan makna dua kata record dalam audio?",
+       ["Yang pertama lagu yang dibeli penulis, yang kedua hasil rekaman dengan kamera",
+        "Yang pertama hasil rekaman, yang kedua lagu di radio",
+        "Keduanya berarti hasil rekaman",
+        "Yang pertama bagian atas lagu, yang kedua bagian bawahnya"],
+       0, "The first one is the song I bought last year, dan the second one is what you make with a camera."],
+      ["Mengapa penulis menyarankan hanya menekan kata yang bermakna?",
+       ["Supaya kalimat tidak terdengar datar dan pendengar tidak cepat lelah",
+        "Supaya rekaman menjadi lebih panjang",
+        "Supaya intonasi naik bisa diganti nada turun",
+        "Supaya semua kata terdengar sama kerasnya"],
+       0, "If every word is stressed, the sentence sounds flat and the listener gets tired."]
+    ]);
+
+  P("b1-21",
+    "I have never been to that new restaurant on the corner. Neither have I booked a table, so we might have to wait. My colleague says the food there is excellent. So does my boss. She has never tried the noodles on the menu, and she always orders rice. So does the manager. I cannot cook on weeknights, and my brother cannot either, so we usually eat out on Friday.",
+    [
+      ["Apa yang belum pernah dilakukan penulis?",
+       ["Belum pernah ke restoran baru itu dan belum memesan meja",
+        "Belum pernah memesan nasi dan belum pernah makan di luar",
+        "Belum pernah berbicara dengan manajer restoran",
+        "Belum pernah makan di hari Jumat"],
+       0, "I have never been to that new restaurant, dan neither have I booked a table."],
+      ["Bagaimana makanan di restoran itu menurut rekan kerja dan bos penulis?",
+       ["Sangat enak menurut keduanya",
+        "Terlalu mahal menurut keduanya",
+        "Kurang pedas menurut keduanya",
+        "Belum pernah dicoba menurut keduanya"],
+       0, "My colleague says the food there is excellent. So does my boss."],
+      ["Siapa yang selalu memesan nasi di restoran itu?",
+       ["Bos penulis dan manajer restoran",
+        "Rekan kerja penulis saja",
+        "Hanya penulis sendiri",
+        "Tidak ada yang memesan nasi"],
+       0, "She always orders rice. So does the manager."]
+    ]);
+})();
+
+</script>
+<script>
+/* Bank listening panjang B1 (9): b1-22, b1-23.
+   Audio ditulis sekali di argumen ke-2 lalu dipakai bersama oleh 3 soal. */
+(function () {
+  const P = window.__P;
+
+  P("b1-22",
+    "She answered the question politely and explained the process clearly, so nobody asked her to repeat it. He works hard in the morning and hardly sleeps at night, which surprises everyone in the office. We drove fast on the empty road and we arrived early. The food was good, and she cooked it really well. If you want to speak English well, practice a little every day instead of only at the weekend. You will improve slowly, but you will improve.",
+    [
+      ["Bagaimana dia menjawab pertanyaan dan menjelaskan prosesnya?",
+       ["Dengan sopan dan jelas sehingga tidak ada yang meminta dia mengulang",
+        "Dengan cepat dan malas sehingga tim tidak mengerti",
+        "Dengan tenang tetapi terlalu singkat",
+        "Dengan keras sehingga semua orang diam"],
+       0, "She answered the question politely and explained the process clearly, so nobody asked her to repeat it."],
+      ["Kontras apa yang ditunjukkan audio tentang orang kedua?",
+       ["Dia bekerja keras pada pagi hari dan hampir tidak tidur pada malam hari",
+        "Dia bekerja pelan pada pagi hari dan tidur nyenyak pada malam hari",
+        "Dia bekerja keras dan tidur dengan baik",
+        "Dia jarang bekerja dan sering terlambat"],
+       0, "He works hard in the morning and hardly sleeps at night."],
+      ["Apa saran terakhir penulis untuk berbicara bahasa Inggris dengan baik?",
+       ["Berlatih sedikit setiap hari, bukan hanya pada akhir pekan",
+        "Berlatih hanya pada akhir pekan agar lebih tenang",
+        "Berbicara cepat agar cepat dipahami",
+        "Menunggu sampai fasih baru mulai berbicara"],
+       0, "If you want to speak English well, practice a little every day instead of only at the weekend."]
+    ]);
+
+  P("b1-23",
+    "Our team was nervous before the presentation, so I told a small joke to break the ice. Nobody spoke for a while, and I was afraid we had bitten off more than we could chew with three slides each. Then my manager said we were on the same page about the budget, and the mood changed completely. By Friday she was over the moon because we had finished early. I almost cried when she asked us to pull our socks up for the next project, but of course I said nothing.",
+    [
+      ["Mengapa penulis membuat lelucon sebelum presentasi?",
+       ["Untuk mencairkan suasana karena timnya gugup",
+        "Untuk membuat manajer tertawa",
+        "Untuk menyela presentasi yang terlalu panjang",
+        "Untuk menunjukkan bahwa dia ingin jadi pembicara utama"],
+       0, "Our team was nervous before the presentation, so I told a small joke to break the ice."],
+      ["Apa yang dikatakan manajer soal anggaran, dan apa akibatnya?",
+       ["Dia menyatakan mereka sudah sepakat soal anggaran dan suasana berubah sepenuhnya",
+        "Dia menolak anggaran baru dan presentasi dibatalkan",
+        "Dia meminta anggaran ditambah dan tim bekerja sampai malam",
+        "Dia tidak memberi komentar apa pun dan rapat dihentikan"],
+       0, "She said we were on the same page about the budget, dan the mood changed completely."],
+      ["Apa reaksi penulis terhadap permintaan proyek berikutnya?",
+       ["Dia hampir menangis karena permintaan itu datang di saat yang tidak tepat",
+        "Dia langsung menolak dan memutuskan berhenti kerja",
+        "Dia senang sekali karena permintaan itu wajar",
+        "Dia tidak menjawab sama sekali dan pergi tanpa pamit"],
+       0, "I almost cried when she asked us to pull our socks up for the next project, but of course I said nothing."]
+    ]);
+})();
+
+</script>
+<script>
+/* Bank listening panjang B2 (3): b2-07, b2-08, b2-09. */
+(function () {
+  const P = window.__P;
+
+  P("b2-07",
+    "The bridge could not be opened until the engineers had finished their checks, so the ceremony was moved to the town hall. The whole building has been repainted twice since the fire, and the walls should have been repaired before the winter arrived. When the photographs were taken, the damage could still be seen in the corner, although it has since been covered by a new panel. The report says the cause of the fire must have been a faulty cable in the old kitchen.",
+    [
+      ["Mengapa upacara dipindahkan ke balai kota?",
+       ["Karena balai kota sedang dipakai untuk perbaikan",
+        "Karena cuaca buruk pada hari upacara",
+        "Karena jembatan baru bisa dibuka setelah para insinyur selesai memeriksa",
+        "Karena foto jembatan belum diambil"],
+       2, "Kalimat 'the bridge could not be opened until the engineers had finished their checks' menjelaskan alasan upacara dipindahkan."],
+      ["Apa yang seharusnya selesai sebelum musim dingin datang?",
+       ["Dindingnya harus diperbaiki",
+        "Gedungnya harus dicat ulang",
+        "Jembatannya harus dibangun ulang",
+        "Laporannya harus selesai ditulis"],
+       0, "Kalimat 'the walls should have been repaired before the winter arrived' memakai should have been + past participle."],
+      ["Apa yang disimpulkan penulis tentang penyebab kebakaran?",
+       ["Penyebabnya belum diketahui karena pemeriksaan belum selesai",
+        "Penyebabnya adalah seorang tamu yang menyalakan api",
+        "Penyebabnya adalah hujan deras yang mengenai atap",
+        "Penyebabnya pasti adalah kabel yang rusak di dapur lama"],
+       3, "Kalimat 'must have been a faulty cable in the old kitchen' menyatakan dugaan yang sangat kuat tentang masa lalu."]
+    ]);
+
+  P("b2-08",
+    "I had been repairing bicycles for nearly ten years before the shop was flooded last April. While the water was rising, we had been moving the frames off the floor, and we had been calling customers all morning to warn them. By the time the fire brigade arrived, the damage had already reached the display shelves. After the water receded, we were working there until midnight for three weeks, and the whole neighborhood had been helping us clean up.",
+    [
+      ["Apa yang sedang penulis lakukan sebelum toko itu kebanjiran?",
+       ["Dia sudah membuka toko itu selama hampir sepuluh tahun",
+        "Dia sudah memperbaiki sepeda selama hampir sepuluh tahun",
+        "Dia sudah mengajar selama sepuluh tahun",
+        "Dia sudah bersiap pindah ke kota lain selama sepuluh tahun"],
+       1, "Kalimat 'I had been repairing bicycles for nearly ten years' memakai past perfect continuous untuk latar yang jauh lebih lama."],
+      ["Apa yang sedang dilakukan tim ketika air mulai naik?",
+       ["Menghitung kerusakan barang di lantai dua",
+        "Menyiapkan pompa air dan meminta bantuan",
+        "Memindahkan rak-rak dari lantai dan menelepon pelanggan",
+        "Mencatat kerugian dari buku kas"],
+       2, "Kalimat 'we had been moving the frames off the floor, and we had been calling customers' menyebut dua kegiatan itu."],
+      ["Apa yang dapat disimpulkan tentang lingkungan sekitar toko?",
+       ["Seluruh tetangga ikut membantu membersihkan",
+        "Hanya satu tetangga yang membantu",
+        "Tetangga menolak masuk ke toko",
+        "Pemadam meminta seluruh tetangga menganggur"],
+       0, "Kalimat 'the whole neighborhood had been helping us clean up' menunjukkan bantuan dari seluruh lingkungan sekitar."]
+    ]);
+
+  P("b2-09",
+    "Our small company has made a name for itself in the food business, and last year we made a profit of twelve percent despite the rising cost of raw materials. Many customers have told us that the quality of our produce is outstanding, and a few have asked whether we plan to open a branch abroad. That is a difficult question, because expanding the business requires a great deal of capital, and the owner has made it clear that she would rather take it slowly. She believes that a steady reputation matters far more than rapid growth.",
+    [
+      ["Apa yang terjadi pada tahun lalu meski harga bahan baku naik?",
+       ["Perusahaan itu rugi sedikit",
+        "Perusahaan itu menutup cabang di luar negeri",
+        "Perusahaan itu menaikkan harga produk",
+        "Perusahaan itu untung dua belas persen"],
+       3, "Kalimat 'we made a profit of twelve percent despite the rising cost' menyebut keuntungan dua belas persen."],
+      ["Apa yang biasa dikatakan pelanggan tentang produk perusahaan?",
+       ["Harganya terlalu tinggi",
+        "Mutunya sangat baik",
+        "Kemasannya belum rapi",
+        "Pengirimannya sering terlambat"],
+       1, "Kalimat 'the quality of our produce is outstanding' menjelaskan jawaban pelanggan itu."],
+      ["Kenapa owner lebih memilih berkembang perlahan?",
+       ["Karena produknya kurang dihargai",
+        "Karena pelanggan di luar negeri tidak tertarik",
+        "Karena berkembang perlahan membutuhkan modal yang besar",
+        "Karena dia merencanakan untuk menutup perusahaan"],
+       2, "Kalimat 'expanding the business requires a great deal of capital' dan 'she would rather take it slowly' menjelaskan alasannya."]
+    ]);
+})();
+
+</script>
+<script>
+/* Bank listening panjang B2 (4): b2-10, b2-11, b2-13. */
+(function () {
+  const P = window.__P;
+
+  P("b2-10",
+    "Some people argue that public transport should be free for students, while others believe that fares help keep the system running. In my view, the money would be better spent on more frequent buses, because an unreliable service discourages students far more than a small fee does. Supporters of the free ticket scheme point out that young people are the group most likely to stay at home, although that argument ignores the cost of new vehicles. Neither side offers strong evidence, but the issue deserves a serious debate rather than a slogan.",
+    [
+      ["Apa argumen penulis melawan tiket gratis untuk pelajar?",
+       ["Tiket gratis membuat layanan menjadi lebih buruk",
+        "Biaya kendaraan baru lebih besar daripada ongkos tiket",
+        "Uang lebih baik dipakai untuk menambah frekuensi bus, karena layanan yang tidak andalan membuat pelajar lebih jarang naik",
+        "Pelajar sebenarnya lebih suka berbayar daripada naik bus gratis"],
+       2, "Kalimat 'the money would be better spent on more frequent buses' menjelaskan mana yang lebih penting menurut penulis."],
+      ["Apa kelemahan argumen pendukung tiket gratis menurut penulis?",
+       ["Argumen itu mengabaikan biaya kendaraan baru",
+        "Argumen itu hanya berlaku di negara lain",
+        "Argumen itu belum pernah diuji di lapangan",
+        "Argumen itu menganggap semua pelajar berasal dari keluarga kaya"],
+       0, "Kalimat 'that argument ignores the cost of new vehicles' menyebut kelemahan itu."],
+      ["Apa sikap akhir penulis terhadap perdebatan ini?",
+       ["Perdebatan ini tidak ada artinya karena kedua pihak salah",
+        "Hanya masukan dari penumpang yang perlu didengar",
+        "Perdebatan ini harus ditunda sampai ada data baru",
+        "Isu ini layak diperdebatkan dengan serius, bukan hanya dengan slogan"],
+       3, "Kalimat terakhir menyatakan bahwa isu ini 'deserves a serious debate rather than a slogan'."]
+    ]);
+
+  P("b2-11",
+    "By the time the exhibition closes at the end of the month, the organizers will have welcomed more than forty thousand visitors, which is twice the number they had expected. The collection of photographs, which was enlarged twice, has become the main reason people come, and half of the tickets have already been sold. The guide book, which was printed last week, will have been translated into three languages by Friday, and a second printing is already planned.",
+    [
+      ["Berapa perkiraan jumlah pengunjung yang akan diterima?",
+       ["Lebih dari seratus ribu pengunjung",
+        "Lebih dari empat puluh ribu, dua kali lipat dari perkiraan semula",
+        "Lebih dari delapan puluh ribu, sesuai rencana awal",
+        "Tidak bisa diperkirakan karena jumlah tiket belum terjual"],
+       1, "Kalimat 'will have welcomed more than forty thousand visitors, which is twice the number they had expected' memberi angka dan perbandingannya."],
+      ["Apa yang menjadi alasan utama orang datang ke pameran?",
+       ["Buku panduan yang dicetak minggu lalu",
+        "Tiga bahasa yang dipakai untuk terjemahan",
+        "Kumpulan foto yang sudah diperbesar dua kali",
+        "Penutupan pameran pada akhir bulan"],
+       2, "Kalimat 'the collection of photographs ... has become the main reason people come' menyatakan alasan utamanya."],
+      ["Apa yang akan sudah selesai pada hari Jumat?",
+       ["Buku panduan akan sudah diterjemahkan ke tiga bahasa",
+        "Pameran akan sudah ditutup",
+        "Seluruh tiket akan sudah terjual",
+        "Cetakan kedua akan sudah dibagikan"],
+       0, "Kalimat 'will have been translated into three languages by Friday' memakai future perfect dengan titik waktu pada Jumat."]
+    ]);
+
+  P("b2-13",
+    "Hi Marta, this is Rina from the events team. We are short of two volunteers for the client workshop next Thursday, because the room seats only thirty and we already have forty-one registrations. Could you ask your team whether anyone can help from nine in the morning until two in the afternoon? The sessions will be held in the large hall, and the organizers have promised lunch. If nobody is free, please let me know by tomorrow morning so we can ask the other office. Many thanks for your help with this.",
+    [
+      ["Apa yang dibutuhkan penulis dari Marta?",
+       ["Pemindahan ruang lokakarya ke gedung lain",
+        "Daftar baru peserta yang belum terkirim",
+        "Laporan keuangan kegiatan bulan lalu",
+        "Dua volunteer untuk lokakarya klien hari Kamis depan"],
+       3, "Kalimat 'we are short of two volunteers for the client workshop next Thursday' menyebut kebutuhannya."],
+      ["Mengapa jumlah volunteer yang dibutuhkan menjadi masalah?",
+       ["Makan siang belum disiapkan oleh penyelenggara",
+        "Ruang hanya menampung tiga puluh orang, sementara sudah ada empat puluh satu pendaftaran",
+        "Kantor lain sudah menolak membantu",
+        "Sesi dimulai pada pukul sembilan pagi"],
+       1, "Kalimat 'the room seats only thirty and we already have forty-one registrations' menjelaskan sebabnya."],
+      ["Apa yang harus dilakukan Marta kalau tidak ada yang bisa membantu?",
+       ["Meminta dana tambahan dari klien",
+        "Menunda lokakarya sampai minggu depan",
+        "Memberi tahu paling lambat pagi besok agar kantor lain bisa ditanya",
+        "Menyewa ruang yang lebih besar sendiri"],
+       2, "Kalimat 'please let me know by tomorrow morning so we can ask the other office' memberi petunjuk tindakan dan tenggatnya."]
+    ]);
+})();
+
+</script>
+<script>
+/* Bank listening panjang B2 (5): b2-20, b2-21. */
+(function () {
+  const P = window.__P;
+
+  P("b2-20",
+    "You had better call the clinic before you leave the house, because the medicine they gave you only works if you take it every six hours. I would rather not say anything to your brother yet, but it is time you told him about the hospital bill. Honestly, you had better slow down for a week; if you keep running around like this, your body will simply stop one day. The doctor says rest is not a luxury now, and there is no reason to argue with him on that point.",
+    [
+      ["Apa yang disarankan penulis soal minum obat?",
+       ["Menunggu sampai gejalanya hilang baru minum obat",
+        "Menghentikan obat karena membuatnya merasa ngantuk",
+        "Memanggil klinik sebelum keluar rumah dan minum obat setiap enam jam",
+        "Minum obat hanya sekali sehari"],
+       2, "Kalimat 'the medicine they gave you only works if you take it every six hours' menjelaskan syarat minum obatnya."],
+      ["Apa hal yang biasanya penulis tidak ingin bahas lebih dulu?",
+       ["Memberi tahu kakaknya tentang tagihan rumah sakit",
+        "Menceritakan semua detail medisnya kepada teman",
+        "Mengajak kakaknya berkonsultasi ke dokter",
+        "Membahas hasil pemeriksaan dengan dokternya sendiri"],
+       0, "Kalimat 'I would rather not say anything to your brother yet' menunjukkan hal yang belum ingin dibicarakan."],
+      ["Apa inti nasihat penulis tentang gaya hidup?",
+       ["Dia sebaiknya tetap aktif agar tidak merasa malas",
+        "Dia sebaiknya berkonsultasi dengan dokter spesialis minggu depan",
+        "Dia sebaiknya pindah kerja agar jadwalnya lebih longgar",
+        "Dia sebaiknya melambat dan beristirahat, karena tubuh bisa berhenti bekerja suatu hari"],
+       3, "Kalimat 'you had better slow down for a week' dan 'your body will simply stop one day' menyampaikan inti sarannya."]
+    ]);
+
+  P("b2-21",
+    "Good morning, I am writing to confirm the arrangements for the training session in Surabaya on the ninth of October. The hotel has confirmed a block of fifteen rooms at a reduced rate, and the booking reference is SB9, which you will need when you arrive. We would be grateful if you could send the final list of names by the twentieth, so that the hotel can prepare the key cards. Please let me know if you require airport transfers or if any participant has dietary requirements. I will circulate the final agenda by email on Thursday.",
+    [
+      ["Apa yang dikonfirmasi penulis dalam email ini?",
+       ["Pengajuan cuti tahunan untuk tim kantor pusat",
+        "Susunan acara pelatihan di Surabaya pada tanggal sembilan Oktober",
+        "Pengadaan perangkat keras untuk kantor baru",
+        "Jadwal rapat untuk tahun depan"],
+       1, "Kalimat pertama menyebutkan topik email: confirmation of the arrangements for the training session."],
+      ["Apa yang diminta penulis kepada penerima email?",
+       ["Mengirim daftar nama peserta pada tanggal sembilan Oktober",
+        "Membayar biaya kamar hotel secara pribadi",
+        "Mengirim daftar nama peserta paling lambat tanggal dua puluh",
+        "Mengatur transport dari hotel ke tempat acara"],
+       2, "Kalimat 'send the final list of names by the twentieth' menyatakan permintaan dan tenggatnya."],
+      ["Informasi tambahan apa yang ditanyakan penulis kepada penerima email?",
+       ["Apakah perlu antar-jemput airport dan apakah ada kebutuhan diet peserta",
+        "Apakah hotel punya akses internet di setiap kamar",
+        "Berapa biaya ruang rapat yang tersedia di hotel",
+        "Apakah peserta perlu membawa dokumen perjalanan"],
+       0, "Kalimat 'if you require airport transfers or if any participant has dietary requirements' menyebut dua hal yang ditanyakan."]
+    ]);
+})();
+
+</script>
+<script>
+/* Bank listening panjang C1 (3): c1-07, c1-08, c1-09. */
+(function () {
+  const P = window.__P;
+
+  P("c1-07",
+    "We examined the complaint last Thursday and the findings were, frankly, disappointing. The vendor had assured us that the system was secure, yet two accounts were accessed without permission over the weekend. In other words, the breach happened because the access rights had never been reviewed. Our team did not discover the problem; the client did. Once we realized the extent of the damage, we notified everyone involved and replaced the affected credentials. The situation has improved since then, but the reputation of the whole project is still at stake.",
+    [
+      ["Apa yang ditulis penulis sebagai padanan formal dari kalimat 'we looked into the complaint'?",
+       ["We examined the complaint", "We had a look at the complaint", "We checked out the complaint", "We had a quick look at the complaint"],
+       0, "Kata kerja Latin yang paling pas untuk tulisan resmi adalah examined; bentuk lain masih terasa percakapan."],
+      ["Mengapa penulis menyusun kalimat 'In other words, the breach happened because the access rights had never been reviewed'?",
+       ["Untuk menegaskan sebab sebenarnya dari kebocoran itu", "Untuk mengulang informasi yang sudah diberi sebelumnya", "Untuk menambahkan contoh kasus lain", "Untuk memberiulating waktu bagi tim"],
+       0, "Kata In other words menunjukkan penulis menegaskan sebab sebenarnya dari kebocoran."],
+      ["Siapa yang menemukan masalah itu?",
+       ["Klien yang menemukannya, bukan tim penulis", "Tim penulis yang menemukannya lebih dulu", "Vendor yang melaporkannya ke klien", "Petugas keamanan yang menemukannya saat audit"],
+       0, "Our team did not discover the problem; the client did."]
+    ]);
+
+  P("c1-08",
+    "The findings of the review suggest that the delay in releasing the grant was, to a large extent, attributable to procedural rather than substantive factors. It would appear that the committee did not receive the full documentation until the third week, and that no clear deadline had been established for the assessment. Although some improvement has been observed since the guidelines were revised, further work would seem to be required in order to ensure that applicants are informed of progress. In my view, the underlying issue is one of communication rather than of funding.",
+    [
+      ["Apa yang dapat disimpulkan penulis tentang penyebab keterlambatan itu?",
+       ["Penyebabnya terutama faktor prosedur, bukan isi substansi", "Penyebabnya murni kurangnya dana yang tersedia", "Penyebabnya adalah panitia yang menolak proposal itu", "Penyebabnya adalah keputusan politik di tingkat tinggi"],
+       0, "Kata attributable to procedural rather than substantive factors menunjuk pada faktor prosedur."],
+      ["Mengapa penulis menganggap masalah utamanya adalah komunikasi?",
+       ["Karena dokumen tidak sampai tepat waktu dan tenggat tidak pernah ditetapkan", "Karena dana yang tersedia selalu kurang", "Karena pemohon tidak pernah membaca panduan", "Karena panitia terlalu banyak berdebat"],
+       0, "In my view, the underlying issue is one of communication rather than of funding."],
+      ["Apa yang ditunjukkan penulis dari kata 'would seem to be required'?",
+       ["Bahwa ada pekerjaan lanjutan yang tampaknya masih perlu dilakukan", "Bahwa tidak ada lagi yang perlu dikerjakan", "Bahwa pekerjaan itu sudah selesai sepenuhnya", "Bahwa revisi pedoman itu tidak pernah diperlukan"],
+       0, "Frasa would seem to be required menunjukkan kemungkinan, bukan kepastian, bahwa langkah lanjutan dibutuhkan."]
+    ]);
+
+  P("c1-09",
+    "The weather report promised a mild afternoon, and that is exactly what we got, apart from one small cloud. My laptop refused to connect to the hotel network for most of the evening, which was mildly annoying, but the staff were cheerful about it. The real problem was that the conference room was freezing, so we moved to the lounge. Roughly two hundred people showed up, and everyone seemed to agree that the speaker was not very good. Still, I would not have missed it, because the argument in the last session was genuinely interesting.",
+    [
+      ["Apa yang ditunjukkan oleh kata 'apart from one small cloud'?",
+       ["Hampir semua hari itu cerah, kecuali satu awan kecil", "Cuaca buruk sejak pagi hingga malam", "Langit cerah sepanjang hari tanpa sedikit pun awan", "Hujan deras yang mengguyur ruang konferensi"],
+       0, "Frasa apart from one small cloud berarti hanya ada satu gangguan kecil."],
+      ["Apa masalah utama yang penulis alami selama acara itu?",
+       ["Ruang konferensi sangat dingin sehingga mereka pindah ke ruang lounge", "Laptop penulis rusak karena terjatuh", "Staf hotel menolak memberikan bantuan", "Pembicara membatalkan kehadiran di akhir acara"],
+       0, "The real problem was that the conference room was freezing, so we moved to the lounge."],
+      ["Apa yang membuat penulis tetap menganggap acara itu layak datang?",
+       ["Argumen di sesi terakhir benar-benar menarik", "Cuacanya yang cerah dan hangat", "Pembicara yang sangat terlatih dan meyakinkan", "Hadirin yang mencapai dua ratus orang"],
+       0, "I would not have missed it, because the argument in the last session was genuinely interesting."]
+    ]);
+
+})();
+
+</script>
+<script>
+/* Bank listening panjang C1 (4): c1-10, c1-14, c1-18. */
+(function () {
+  const P = window.__P;
+
+  P("c1-10",
+    "Having read the report twice, I still could not tell whether the figures referred to the pilot year or the year before. Then I found the spreadsheet, which had been renamed by someone else, and the column labels made no sense at all. Discarding the old summary, I rebuilt the table from the raw data, adding a note about every change I made along the way. Comparing the two versions, I now see that the increase in sales was smaller than the earlier draft had suggested. Publishing the corrected version, I think, is the honest way to close this.",
+    [
+      ["Apa yang membuat penulis bingung tentang angka-angka di laporan itu?",
+       ["Tidak jelas apakah angka itu berasal dari tahun percobaan atau tahun sebelumnya", "Angka itu ditulis dalam dua bahasa berbeda", "Hanya sebagian tabel yang sudah diisi", "Angka itu berasal dari dua kantor berbeda"],
+       0, "Penulis tidak bisa memastikan apakah angka itu merujuk pada tahun pilot atau tahun sebelumnya."],
+      ["Apa yang membuat kolom tabel baru jadi membingungkan?",
+       ["Spreadsheet itu telah diganti namanya oleh orang lain", "Spreadsheet itu rusak dan tidak bisa dibuka", "Spreadsheet itu berisi terlalu banyak baris", "Spreadsheet itu dibuat di aplikasi yang berbeda"],
+       0, "Dia menemukan spreadsheet yang telah diganti namanya oleh orang lain, sehingga label kolomnya membingungkan."],
+      ["Apa kesimpulan penulis setelah membandingkan kedua versi?",
+       ["Kenaikan penjualan lebih kecil daripada yang disarankan draf sebelumnya", "Kenaikan penjualan ternyata jauh lebih besar", "Kedua versi itu identik", "Data mentah ternyata tidak dapat digunakan"],
+       0, "The increase in sales was smaller than the earlier draft had suggested."]
+    ]);
+
+  P("c1-14",
+    "There is a good case for moving the training budget into the first quarter, although the evidence for it is not yet conclusive. It seems likely that the delay in certification was, at least in part, due to the timing of the course itself. To give the idea a fair hearing, we might consider running one small pilot before committing the full amount. I would not object to a limited trial, provided the results are reviewed. Given the figures available, my inclination would be to approve the smaller step first and reassess once we have data.",
+    [
+      ["Apa sikap penulis terhadap pemindahan anggaran pelatihan itu?",
+       ["Ada alasan yang kuat, tetapi buktinya belum sepenuhnya meyakinkan", "Dia menolaknya dengan tegas karena tidak ada dasar sama sekali", "Dia sudah menganggap keputusan itu selesai", "Dia menolak membahas topik itu di rapat"],
+       0, "Dia mengakui kasus yang kuat sambil mencatat bahwa buktinya belum konklusif."],
+      ["Apa yang diasarankan penulis sebelum dana penuh disetujui?",
+       ["Menjalankan satu uji coba kecil lebih dulu", "Menunggu hasil survei dari seluruh karyawan", "Menambah anggaran pelatihan sebesar dua kali lipat", "Menunda semua pelatihan sampai tahun depan"],
+       0, "To give the idea a fair hearing, we might consider running one small pilot before committing the full amount."],
+      ["Apa yang ingin ditegaskan penulis melalui kalimat terakhir?",
+       ["Bahwa dia cenderung menyetujui langkah kecil lebih dulu lalu menilai ulang setelah ada data", "Bahwa dia ingin menolak seluruh rencana itu", "Bahwa dia akan menunggu lama", "Bahwa seluruh anggaran sebaiknya dibekukan"],
+       0, "My inclination would be to approve the smaller step first and reassess once we have data."]
+    ]);
+P("c1-18",
+    "Our old supervisor had a rather heavy hand with criticism, and nobody in the office liked working with him. The new manager is a completely different story: she points out what needs fixing without making you feel small about it. Her praise is measured, too, which somehow makes it mean more. When the project slipped last month, she simply asked what had gone wrong and what we would change next time. I have noticed that the team talks more openly now, and people actually volunteer ideas instead of waiting to be asked.",
+    [
+      ["Apa yang dimaksud penulis dengan 'a rather heavy hand with criticism'?",
+       ["Dia sering mengkritik dengan keras sehingga orang lain merasa kecil", "Dia jarang memberikan kritik sehingga pekerjaannya asal-asalan", "Dia hampir tidak pernah mengkritik siapa pun di depan umum", "Dia selalu menunda memberikan masukan sampai waktu yang salah"],
+       0, "Heavy hand with criticism berarti kritik yang keras dan menekan."],
+      ["Mengapa pujian manajer baru terasa lebih berarti?",
+       ["Karena pujiannya sedikit tapi tepat dan tidak berlebihan", "Karena pujiannya selalu diberikan di depan umum", "Karena ia selalu memuji lebih banyak daripada supervisor lama", "Karena ia memuji semua orang setiap hari"],
+       0, "Her praise is measured, too, which somehow makes it mean more."],
+      ["Apa perubahan yang penulis perhatikan pada tim setelah manajer baru datang?",
+       ["Orang lebih terbuka dan sukarela gagasan tanpa diminta", "Orang lebih jarang berdiskusi dan rapat lebih singkat", "Orang lebih sering menolak tugas tambahan", "Orang mulai bekerja lebih lambat karena tidak takut ditegur"],
+       0, "People actually volunteer ideas instead of waiting to be asked."]
+    ]);
+
+})();
+
+</script>
+<script>
+/* Bank listening batch penutup (1): a1-22, a1-25, a2-23, a2-24. */
+(function () {
+  const P = window.__P;
+
+  P("a1-22",
+    "Good morning. What would you like to order? I would like a coffee, please, and one slice of bread. Do you want the bread toasted? No, thank you, just plain. Would you like anything else? No, that is all. Here is your bill. It is forty-five thousand rupiah. You can pay with card or cash. I will pay with cash. Here you are. Thank you, and have a nice day.",
+    [
+      ["Apa yang dipesan pelanggan?",
+       ["Kopi dan satu potong roti", "Teh dan scrambled eggs", "Jus jeruk dan roti panggang", "Susu dan dua potong roti"],
+       0, "I would like a coffee, please, and one slice of bread."],
+      ["Apakah rotinya dipanggang?",
+       ["Tidak, polos saja", "Ya, dipanggang", "Tidak tersedia", "Dipanggang setengah"],
+       0, "No, thank you, just plain."],
+      ["Bagaimana pelanggan membayar?",
+       ["Dengan uang tunai", "Dengan kartu", "Dengan transfer", "Dengan voucher"],
+       0, "I will pay with cash."]
+    ]);
+
+  P("a1-25",
+    "It has been raining here since Tuesday, and the weather forecast says it will continue until Sunday. In the afternoon the rain usually gets heavier, so the streets near my house flood a little. The sun came out for about twenty minutes yesterday, but everyone in the office went back to their desks. The hardest part is not the rain itself, but the traffic, because the roads are very slow.",
+    [
+      ["Sudah sejak kapan hujan di tempat itu?",
+       ["Sejak Selasa", "Sejak Senin", "Sejak Jumat", "Sejak minggu lalu"],
+       0, "It has been raining here since Tuesday."],
+      ["Apa yang terjadi kemarin siang?",
+       ["Matahari muncul sekitar dua puluh menit", "Hujan berhenti sepanjang hari", "Ada badai besar", "Cuaca berubah menjadi panas"],
+       0, "The sun came out for about twenty minutes yesterday."],
+      ["Apa yang paling sulit bagi penulis?",
+       ["Lalu lintas yang lambat karena jalan tergenang", "Hujan yang sangat deras", "Angin yang dingin", "Kelembapan yang tinggi"],
+       0, "The hardest part is not the rain itself, but the traffic."]
+    ]);
+
+  P("a2-23",
+    "I am going to cook tonight, but my kitchen is not very well equipped. I have a small stove, one pan, and a knife that is not very sharp. There is a market near my house where I can buy vegetables and fish, and the fish there is always fresh. The first thing I will make is a soup, because it does not need much equipment. If it turns out well, I will invite my sister to try it.",
+    [
+      ["Apa yang akan dimasak penulis?",
+       ["Sup", "Nasi goreng", "Pasta", "Ayam panggang"],
+       0, "The first thing I will make is a soup."],
+      ["Apa yang tidak dimiliki penulis?",
+       ["Peralatan dapur yang lengkap", "Oven yang besar", "Mesin pengaduk", "Lemari_pendingin"],
+       0, "My kitchen is not very well equipped."],
+      ["Kenapa penulis memilih membuat sup?",
+       ["Karena tidak butuh banyak peralatan", "Karena lebih cepat matang", "Karena bahan yang murah", "Karena akrab"],
+       0, "It does not need much equipment."]
+    ]);
+
+  P("a2-24",
+    "My phone battery only lasts about four hours now, so I have started carrying a small power bank in my bag. The other change I made is that I stopped carrying paper money, because almost every shop in my area accepts payment by phone. My brother says that this is only for people who do not have real money, but I think it saves a lot of time when I am in a queue. I still carry one old card in case the network is down.",
+    [
+      ["Berapa lama baterai telepon penulis bertahan?",
+       ["Sekitar empat jam", "Sekitar dua belas jam", "Sepanjang hari", "Sekitar satu jam"],
+       0, "My phone battery only lasts about four hours."],
+      ["Apa perubahan lain yang dibuat penulis?",
+       ["Dia berhenti membawa uang kertas", "Dia membeli telepon baru", "Dia berhenti ke pasar", "Dia mulai membawa kartu lebih banyak"],
+       0, "I stopped carrying paper money."],
+      ["Kenapa penulis masih menyimpan satu kartu lama?",
+       ["Sebagai cadangan bila jaringan mati", "Karena kartunya digunakan untuk diskon", "Karena dia tidak punya power bank", "Karena atasannya meminta"],
+       0, "I still carry one old card in case the network is down."]
+    ]);
+})();
+
+</script>
+<script>
+/* Bank listening batch penutup (2): a1-23, a1-24, a1-26, a2-22. */
+(function () {
+  const P = window.__P;
+
+  P("a1-23",
+    "There is a small shop on the corner of my street, and there are two people who work there. There is also a bus stop right in front of it. In the shop there are rice, oil, sugar, and soap. There are not many fresh fruits there, so I buy apples at the market instead. There is a big tree in front of the shop, and under the tree there is always a cat.",
+    [
+      ["Berapa banyak orang yang bekerja di toko kecil itu?",
+       ["Dua orang", "Satu orang", "Tiga orang", "Tidak ada"],
+       0, "There are two people who work there."],
+      ["Apa yang tidak banyak tersedia di toko itu?",
+       ["Buah segar", "Beras", "Minyak", "Sabun"],
+       0, "There are not many fresh fruits there."],
+      ["Apa yang ada di bawah pohon besar?",
+       ["Kucing", "Sepeda", "Kursi", "Meja"],
+       0, "Under the tree there is always a cat."]
+    ]);
+
+  P("a1-24",
+    "Please close the window before you leave the room. Do not touch the machine on the table. Put your bag on the chair, not on the floor. Wait here until the teacher comes back. Do not talk to anyone during the test. Read the questions first, then look at the picture. Write your name on the top right corner, and hand the paper to the person at the front desk when you finish.",
+    [
+      ["Apa yang harus dilakukan sebelum meninggalkan ruangan?",
+       ["Menutup jendela", "Mematikan lampu", "Mengunci pintu", "Membersihkan meja"],
+       0, "Please close the window before you leave the room."],
+      ["Di mana tas harus diletakkan?",
+       ["Di atas kursi", "Di lantai", "Di meja", "Di bawah meja"],
+       0, "Put your bag on the chair, not on the floor."],
+      ["Apa yang harus ditulis di pojok kanan atas?",
+       ["Nama penulis", "Nomor halaman", "Tanggal ujian", "Kelas"],
+       0, "Write your name on the top right corner."]
+    ]);
+
+  P("a1-26",
+    "I am the youngest in my family. I have one older sister and one older brother. My sister lives in another city now, but she calls us every Sunday. My brother is still at home and he helps my mother cook. My father works at night, so he usually sleeps during the day. On Sunday we all eat together at home, and that is the part I like best.",
+    [
+      ["Siapa yang tinggal serumah dengan penulis?",
+       ["Adik laki-lakinya", "Kakak laki-lakinya", "Kakak perempuan", "Tidak ada"],
+       0, "My brother is still at home and he helps my mother cook."],
+      ["Kapan kakak perempuan menelepon?",
+       ["Setiap Minggu", "Setiap hari kerja", "Setiap bulan", "Setiap tahun"],
+       0, "She calls us every Sunday."],
+      ["Bagian mana yang paling disukai penulis?",
+       ["Makan bersama keluarga di rumah pada hari Minggu", "Menelepon kakaknya", "Memasak", "Tidur siangnya"],
+       0, "On Sunday we all eat together at home, and that is the part I like best."]
+    ]);
+
+  P("a2-22",
+    "I taught myself to play the guitar, so nobody really taught me. I watched videos for months before I played my first song, and my fingers hurt for about two weeks. My sister says I am too hard on myself, but I do not think you learn anything by being careful all the time. Now I can play three songs without stopping, which is more than I expected from myself.",
+    [
+      ["Bagaimana penulis belajar bermain gitar?",
+       ["Sendiri dengan menonton video", "Dari guru privat", "Dari kursus", "Dari kakaknya"],
+       0, "I taught myself to play the guitar."],
+      ["Berapa lama jari penulis sakit?",
+       ["Sekitar dua minggu", "Sekarang dua minggu", "Sekitar dua bulan", "Sekitar dua hari"],
+       0, "My fingers hurt for about two weeks."],
+      ["Apa pendapat kakak penulis?",
+       ["Bahwa penulis terlalu keras pada dirinya sendiri", "Bahwa penulis belajar terlalu lambat", "Bahwa gitar tidak sulit", "Bahwa penulis sebaiknya berhenti"],
+       0, "My sister says I am too hard on myself."]
+    ]);
+})();
+
+</script>
+<script>
+/* Bank listening batch penutup (3): a2-11, a2-12, a2-13. */
+(function () {
+  const P = window.__P;
+
+  P("a2-11",
+    "Good morning. May I see your passport and ticket, please? Here you are. Your flight to Singapore is at twelve forty, and boarding starts at eleven fifty. Gate number twenty-two is on the left side of the hall. Are you checking any bags? Yes, just this one suitcase. Please put it on the belt and keep your boarding pass. Your luggage allowance is twenty-three kilos. The screen says the flight is on time.",
+    [
+      ["Jam berapa berangkat ke Singapura?",
+       ["12.40", "11.50", "12.00", "13.40"],
+       0, "Your flight to Singapore is at twelve forty."],
+      ["Di mana gerbang twenty-two berada?",
+       ["Di sisi kiri aula", "Di sisi kanan aula", "Di lantai dua", "Di dekat pintu keluar"],
+       0, "Gate number twenty-two is on the left side of the hall."],
+      ["Apa batas berat bagasi penumpang?",
+       ["23 kilogram", "20 kilogram", "30 kilogram", "15 kilogram"],
+       0, "Your luggage allowance is twenty-three kilos."]
+    ]);
+
+  P("a2-12",
+    "Good evening, and welcome to the hotel. Do you have a reservation? Yes, under the name Rahman, for three nights. Your room is on the fourth floor, room four twelve. Breakfast is from six to ten in the restaurant on the ground floor. The pool closes at nine at night. Would you like help with your bags? No, thank you, I can manage. The key card is in the envelope, and the wifi password is written on it as well.",
+    [
+      ["Berapa malam penulis menginap?",
+       ["Tiga malam", "Dua malam", "Lima malam", "Satu malam"],
+       0, "A reservation for three nights."],
+      ["Jam berapa makan pagi tersedia?",
+       ["Dari pukul enam sampai sepuluh", "Dari pukul tujuh sampai sembilan", "Dari pukul enam sampai sembilan", "Sepanjang hari"],
+       0, "Breakfast is from six to ten."],
+      ["Di mana kata sandi wifi?",
+       ["Tertulis di kartu kunci", "Diberikan di resepsionis", "Ada di menu restoran", "Harus ditanyakan setiap kali"],
+       0, "The wifi password is written on it as well."]
+    ]);
+
+  P("a2-13",
+    "Good evening. A table for two? Yes, please. Do you have a reservation? No, do you have anything near the window? We have one table by the window at seven. Can I see the menu? Of course. Are you ready to order yet? Yes, we are. I would like the grilled fish and the vegetable soup, please. And the fish without chili. Certainly. Anything to drink? Just water, thank you. The food will take about twenty minutes. Thank you very much.",
+    [
+      ["Di mana mereka akan duduk?",
+       ["Meja dekat jendela", "Meja di teras", "Meja paling dalam", "Meja bar"],
+       0, "Do you have anything near the window?"],
+      ["Apa yang ditanyakan tentang ikan?",
+       ["Tanpa sambal cabe", "Tanpa garam", "Dengan sambal cabe", "Pedas sekali"],
+       0, "And the fish without chili."],
+      ["Berapa lama makanan akan datang?",
+       ["Sekitar dua puluh menit", "Sekitar lima menit", "Sekitar empat puluh menit", "Segera"],
+       0, "The food will take about twenty minutes."]
+    ]);
+})();
+
+</script>
+<script>
+/* Bank listening batch penutup (4): a2-14, a2-17, a2-18, b2-12. */
+(function () {
+  const P = window.__P;
+
+  P("a2-14",
+    "Last month my family planned to go to Lombok for four days, but almost nothing went as we expected. The rain started on the first night and did not stop until we left. On the second day we drove to the beach, but the road was closed because of fallen trees, so we turned around. The hotel was fine, but the food was not what we expected. Still, we did visit a small village market, and that was the best part of the trip.",
+    [
+      ["Berapa lama rencana perjalanan?",
+       ["Empat hari", "Tiga hari", "Lima hari", "Seminggu"],
+       0, "My family planned to go to Lombok for four days."],
+      ["Mengapa mereka berbalik arah di hari kedua?",
+       ["Karena jalan tertutup pohon tumbang", "Karena hujan terlalu deras", "Karena mobilnya rusak", "Karena mereka salah rute"],
+       0, "The road was closed because of fallen trees, so we turned around."],
+      ["Bagian mana dari perjalanan itu yang paling menyenangkan?",
+       ["Mengunjungi pasar desa kecil", "Makan di hotel", "Berkeliiling dengan mobil", "Pantai"],
+       0, "We did visit a small village market, and that was the best part of the trip."]
+    ]);
+
+  P("a2-17",
+    "Last month I took an evening class about photography, and there were more than twenty students in the room. The teacher began with the camera settings, which was a bit slow for me, because I only wanted to learn how to take pictures of people. After two weeks, she changed the plan and we started shooting in the street at night. I was nervous at first, but by the end of the month I had filled my phone with more than a hundred photos.",
+    [
+      ["Berapa jumlah Murid kelas malam itu?",
+       ["Lebih dari dua puluh", "Sekitar sepuluh", "Tepat lima belas", "Hanya lima"],
+       0, "There were more than twenty students in the room."],
+      ["Apa yang membuat penulis tidak tertarik pada awal kelas?",
+       ["Pengajar memulai dari pengaturan kamera", "Kelas dimulai terlalu pagi", "Tidak ada alat yang dipakai", "Murid lain terlalu banyak bicara"],
+       0, "The teacher began with the camera settings, which was a bit slow for me."],
+      ["Apa yang terjadi setelah dua minggu?",
+       ["Pengajar mengganti rencana dan kelas mulai memotret di jalan pada malam hari", "Kelas dibatalkan", "Murid pulang lebih awal", "Ujian diberikan"],
+       0, "After two weeks, she changed the plan and we started shooting in the street at night."]
+    ]);
+
+  P("a2-18",
+    "Excuse me, I need something for a cough and a slight fever. Do you have a medicine for that? Yes, of course. How long have you had the symptoms? About two days. Any allergies? No, none. Take this syrup twice a day after meals, and take one tablet at night if the cough gets worse. Drink plenty of warm water and avoid cold drinks for now. If the fever does not go down after three days, you should see a doctor.",
+    [
+      ["Berapa lama penulis mengalami gejala?",
+       ["Sekitar dua hari", "Sekitar dua minggu", "Sejak kemarin sore", "Sekitar sebulan"],
+       0, "About two days."],
+      ["Apakah penulis punya alergi obat?",
+       ["Tidak ada", "Ada alergi pada antibiotik", "Tidak tahu", "Alergi pada kunyit"],
+       0, "No, none."],
+      ["Kapan penulis perlu tambahan periksa ke dokter?",
+       ["Bila demam tidak turun setelah tiga hari", "Bila obatnya habis", "Bila tidak bisa tidur", "Bila perlu bekerja"],
+       0, "If the fever does not go down after three days, you should see a doctor."]
+    ]);
+
+  P("b2-12",
+    "I have three years of experience in customer support, mostly for a retail company, and I am comfortable with difficult calls. My biggest weakness is that I take on too much and then struggle to finish everything on time. In my last role I learned to write short status updates, because my manager asked for updates twice a week. I am also moving to Jakarta next month, so I am looking for a team that works with people in different time zones. That is one reason I am interested in your company.",
+    [
+      ["Berapa pengalaman penulis dalam dukungan pelanggan?",
+       ["Tiga tahun", "Satu tahun", "Lima tahun", "Belum ada pengalaman"],
+       0, "I have three years of experience in customer support."],
+      ["Apa kelemahan utama penulis?",
+       ["Terima terlalu banyak pekerjaan lalu kesulitan menyelesaikan tepat waktu", "Tidak nyaman menangani panggilan sulit", "Tidak bisa menulis laporan", "Tidak suka bekerja dengan tim"],
+       0, "I take on too much and then struggle to finish everything on time."],
+      ["Kenapa penulis tertarik pada perusahaan itu?",
+       ["Karena timnya bekerja dengan orang di zona waktu berbeda", "Karena gajinya lebih tinggi", "Karena kantornya lebih dekat", "Karena perusahaannya lebih besar"],
+       0, "I am looking for a team that works with people in different time zones."]
+    ]);
+})();
+
+</script>
+<script>
+/* Bank listening batch penutup (5): b2-14, b2-17, b2-18, b2-19. */
+(function () {
+  const P = window.__P;
+
+  P("b2-14",
+    "When the city removed cars from the center, shop owners expected a disaster. Instead, the opposite happened. Foot traffic went up by nearly a third in the first year, and two brands that had closed their stores decided to come back. The council did not ban cars everywhere at once; it divided the center into zones and let people drive slowly in some of them. The result is not perfect, because deliveries are harder now, but most people say the air is cleaner and the streets are quieter.",
+    [
+      ["Apa yang diharapkan para pemilik toko?",
+       ["Musibah besar", "Penjualan meningkat", "Kendtaraan meningkat", "Tidak ada perubahan"],
+       0, "Shop owners expected a disaster."],
+      ["Apa yang sebenarnya terjadi pada tahun pertama?",
+       ["Kunjungan pejalan kaki naik hampir sepertiga", "Semua toko tutup", "Parkir menjadi gratis", "Kendaraan berkurang separuh"],
+       0, "Foot traffic went up by nearly a third in the first year."],
+      ["Bagaimana council menerapkan kebijakan itu?",
+       ["Membagi pusat kota menjadi zona-zona dan mengizinkan kendaraan pelan di sebagian zona", "Melarang seluruh kendaraan sekaligus", "Menaikkan tarif parkir", "Meniadakan jalan bagi semua orang"],
+       0, "It divided the center into zones and let people drive slowly in some of them."]
+    ]);
+
+  P("b2-17",
+    "The city of Pontevedra did not ban cars everywhere at once. It pedestrianized the old quarter first, and shops there reported that sales went up, not down. The next step was a ring of parking spaces outside the center, connected by a free shuttle bus. Residents complained that the new system was confusing, and the city admitted that the first six months were difficult. What changed the public mood was the air: after two years, children could finally play outside on the worst pollution days.",
+    [
+      ["Apa langkah pertama yang dilakukan kota itu?",
+       ["Menjadikan pusat kota lama sebagai area pejalan kaki", "Membangun parkir gratis di tengah kota", "Menghapus semua bus", "Melarang mobil di seluruh kota"],
+       0, "It pedestrianized the old quarter first."],
+      ["Apa yang membuat orang berubah pikiran tentang kebijakan ini?",
+       ["Kualitas udara membaik sehingga anak-anak bisa bermain di luar", "Parkir menjadi lebih murah", "Toko-toko di sana tidak pernah tutup", "Bus menjadi lebih cepat"],
+       0, "What changed the public mood was the air."],
+      ["Apa yang jujur diakui kota itu tentang awal kebijakan?",
+       ["Enam bulan pertama terasa membingungkan", "Tidak ada yang menolak kebijakan", "Tidak ada dampak pada toko", "Bus tidak pernah berjalan"],
+       0, "The city admitted that the first six months were difficult."]
+    ]);
+
+  P("b2-18",
+    "I can go up to two million, but I need it broken down into two payments, and the first one has to be before I sign. The landlord is asking for three million in advance, which is not realistic for me at the moment. If we can agree on two million with a monthly payment plan, I will move in within two weeks and stay for at least a year. I have a reference from my last landlord that I am happy to share, and I will pay the deposit in cash on the day we sign.",
+    [
+      ["Berapa batas harga sewa yang bisa diterima penulis?",
+       ["Dua juta", "Tiga juta", "Satu juta", "Lima juta"],
+       0, "I can go up to two million."],
+      ["Apa syarat yang diminta penulis?",
+       ["Dibayar dua kali, yang pertama sebelum tanda tangan", "Dibayar penuh di muka", "Dibayar dalam enam kali", "Dibaar dengan jaminan"],
+       0, "I need it broken down into two payments, and the first one has to be before I sign."],
+      ["Apa yang ditawarkan penulis sebagai bukti kepercayaan?",
+       ["Referensi dari landlord sebelumnya dan uang muka tunai", "Surat jaminan dari perusahaan", "Bukti gaji selama setahun", "Rekening bank"],
+       0, "I have a reference from my last landlord and I will pay the deposit in cash."]
+    ]);
+
+  P("b2-19",
+    "A full stop ends a sentence. A comma separates ideas that belong together, and a semicolon separates two complete sentences that are closely related. A colon introduces a list or an explanation, and it should never be followed by a full stop. Commas also separate items in a list, but you should not put a comma before the word and when it joins the last two items. If you are not sure, read the sentence out loud and decide where you would naturally pause, and then put your comma there.",
+    [
+      ["Apa fungsi tanda titik koma?",
+       ["Memisahkan ide yang berhubungan dan butir dalam daftar", "Mengakhiri kalimat", "Memperkenalkan daftar", "Menandai pertanyaan"],
+       0, "A comma separates ideas that belong together."],
+      ["Kapan tanda titik dua dipakai?",
+       ["Sebelum daftar atau penjelasan", "Setelah kalimat lengkap", "Di antara dua kata", "Di akhir paragraf"],
+       0, "A colon introduces a list or an explanation."],
+      ["Apa saran praktis yang diberikan penulis tentang koma?",
+       ["Baca kalimat dengan suara keras dan taruh koma di tempat kamu akan berhenti bernapas", "Selalu gunakan koma sebelum and", "Hindari koma sepenuhnya", "Gunakan koma hanya di awal kalimat"],
+       0, "Read the sentence out loud and decide where you would naturally pause."]
+    ]);
+})();
+
+</script>
+<script>
+/* Bank listening batch penutup (6): b2-22. */
+(function () {
+  const P = window.__P;
+
+  P("b2-22",
+    "We should put forward a proposal before the end of the month, because the funding decision takes six weeks. Once the committee has read it, we will follow up with individual questions. If they rule out the smaller version of the plan, we will draw up a second document. I would rather deal with that now than discover it in three months, and the deadline for this stage has never been realistic.",
+    [
+      ["Kenapa proposal harus diajukan sebelum akhir bulan?",
+       ["Keputusan pendanaan membutuhkan waktu enam minggu", "Komite hanya bertemu sekali setahun", "Dokumennya terlalu panjang", "Anggarannya akan naik"],
+       0, "The funding decision takes six weeks."],
+      ["Apa yang akan dilakukan setelah komite membaca proposal?",
+       ["Mengikuti dengan pertanyaan satu per satu", "Membatalkan proposal", "Mengganti anggota komite", "Menunggu jawaban tanpa bertanya"],
+       0, "We will follow up with individual questions."],
+      ["Apa yang terjadi kalau versi kecil dari rencana ditolak?",
+       ["Tim akan menyusun dokumen kedua", "Tim akan berhenti bekerja", "Rencana akan berjalan tanpa dana", "Rencana akan diperpanjang satu tahun"],
+       0, "If they rule out the smaller version of the plan, we will draw up a second document."]
+    ]);
+})();
+
+</script>
+<script>
+/* Bank listening batch penutup (7): c1-12. */
+(function () {
+  const P = window.__P;
+
+  P("c1-12",
+    "Documentation projects often succeed in the archive and fail in the community. The recording itself may be excellent, but if nobody local can use it, its value is limited. Two approaches are common, and they are not equally effective. Recording everything and publishing later puts the burden on the community, while training local collectors to document in their own way and with their own equipment tends to work much better.",
+    [
+      ["Apa yang sering terjadi pada proyek dokumentasi?",
+       ["Berhasil di arsip tetapi gagal di komunitas", "Gagal di kedua pihak", "Selalu berhasil di kedua pihak", "Berhasil hanya bila ada dana besar"],
+       0, "Documentation projects often succeed in the archive and fail in the community."],
+      ["Apa masalah pada pendekatan rekam semuanya lalu terbitkan belakangan?",
+       ["Beban tersebut jatuh pada komunitas", "Beban ada pada arsip", "Tidak ada beban sama sekali", "Beban ada pada staf asing"],
+       0, "Recording everything and publishing later puts the burden on the community."],
+      ["Pendekatan mana yang hasilnya lebih efektif?",
+       ["Melatih penghimpun data lokal untuk mendokumentasikan dengan cara dan alat mereka sendiri", "Merekam semua orang", "Menunggu dana dari luar", "Menyimpan arsip tanpa penerbitan"],
+       0, "Training local collectors to document in their own way tends to work much better."]
+    ]);
+})();
+
+</script>
+<script>
+/* Bank listening batch penutup (8): c1-15. */
+(function () {
+  const P = window.__P;
+
+  P("c1-15",
+    "When a language disappears, the obvious loss is a set of words. The harder loss is the way of thinking that those words carry, and no dictionary can preserve that on its own. Researchers who work with older speakers often record not only vocabulary but also jokes, arguments, and the small repairs people make when they talk to children. The report's recommendation is cautious: funding should follow the community, not the other way around.",
+    [
+      ["Apa kehilangan yang paling jelas ketika sebuah bahasa hilang?",
+       ["Sekumpulan kata", "Seluruh alfabet", "Cara menulis", "Lagu rakyat"],
+       0, "The obvious loss is a set of words."],
+      ["Apa yang sulit untuk dipertahankan oleh kamus?",
+       ["Cara berpikir yang dibawa kata-kata tersebut", "Daftar kata", "Contoh kalimat", "Cara melafalkan huruf"],
+       0, "The harder loss is the way of thinking that those words carry."],
+      ["Apa rekomendasi laporan itu?",
+       ["Pendanaan harus mengikuti komunitas, bukan sebaliknya", "Kamus digital harus dibuat lebih dulu", "Peneliti asing harus lebih banyak bicara", "Penelitian harus dihentikan"],
+       0, "Funding should follow the community, not the other way around."]
+    ]);
+})();
+
+</script>
+<script>
+/* Bank listening batch penutup (9): c1-16. */
+(function () {
+  const P = window.__P;
+
+  P("c1-16",
+    "We are already two hours into this meeting and we still do not have a decision on the launch date. Let me summarize where we are, because I do not think we are going to agree today. The engineering side says the fix will be ready by the fifteenth, and marketing wants the campaign to start on the first. If we choose the first, we launch with a known defect, and if we choose the fifteenth, we lose two weeks of sales. What I suggest is that we decide the date today and treat the campaign as adjustable within three days of launch.",
+    [
+      ["Apa masalah utama yang belum selesai?",
+       ["Belum ada keputusan tentang tanggal peluncuran", "Belum ada anggaran", "Belum ada tim yang ditunjuk", "Belum ada data penjualan"],
+       0, "We still do not have a decision on the launch date."],
+      ["Apa yang dibutuhkan tim rekayasa?",
+       ["Perbaikannya siap pada tanggal fifteenth", "Perbaikannya sudah selesai", "Tidak ada cacat yang diketahui", "Mereka butuh dua minggu tambahan"],
+       0, "Engineering says the fix will be ready by the fifteenth."],
+      ["Apa usulan penulis untuk mengakhiri perdebatan?",
+       ["Pilih tanggal hari ini dan anggap kampanye bisa diubah dalam tiga hari", "Tunda rapat sampai minggu depan", "Biarkan tim pemasaran memutuskan sendiri", "Tunggu laporan tim rekayasa selesai"],
+       0, "We decide the date today and treat the campaign as adjustable within three days of launch."]
+    ]);
+})();
+
+</script>
+<script>
 /* Acak posisi pilihan jawaban soal dengar paragraf.
    Semua soal paragraf semula ditulis dengan jawaban benar di pilihan pertama
    (index 0), jadi pembelajar bisa menebak tanpa mendengar. Di sini pilihan
