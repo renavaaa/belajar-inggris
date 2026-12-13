@@ -5808,7 +5808,7 @@ window.LESSONS = (window.LESSONS || []).concat([
   /* ---------- B1: kerja dan karier ---------- */
   push("b1-21", [
     { audio: "Our office is moving to the eighth floor next month, so most of the team will work remotely for two weeks while the furniture is moved. If you need to meet the new team in person, book a room in advance, because the meeting rooms on the second floor will be unavailable.",
-      q: "Apa yang perlu diperhatikan oleh NAVIGASI tim?",
+      q: "Apa yang perlu diperhatikan oleh anggota tim?",
       options: ["Ruang-ruang rapat perlu dipesan lebih awal", "Tim harus bekerja di lantai delapan", "Perabotan dipindahkan selama dua minggu", "Kantor tutup selama dua minggu"],
       answer: 0, explain: "Ruang rapat di lantai dua tidak tersedia, jadi harus dipesan lebih awal." }
   ]);
@@ -12166,6 +12166,64 @@ window.SPEAKING = (window.SPEAKING || []).concat([
   { id:"sp-h14", diff:"susah", en:"It is not the cost that worries me; it is the timing.", id_:"Bukan biayanya yang mengkhawatirkan saya; melainkan waktunya." },
   { id:"sp-h15", diff:"susah", en:"The more carefully you listen, the more you will notice.", id_:"Semakin cermat kamu mendengar, semakin banyak yang kamu sadari." },
   { id:"sp-h16", diff:"susah", en:"She would rather be judged for trying than for doing nothing.", id_:"Dia lebih suka dinilai karena mencoba daripada karena tidak melakukan apa-apa." }
+]);
+
+</script>
+<script>
+/* Sesi bicara tambahan: situasi dunia nyata.
+   Bank speaking sebelumnya (104 kalimat) hanya latihan tekanan kata dan
+   intonasi — kalimat pendek, topiknya-generic. Bank ini menambah kalimat
+   yang benar-benar keluar di tempat kerja, loket uang, meja check-in, dan
+   ruang praktik, karena di situ pemain sering membeku: bukan karena kosakata
+   tidak ada, tapi karena kalimatnya lebih panjang dan harus diucapkan dalam
+   satu tarikan napas.
+
+   Format sama dengan file speaking lain: { id, diff, en, id_ }.
+   Dimuat setelah data-speaking-4.js. */
+window.SPEAKING = (window.SPEAKING || []).concat([
+
+  // MUDAH — minta tolong dan konfirmasi hal sederhana di tempat kerja
+  { id:"sp-d1", diff:"mudah", en:"I would like to make an appointment for Friday afternoon, if possible.", id_:"Saya mau membuat janji untuk Jumat sore, kalau bisa." },
+  { id:"sp-d2", diff:"mudah", en:"Could you send me the address before I come?", id_:"Bisa kirimkan alamatnya sebelum saya datang?" },
+  { id:"sp-d3", diff:"mudah", en:"Is this form for new employees or for existing staff?", id_:"Ini formulir untuk karyawan baru atau untuk staf yang sudah ada?" },
+  { id:"sp-d4", diff:"mudah", en:"I would like to change my shift to the morning one.", id_:"Saya mau mengganti shift saya ke shift pagi." },
+  { id:"sp-d5", diff:"mudah", en:"How much is this in total, including the delivery?", id_:"Totalnya berapa, termasuk pengirimannya?" },
+  { id:"sp-d6", diff:"mudah", en:"Do you accept card payments, or only cash?", id_:"Apakah menerima pembayaran kartu, atau hanya tunai?" },
+  { id:"sp-d7", diff:"mudah", en:"I would like to check my balance and see the last three transactions.", id_:"Saya mau cek saldo dan melihat tiga transaksi terakhir." },
+  { id:"sp-d8", diff:"mudah", en:"I have an appointment at ten, and I need to check in first.", id_:"Saya punya janji jam sepuluh, dan saya harus check in dulu." },
+  { id:"sp-d9", diff:"mudah", en:"My flight is at four in the afternoon, not in the morning.", id_:"Penerbangan saya jam empat sore, bukan pagi." },
+  { id:"sp-d10", diff:"mudah", en:"I would like to make a claim for the medical expenses.", id_:"Saya mau mengajukan klaim untuk biaya medis." },
+  { id:"sp-d11", diff:"mudah", en:"Please write down what I have to take, so I do not forget.", id_:"Tolong catat apa yang harus saya bawa, biar tidak lupa." },
+  { id:"sp-d12", diff:"mudah", en:"Could I have the receipt, please? I need it for my records.", id_:"Bisa saya minta struknya, ya? Saya butuh untuk arsip." },
+
+  // SEDANG — menjelaskan masalah dan menegosiasikan
+  { id:"sp-d13", diff:"sedang", en:"I understand, but the deadline is Friday and we are already behind.", id_:"Saya mengerti, tapi tenggatnya Jumat dan kami sudah tertinggal." },
+  { id:"sp-d14", diff:"sedang", en:"Would it be possible to split the payment into three installments?", id_:"Bisa pembayaran itu dipecah jadi tiga kali?" },
+  { id:"sp-d15", diff:"sedang", en:"There seems to be a mistake: I was charged twice for the same item.", id_:"Sepertinya ada kekeliruan: saya kena biaya dua kali untuk barang yang sama." },
+  { id:"sp-d16", diff:"sedang", en:"My luggage did not arrive, and I need it before Monday morning.", id_:"Bagasi saya belum sampai, dan saya butuh sebelum Senin pagi." },
+  { id:"sp-d17", diff:"sedang", en:"Could you move my appointment to Thursday? I have a meeting on Wednesday.", id_:"Bisa pindahkan janji saya ke Kamis? Saya ada rapat Rabu." },
+  { id:"sp-d18", diff:"sedang", en:"I have taken this medication before, but only at half the dose.", id_:"Saya pernah minum obat ini sebelumnya, tapi hanya setengah dosis." },
+  { id:"sp-d19", diff:"sedang", en:"The symptoms started two days after the flight, and they have not improved.", id_:"Gejalanya mulai dua hari setelah penerbangan, dan belum membaik." },
+  { id:"sp-d20", diff:"sedang", en:"If the price stays the same, I am happy to go ahead with the booking.", id_:"Kalau harganya tetap, saya dengan senang hati lanjut pemesanannya." },
+  { id:"sp-d21", diff:"sedang", en:"I have attached the receipts for both claims, as you requested.", id_:"Saya sudah melampirkan struk untuk kedua klaim, seperti yang kamu minta." },
+  { id:"sp-d22", diff:"sedang", en:"Our team is fully booked this week, so could we look at next Tuesday?", id_:"Tim kami penuh minggu ini, jadi bisa kita lihat Selasa depan?" },
+  { id:"sp-d23", diff:"sedang", en:"The card was declined even though there was enough money in the account.", id_:"Kartu ditolak padahal saldo di rekening cukup." },
+  { id:"sp-d24", diff:"sedang", en:"I need to add one more passenger to the same reservation, if possible.", id_:"Saya perlu menambah satu penumpang ke reservasi yang sama, kalau bisa." },
+
+  // SUSAH — bernegosiasi, menolak, dan menyatakan pendapat
+  { id:"sp-d25", diff:"susah", en:"I can go up to two million, but only if it is broken into three monthly payments.", id_:"Saya bisa sampai dua juta, tapi hanya kalau dipecah jadi tiga kali bayar bulanan." },
+  { id:"sp-d26", diff:"susah", en:"I appreciate the offer, but I have to think it over before I commit.", id_:"Saya menghargai tawaran itu, tapi harus saya pertimbangkan dulu sebelum memutuskan." },
+  { id:"sp-d27", diff:"susah", en:"The policy allows the same receipt to be submitted twice, which is how this happened.", id_:"Kebijakan mengizinkan struk yang sama diajukan dua kali, dan begitulah ini terjadi." },
+  { id:"sp-d28", diff:"susah", en:"What matters to me is being able to sleep properly and still have enough money left.", id_:"Yang penting bagi saya adalah bisa tidur cukup dan tetap menyisakan uang yang cukup." },
+  { id:"sp-d29", diff:"susah", en:"I would rather miss the flight than travel without the documents I need.", id_:"Saya lebih rela ketinggalan pesawat daripada bepergian tanpa dokumen yang saya perlukan." },
+  { id:"sp-d30", diff:"susah", en:"The doctor asked me to come back in a week if the symptoms return.", id_:"Dokter meminta saya datang lagi dalam seminggu kalau gejalanya kembali." },
+  { id:"sp-d31", diff:"susah", en:"We have accepted more work than we can finish, and I think we should say so now.", id_:"Kita telah menerima lebih banyak pekerjaan daripada yang bisa diselesaikan, dan menurut saya sebaiknya itu kita sampaikan sekarang." },
+  { id:"sp-d32", diff:"susah", en:"If the refund does not arrive within a month, I will have to escalate it.", id_:"Kalau pengembalian dananya tidak sampai dalam sebulan, saya akan menaikkan masalah ini." },
+  { id:"sp-d33", diff:"susah", en:"Rather than postpone the launch again, I suggest we ship the modules that are ready.", id_:"Daripada menunda peluncuran lagi, saya sarankan kita rilis modul yang sudah siap." },
+  { id:"sp-d34", diff:"susah", en:"The change is fine with me, provided everyone on the team is told in advance.", id_:"Perubahannya saya setujui, asalkan semua anggota tim diberi tahu sebelumnya." },
+  { id:"sp-d35", diff:"susah", en:"I am happy to help, but not if it means the quality of the other work drops.", id_:"Saya dengan senang hati membantu, tapi tidak kalau itu berarti kualitas pekerjaan lain menurun." },
+  { id:"sp-d36", diff:"susah", en:"To be clear, the problem is not the deadline itself but the fact that nothing is in writing.", id_:"Supaya jelas, masalahnya bukan tenggatnya, melainkan tidak ada satu pun yang tertulis." }
+
 ]);
 
 </script>
