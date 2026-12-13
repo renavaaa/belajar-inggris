@@ -1,4 +1,4 @@
-const CACHE = "inggris-v106";
+const CACHE = "inggris-v107";
 const FILES = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png", "./icon-512-maskable.png", "./favicon.ico", "./favicon.svg"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
